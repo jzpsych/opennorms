@@ -1,0 +1,59 @@
+---
+title: "Realness Scale"
+subtitle: "RS, German translation"
+kuerzel: "RS"
+art: "Translation"
+sprachen: "German"
+normen: "None available"
+bereich: "Self-experience"
+description: "Self-report measure of realness as a core feature of authenticity."
+---
+
+The Realness Scale assesses how much people openly show their thoughts, feelings, and desires to others, even when this may come at a cost. Hopwood et al. (2021) regard this “being real” as a core feature of authenticity and developed and tested the scale in a series of nine studies. In the ninth study, it was translated into German and examined in 204 people from the general population.
+
+<table class="steckbrief">
+<tr><th>Type</th><td>German translation: translated by two bilingual researchers, merged into a consensus version, and back-translated by a third person</td></tr>
+<tr><th>Structure</th><td>12 items, 6 of them reverse-keyed (based on the wording of the German items: 1, 2, 3, 4, 7, and 9); one total score</td></tr>
+<tr><th>Response format</th><td>Four-point: “Trifft nicht zu” (1), “Trifft etwas zu” (2), “Trifft weitgehend zu” (3), “Trifft vollkommen zu” (4); in the original, “False,” “Slightly True,” “Mainly True,” and “Very True”</td></tr>
+<tr><th>Psychometric properties</th><td>German version: one substantive factor plus a method factor for the reverse-keyed items, with adequate fit; Cronbach's α = .85. Positive associations with extraversion and interpersonal competence, negative associations with neuroticism and fear of negative evaluation</td></tr>
+<tr><th>Norms</th><td>None</td></tr>
+<tr><th>Languages</th><td>German</td></tr>
+<tr><th>Rights</th><td>The rights to the original belong to the original authors.</td></tr>
+</table>
+
+## Materials
+
+The English items are in the appendix of Hopwood et al. (2021). According to the article, the data of all nine studies are available on OSF. The German version was used in Study 9 of Hopwood et al. (2021); its wording is documented in the master's thesis by Dumat (2019, Appendix F) and reproduced here in German.
+
+### German version
+
+*Instructions:* [Bitte lesen Sie sich die folgenden Aussagen durch und beurteilen Sie auf der nebenstehenden Skala, inwiefern jede Aussage im Allgemeinen auf Sie zutrifft.]{lang="de"}
+
+*Response scale:* [Trifft nicht zu (1), Trifft etwas zu (2), Trifft weitgehend zu (3), Trifft vollkommen zu (4)]{lang="de"}
+
+| No. | Item | Keying |
+|----:|------|:------:|
+| 1 | [Manchmal sage ich eher, was die Leute hören wollen als was ich will.]{lang="de"} | − |
+| 2 | [Ich tue, was die Situation erfordert, auch wenn das nicht meinem Empfinden entspricht.]{lang="de"} | − |
+| 3 | [Andere halten mich vielleicht für unecht.]{lang="de"} | − |
+| 4 | [Es würde mich viel Überwindung kosten, jemandem zu sagen, dass er/sie mich verletzt hat.]{lang="de"} | − |
+| 5 | [Ich sage die Wahrheit, auch wenn es andere unglücklich macht.]{lang="de"} | + |
+| 6 | [Ich sage, was ich glaube, auch wenn es den Leuten nicht gefällt.]{lang="de"} | + |
+| 7 | [Ich verhalte mich manchmal so, als würde ich den Überzeugungen anderer zustimmen.]{lang="de"} | − |
+| 8 | [Ich neige dazu, anderen genau das zu sagen, was ich denke, auch wenn das Konflikte auslöst.]{lang="de"} | + |
+| 9 | [Ich vermeide es, Wünsche mitzuteilen, die andere vielleicht nicht gutheißen.]{lang="de"} | − |
+| 10 | [Ich äußere meine Bedürfnisse und Wünsche direkt.]{lang="de"} | + |
+| 11 | [Ich teile meine Gefühle anderen mit, auch wenn es sie stört.]{lang="de"} | + |
+| 12 | [Ich sage den Leuten, was ich will, auch wenn sie vielleicht nicht das Gleiche wollen.]{lang="de"} | + |
+
+: German Realness Scale according to Dumat (2019, Appendix F). The keying (− = reverse-keyed) is derived from the wording and matches the stated number of six reverse-keyed items; it has not been checked against a published scoring key. {.table-sm}
+
+## References
+
+Dumat, D. M. (2019). *Being real within the context of interpersonal and socially challenging situations* [Master's thesis, Universität Kassel, Institut für Psychologie].
+
+Hopwood, C. J., Good, E. W., Levendosky, A. A., Zimmermann, J., Dumat, D., Finkel, E. A., Eastwick, P. W., & Bleidorn, W. (2021). Realness is a core feature of authenticity. *Journal of Research in Personality, 92*, 104086. <https://doi.org/10.1016/j.jrp.2021.104086>
+
+## Contact
+
+Questions about use, translations, and adaptations: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

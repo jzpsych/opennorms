@@ -1,0 +1,30 @@
+# English version, rendered by werkzeuge/rendern.py into _site/en/;
+# shared settings are in _quarto.yml
+lang: en
+
+website:
+  description: "Norm values for psychological questionnaires: norm calculators with openly documented norms, plus instruments and materials."
+  site-url: https://opennorms.org/en
+  open-graph:
+    locale: en_US
+    image-alt: "Open Norms: norm values for psychological questionnaires"
+  navbar:
+    logo-alt: "Home"
+    left:
+      - href: rechner/index.qmd
+        text: Calculators
+      - href: instrumente.qmd
+        text: Instruments
+      - href: ueber.qmd
+        text: About
+  page-footer:
+    left: "Open Norms · Johannes Zimmermann"
+    right:
+      - text: Legal notice
+        href: impressum.qmd
+      - text: Privacy
+        href: datenschutz.qmd
+
+format:
+  html:
+    toc-title: "On this page"

@@ -1,0 +1,43 @@
+---
+title: "OPD Conflict Questionnaire"
+subtitle: "OPD-KFB (OPD-Konfliktfragebogen), German version (OPD-KF in the article)"
+kuerzel: "OPD-KFB"
+art: "Original development"
+sprachen: "German"
+normen: "None available"
+bereich: "Conflicts"
+description: "Self-report measure of psychodynamic conflicts according to Operationalized Psychodynamic Diagnosis."
+---
+
+The OPD Conflict Questionnaire assesses by self-report how people cope with unconscious conflicts in the sense of Operationalized Psychodynamic Diagnosis (OPD). Its 66 items represent an active and a passive coping mode for each of six conflicts, plus the defended perception of conflicts and feelings. The items were selected from a beta version with 163 items based on expert ratings and psychometric criteria, using a sample of 534 people (Benecke et al., 2018).
+
+::: {.callout-important appearance="simple"}
+**Preliminary version.** According to the authors, this first version is a research instrument. It needs further development and validation before its use in practice, for example for screening, can be recommended.
+:::
+
+::: {.callout-note appearance="simple"}
+**Short form.** A short form of the OPD Conflict Questionnaire is now available. This page describes the original version with 66 items.
+:::
+
+<table class="steckbrief">
+<tr><th>Type</th><td>Developed by the group of authors based on the OPD</td></tr>
+<tr><th>Structure</th><td>66 items in 13 scales: active and passive mode for the conflicts dependency vs. individuation, submission vs. control, care vs. autarky, self-worth, guilt, and the oedipal conflict, plus the defended perception of conflicts and feelings. Not enough suitable items were found for the identity conflict</td></tr>
+<tr><th>Response format</th><td>Five-point, from “trifft gar nicht zu” [not true at all] to “trifft völlig zu” [completely true]</td></tr>
+<tr><th>Scoring</th><td>Scale means</td></tr>
+<tr><th>Psychometric properties</th><td>Some scales with rather low internal consistency; five interpretable factors across the 13 scales; incremental validity over structural deficits in predicting distress and life satisfaction</td></tr>
+<tr><th>Norms</th><td>None</td></tr>
+<tr><th>Languages</th><td>German</td></tr>
+<tr><th>Rights</th><td>The rights belong to the group of authors.</td></tr>
+</table>
+
+## Materials
+
+The complete item list of the beta version is in the online appendix of the article (Table A1).
+
+## References
+
+Benecke, C., Henkel, M., Doering, S., Jakobsen, T., Stasch, M., Dahlbender, R., Alhabbo, S., & Zimmermann, J. (2018). Der OPD-Konfliktfragebogen. *Zeitschrift für Psychosomatische Medizin und Psychotherapie, 64*(4), 380–393. <https://doi.org/10.13109/zptm.2018.64.4.380>
+
+## Contact
+
+Questions about use, translations, and adaptations: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

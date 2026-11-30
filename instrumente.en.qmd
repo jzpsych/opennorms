@@ -1,0 +1,23 @@
+---
+title: "Instruments"
+subtitle: "Original developments, translations, and adaptations"
+description: "Fourteen instruments for personality assessment, each with a profile, materials, norms, and terms of use."
+toc: false
+page-layout: full
+listing:
+  id: instrumentenliste
+  contents:
+    - "instrumente/*.qmd"
+    - "!instrumente/*.en.qmd"
+  template: _listing-instrumente.ejs
+  sort: "kuerzel"
+  fields: [title, kuerzel, bereich, art, sprachen, normen, rechner]
+  page-size: 100
+---
+
+::: {.seite-breit}
+Each instrument page describes the structure, scoring, and norms of an instrument and lists materials, citation, and rights. Use the filters to find instruments by area or with a norm calculator.
+
+::: {#instrumentenliste}
+:::
+:::

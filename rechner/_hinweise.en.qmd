@@ -1,0 +1,7 @@
+::: {.callout-tip appearance="simple"}
+**Your entries stay on this device.** The calculation runs entirely in your browser. No entries are transmitted or stored; only the norm tables of this website are loaded. Even so, please do not enter names.
+:::
+
+::: {.callout-note appearance="simple"}
+**What the calculator is for.** It is the digital version of the norm tables and supports research, teaching, and expert interpretation by professionals. It does not make a diagnosis and does not replace a clinical assessment.
+:::

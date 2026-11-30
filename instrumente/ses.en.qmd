@@ -1,0 +1,59 @@
+---
+title: "Subjective Emptiness Scale"
+subtitle: "SES, German translation"
+kuerzel: "SES"
+art: "Translation"
+sprachen: "German"
+normen: "Population norms"
+bereich: "Self-experience"
+description: "Self-report measure of subjective emptiness."
+---
+
+The SES (Price et al., 2020) uses five items to assess how strongly people have experienced a feeling of inner emptiness during the past two weeks. The authorized German version was first used in a diagnostically mixed sample of psychotherapy inpatients (Konjusha et al., 2021) and then tested and normed in a sample representative of Germany (*N* = 2,508; Seifert et al., 2026). In both studies, the scale proved to be unidimensional.
+
+<table class="steckbrief">
+<tr><th>Type</th><td>German translation with independent forward and back translation. According to Konjusha et al. (2021), A. Konjusha and J. Zimmermann translated the items independently of each other; C. J. Hopwood, one of the original authors, approved the back translation</td></tr>
+<tr><th>Structure</th><td>5 items, one total score; reference period: the past two weeks</td></tr>
+<tr><th>Response format</th><td>Four-point, from 1 (“stimmt überhaupt nicht” [not at all true]) to 4 (“stimmt voll und ganz” [completely true]). Konjusha et al. (2021) coded the responses from 0 to 3 (according to the preprint); the norm values of Seifert et al. (2026) apply to the coding from 1 to 4</td></tr>
+<tr><th>Scoring</th><td>Sum score 5 to 20; higher scores indicate more strongly experienced emptiness</td></tr>
+<tr><th>Psychometric properties</th><td>McDonald's ω = .92 in the population sample; Cronbach's α = .91 in the patient sample</td></tr>
+<tr><th>Norms</th><td>T scores from age 16, overall and by gender and age group (Seifert et al., 2026)</td></tr>
+<tr><th>Languages</th><td>German</td></tr>
+<tr><th>Rights</th><td>The rights to the original belong to the original authors.</td></tr>
+</table>
+
+## Norm values
+
+Seifert et al. (2026) report T scores for the total sample (Table 3) and, in the online appendix, for women and men by age group (Tables S2 and S3).
+
+## Materials
+
+The German version (“Innere Leere Skala”) is published in Appendix A of the preprint by Konjusha et al. (2021) and reproduced here in German. There, the responses are coded from 0 to 3; the norm values of Seifert et al. (2026) refer to the coding from 1 to 4 (sum score 5 to 20).
+
+### German version
+
+*Instructions:* [Im Folgenden finden Sie eine Liste von Aussagen, die verschiedene Gefühle oder Verhaltensweisen beschreiben. Geben Sie für jede Aussage an, wie sehr sie für Ihre Gefühle und Verhaltensweisen in den letzten zwei Wochen zutrifft. Ihre Antwort sollte sich darauf beziehen, ob Sie das Gefühl oder das Verhalten erlebt haben oder nicht. Es geht nicht darum, wie häufig Sie es erlebt haben. Bitte geben Sie die Antwort an, die Ihnen als erstes in den Sinn kommt.]{lang="de"}
+
+*Response scale:* [Stimmt überhaupt nicht, Stimmt ein wenig, Stimmt weitgehend, Stimmt voll und ganz]{lang="de"}
+
+::: {lang="de"}
+1. Ich fühle mich innerlich leer.
+2. Ich fühle mich in meinem eigenen Leben abwesend.
+3. Ich fühle mich unerfüllt, egal was ich mache.
+4. Ich fühle mich, als ob ich zum Leben gezwungen werde.
+5. Ich fühle mich ganz allein auf der Welt.
+:::
+
+Scoring: sum of the five items; no items are reverse-keyed.
+
+## References
+
+Konjusha, A., Hopwood, C. J., Price, A., Masuhr, O., & Zimmermann, J. (2021). Investigating the transdiagnostic value of subjective emptiness. *Journal of Personality Disorders, 35*(5), 788–800. <https://doi.org/10.1521/pedi_2021_35_510>
+
+Price, A. L., Mahler, H. I. M., & Hopwood, C. J. (2020). Construction and validation of a self-report Subjective Emptiness Scale. *Assessment, 29*, 397–409. <https://doi.org/10.1177/1073191120968275>
+
+Seifert, N. J., Lübke, L., Zimmermann, J., Hopwood, C. J., Brähler, E., Volz, M., Benecke, C., & Spitzer, C. (2026). Lässt sich Leere messen? Psychometrische Evaluation der deutschen Version der Subjective Emptiness Scale. *Psychotherapie, Psychosomatik, Medizinische Psychologie, 76*(1), 43–48. <https://doi.org/10.1055/a-2703-2617>
+
+## Contact
+
+Questions about use, translations, and adaptations: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

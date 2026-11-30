@@ -1,0 +1,51 @@
+---
+title: "Level of Personality Functioning Scale – Brief Form 2.0"
+subtitle: "LPFS-BF 2.0, German translation"
+kuerzel: "LPFS-BF 2.0"
+art: "Translation"
+sprachen: "German"
+normen: "Population norms, common metric"
+bereich: "Level of personality functioning"
+rechner: "lpfs-bf"
+description: "Brief scale for the level of personality functioning according to the Alternative DSM-5 Model."
+---
+
+The LPFS-BF 2.0 (Weekers et al., 2019) uses 12 items to assess the level of personality functioning according to Criterion A of the Alternative DSM-5 Model for Personality Disorders, separately for problems with the self and problems in relationships. The German version was tested and normed in a representative population sample (*n* = 2,470) and a second nonclinical sample (*n* = 849); the two-factor structure of the original was confirmed in both samples (Spitzer et al., 2021).
+
+[Calculate norm values](../rechner/lpfs-bf.qmd){.btn .btn-primary .knopf-rechner}
+
+<table class="steckbrief">
+<tr><th>Type</th><td>German translation, back-translated and approved by the author of the original (J. Hutsebaut)</td></tr>
+<tr><th>Structure</th><td>12 items; subscales Self (6 items) and Interpersonal (6 items)</td></tr>
+<tr><th>Response format</th><td>Four-point: “trifft überhaupt nicht zu” [not at all true] (1), “trifft eher nicht zu” [rather not true] (2), “trifft eher zu” [rather true] (3), “trifft genau zu” [exactly true] (4)</td></tr>
+<tr><th>Scoring</th><td>Sum scores: total score 12 to 48; subscales Self (items 1–6) and Interpersonal (items 7–12), 6 to 24 each</td></tr>
+<tr><th>Psychometric properties</th><td>McDonald's ω for the total score .93 and .94, for the subscales .83 to .90</td></tr>
+<tr><th>Norms</th><td>T scores of the total score for the population, overall, by gender, and by gender and age; mean (T 50) at 15, T 70 at 33. Plus the common metric with interval. <a href="../rechner/lpfs-bf.html">Norm calculator</a></td></tr>
+<tr><th>Languages</th><td>German</td></tr>
+<tr><th>Rights</th><td>The rights to the original belong to the original authors. The German version is freely available from De Viersprong, the institute of the original author J. Hutsebaut (link under Materials).</td></tr>
+</table>
+
+## Norm values
+
+The calculator uses Table 5 of Spitzer et al. (2021), with T scores of the total score for the total sample and for men and women. In addition, it uses Tables 6 (women) and 7 (men) from the online appendix, separately for seven age groups from under 21 to over 70 years. The tables list only total scores that occurred in the sample. If a score is missing, the calculator reports the two adjacent rows instead of interpolating. In the tables by age and gender, each column ends at the highest score that occurred in the group; some groups are small (women under 21 years: *n* = 34).
+
+As a second set of norms, the common metric is available (Zimmermann et al., 2020, Table S4 in the online supplement). There, T 50 corresponds to a total score of 17 and T 70 to a total score of 40. These values differ from the published norms because the two sets of norms are based on different samples and methods. For each possible score, the table gives a T score and a standard error; from these, the calculator reports an approximate 95% interval (T ± 1.96 standard errors).
+
+The [LPFS-BF 2.0 norm calculator](../rechner/lpfs-bf.qmd) scores the total score or the 12 item responses and also reports the sums of the two subscales; norms are available only for the total score.
+
+## Materials
+
+- German version of the LPFS-BF 2.0 (PDF), publicly available from De Viersprong: <https://www.deviersprong.nl/wp-content/uploads/2021/09/LPFS-BF-German-adapted-2021.pdf>
+- The same version with scoring notes (PDF, in German): [LPFS-BF-2.0_deutsch.pdf](../materialien/lpfs-bf/LPFS-BF-2.0_deutsch.pdf). According to the notes, this is a slightly revised version of the first German translation, revised by André Kerber, Steffen Müller, Katharina Rek, and Johannes Zimmermann in March 2019.
+
+## References
+
+Spitzer, C., Müller, S., Kerber, A., Hutsebaut, J., Brähler, E., & Zimmermann, J. (2021). Die deutsche Version der Level of Personality Functioning Scale-Brief Form 2.0 (LPFS-BF): Faktorenstruktur, konvergente Validität und Normwerte in der Allgemeinbevölkerung. *Psychotherapie, Psychosomatik, Medizinische Psychologie, 71*(7), 284–293. <https://doi.org/10.1055/a-1343-2396>
+
+Weekers, L. C., Hutsebaut, J., & Kamphuis, J. H. (2019). The Level of Personality Functioning Scale-Brief Form 2.0: Update of a brief instrument for assessing level of personality functioning. *Personality and Mental Health, 13*, 3–14.
+
+Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. *Psychopathology, 53*(3–4), 168–178. <https://doi.org/10.1159/000507377>
+
+## Contact
+
+Questions about use, translations, and adaptations: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>
