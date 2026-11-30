@@ -1,0 +1,23 @@
+---
+title: "PDS-ICD-11: Normwerte berechnen"
+subtitle: "Personality Disorder Severity ICD-11, deutsche Version"
+description: "Normwerte für die PDS-ICD-11: vorläufige deskriptive und modellbasierte Normen."
+toc: false
+css: ../assets/rechner.css
+---
+
+::: {.pr-nicht-drucken}
+Der Rechner setzt den Gesamtwert der PDS-ICD-11 oder die 14 Itemantworten in Beziehung zu den vorläufigen Normen von Zimmermann et al. (2023): deskriptiv aus der Verteilung der Gesamtwerte, gesamt oder nach Alter, oder modellbasiert aus dem Graded-Response-Modell mit 95-%-Intervall. Bei der Itemeingabe wertet der Rechner die bipolaren Items nach dem Auswertungsschema aus. Sie erhalten einen T-Wert mit Prozentrang und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
+
+{{< include _hinweise.qmd >}}
+
+Fragebogen, Auswertung und Literatur stehen auf der [Seite zur PDS-ICD-11](../instrumente/pds-icd11.qmd).
+:::
+
+```{=html}
+<div class="normrechner rechner" data-instrument="pds-icd11">
+  <p>Der Rechner wird geladen …</p>
+  <noscript><p>Der Rechner benötigt JavaScript. Alle Berechnungen finden in Ihrem Browser statt.</p></noscript>
+</div>
+<script type="module" src="../js/normrechner.js"></script>
+```

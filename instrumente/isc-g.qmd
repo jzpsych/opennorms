@@ -4,8 +4,8 @@ subtitle: "ISC-G, deutsche Adaption"
 kuerzel: "ISC-G"
 art: "Adaption"
 sprachen: "Deutsch"
-normen: "–"
-categories: [Beziehungsmuster]
+normen: "keine hinterlegt"
+bereich: "Beziehungsmuster"
 description: "Selbstbericht über als aversiv erlebtes Verhalten anderer Menschen."
 ---
 
@@ -18,17 +18,16 @@ Der ISC-G erfasst, wie sehr es Menschen stört, wenn andere sich auf bestimmte W
 <tr><th>Auswertung</th><td>Acht Oktantenskalen als Mittelwert von je fünf Items. Die Zuordnung folgt der Itemreihenfolge zyklisch: Item 1 gehört zu PA, Item 2 zu BC, … Item 8 zu NO, Item 9 wieder zu PA (Schlüssel unter Materialien). Auswertung im Kreismodell, im Artikel mit der Structural Summary Method</td></tr>
 <tr><th>Normen</th><td>keine hinterlegt. Normwerte aus den Validierungsstichproben wären vorläufig, weil keine bevölkerungsrepräsentative Stichprobe vorliegt</td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
-<tr><th>Rechte</th><td>Adaption; Freigabe mit dem Originalautor (C. J. Hopwood, Koautor der Adaption) abstimmen. Der Validierungsartikel ist Open Access unter CC BY-NC-ND 4.0. <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren. Der Validierungsartikel ist Open Access unter CC BY-NC-ND 4.0.</td></tr>
 </table>
 
 ## Materialien
 
+- Fragebogen mit Instruktion und 40 Items (PDF): [ISC-G_deutsch.pdf](../materialien/isc-g/ISC-G_deutsch.pdf), als Word-Datei [ISC-G_deutsch.doc](../materialien/isc-g/ISC-G_deutsch.doc)
+- Englische Fassung mit denselben 40 Items in derselben Reihenfolge (PDF): [ISC-G_englisch.pdf](../materialien/isc-g/ISC-G_englisch.pdf), als Word-Datei [ISC-G_englisch.doc](../materialien/isc-g/ISC-G_englisch.doc)
 - Vollständige Itemliste des ISC-G (Tabelle S1), Daten und weitere Supplemente: <https://osf.io/mf2c3/>
 
-- Fragebogen mit Instruktion und 40 Items, Dateititel „ISC-S“: [ISC-S-G.pdf](../materialien/isc-g/ISC-S-G.pdf), als Word-Datei [ISC-S-G.doc](../materialien/isc-g/ISC-S-G.doc)
-- Englische Fassung mit denselben 40 Items in derselben Reihenfolge (Word): [ISC-S-E.doc](../materialien/isc-g/ISC-S-E.doc)
-
-Die Fassung „ISC-S“ entspricht nach Angabe von J. Zimmermann der im Artikel veröffentlichten ISC-G.
+Die Fragebögen tragen den Titel „ISC-S“; sie entsprechen der im Artikel veröffentlichten ISC-G.
 
 ### Auswertungsschlüssel
 

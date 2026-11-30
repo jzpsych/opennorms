@@ -1,17 +1,18 @@
 // normen-kern.js
-// Normwerte aus publizierten Normtabellen nachschlagen: Rohwert bilden,
-// Bezugsgruppe bestimmen, Tabellenwert suchen. Reine Funktionen ohne
-// Seitenbezug; laufen im Browser und in Node.
+// Normwerte aus Normtabellen nachschlagen: Rohwert bilden (aus dem Gesamtwert
+// oder aus Itemantworten), Bezugsgruppe bestimmen, Tabellenwert und Intervall
+// suchen. Reine Funktionen ohne Seitenbezug; laufen im Browser und in Node.
 //
 // Datenquelle: daten/normen/<instrument>.json. Jede Datei beschreibt den
-// Rohwert des Instruments und eine oder mehrere Normgrundlagen ("quellen"),
-// etwa die im Validierungsartikel publizierte Tabelle oder die gemeinsame
-// Metrik. Die Tabellen sind unverändert aus den Artikeln übernommen; der
-// Rechner interpoliert nicht, sondern nennt bei Lücken die benachbarten Zeilen.
-// Nennt eine Quelle ein Intervall (Konfidenzintervall oder Standardfehler),
-// gibt der Rechner es zum Tabellenwert mit aus.
+// Rohwert des Instruments, auf Wunsch die Itemeingabe, und eine oder mehrere
+// Normgrundlagen ("quellen"): etwa die im Validierungsartikel publizierte
+// Tabelle, modellbasierte Normen, die gemeinsame Metrik oder mit normpipe
+// berechnete Normen. Publizierte Tabellen sind unverändert aus den Artikeln
+// übernommen; der Rechner interpoliert nicht, sondern nennt bei Lücken die
+// benachbarten Zeilen. Jede Normgrundlage legt fest, wie ihr Punktwert
+// entsteht (punktwertArt) und welches Intervall sie nennt (höchstens eines).
 
-export const KERN_VERSION = "0.2.0 (Prototyp)";
+export const KERN_VERSION = "1.1.0";
 
 const EPS = 1e-9;
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
@@ -72,6 +73,87 @@ export function bildeRohwert(def, eingabe) {
 }
 
 // ---------------------------------------------------------------------------
+// Itemeingabe
+// ---------------------------------------------------------------------------
+
+// Der Auswertungsschlüssel steht in rohwert.itemeingabe:
+//   bloecke   [{ items: [Nummern im Bogen], werte: [min, max], punkte?: [...] }]
+//             `werte` ist der Bereich der Eingabe. `punkte` ordnet jeder
+//             Eingabe (min, min + 1, …) ihre Punktzahl zu, etwa 2-1-0-1-2 bei
+//             den bipolaren Items der PDS-ICD-11; ohne `punkte` zählt die
+//             Eingabe selbst.
+//   umgepolt  Nummern der Items, deren Eingabe umgepolt wird (min + max − x)
+//   subskalen [{ id, name, items, art: "summe" | "mittelwert", dezimalen? }]
+export function itemPlan(def) {
+  const ie = def.rohwert.itemeingabe;
+  if (!ie) return null;
+  const umgepolt = new Set(ie.umgepolt ?? []);
+  const items = [];
+  ie.bloecke.forEach((b, block) => {
+    for (const nr of b.items) {
+      items.push({ nr, block, min: b.werte[0], max: b.werte[1], punkte: b.punkte ?? null, umgepolt: umgepolt.has(nr) });
+    }
+  });
+  return { items, bloecke: ie.bloecke, subskalen: ie.subskalen ?? [] };
+}
+
+// Punktzahl einer gültigen Eingabe nach dem Auswertungsschlüssel
+export function punktzahl(item, x) {
+  if (item.punkte) return item.punkte[x - item.min];
+  return item.umgepolt ? item.min + item.max - x : x;
+}
+
+const liste = (nummern) => nummern.join(", ");
+
+// antworten = { Itemnummer: "Eingabe" }. Rückgabe:
+//   { punkte, fehlend, ungueltig, beantwortet, n, summe, subskalen, fehler? }
+// `summe` und die Subskalen gibt es nur, wenn alle beteiligten Items gültig
+// beantwortet sind: Die Normtabellen beruhen auf vollständigen Bögen.
+export function werteItemsAus(def, antworten) {
+  const plan = itemPlan(def);
+  if (!plan) return { fehler: "Für dieses Instrument ist keine Itemeingabe hinterlegt." };
+  const punkte = {};
+  const fehlend = [];
+  const ungueltig = [];
+  for (const it of plan.items) {
+    const t = String(antworten?.[it.nr] ?? "").trim();
+    if (t === "") { fehlend.push(it.nr); continue; }
+    const x = leseZahl(t);
+    if (!Number.isInteger(x) || x < it.min || x > it.max) { ungueltig.push(it.nr); continue; }
+    punkte[it.nr] = punktzahl(it, x);
+  }
+  const n = plan.items.length;
+  const beantwortet = n - fehlend.length - ungueltig.length;
+  const summeAus = (nummern) => nummern.reduce((s, nr) => s + punkte[nr], 0);
+  const vollstaendig = (nummern) => nummern.every((nr) => punkte[nr] !== undefined);
+
+  const subskalen = plan.subskalen.map((s) => {
+    const items = plan.items.filter((it) => s.items.includes(it.nr));
+    const pMin = (it) => (it.punkte ? Math.min(...it.punkte) : it.min);
+    const pMax = (it) => (it.punkte ? Math.max(...it.punkte) : it.max);
+    const min = items.reduce((a, it) => a + pMin(it), 0);
+    const max = items.reduce((a, it) => a + pMax(it), 0);
+    const dez = s.art === "mittelwert" ? (s.dezimalen ?? 2) : 0;
+    const teiler = s.art === "mittelwert" ? s.items.length : 1;
+    const roh = vollstaendig(s.items) ? runde(summeAus(s.items) / teiler, dez) : null;
+    return { id: s.id, name: s.name, art: s.art, items: s.items, dezimalen: dez, roh, min: min / teiler, max: max / teiler };
+  });
+
+  const ergebnis = { punkte, fehlend, ungueltig, beantwortet, n, summe: null, subskalen };
+  if (ungueltig.length) {
+    const bereiche = [...new Set(plan.items.filter((it) => ungueltig.includes(it.nr)).map((it) => `${it.min} bis ${it.max}`))];
+    ergebnis.fehler = `Ungültige Eingabe bei Item ${liste(ungueltig)} (erlaubt: ${bereiche.join(" bzw. ")}).`;
+  } else if (fehlend.length === n) {
+    ergebnis.fehler = "leer";
+  } else if (fehlend.length) {
+    ergebnis.fehler = `Es fehlen Antworten bei Item ${liste(fehlend)}. Die Normen beruhen auf vollständig beantworteten Bögen; bitte alle Items eintragen.`;
+  } else {
+    ergebnis.summe = summeAus(plan.items.map((it) => it.nr));
+  }
+  return ergebnis;
+}
+
+// ---------------------------------------------------------------------------
 // Bezugsgruppe
 // ---------------------------------------------------------------------------
 
@@ -105,6 +187,98 @@ export function bestimmeGruppe(quelle, wahl) {
   const oben = Math.max(...kandidaten.map((x) => x.alter[1] ?? Infinity));
   const spanne = `${Number.isFinite(unten) ? unten : "…"} bis ${Number.isFinite(oben) ? oben : "…"}`;
   return { fehler: `Für ${alter} Jahre gibt es keine Normgruppe (Tabelle: ${spanne} Jahre).` };
+}
+
+// ---------------------------------------------------------------------------
+// Intervalle
+// ---------------------------------------------------------------------------
+
+// Intervall einer Quelle, höchstens eines, mit `typ`:
+//   individuell  Konfidenzintervall um den geschätzten wahren Wert: Messfehler
+//                der Person bei feststehenden Normwerten
+//   integriert   zusätzlich die Unsicherheit der Normwerte selbst
+// Ein Intervall nur für die Unsicherheit des Normwerts (in normpipe-Tabellen
+// das Normband) ist keine Angabe über die Person und wird nicht übernommen.
+// `je_spalte: true` heißt: `werte[zeile]` enthält einen Eintrag je Spalte
+// (Bezugsgruppe); sonst gilt der Wert für die einzige Spalte der Tabelle.
+export const INTERVALLTYPEN = ["individuell", "integriert"];
+
+export function intervallArt(quelle) {
+  return quelle.intervall ? { typ: "individuell", ...quelle.intervall } : null;
+}
+
+// Intervall zu einer Tabellenzeile, falls die Quelle eines nennt:
+//   art "grenzen":        Unter- und Obergrenze stehen in der Tabelle
+//   art "standardfehler": Tabellenwert ± z × faktor × Standardfehler
+//                         (faktor rechnet den Standardfehler in T-Punkte um)
+// optionen = { spalte: Index der Gruppe ab 0 }
+export function intervall(quelle, zeile, wert, optionen = {}) {
+  const iv = intervallArt(quelle);
+  if (!iv) return null;
+  let w = iv.werte[zeile];
+  if (iv.je_spalte) w = w?.[optionen.spalte ?? 0];
+  if (w === null || w === undefined) return null;
+  if (iv.art === "grenzen") {
+    if (!istZahl(w[0]) || !istZahl(w[1])) return null;
+    return { unten: w[0], oben: w[1], niveau: iv.niveau, typ: iv.typ };
+  }
+  if (iv.art === "standardfehler") {
+    const se = w * (iv.faktor ?? 1);
+    return { unten: wert - iv.z * se, oben: wert + iv.z * se, niveau: iv.niveau, se, typ: iv.typ };
+  }
+  throw new Error(`Unbekannte Intervallart ${iv.art}`);
+}
+
+// ---------------------------------------------------------------------------
+// Punktwert und Prozentrang
+// ---------------------------------------------------------------------------
+
+// Wie der Punktwert einer Normgrundlage entsteht:
+//   kumulativ    T-Wert aus dem Prozentrang P(X ≤ x), über die Normalverteilung
+//   mitte        T-Wert aus dem Prozentrang P(X < x) + ½·P(X = x)
+//   linear       T = 50 + 10 · (x − M) / SD der Normstichprobe
+//   modell       Schätzung des wahren Werts in einem Messmodell (IRT)
+//   prozentrang  die Tabelle nennt Prozentränge statt T-Werten
+export function punktwertArt(quelle) {
+  if (quelle.kennwert === "PR") return "prozentrang";
+  if (quelle.grundlage === "modell" || quelle.grundlage === "gemeinsame_metrik") return "modell";
+  if (quelle.transformation === "linear") return "linear";
+  return quelle.prozentrang === "mitte" ? "mitte" : "kumulativ";
+}
+
+// Verteilungsfunktion der Standardnormalverteilung (Abramowitz & Stegun 26.2.17,
+// Fehler unter 7,5 · 10⁻⁸)
+export function phi(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989422804014327 * Math.exp(-z * z / 2);
+  const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? 1 - p : p;
+}
+
+// Prozentrang (0 bis 100) eines T-Werts auf einer normalverteilten Skala
+export const prozentrangAusT = (t) => 100 * phi((t - 50) / 10);
+
+// Prozentrang zu einem Ergebnis von schlageNach. `herkunft` ist "tabelle", wenn
+// die Normtabelle den Prozentrang nennt (normpipe), sonst "umgerechnet": aus
+// dem T-Wert über die Normalverteilung, was bei T-Werten aus einer
+// Flächentransformation und bei Modellschätzungen auf der T-Skala gilt.
+// Lineare T-Werte und Prozentrangtabellen liefern null.
+//   { status: "genau", wert } | { status: "zwischen", von, bis } | { status: "ueber" | "unter", grenze }
+export function prozentrangZu(quelle, e) {
+  const art = punktwertArt(quelle);
+  if (art === "linear" || art === "prozentrang") return null;
+  if (e.status === "genau") {
+    return istZahl(e.prozentrang)
+      ? { status: "genau", wert: e.prozentrang, herkunft: "tabelle" }
+      : { status: "genau", wert: prozentrangAusT(e.wert), herkunft: "umgerechnet" };
+  }
+  if (e.status === "zwischen") {
+    return { status: "zwischen", von: prozentrangAusT(e.unten.wert), bis: prozentrangAusT(e.oben.wert), herkunft: "umgerechnet" };
+  }
+  if (e.status === "ueber" || e.status === "unter") {
+    return { status: e.status, grenze: prozentrangAusT(e.grenze.wert), herkunft: "umgerechnet" };
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------------------
@@ -150,28 +324,16 @@ export function schlageNach(quelle, gruppenId, roh) {
   if (spalte === 0) throw new Error(`Unbekannte Gruppe ${gruppenId}`);
   if (quelle.richtung === "kennwert_zu_rohwert") return kennwertZuRoh(quelle.zeilen, spalte, roh);
   const e = rohZuKennwert(quelle.zeilen, spalte, roh);
-  if (e.status === "genau" && quelle.intervall) {
+  if (e.status === "genau") {
     const zeile = quelle.zeilen.findIndex((r) => Math.abs(r[0] - e.roh) < EPS);
-    const iv = intervall(quelle, zeile, e.wert);
+    const iv = intervall(quelle, zeile, e.wert, { spalte: spalte - 1 });
     if (iv) e.intervall = iv;
+    // Zusätze aus normpipe: Prozentrang (0 bis 100) und Extrapolationsmarke je Gruppe
+    const pr = quelle.prozentraenge?.[zeile]?.[spalte - 1];
+    if (istZahl(pr)) e.prozentrang = pr;
+    if (quelle.extrapoliert?.[zeile]?.[spalte - 1]) e.extrapoliert = true;
   }
   return e;
-}
-
-// Intervall zu einer Tabellenzeile, falls die Quelle eines nennt:
-//   art "grenzen":        Unter- und Obergrenze stehen in der Tabelle
-//   art "standardfehler": Tabellenwert ± z × faktor × Standardfehler
-//                         (faktor rechnet den Standardfehler in T-Punkte um)
-export function intervall(quelle, zeile, wert) {
-  const iv = quelle.intervall;
-  if (!iv) return null;
-  const w = iv.werte[zeile];
-  if (iv.art === "grenzen") return { unten: w[0], oben: w[1], niveau: iv.niveau };
-  if (iv.art === "standardfehler") {
-    const se = w * (iv.faktor ?? 1);
-    return { unten: wert - iv.z * se, oben: wert + iv.z * se, niveau: iv.niveau, se };
-  }
-  throw new Error(`Unbekannte Intervallart ${iv.art}`);
 }
 
 // Rasterabgleich für Umrechnungstabellen, die jeden möglichen Rohwert
@@ -208,24 +370,37 @@ export function bereich(t) {
 // Gesamtablauf
 // ---------------------------------------------------------------------------
 
-// eingabe = { quelle: id, modus, wert, wahl: { art, geschlecht, alter } }
+// eingabe = { quelle: id, modus: "summe" | "mittelwert" | "items", wert, antworten,
+//             wahl: { art, geschlecht, alter } }
 export function auswerten(def, eingabe) {
   const quelle = def.quellen.find((q) => q.id === eingabe.quelle);
   if (!quelle) return { fehler: { quelle: "Unbekannte Normgrundlage." } };
   if (quelle.verfuegbar === false) return { fehler: { quelle: quelle.grund } };
   const fehler = {};
-  const roh = bildeRohwert(def, eingabe);
-  if (roh.fehler) fehler.wert = roh.fehler;
+  let items = null;
+  let roh;
+  if (eingabe.modus === "items") {
+    items = werteItemsAus(def, eingabe.antworten);
+    if (items.fehler) {
+      fehler.items = items.fehler;
+      roh = { fehler: "items" };
+    } else {
+      roh = bildeRohwert(def, { modus: "summe", wert: items.summe });
+    }
+  } else {
+    roh = bildeRohwert(def, eingabe);
+  }
+  if (roh.fehler && roh.fehler !== "items") fehler.wert = roh.fehler;
   const g = bestimmeGruppe(quelle, eingabe.wahl);
   if (g.fehler) fehler.gruppe = g.fehler;
-  if (Object.keys(fehler).length) return { fehler, quelle };
+  if (Object.keys(fehler).length) return { fehler, quelle, items };
   if (quelle.abgleich === "raster") {
     const ras = rasterRohwert(def, quelle, roh.exakt);
     if (ras) {
       const ergebnis = schlageNach(quelle, g.gruppe.id, ras.roh);
-      return { quelle, gruppe: g.gruppe, roh: roh.roh, exakt: roh.exakt, raster: ras, ergebnis };
+      return { quelle, gruppe: g.gruppe, roh: roh.roh, exakt: roh.exakt, raster: ras, ergebnis, items };
     }
   }
   const ergebnis = schlageNach(quelle, g.gruppe.id, roh.roh);
-  return { quelle, gruppe: g.gruppe, roh: roh.roh, exakt: roh.exakt, ergebnis };
+  return { quelle, gruppe: g.gruppe, roh: roh.roh, exakt: roh.exakt, ergebnis, items };
 }

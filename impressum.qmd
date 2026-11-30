@@ -1,13 +1,18 @@
 ---
 title: "Impressum"
+toc: false
 ---
 
-::: {.status-platzhalter}
-**Platzhalter.** Das Impressum richtet sich danach, wer das Portal betreibt. Betreibt es die Universität, kann es auf deren Impressum verweisen oder es übernehmen.
-:::
+## Angaben gemäß § 5 DDG
 
-[Anbieter: Universität Kassel, Anschrift, vertreten durch …]
+Prof. Dr. Johannes Zimmermann\
+Moritzstr. 2\
+34127 Kassel
 
-[Inhaltlich verantwortlich: Prof. Dr. Johannes Zimmermann, Fachgebiet Differentielle Psychologie, Anschrift]
+## Kontakt
 
-[Kontakt: E-Mail, Telefon]
+E-Mail: <jz@uni-kassel.de>
+
+## Inhalte
+
+Die Instrumentenseiten beschreiben Verfahren, an deren Entwicklung, Übersetzung oder Adaption Johannes Zimmermann beteiligt war. Die Rechte an übersetzten und adaptierten Verfahren liegen bei den Originalautorinnen und -autoren; die Normwerte stammen aus den jeweils genannten Veröffentlichungen. Für Inhalte externer Seiten, auf die Open Norms verweist, sind deren Anbieter verantwortlich.

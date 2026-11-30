@@ -1,0 +1,18 @@
+{
+ "normpipe_version": "1.0.0",
+ "format_version": 1,
+ "created": "2026-11-30 12:00:00 UTC",
+ "instrument": {
+  "id": "testinstrument",
+  "file": "testinstrument.yml",
+  "configuration_hash": "0123456789abcdef0123456789abcdef"
+ },
+ "uncertainty": {
+  "probs": [
+   0.025,
+   0.975
+  ],
+  "pctl_convention": "midpoint"
+ },
+ "reference_n": 800
+}

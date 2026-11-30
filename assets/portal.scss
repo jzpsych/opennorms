@@ -1,67 +1,278 @@
 /*-- scss:defaults --*/
 
 // Nur Systemschriften: keine Abrufe bei Google Fonts oder anderen Anbietern.
-// Überschriften in einer Buchschrift wie in Testmanualen, Fließtext und Tabellen
-// in der Systemschrift mit gleich breiten Ziffern.
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-$headings-font-family: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-$headings-font-weight: 600;
+// Eine serifenlose Schrift für alles, Ziffern in gleicher Breite.
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 650;
 
-// Tintenblau der Profilintervalle als Leitfarbe; die Bereichsfarben der
-// T-Wert-Profile (leicht, mäßig, stark erhöht) als einzige Zusatzfarben.
+// Tintenblau der Intervalle als Leitfarbe; die Bereichsfarben der T-Wert-Skala
+// (leicht, mäßig, stark erhöht) als einzige Zusatzfarben.
 $tinte: #1f4e79;
+$tinte-dunkel: #163a5c;
+$tinte-hell: #e9eff6;
 $band-leicht: #fdf0d5;
 $band-maessig: #f8c9a0;
 $band-stark: #f28e7a;
+$leise: #5b6170;
 
 $primary: $tinte;
 $body-color: #1b1f27;
+$headings-color: #141a24;
 $link-color: $tinte;
 $border-color: #d9dee6;
 $navbar-bg: #ffffff;
 $navbar-fg: #1b1f27;
 $navbar-hl: $tinte;
-$footer-bg: #ffffff;
-$footer-fg: #5b6170;
+$footer-bg: #f6f8fb;
+$footer-fg: $leise;
+$border-radius: 0.45rem;
+$btn-border-radius: 0.5rem;
+$btn-border-radius-lg: 0.6rem;
+$btn-font-weight: 600;
 
 /*-- scss:rules --*/
 
 body {
   font-variant-numeric: tabular-nums;
+  // Ein Wort, das allein nicht in die Zeile passt, bricht um, statt die Seite
+  // zu verbreitern (Systemschriften sind verschieden breit)
+  overflow-wrap: break-word;
 }
 
+h1, h2, h3, h4 {
+  letter-spacing: -0.012em;
+}
+
+// Am Telefon wächst der Titel nicht über 6,1 % der Fensterbreite, damit lange
+// Wörter wie „Persönlichkeitsorganisation“ in eine Zeile passen
+@media (max-width: 575.98px) {
+  h1 {
+    font-size: min(calc(1.325rem + 0.9vw), 6.1vw);
+  }
+}
+
+// Kopfzeile mit Wortmarke
 #quarto-header .navbar {
   border-bottom: 1px solid $border-color;
 }
 
+.navbar-brand {
+  gap: 0.15rem;
+}
+
 .navbar-title {
-  font-family: $headings-font-family;
-  font-weight: 600;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  color: $tinte !important;
 }
 
-h1.title,
-.quarto-title h1 {
-  letter-spacing: -0.01em;
+.navbar-logo {
+  height: 28px;
+  width: auto;
+  max-height: 28px;
+  border-radius: 6px;
 }
 
+.navbar .nav-link {
+  font-weight: 500;
+}
+
+// Fußzeile
+.nav-footer {
+  border-top: 1px solid $border-color;
+  font-size: 0.9rem;
+}
+
+// Lesetexte bleiben schmal, auch auf breiten Seiten
 main p,
-main li {
+main li,
+main dd {
   max-width: 44rem;
 }
 
-// Startseite
-.startkopf {
-  margin: 1.5rem 0 0.5rem;
+.quarto-title .subtitle {
+  color: #3a404d;
+}
 
-  .startzeile {
-    font-size: 1.2rem;
-    max-width: 38rem;
-    color: #3a404d;
+// Die Seitenbeschreibung dient nur Suchmaschinen und Vorschauen
+#title-block-header .description {
+  display: none;
+}
+
+// Auf breiten Seiten steht der Titel im selben Raster wie der Inhalt
+.page-layout-full main.column-page > #title-block-header {
+  width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Schaltflächen
+.btn-primary {
+  --bs-btn-hover-bg: #{$tinte-dunkel};
+  --bs-btn-hover-border-color: #{$tinte-dunkel};
+}
+
+.knopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.5rem;
+
+  p {
+    display: contents;
   }
 }
 
+// Breite Seiten (Start, Normrechner): Raster bis 72rem, mittig
+.seite-breit {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+// Startseite: Kopfbereich
+.held {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2.25rem 0 1.75rem;
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 3.6rem);
+    font-weight: 780;
+    letter-spacing: -0.03em;
+    color: $tinte;
+    margin: 0 0 0.35rem;
+    border: 0;
+  }
+
+  .claim {
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    font-weight: 500;
+    color: #2b3240;
+    margin: 0 0 1rem;
+  }
+
+  .einleitung {
+    font-size: 1.05rem;
+    color: #3a404d;
+  }
+
+  .held-bild svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    color: $body-color;
+  }
+}
+
+@media (max-width: 800px) {
+  .held {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: 1.25rem;
+
+    .held-bild {
+      order: 2;
+    }
+  }
+}
+
+// Abschnitte der breiten Seiten
+.abschnitt {
+  margin: 2.25rem 0 1rem;
+
+  > h2 {
+    border-bottom: 0;
+    font-size: 1.55rem;
+    margin-bottom: 0.4rem;
+  }
+}
+
+// Kacheln der Normrechner
+.kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+
+  // Quarto macht aus den Einträgen mit Überschrift <section>-Elemente
+  > * {
+    position: relative;
+    border: 1px solid $border-color;
+    border-radius: 0.8rem;
+    padding: 1rem 1.1rem 0.9rem;
+    background: #fff;
+    min-width: 0;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:hover,
+    &:focus-within {
+      border-color: $tinte;
+      box-shadow: 0 3px 14px rgba(31, 78, 121, 0.12);
+    }
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin: 0 0 0.15rem;
+
+    a {
+      text-decoration: none;
+
+      // die ganze Kachel ist anklickbar
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 0.8rem;
+      }
+
+      &:focus-visible {
+        outline: none;
+
+        &::after {
+          outline: 3px solid $tinte;
+          outline-offset: 2px;
+        }
+      }
+    }
+  }
+
+  p {
+    margin: 0 0 0.45rem;
+    font-size: 0.92rem;
+  }
+
+  .was {
+    color: $leise;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+}
+
+.marke {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.5;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: $tinte-hell;
+  color: $tinte;
+  white-space: nowrap;
+}
+
+.marke-aus {
+  background: #f0f1f3;
+  color: #4d5361;
+}
+
+// T-Wert-Skala
 .t-skala {
-  margin: 1.75rem 0 0.25rem;
+  margin: 1rem 0 0.25rem;
 
   svg {
     width: 100%;
@@ -72,32 +283,26 @@ main li {
   }
 
   figcaption {
-    font-size: 0.88rem;
-    color: #5b6170;
+    font-size: 0.9rem;
+    color: $leise;
     max-width: 44rem;
   }
 }
 
-.ueberblick {
-  margin: 2rem 0 1rem;
+// kurze Grundsätze
+.grundsaetze {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.5rem 1.75rem;
+  margin: 0.5rem 0 1rem;
 
-  // Quarto macht aus den Einträgen mit Überschrift <section>-Elemente
   > * {
     border-top: 3px solid $tinte;
-    padding-top: 0.75rem;
-    min-width: 0;
-  }
-
-  h3 {
-    font-size: 1.2rem;
-    margin: 0 0 0.4rem;
+    padding-top: 0.6rem;
   }
 
   p {
-    margin-bottom: 0.4rem;
+    margin: 0;
   }
 }
 
@@ -109,13 +314,13 @@ main li {
   th {
     text-align: left;
     font-weight: 600;
-    padding: 0.3rem 1.5rem 0.3rem 0;
+    padding: 0.35rem 1.5rem 0.35rem 0;
     vertical-align: top;
     white-space: nowrap;
   }
 
   td {
-    padding: 0.3rem 0;
+    padding: 0.35rem 0;
   }
 
   tr + tr th,
@@ -124,7 +329,206 @@ main li {
   }
 }
 
-.status-platzhalter {
+@media (max-width: 600px) {
+  .steckbrief,
+  .steckbrief tbody,
+  .steckbrief tr,
+  .steckbrief th,
+  .steckbrief td {
+    display: block;
+  }
+
+  .steckbrief th {
+    padding: 0.55rem 0 0.05rem;
+    white-space: normal;
+  }
+
+  .steckbrief td {
+    padding: 0 0 0.45rem;
+  }
+
+  .steckbrief tr + tr th {
+    border-top: 1px solid $border-color;
+  }
+
+  .steckbrief tr + tr td {
+    border-top: 0;
+  }
+}
+
+.knopf-rechner {
+  margin: 0.25rem 0 1.25rem;
+}
+
+// Instrumentenliste
+.il-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  margin: 1rem 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid $border-color;
+  border-radius: 0.6rem;
+  background: #f8fafc;
+
+  // Pandoc fasst die Bedienelemente in einen Absatz; der soll das Flex-Layout nicht stören
+  > p {
+    display: contents;
+  }
+
+  label {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin: 0;
+    max-width: 100%;
+  }
+
+  select {
+    font-weight: 400;
+    width: auto;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .il-haken {
+    font-weight: 500;
+  }
+
+  .il-anzahl {
+    color: $leise;
+    font-size: 0.9rem;
+    margin-left: auto;
+  }
+}
+
+.il-tabelle {
+  width: 100%;
+  font-size: 0.95rem;
+
+  th {
+    white-space: nowrap;
+  }
+
+  td {
+    vertical-align: top;
+  }
+
+  .il-name a {
+    font-weight: 650;
+  }
+
+  .il-titel {
+    display: block;
+    color: $leise;
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  .il-rechner {
+    white-space: nowrap;
+  }
+
+  tr[hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .il-tabelle thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .il-tabelle,
+  .il-tabelle tbody,
+  .il-tabelle tr,
+  .il-tabelle td {
+    display: block;
+    width: 100%;
+  }
+
+  .il-tabelle tr {
+    border: 1px solid $border-color;
+    border-radius: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .il-tabelle td {
+    border: 0;
+    padding: 0.1rem 0;
+  }
+
+  .il-tabelle td[data-titel]:not(.il-name)::before {
+    content: attr(data-titel) ": ";
+    color: $leise;
+    font-size: 0.85rem;
+  }
+
+  .il-filter .il-anzahl {
+    margin-left: 0;
+  }
+
+  // ohne Rechner braucht die Karte keine eigene Zeile
+  .il-tabelle td.il-ohne {
+    display: none;
+  }
+}
+
+// Seite „Normwerte und Intervalle“: eine Karte je Art von Punktwert oder Intervall
+.normarten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+
+  // Quarto macht aus den Einträgen mit Überschrift <section>-Elemente
+  > * {
+    border: 1px solid $border-color;
+    border-top: 3px solid $tinte;
+    border-radius: 0.6rem;
+    padding: 0.9rem 1.1rem 0.4rem;
+    background: #fff;
+    min-width: 0;
+  }
+
+  h3 {
+    font-size: 1.12rem;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+}
+
+.uebersicht {
+  dt {
+    margin-top: 0.9rem;
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0.15rem 0 0 1.1rem;
+    max-width: 44rem;
+  }
+}
+
+.literatur p {
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
+}
+
+// Hinweiskästen der Rechtstexte
+.entwurf {
   border-left: 4px solid $band-maessig;
   background: rgba($band-leicht, 0.6);
   padding: 0.6rem 0.9rem;
@@ -132,23 +536,16 @@ main li {
   max-width: 44rem;
 }
 
-// Instrumentenliste (Quarto-Listing als Tabelle)
-.quarto-listing-table {
-  font-size: 0.95rem;
-}
-
 // Lange Adressen in Literaturangaben umbrechen, statt die Seite zu verbreitern
 a.uri {
   overflow-wrap: anywhere;
 }
 
-// Auf schmalen Bildschirmen: Übersicht mit Silbentrennung; wird sie trotzdem
-// zu breit, scrollt die Tabelle in sich und die Seite bleibt fest
-@media (max-width: 600px) {
-  .quarto-listing-table {
-    hyphens: auto;
-  }
-  .quarto-listing-container-table {
-    overflow-x: auto;
+// Fehlerseite
+.fehlerseite {
+  padding: 2rem 0;
+
+  h1 {
+    color: $tinte;
   }
 }

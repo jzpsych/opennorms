@@ -4,8 +4,8 @@ subtitle: "OPD-BQS, deutschsprachige Version"
 kuerzel: "OPD-BQS"
 art: "Eigenentwicklung"
 sprachen: "Deutsch"
-normen: "–"
-categories: [Beziehungsmuster, OPD]
+normen: "keine hinterlegt"
+bereich: "Beziehungsmuster"
 description: "Selbsteinschätzung dysfunktionaler Beziehungsmuster auf Grundlage der Operationalisierten Psychodynamischen Diagnostik."
 ---
 
@@ -19,12 +19,12 @@ Der Beziehungsmuster-Q-Sort ist ein Kartensortierverfahren. Die Person schätzt 
 <tr><th>Kennwerte</th><td>Akzeptable interne Konsistenzen und Retest-Reliabilitäten; gute konvergente und diskriminante Validität; die Skalen sagen künftiges interpersonales Stresserleben vorher</td></tr>
 <tr><th>Normen</th><td>keine</td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
-<tr><th>Rechte</th><td>Eigene Rechte der Autorengruppe; Lizenz festlegen, gegebenenfalls mit dem Arbeitskreis OPD abstimmen. <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+<tr><th>Rechte</th><td>Die Rechte liegen bei der Autorengruppe. Anfragen zur Verwendung richten Sie bitte an die Kontaktadresse unten.</td></tr>
 </table>
 
 ## Materialien
 
-- Materialien zur Selbsteinschätzungsversion BQS-A, Version vom 5.10.2009 (PDF, 26 Seiten): [Materialien_BQS-A_Version_5.10.2009.pdf](../materialien/opd-bqs/Materialien_BQS-A_Version_5.10.2009.pdf). Enthalten sind die Itemliste zum OPD-BQS, der Leitfaden und die mündliche Instruktion zum BQS-A, Hinweise für die Versuchsleitung, das Auswertungsblatt sowie die Karten für Subjekt und Objekt mit Kartenrückseite zum Ausdrucken. Die dort genannte Heidelberger Kontaktadresse ist nicht mehr aktuell; Kontakt siehe unten. Zitiert wird im PDF: Zimmermann, J., Stasch, M., Grande, T. & Cierpka, M. (2008). Beziehungsmuster-Q-Sort (OPD-BQS). Unveröffentlichtes Forschungsinstrument, Universität Heidelberg.
+- Materialien zur Selbsteinschätzungsversion BQS-A, Version vom 5.10.2009 (PDF, 26 Seiten): [OPD-BQS-A_Materialien.pdf](../materialien/opd-bqs/OPD-BQS-A_Materialien.pdf). Enthalten sind die Itemliste zum OPD-BQS, der Leitfaden und die mündliche Instruktion zum BQS-A, Hinweise für die Versuchsleitung, das Auswertungsblatt sowie die Karten für Subjekt und Objekt mit Kartenrückseite zum Ausdrucken. Die dort genannte Heidelberger Kontaktadresse ist nicht mehr aktuell; Kontakt siehe unten. Zitiert wird im PDF: Zimmermann, J., Stasch, M., Grande, T. & Cierpka, M. (2008). Beziehungsmuster-Q-Sort (OPD-BQS). Unveröffentlichtes Forschungsinstrument, Universität Heidelberg.
 
 Eine Tabelle mit den Kennwerten der einzelnen Items ist laut Artikel beim Erstautor erhältlich.
 

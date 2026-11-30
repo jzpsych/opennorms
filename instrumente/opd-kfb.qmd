@@ -4,8 +4,8 @@ subtitle: "OPD-KFB, deutschsprachige Version (im Artikel: OPD-KF)"
 kuerzel: "OPD-KFB"
 art: "Eigenentwicklung"
 sprachen: "Deutsch"
-normen: "–"
-categories: [Konflikte, OPD]
+normen: "keine hinterlegt"
+bereich: "Konflikte"
 description: "Selbstbericht zu psychodynamischen Konflikten nach der Operationalisierten Psychodynamischen Diagnostik."
 ---
 
@@ -16,7 +16,7 @@ Der OPD-Konfliktfragebogen erfasst im Selbstbericht, wie Menschen unbewusste Kon
 :::
 
 ::: {.callout-note appearance="simple"}
-**Zurückgestellt.** Inzwischen gibt es eine Kurzform des OPD-Konfliktfragebogens, an der J. Zimmermann nicht beteiligt war. Diese Seite wird zu einem späteren Zeitpunkt überarbeitet; Materialien werden vorerst nicht hinterlegt.
+**Kurzform.** Inzwischen gibt es eine Kurzform des OPD-Konfliktfragebogens. Diese Seite beschreibt die ursprüngliche Fassung mit 66 Items.
 :::
 
 <table class="steckbrief">
@@ -27,12 +27,12 @@ Der OPD-Konfliktfragebogen erfasst im Selbstbericht, wie Menschen unbewusste Kon
 <tr><th>Kennwerte</th><td>Einige Skalen mit eher niedriger interner Konsistenz; fünf inhaltlich interpretierbare Faktoren über die 13 Skalen; inkrementelle Validität gegenüber strukturellen Defiziten bei der Vorhersage von Belastung und Lebenszufriedenheit</td></tr>
 <tr><th>Normen</th><td>keine</td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
-<tr><th>Rechte</th><td>Rechte der Autorengruppe; gegebenenfalls mit dem Arbeitskreis OPD abstimmen. <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+<tr><th>Rechte</th><td>Die Rechte liegen bei der Autorengruppe.</td></tr>
 </table>
 
 ## Materialien
 
-Vorerst keine Materialien (siehe Hinweis oben). Die vollständige Itemliste der Betaversion steht im Online-Anhang des Artikels (Tabelle A1).
+Die vollständige Itemliste der Betaversion steht im Online-Anhang des Artikels (Tabelle A1).
 
 ## Literatur
 

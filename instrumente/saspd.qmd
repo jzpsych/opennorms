@@ -4,13 +4,15 @@ subtitle: "SASPD, deutsche Übersetzung"
 kuerzel: "SASPD"
 art: "Übersetzung"
 sprachen: "Deutsch"
-normen: "gemeinsame Metrik, Rechner"
-categories: [Persönlichkeitsfunktionsniveau, ICD-11]
+normen: "gemeinsame Metrik"
+bereich: "Persönlichkeitsfunktionsniveau"
+rechner: "saspd"
 description: "Kurzes Screening zum Schweregrad von Persönlichkeitsstörungen."
-css: ../assets/normen.css
 ---
 
 Die SASPD (Olajide et al., 2018) ist ein Screening mit neun Items zum Schweregrad von Persönlichkeitsstörungen, entwickelt nach dem ursprünglichen Vorschlag für die ICD-11. Jedes Item beschreibt ein eigenes Merkmal, etwa leicht die Beherrschung zu verlieren, anderen nicht zu trauen oder übermäßig ordentlich zu sein, und hat eigene, nach Schwere gestufte Antwortbeschreibungen. Die deutsche Übersetzung (Zimmermann & Leising, 2015) wurde in drei nichtklinischen und drei klinischen Stichproben mit zusammen 1.991 Personen geprüft (Rek et al., 2020).
+
+[Normwert berechnen](../rechner/saspd.qmd){.btn .btn-primary .knopf-rechner}
 
 <table class="steckbrief">
 <tr><th>Art</th><td>Deutsche Übersetzung (Zimmermann &amp; Leising, 2015, unveröffentlicht)</td></tr>
@@ -18,27 +20,22 @@ Die SASPD (Olajide et al., 2018) ist ein Screening mit neun Items zum Schweregra
 <tr><th>Antwortformat</th><td>vier Stufen von 0 bis 3, mit eigenen Beschreibungen je Item; die Person kreuzt je Bereich die Aussage an, die sie im Allgemeinen am besten beschreibt</td></tr>
 <tr><th>Auswertung</th><td>Summenwert 0 bis 27</td></tr>
 <tr><th>Kennwerte</th><td>Ein eindimensionales Modell passte nicht, ein dreifaktorielles gut. McDonalds ω für den Gesamtwert .78 (klinisch) und .70 (nichtklinisch). Hohe Zusammenhänge mit anderen Schweregradmaßen, aber auch mit allgemeiner Symptombelastung</td></tr>
-<tr><th>Normen</th><td>keine publizierten Normtabellen; gemeinsame Metrik mit Intervall, Rechner unten</td></tr>
+<tr><th>Normen</th><td>keine publizierten Normtabellen; gemeinsame Metrik mit Intervall. <a href="../rechner/saspd.html">Normrechner</a></td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
-<tr><th>Rechte</th><td>Übersetzung; Freigabe der Originalautoren einholen (M. Crawford ist Koautor der deutschen Studie). <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
 </table>
 
 ## Normwerte
 
 Für die deutsche SASPD gibt es keine publizierten Normtabellen. Der Rechner verwendet die gemeinsame Metrik für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Summenwert von 4 und T 70 einem Summenwert von 15. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler). Die Messgenauigkeit des SASPD-Gesamtwerts lag in dieser Studie durchgehend unter .70; entsprechend breit sind die Intervalle (rund ±8 bis ±10 T-Punkte).
 
-```{=html}
-<div class="normen-rechner" data-instrument="saspd"><p>Der Normwertrechner wird geladen …</p><noscript><p>Der Normwertrechner benötigt JavaScript. Die Berechnung findet in Ihrem Browser statt.</p></noscript></div>
-<script type="module" src="../js/normen-rechner.js"></script>
-```
+Der [Normrechner für die SASPD](../rechner/saspd.qmd) wertet den Summenwert oder die neun Itemantworten aus.
 
 ## Materialien
 
-- Deutscher Fragebogen mit Instruktion (Word): [SAS_German_final.docx](../materialien/saspd/SAS_German_final.docx)
+- Deutscher Fragebogen mit Instruktion (PDF, zwei Seiten): [SASPD_deutsch.pdf](../materialien/saspd/SASPD_deutsch.pdf)
 
-::: {.status-platzhalter}
-**Noch nicht hinterlegt:** Auswertungsschlüssel. Der Fragebogen nennt die Punktwerte der Antworten nicht.
-:::
+Der Fragebogen nennt die Punktwerte der Antworten nicht.
 
 ## Literatur
 

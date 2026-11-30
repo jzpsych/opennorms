@@ -1,26 +1,21 @@
 ---
 title: "Instrumente"
-subtitle: "Verfahren aus dem Fachgebiet: eigene Entwicklungen, Übersetzungen und Adaptionen"
+subtitle: "Eigene Entwicklungen, Übersetzungen und Adaptionen"
+description: "Vierzehn Verfahren zur Persönlichkeitsdiagnostik mit Steckbrief, Materialien, Normen und Nutzungsbedingungen."
 toc: false
+page-layout: full
 listing:
   id: instrumentenliste
   contents: "instrumente/*.qmd"
-  type: table
-  sort: "title"
-  fields: [title, kuerzel, art, sprachen, normen]
-  field-display-names:
-    title: "Instrument"
-    kuerzel: "Kürzel"
-    art: "Art"
-    sprachen: "Sprachen"
-    normen: "Normen"
-  sort-ui: [title, kuerzel, art]
-  filter-ui: true
-  categories: true
-  page-size: 50
+  template: _listing-instrumente.ejs
+  sort: "kuerzel"
+  fields: [title, kuerzel, bereich, art, sprachen, normen, rechner]
+  page-size: 100
 ---
 
-Jede Seite nennt, was das Verfahren erfasst, wie es zitiert wird, wo die Fragebögen erhältlich sind und unter welchen Bedingungen Sie sie verwenden dürfen. **Art** unterscheidet eigene Entwicklungen von Übersetzungen und Adaptionen fremder Verfahren; bei Letzteren liegen die Rechte bei den Originalautorinnen und -autoren. Ein Strich in der Spalte **Normen** heißt: keine Normen publiziert oder noch nicht erfasst. Wo „Rechner“ steht, rechnet die Instrumentenseite Rohwerte direkt in Normwerte um.
+::: {.seite-breit}
+Jede Instrumentenseite beschreibt Aufbau, Auswertung und Normen eines Verfahrens und nennt Materialien, Zitation und Rechte. Mit den Filtern finden Sie Instrumente nach Bereich oder mit Normrechner.
 
 ::: {#instrumentenliste}
+:::
 :::

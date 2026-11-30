@@ -1,7 +1,7 @@
 {
- "hinweis": "Texte der Ergebnisdarstellung, übernommen aus texts_de.json der formr-Plattform (pid5-norms-platform), damit beide Fassungen gleich formulieren.",
+ "hinweis": "Texte der Ergebnisdarstellung. Grundlage ist texts_de.json der formr-Plattform (pid5-norms-platform); Begriffe wie in den übrigen Normrechnern (Prozentrang, 95-%-Intervall).",
  "results": {
-  "heading": "Ergebnisse",
+  "heading": "Ergebnis",
   "instrument_line": "Instrument: <b>{instrument}</b>. Eingabe: {mode}.",
   "mode_items": "Itemantworten",
   "mode_scores": "Summenwerte",
@@ -21,8 +21,8 @@
    "[50,65)": "50 bis 64 Jahre",
    "[65,Inf)": "65 Jahre und älter"
   },
-  "how_to_read_heading": "Hinweise zur Interpretation",
-  "how_to_read": "<p>Der <b>T-Wert</b> gibt an, wie häufig der beobachtete Rohwert in der Bezugsgruppe ist. Er ist perzentilbasiert: T = 50 entspricht dem Median, T = 60 etwa dem 84. Perzentil, T = 65 etwa dem 93. Perzentil und T = 70 etwa dem 98. Perzentil. Gleiche T-Werte bedeuten auf allen Skalen die gleiche Seltenheit in der Bevölkerung.</p><p>Das <b>95%-Kredibilitätsintervall (KI)</b> gibt den Bereich an, in dem der wahre T-Wert der Person mit 95 % Wahrscheinlichkeit liegt. Es berücksichtigt die Messungenauigkeit des Instruments und die Unsicherheit der Normwerte. Die Intervalle sind bei kurzen Instrumenten deutlich breiter als bei langen. Ein Punktwert von T = 70 auf einer Kurzform kann mit leicht, mäßig und stark erhöhten Merkmalsausprägungen vereinbar sein. Beurteilen Sie daher stets das Intervall, nicht nur den Punktwert. Bei sehr hohen oder sehr niedrigen Rohwerten kann der T-Wert außerhalb seines eigenen Intervalls liegen. Das ist kein Fehler: Der T-Wert gibt das Perzentil des beobachteten Rohwerts an, das Intervall ist dagegen auf die zur Bevölkerungsmitte hin korrigierte Schätzung des wahren Werts zentriert. Extreme beobachtete Werte enthalten anteilig Messfehler, und das Intervall zeigt, um wie viel weniger extrem der wahre Wert erwartungsgemäß ist.</p><p>Die Linien bei T = 60, 65 und 70 markieren die üblichen Orientierungswerte für leicht, mäßig und stark erhöhte Ausprägungen. Unterschiede zwischen Skalen sollten nur dann interpretiert werden, wenn sich die Intervalle nicht überschneiden. Bei den Kurzformen ist das selten der Fall.</p>",
+  "how_to_read_heading": "So lesen Sie das Ergebnis",
+  "how_to_read": "<p>Der <b>T-Wert</b> gibt an, wie häufig der beobachtete Rohwert in der Bezugsgruppe ist. Er beruht auf dem Prozentrang: T = 50 entspricht dem Median, T = 60 etwa dem Prozentrang 84, T = 65 etwa dem Prozentrang 93 und T = 70 etwa dem Prozentrang 98. Gleiche T-Werte bedeuten auf allen Skalen die gleiche Seltenheit in der Bevölkerung.</p><p>Das <b>95-%-Intervall</b>, ein integriertes Kredibilitätsintervall, gibt den Bereich an, in dem der wahre T-Wert der Person mit 95 % Wahrscheinlichkeit liegt. Es berücksichtigt die Messungenauigkeit des Instruments und die Unsicherheit der Normwerte. Die Intervalle sind bei kurzen Instrumenten deutlich breiter als bei langen. Ein Punktwert von T = 70 auf einer Kurzform kann mit leicht, mäßig und stark erhöhten Merkmalsausprägungen vereinbar sein. Beurteilen Sie daher stets das Intervall, nicht nur den Punktwert. Bei sehr hohen oder sehr niedrigen Rohwerten kann der T-Wert außerhalb seines eigenen Intervalls liegen. Das ist kein Fehler: Der T-Wert gibt den Prozentrang des beobachteten Rohwerts an, das Intervall ist dagegen auf die zur Bevölkerungsmitte hin korrigierte Schätzung des wahren Werts zentriert. Extreme beobachtete Werte enthalten anteilig Messfehler, und das Intervall zeigt, um wie viel weniger extrem der wahre Wert erwartungsgemäß ist.</p><p>Die Linien bei T = 60, 65 und 70 markieren die üblichen Orientierungswerte für leicht, mäßig und stark erhöhte Ausprägungen. Unterschiede zwischen Skalen sollten nur dann interpretiert werden, wenn sich die Intervalle nicht überschneiden. Bei den Kurzformen ist das selten der Fall.</p>",
   "table_domains_heading": "Domänen",
   "table_facets_heading": "Facetten",
   "col_scale": "Skala",
@@ -30,8 +30,8 @@
   "col_sum": "Summe",
   "col_mean": "Mittelwert",
   "col_T": "T-Wert",
-  "col_ci": "95%-KI",
-  "col_pctl": "Perzentil",
+  "col_ci": "95-%-Intervall",
+  "col_pctl": "Prozentrang",
   "col_note": "Hinweis",
   "note_missing": "Weniger als 80 % der Items beantwortet",
   "note_none": "Keine Items beantwortet",
@@ -41,12 +41,12 @@
   "footnote_missing": "<sup>a</sup> Für diese Skala wurden weniger als 80 % der Items beantwortet. Der Mittelwert der beantworteten Items wurde verwendet. Bitte interpretieren Sie den Wert mit Vorsicht.",
   "footnote_extrapolated": "<sup>b</sup> Der Rohwert liegt außerhalb des Bereichs, der in der Referenzstichprobe beobachtet wurde. Der Normwert ist eine Extrapolation der Modelle und entsprechend unsicher.",
   "footnote_facets_primary": "Fettgedruckte Facetten bilden die jeweilige Domäne (Mittelwert dieser drei Facetten). Die übrigen Facetten sind der Domäne nach dem DSM-5 zugeordnet, gehen aber nicht in den Domänenwert ein.",
-  "footnote_pctl": "Perzentil: Anteil der Bezugsgruppe mit einem niedrigeren oder gleichen Rohwert (Median der Normschätzung).",
+  "footnote_pctl": "Prozentrang: Anteil der Bezugsgruppe mit einem niedrigeren oder gleichen Rohwert (kumulative Häufigkeitsverteilung, Median der Normschätzung).",
   "footnote_bfm": "Der PID5BF+M ist für die Auswertung auf Domänenebene vorgesehen. Facettenwerte werden daher nicht berichtet.",
   "fig_domains_heading": "Profil der Domänen",
   "fig_facets_heading": "Profil der Facetten",
-  "fig_caption_domains": "Punkte: T-Werte. Balken: 95%-Kredibilitätsintervalle für den wahren T-Wert. Offene Punkte: weniger als 80 % der Items beantwortet. Gestrichelte Linie: Median der Bezugsgruppe (T = 50). Schattierte Bereiche ab T = 60, 65 und 70: leicht, mäßig und stark erhöht. Raute rechts der gepunkteten Linie: Gesamtwert.",
-  "fig_caption_facets": "Punkte: T-Werte. Balken: 95%-Kredibilitätsintervalle für den wahren T-Wert. Kreise: Facetten, die den Domänenwert bilden. Quadrate: weitere Facetten der Domäne nach DSM-5. Offene Symbole: weniger als 80 % der Items beantwortet. Gestrichelte Linie: Median der Bezugsgruppe (T = 50). Schattierte Bereiche ab T = 60, 65 und 70: leicht, mäßig und stark erhöht.",
+  "fig_caption_domains": "Punkte: T-Werte. Balken: 95-%-Intervalle für den wahren T-Wert. Offene Punkte: weniger als 80 % der Items beantwortet. Gestrichelte Linie: Median der Bezugsgruppe (T = 50). Schattierte Bereiche ab T = 60, 65 und 70: leicht, mäßig und stark erhöht. Raute rechts der gepunkteten Linie: Gesamtwert.",
+  "fig_caption_facets": "Punkte: T-Werte. Balken: 95-%-Intervalle für den wahren T-Wert. Kreise: Facetten, die den Domänenwert bilden. Quadrate: weitere Facetten der Domäne nach DSM-5. Offene Symbole: weniger als 80 % der Items beantwortet. Gestrichelte Linie: Median der Bezugsgruppe (T = 50). Schattierte Bereiche ab T = 60, 65 und 70: leicht, mäßig und stark erhöht.",
   "severity_labels": {
    "mild": "leicht erhöht",
    "moderate": "mäßig erhöht",
@@ -62,7 +62,7 @@
   "no_results": "Es liegen keine Eingaben vor. Bitte starten Sie die Auswertung neu.",
   "load_error": "Die Normtabellen konnten nicht geladen werden. Bitte versuchen Sie es später erneut oder wenden Sie sich an die Projektverantwortlichen.",
   "reversed_marker": "umgepolt",
-  "footnote_age_interval": "Bei altersgenauen Normen stammt der T-Wert aus den Kernel-gewichteten Normen für das angegebene Lebensjahr. Das 95%-Kredibilitätsintervall wird aus der zugehörigen Alters- und Geschlechtsgruppe übertragen und um den altersgenauen T-Wert zentriert; Breite und Asymmetrie des Intervalls entsprechen also der Gruppennorm (Näherung).",
+  "footnote_age_interval": "Bei altersgenauen Normen stammt der T-Wert aus den Kernel-gewichteten Normen für das angegebene Lebensjahr. Das 95-%-Intervall wird aus der zugehörigen Alters- und Geschlechtsgruppe übertragen und um den altersgenauen T-Wert zentriert; Breite und Asymmetrie des Intervalls entsprechen also der Gruppennorm (Näherung).",
   "frame_fallback_age_table": "Altersgenaue Normen sind für dieses Instrument derzeit nicht verfügbar. Es wurden die Normen der Alters- und Geschlechtsgruppe verwendet."
  },
  "total": {
@@ -89,5 +89,36 @@
   "2": "Trifft eher nicht zu",
   "3": "Trifft eher zu",
   "4": "Trifft genau zu"
+ },
+ "normgrundlage": {
+  "titel": "Bevölkerungsnormen",
+  "kurz": "Zimmermann et al. (2026), Preprint Version 2",
+  "kurzinfo": "kumulative Häufigkeitsverteilung, bayesianisch geschätzt · N = 4.727 (GESIS Panel) und 2.471 (Ergänzungsstichproben) · Bezugsgruppen: gesamt, nach Geschlecht und Altersgruppe, nach Geschlecht und Alter in Jahren · integriertes 95-%-Intervall",
+  "doku": [
+   [
+    "Art",
+    "<b>Bayesianische Normen.</b> Die Verteilung der Rohwerte in jeder Bezugsgruppe ist bayesianisch geschätzt; Punktwerte und Intervalle sind Zusammenfassungen dieser Schätzung."
+   ],
+   [
+    "Punktwert",
+    "<b>T-Werte aus der kumulativen Häufigkeitsverteilung.</b> Der Prozentrang ist der Anteil der Bezugsgruppe mit gleichem oder niedrigerem Rohwert, als Median der Normschätzung; der T-Wert ist der Wert der Normalverteilung mit diesem Prozentrang (Flächentransformation)."
+   ],
+   [
+    "Stichprobe",
+    "Probabilistische Referenzstichprobe des GESIS Panels (N = 4.727) und drei Ergänzungsstichproben, die den vollständigen PID-5 ausgefüllt haben (N = 2.471)."
+   ],
+   [
+    "Bezugsgruppen",
+    "Gesamtbevölkerung; Frauen und Männer in vier Altersgruppen (18 bis 34, 35 bis 49, 50 bis 64, 65 und älter); Frauen und Männer je Lebensjahr (altersgenaue Normen)."
+   ],
+   [
+    "Prozentrang",
+    "Aus der Normtabelle, mit derselben Konvention wie der T-Wert."
+   ],
+   [
+    "Intervall",
+    "<b>Integriertes Intervall.</b> Bereich für den wahren Wert der Person (95-%-Kredibilitätsintervall). Es berücksichtigt die Messungenauigkeit des Fragebogens und zusätzlich die Unsicherheit der Normwerte, die aus einer Stichprobe geschätzt sind."
+   ]
+  ]
  }
 }

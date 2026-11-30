@@ -9,7 +9,7 @@ Dieses Projekt enthält Inhalte mit unterschiedlichen Bedingungen.
 | Publizierte Normtabellen weiterer Instrumente | `daten/normen/*.json` | Werte aus den in jeder Datei genannten Artikeln und Online-Supplementen (Zimmermann et al., 2015; Spitzer et al., 2021, zwei Artikel mit Online-Anhang; Zimmermann et al., 2020, Tabelle S4; Zimmermann et al., 2023, Tabelle S6). Die Rechte an den Artikeln liegen bei den Verlagen (Vandenhoeck & Ruprecht, Thieme, Karger, American Psychological Association). Übernommen sind nur die Zahlenwerte, jeweils mit Quellenangabe. |
 | Auswertungsschlüssel PID-5 | `daten/pid5/skalen.json` | Itemzuordnung und Umpolungen nach den Auswertungsregeln der American Psychiatric Association, übernommen aus `pid5_platform.R`. Enthält keine Itemtexte. |
 | Texte der Ergebnisdarstellung | `daten/pid5/texte_de.json` | übernommen aus `texts_de.json` des Repositorys pid5-norms-platform |
-| Fragebögen | `materialien/`, jeweilige Instrumentenseite | Bedingungen der Rechteinhaber. Bei Übersetzungen (IPO-16, LPFS-BF 2.0, SEFP-S, SASPD, ISC-G) liegen Rechte auch bei den Originalautoren. PDS-ICD-11 (© Bach, Brown & Sellbom) und PID-5-Itemtexte (© American Psychiatric Association) sind hier nicht enthalten |
+| Fragebögen und Begleitmaterial | `materialien/` | Bedingungen der Rechteinhaber, wie sie die Zeile „Rechte“ der jeweiligen Instrumentenseite nennt. Bei Übersetzungen und Adaptionen liegen die Rechte am Original bei den Originalautorinnen und -autoren. Der Fragebogen der PDS-ICD-11 (© Bach, Brown & Sellbom) und die Itemtexte des PID-5 (© American Psychiatric Association) sind hier nicht enthalten. |
 | Seitentexte | `*.qmd` | © Fachgebiet Differentielle Psychologie, Universität Kassel (Lizenz noch festzulegen) |
 
 ## MIT-Lizenz (Programmcode)

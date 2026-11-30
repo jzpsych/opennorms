@@ -1,12 +1,65 @@
 ---
-title: "Instrumente zur Persönlichkeitsdiagnostik"
-subtitle: "Fragebögen, Normen und Auswertungshilfen aus dem Fachgebiet Differentielle Psychologie der Universität Kassel"
+pagetitle: "Open Norms: Normwerte für psychologische Fragebögen"
+description: "Normrechner für psychologische Fragebögen mit offen dokumentierten Normgrundlagen: PID-5, IPO-16, LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11 und RFQ-6."
+page-layout: full
 toc: false
 ---
 
-::: {.callout-note appearance="simple"}
-**Prototyp.** Diese Fassung zeigt Aufbau und Funktionsweise des geplanten Portals. Beschreibungen, Rechtsangaben, Impressum und Datenschutzerklärung sind noch nicht vollständig.
+::::::: {.seite-breit}
+
+:::::: {.held}
+::::: {.held-text}
+```{=html}
+<!-- eigene Kopfzeile, damit Quarto die Überschrift nicht aus dem Kopfbereich herauslöst -->
+<header class="quarto-title-block held-kopf">
+<h1>Open Norms</h1>
+<p class="claim">Normwerte für psychologische Fragebögen</p>
+</header>
+```
+
+::: {.einleitung}
+Open Norms rechnet Rohwerte in Normwerte um und legt offen, worauf jede Norm beruht: Stichprobe, Verfahren, Bezugsgruppe und Genauigkeit. Die Berechnung läuft vollständig in Ihrem Browser.
 :::
+
+::: {.knopfzeile}
+[Normwert berechnen](rechner/index.qmd){.btn .btn-primary .btn-lg}
+[Instrumente ansehen](instrumente.qmd){.btn .btn-outline-primary .btn-lg}
+:::
+:::::
+
+::::: {.held-bild}
+```{=html}
+<svg viewBox="0 0 480 270" role="img" aria-labelledby="held-titel held-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="held-titel">Normalverteilung der T-Werte</title>
+  <desc id="held-text">Glockenkurve von T 20 bis 80 mit dem Durchschnitt bei T 50. Die Bereiche ab T 60, 65 und 70 sind als leicht, mäßig und stark erhöht eingefärbt. Ein Beispielwert T 63 ist mit seinem Intervall von 57 bis 69 markiert.</desc>
+  <style>.h-text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: currentColor; text-anchor: middle; } .h-leise { fill-opacity: 0.7; } .h-kurz { display: none; } @media (max-width: 560px) { .h-text { font-size: 17px; } .h-beispiel { display: none; } .h-kurz { display: inline; } }</style>
+  <path d="M310.0 103.0 L317.0 112.6 L324.0 122.1 L331.0 131.3 L338.0 140.0 L345.0 148.1 L345.0 200 L310.0 200Z" fill="#fdf0d5"/>
+  <path d="M345.0 148.1 L352.0 155.5 L359.0 162.3 L366.0 168.3 L373.0 173.7 L380.0 178.3 L380.0 200 L345.0 200Z" fill="#f8c9a0"/>
+  <path d="M380.0 178.3 L387.0 182.4 L394.0 185.8 L401.0 188.6 L408.0 191.0 L415.0 193.0 L422.0 194.6 L429.0 195.8 L436.0 196.8 L443.0 197.6 L450.0 198.2 L450.0 200 L380.0 200Z" fill="#f28e7a" fill-opacity="0.85"/>
+  <line x1="240" x2="240" y1="40" y2="200" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+  <path d="M30.0 198.2 L37.0 197.6 L44.0 196.8 L51.0 195.8 L58.0 194.6 L65.0 193.0 L72.0 191.0 L79.0 188.6 L86.0 185.8 L93.0 182.4 L100.0 178.3 L107.0 173.7 L114.0 168.3 L121.0 162.3 L128.0 155.5 L135.0 148.1 L142.0 140.0 L149.0 131.3 L156.0 122.1 L163.0 112.6 L170.0 103.0 L177.0 93.3 L184.0 83.8 L191.0 74.8 L198.0 66.4 L205.0 58.8 L212.0 52.3 L219.0 47.0 L226.0 43.2 L233.0 40.8 L240.0 40.0 L247.0 40.8 L254.0 43.2 L261.0 47.0 L268.0 52.3 L275.0 58.8 L282.0 66.4 L289.0 74.8 L296.0 83.8 L303.0 93.3 L310.0 103.0 L317.0 112.6 L324.0 122.1 L331.0 131.3 L338.0 140.0 L345.0 148.1 L352.0 155.5 L359.0 162.3 L366.0 168.3 L373.0 173.7 L380.0 178.3 L387.0 182.4 L394.0 185.8 L401.0 188.6 L408.0 191.0 L415.0 193.0 L422.0 194.6 L429.0 195.8 L436.0 196.8 L443.0 197.6 L450.0 198.2" fill="none" stroke="#1f4e79" stroke-width="3" stroke-linejoin="round"/>
+  <g stroke="currentColor" stroke-width="1.2"><line x1="30" x2="450" y1="200" y2="200"/><line x1="30" x2="30" y1="200" y2="206"/><line x1="100" x2="100" y1="200" y2="206"/><line x1="170" x2="170" y1="200" y2="206"/><line x1="240" x2="240" y1="200" y2="206"/><line x1="310" x2="310" y1="200" y2="206"/><line x1="380" x2="380" y1="200" y2="206"/><line x1="450" x2="450" y1="200" y2="206"/></g>
+  <g class="h-text"><text x="30" y="222">20</text><text x="100" y="222">30</text><text x="170" y="222">40</text><text x="240" y="222">50</text><text x="310" y="222">60</text><text x="380" y="222">70</text><text x="450" y="222">80</text></g>
+  <line x1="289" x2="373" y1="246" y2="246" stroke="#1f4e79" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="331" cy="246" r="7.5" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
+  <text class="h-text h-leise" x="240" y="30">Durchschnitt</text>
+  <text class="h-text h-leise h-beispiel" x="212" y="251" text-anchor="end" style="text-anchor: end">Beispiel: T 63 mit Intervall</text>
+  <text class="h-text h-leise h-kurz" x="272" y="252" text-anchor="end" style="text-anchor: end">Beispiel: T 63</text>
+</svg>
+```
+:::::
+::::::
+
+:::: {.abschnitt}
+## Normrechner
+
+Sieben Rechner für Fragebögen zur Persönlichkeit und ihren Störungen. Sie geben einen Gesamtwert oder die Itemantworten ein und wählen Normgrundlage und Bezugsgruppe; das Ergebnis nennt beides und lässt sich als Ergebnisbogen drucken.
+
+{{< include _kacheln-rechner.qmd >}}
+::::
+
+:::: {.abschnitt}
+## So lesen Sie das Ergebnis
 
 ```{=html}
 <figure class="t-skala">
@@ -40,35 +93,25 @@ toc: false
   </g>
   <text class="tk-text" x="40" y="138" fill-opacity="0.75">T-Wert</text>
 </svg>
-<figcaption>So zeigt der Rechner jeden Wert: Der Punkt ist der T-Wert, der Balken das 95&nbsp;%-Intervall für den wahren Wert der Person. Bei Kurzformen sind die Intervalle breit, und ein einzelner Punktwert über 70 kann auch mit einer nur leicht erhöhten Ausprägung vereinbar sein.</figcaption>
+<figcaption>Der Punkt ist der T-Wert, der Balken das 95-%-Intervall. T&nbsp;50 entspricht dem Durchschnitt der Bezugsgruppe, zehn T-Punkte einer Standardabweichung; ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht. Wo eine Normgrundlage kein Intervall liefert, ist der Wert trotzdem nur eine Schätzung; bei Kurzformen sind die Intervalle breit.</figcaption>
 </figure>
 ```
-
-:::: {.ueberblick}
-
-::: {.eintrag}
-### [Instrumente](instrumente.qmd)
-
-Vierzehn Verfahren zu Persönlichkeitsfunktionsniveau, Persönlichkeitsmerkmalen, Beziehungsmustern und Mentalisierung, mit Literatur, Bezugsquellen und, soweit die Rechte es erlauben, zum Herunterladen. Für IPO-16, LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11 und RFQ-6 rechnet die Instrumentenseite Rohwerte direkt in Normwerte um.
-:::
-
-::: {.eintrag}
-### [PID-5-Rechner](rechner/pid5.qmd)
-
-Bevölkerungsrepräsentative Normwerte für den PID-5 und seine Kurzformen, jeweils mit Intervall. Die Berechnung läuft in Ihrem Browser; Eingaben werden nicht übertragen.
-:::
-
-::: {.eintrag}
-### [Über das Portal](ueber.qmd)
-
-Wofür die Werkzeuge gedacht sind, unter welchen Bedingungen Sie die Materialien nutzen können und wie Sie sie zitieren.
-:::
-
 ::::
 
+:::: {.abschnitt}
 ## Grundsätze
 
-- **Offen nutzbar.** Eigene Instrumente, die PID-5-Normen und der Code stehen unter freien Lizenzen. Bei übersetzten Verfahren gelten die Bedingungen der Originalrechteinhaber; die jeweilige Instrumentenseite nennt sie.
-- **Rechnen ohne Datenübertragung.** Auswertungen laufen vollständig in Ihrem Browser. Das Portal setzt keine Cookies, verwendet keine Analysewerkzeuge und lädt nichts von fremden Servern.
-- **Nachvollziehbar.** Jedes Ergebnis nennt Normquelle und Bezugsgruppe. Der Code ist öffentlich und wird bei jeder Änderung geprüft: der PID-5-Rechner gegen die publizierte R-Auswertung, die übrigen Rechner gegen Werte aus den gedruckten Normtabellen.
-- **Kein Ersatz für die klinische Beurteilung.** Die Werkzeuge unterstützen die fachkundige Interpretation durch Fachpersonen. Sie stellen keine Diagnosen.
+::: {.grundsaetze}
+::: {.grundsatz}
+**Offen.** Normtabellen, Verfahren und Code sind öffentlich. Neue Normen entstehen mit [normpipe](https://github.com/jzpsych/normpipe), einem offenen R-Paket, das das Verfahren der PID-5-Normen verallgemeinert.
+:::
+::: {.grundsatz}
+**Im Browser.** Eingaben verlassen Ihr Gerät nicht. Keine Cookies, keine Analyse, keine fremden Server.
+:::
+::: {.grundsatz}
+**Nachvollziehbar.** Jedes Ergebnis nennt Normgrundlage und Bezugsgruppe und, wo die Norm eines liefert, ein Intervall.
+:::
+:::
+::::
+
+:::::::

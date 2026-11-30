@@ -1,4 +1,5 @@
 {
+ "formatversion": 2,
  "instrument": "PDS-ICD-11",
  "name": "Personality Disorder Severity ICD-11",
  "rohwert": {
@@ -10,12 +11,79 @@
   "summe_min": 0,
   "summe_max": 32,
   "dezimalen": 0,
-  "erklaerung": "Summe der 14 Items nach dem Auswertungsschema (Items 1–10: 2-1-0-1-2, Items 11–14: 0-1-2-3)"
+  "erklaerung": "Summe der 14 Items nach dem Auswertungsschema (Items 1–10: 2-1-0-1-2, Items 11–14: 0-1-2-3)",
+  "itemeingabe": {
+   "bloecke": [
+    {
+     "items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "werte": [
+      1,
+      5
+     ],
+     "punkte": [
+      2,
+      1,
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "items": [
+      11,
+      12,
+      13,
+      14
+     ],
+     "werte": [
+      1,
+      4
+     ],
+     "punkte": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "hinweis": "Je Item eintragen, die wievielte Beschreibung angekreuzt wurde, in der Reihenfolge auf dem Bogen: bei den Items 1 bis 10 eine von fünf (1 bis 5), bei den Items 11 bis 14 eine von vier (1 bis 4). Der Rechner wertet nach dem Auswertungsschema: Bei den Items 1 bis 10 zählt die mittlere Beschreibung 0, die beiden benachbarten zählen 1 und die beiden äußeren 2 Punkte; bei den Items 11 bis 14 zählen die Beschreibungen 0 bis 3 Punkte. Bei mehreren Kreuzen in einem Item gilt laut Auswertungsanweisung die Beschreibung mit der höchsten Punktzahl.",
+   "beispiel": {
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 2,
+    "5": 3,
+    "6": 3,
+    "7": 1,
+    "8": 3,
+    "9": 4,
+    "10": 3,
+    "11": 2,
+    "12": 2,
+    "13": 1,
+    "14": 2
+   }
+  }
  },
  "quellen": [
   {
    "id": "zimmermann2023_deskriptiv",
    "art": "publiziert",
+   "grundlage": "verteilung",
+   "prozentrang": "kumulativ",
+   "n": 1228,
    "titel": "Publizierte Normen, deskriptiv",
    "kurz": "Zimmermann et al. (2023)",
    "zitation": "Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. Psychological Assessment, 35(3), 257–268. https://doi.org/10.1037/pas0001199",
@@ -337,6 +405,8 @@
   {
    "id": "zimmermann2023_grm",
    "art": "publiziert",
+   "grundlage": "modell",
+   "n": 1228,
    "titel": "Publizierte Normen, modellbasiert",
    "kurz": "Zimmermann et al. (2023)",
    "zitation": "Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. Psychological Assessment, 35(3), 257–268. https://doi.org/10.1037/pas0001199",
@@ -493,6 +563,7 @@
     ]
    ],
    "intervall": {
+    "typ": "individuell",
     "art": "grenzen",
     "niveau": 95,
     "werte": [
@@ -629,7 +700,7 @@
       100
      ]
     ],
-    "erklaerung": "95-%-Konfidenzintervall laut Tabelle S6."
+    "erklaerung": "Die Grenzen stehen in Tabelle S6."
    }
   }
  ]

@@ -1,0 +1,7 @@
+::: {.callout-tip appearance="simple"}
+**Ihre Eingaben bleiben auf diesem Gerät.** Die Berechnung läuft vollständig in Ihrem Browser. Es werden keine Eingaben übertragen oder gespeichert; geladen werden nur die Normtabellen dieser Website. Geben Sie trotzdem keine Namen ein.
+:::
+
+::: {.callout-note appearance="simple"}
+**Wofür der Rechner gedacht ist.** Er ist die digitale Fassung der Normtabellen und unterstützt Forschung, Lehre und die fachkundige Interpretation durch Fachpersonen. Er stellt keine Diagnose und ersetzt keine klinische Beurteilung.
+:::
