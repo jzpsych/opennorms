@@ -1,0 +1,93 @@
+{
+ "hinweis": "Texte der Ergebnisdarstellung, übernommen aus texts_de.json der formr-Plattform (pid5-norms-platform), damit beide Fassungen gleich formulieren.",
+ "results": {
+  "heading": "Ergebnisse",
+  "instrument_line": "Instrument: <b>{instrument}</b>. Eingabe: {mode}.",
+  "mode_items": "Itemantworten",
+  "mode_scores": "Summenwerte",
+  "frame_line": "Bezugsgruppe der Normwerte: <b>{frame}</b>.",
+  "frame_overall": "Gesamtbevölkerung (Erwachsene ab 18 Jahren)",
+  "frame_cell": "{gender}, {age_group}",
+  "frame_age": "{gender}, {age} Jahre (altersgenaue Normen)",
+  "frame_fallback_gender": "Es wurden die Normen der Gesamtbevölkerung verwendet, weil für das angegebene Geschlecht keine eigenen Normen vorliegen.",
+  "frame_fallback_age": "Es wurden die Normen der Gesamtbevölkerung verwendet, weil kein gültiges Alter angegeben wurde.",
+  "gender_labels": {
+   "m": "Männer",
+   "f": "Frauen"
+  },
+  "age_group_labels": {
+   "[18,35)": "18 bis 34 Jahre",
+   "[35,50)": "35 bis 49 Jahre",
+   "[50,65)": "50 bis 64 Jahre",
+   "[65,Inf)": "65 Jahre und älter"
+  },
+  "how_to_read_heading": "Hinweise zur Interpretation",
+  "how_to_read": "<p>Der <b>T-Wert</b> gibt an, wie häufig der beobachtete Rohwert in der Bezugsgruppe ist. Er ist perzentilbasiert: T = 50 entspricht dem Median, T = 60 etwa dem 84. Perzentil, T = 65 etwa dem 93. Perzentil und T = 70 etwa dem 98. Perzentil. Gleiche T-Werte bedeuten auf allen Skalen die gleiche Seltenheit in der Bevölkerung.</p><p>Das <b>95%-Kredibilitätsintervall (KI)</b> gibt den Bereich an, in dem der wahre T-Wert der Person mit 95 % Wahrscheinlichkeit liegt. Es berücksichtigt die Messungenauigkeit des Instruments und die Unsicherheit der Normwerte. Die Intervalle sind bei kurzen Instrumenten deutlich breiter als bei langen. Ein Punktwert von T = 70 auf einer Kurzform kann mit leicht, mäßig und stark erhöhten Merkmalsausprägungen vereinbar sein. Beurteilen Sie daher stets das Intervall, nicht nur den Punktwert. Bei sehr hohen oder sehr niedrigen Rohwerten kann der T-Wert außerhalb seines eigenen Intervalls liegen. Das ist kein Fehler: Der T-Wert gibt das Perzentil des beobachteten Rohwerts an, das Intervall ist dagegen auf die zur Bevölkerungsmitte hin korrigierte Schätzung des wahren Werts zentriert. Extreme beobachtete Werte enthalten anteilig Messfehler, und das Intervall zeigt, um wie viel weniger extrem der wahre Wert erwartungsgemäß ist.</p><p>Die Linien bei T = 60, 65 und 70 markieren die üblichen Orientierungswerte für leicht, mäßig und stark erhöhte Ausprägungen. Unterschiede zwischen Skalen sollten nur dann interpretiert werden, wenn sich die Intervalle nicht überschneiden. Bei den Kurzformen ist das selten der Fall.</p>",
+  "table_domains_heading": "Domänen",
+  "table_facets_heading": "Facetten",
+  "col_scale": "Skala",
+  "col_items": "Items",
+  "col_sum": "Summe",
+  "col_mean": "Mittelwert",
+  "col_T": "T-Wert",
+  "col_ci": "95%-KI",
+  "col_pctl": "Perzentil",
+  "col_note": "Hinweis",
+  "note_missing": "Weniger als 80 % der Items beantwortet",
+  "note_none": "Keine Items beantwortet",
+  "note_extrapolated": "Rohwert außerhalb des in der Referenzstichprobe beobachteten Bereichs, Normwert extrapoliert",
+  "flag_missing": "a",
+  "flag_extrapolated": "b",
+  "footnote_missing": "<sup>a</sup> Für diese Skala wurden weniger als 80 % der Items beantwortet. Der Mittelwert der beantworteten Items wurde verwendet. Bitte interpretieren Sie den Wert mit Vorsicht.",
+  "footnote_extrapolated": "<sup>b</sup> Der Rohwert liegt außerhalb des Bereichs, der in der Referenzstichprobe beobachtet wurde. Der Normwert ist eine Extrapolation der Modelle und entsprechend unsicher.",
+  "footnote_facets_primary": "Fettgedruckte Facetten bilden die jeweilige Domäne (Mittelwert dieser drei Facetten). Die übrigen Facetten sind der Domäne nach dem DSM-5 zugeordnet, gehen aber nicht in den Domänenwert ein.",
+  "footnote_pctl": "Perzentil: Anteil der Bezugsgruppe mit einem niedrigeren oder gleichen Rohwert (Median der Normschätzung).",
+  "footnote_bfm": "Der PID5BF+M ist für die Auswertung auf Domänenebene vorgesehen. Facettenwerte werden daher nicht berichtet.",
+  "fig_domains_heading": "Profil der Domänen",
+  "fig_facets_heading": "Profil der Facetten",
+  "fig_caption_domains": "Punkte: T-Werte. Balken: 95%-Kredibilitätsintervalle für den wahren T-Wert. Offene Punkte: weniger als 80 % der Items beantwortet. Gestrichelte Linie: Median der Bezugsgruppe (T = 50). Schattierte Bereiche ab T = 60, 65 und 70: leicht, mäßig und stark erhöht. Raute rechts der gepunkteten Linie: Gesamtwert.",
+  "fig_caption_facets": "Punkte: T-Werte. Balken: 95%-Kredibilitätsintervalle für den wahren T-Wert. Kreise: Facetten, die den Domänenwert bilden. Quadrate: weitere Facetten der Domäne nach DSM-5. Offene Symbole: weniger als 80 % der Items beantwortet. Gestrichelte Linie: Median der Bezugsgruppe (T = 50). Schattierte Bereiche ab T = 60, 65 und 70: leicht, mäßig und stark erhöht.",
+  "severity_labels": {
+   "mild": "leicht erhöht",
+   "moderate": "mäßig erhöht",
+   "severe": "stark erhöht"
+  },
+  "axis_T": "T-Wert",
+  "high_items_heading": "Items mit der höchsten Zustimmung",
+  "high_items_text": "Die folgenden Items wurden in maladaptiver Richtung mit der höchsten Ausprägung beantwortet (bei umgepolten Items: mit der stärksten Ablehnung). Sie können als Ausgangspunkt für das klinische Gespräch dienen.",
+  "high_items_none": "Kein Item wurde mit der höchsten Antwortkategorie beantwortet.",
+  "col_item_no": "Nr.",
+  "col_item_text": "Item",
+  "col_item_facet": "Facette",
+  "no_results": "Es liegen keine Eingaben vor. Bitte starten Sie die Auswertung neu.",
+  "load_error": "Die Normtabellen konnten nicht geladen werden. Bitte versuchen Sie es später erneut oder wenden Sie sich an die Projektverantwortlichen.",
+  "reversed_marker": "umgepolt",
+  "footnote_age_interval": "Bei altersgenauen Normen stammt der T-Wert aus den Kernel-gewichteten Normen für das angegebene Lebensjahr. Das 95%-Kredibilitätsintervall wird aus der zugehörigen Alters- und Geschlechtsgruppe übertragen und um den altersgenauen T-Wert zentriert; Breite und Asymmetrie des Intervalls entsprechen also der Gruppennorm (Näherung).",
+  "frame_fallback_age_table": "Altersgenaue Normen sind für dieses Instrument derzeit nicht verfügbar. Es wurden die Normen der Alters- und Geschlechtsgruppe verwendet."
+ },
+ "total": {
+  "label": "Gesamtwert",
+  "footnote": "Gesamtwert: Mittelwert aller Items der fünf DSM-5-Domänen (Anankasmus geht nicht ein). Er dient als Näherungsmaß für den allgemeinen Schweregrad der Persönlichkeitspathologie (Zimmermann et al., 2020), nicht als Maß für Kriterium A. Als Mittelwert über viele Items ist er der präziseste Wert des Instruments und hat das schmalste Intervall."
+ },
+ "frame_help": "Beide Bezugsgruppen sind psychometrisch gleichwertig. Gesamtbevölkerungsnormen beantworten die Frage, wie ungewöhnlich ein Wert unter Erwachsenen insgesamt ist. Geschlechts- und altersspezifische Normen beantworten die Frage, wie ungewöhnlich er im Vergleich zu Personen gleichen Geschlechts und Alters ist. Bitte geben Sie in Berichten an, welche Bezugsgruppe verwendet wurde.",
+ "gender_help": "Für Personen mit diversem Geschlecht liegen keine eigenen Normen vor. In diesem Fall werden die Normen der Gesamtbevölkerung verwendet.",
+ "scores_instruction": "<p>Bitte geben Sie für jede Skala den <b>Summenwert</b> der beantworteten Items ein sowie die Anzahl der Items, die <b>nicht beantwortet</b> wurden. Wurden alle Items beantwortet, lassen Sie das zweite Feld bei 0.</p><p>Bitte geben Sie zusätzlich an, wie die Antworten kodiert wurden: von 0 bis 3 (Standardkodierung des PID-5) oder von 1 bis 4. Bei der Kodierung 0 bis 3 müssen umgepolte Items bereits umgepolt sein.</p>",
+ "error_too_many_missing": "Diese Skala hat nur {n} Items. Bitte prüfen Sie die Anzahl der nicht beantworteten Items.",
+ "error_sum_too_high": "Der Summenwert ist höher als bei der angegebenen Anzahl beantworteter Items und der gewählten Kodierung möglich. Bitte prüfen Sie Summenwert, Kodierung und Anzahl der nicht beantworteten Items.",
+ "frame_choices": {
+  "overall": "Gesamtbevölkerung (Erwachsene ab 18 Jahren)",
+  "cell": "Personen gleichen Geschlechts und gleicher Altersgruppe (18 bis 34, 35 bis 49, 50 bis 64, 65 und älter)",
+  "age": "Personen gleichen Geschlechts und gleichen Alters in Jahren (altersgenaue Normen)"
+ },
+ "gender_choices": {
+  "m": "männlich",
+  "f": "weiblich",
+  "d": "divers oder keine Angabe"
+ },
+ "response_options": {
+  "1": "Trifft überhaupt nicht zu",
+  "2": "Trifft eher nicht zu",
+  "3": "Trifft eher zu",
+  "4": "Trifft genau zu"
+ }
+}

@@ -1,0 +1,154 @@
+/*-- scss:defaults --*/
+
+// Nur Systemschriften: keine Abrufe bei Google Fonts oder anderen Anbietern.
+// Überschriften in einer Buchschrift wie in Testmanualen, Fließtext und Tabellen
+// in der Systemschrift mit gleich breiten Ziffern.
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+$headings-font-family: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+$headings-font-weight: 600;
+
+// Tintenblau der Profilintervalle als Leitfarbe; die Bereichsfarben der
+// T-Wert-Profile (leicht, mäßig, stark erhöht) als einzige Zusatzfarben.
+$tinte: #1f4e79;
+$band-leicht: #fdf0d5;
+$band-maessig: #f8c9a0;
+$band-stark: #f28e7a;
+
+$primary: $tinte;
+$body-color: #1b1f27;
+$link-color: $tinte;
+$border-color: #d9dee6;
+$navbar-bg: #ffffff;
+$navbar-fg: #1b1f27;
+$navbar-hl: $tinte;
+$footer-bg: #ffffff;
+$footer-fg: #5b6170;
+
+/*-- scss:rules --*/
+
+body {
+  font-variant-numeric: tabular-nums;
+}
+
+#quarto-header .navbar {
+  border-bottom: 1px solid $border-color;
+}
+
+.navbar-title {
+  font-family: $headings-font-family;
+  font-weight: 600;
+}
+
+h1.title,
+.quarto-title h1 {
+  letter-spacing: -0.01em;
+}
+
+main p,
+main li {
+  max-width: 44rem;
+}
+
+// Startseite
+.startkopf {
+  margin: 1.5rem 0 0.5rem;
+
+  .startzeile {
+    font-size: 1.2rem;
+    max-width: 38rem;
+    color: #3a404d;
+  }
+}
+
+.t-skala {
+  margin: 1.75rem 0 0.25rem;
+
+  svg {
+    width: 100%;
+    max-width: 52rem;
+    height: auto;
+    display: block;
+    color: $body-color;
+  }
+
+  figcaption {
+    font-size: 0.88rem;
+    color: #5b6170;
+    max-width: 44rem;
+  }
+}
+
+.ueberblick {
+  margin: 2rem 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem 1.5rem;
+
+  // Quarto macht aus den Einträgen mit Überschrift <section>-Elemente
+  > * {
+    border-top: 3px solid $tinte;
+    padding-top: 0.75rem;
+    min-width: 0;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin: 0 0 0.4rem;
+  }
+
+  p {
+    margin-bottom: 0.4rem;
+  }
+}
+
+// Instrumentenseiten
+.steckbrief {
+  border-collapse: collapse;
+  margin: 0.5rem 0 1.5rem;
+
+  th {
+    text-align: left;
+    font-weight: 600;
+    padding: 0.3rem 1.5rem 0.3rem 0;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.3rem 0;
+  }
+
+  tr + tr th,
+  tr + tr td {
+    border-top: 1px solid $border-color;
+  }
+}
+
+.status-platzhalter {
+  border-left: 4px solid $band-maessig;
+  background: rgba($band-leicht, 0.6);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 6px 6px 0;
+  max-width: 44rem;
+}
+
+// Instrumentenliste (Quarto-Listing als Tabelle)
+.quarto-listing-table {
+  font-size: 0.95rem;
+}
+
+// Lange Adressen in Literaturangaben umbrechen, statt die Seite zu verbreitern
+a.uri {
+  overflow-wrap: anywhere;
+}
+
+// Auf schmalen Bildschirmen: Übersicht mit Silbentrennung; wird sie trotzdem
+// zu breit, scrollt die Tabelle in sich und die Seite bleibt fest
+@media (max-width: 600px) {
+  .quarto-listing-table {
+    hyphens: auto;
+  }
+  .quarto-listing-container-table {
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,32 @@
+---
+title: "Datenschutz"
+subtitle: "Entwurf zur Abstimmung mit der oder dem Datenschutzbeauftragten der Universität"
+---
+
+::: {.status-platzhalter}
+**Entwurf.** Die Angaben in eckigen Klammern hängen davon ab, wer das Portal betreibt und wo es liegt.
+:::
+
+## Verantwortliche Stelle
+
+[Universität Kassel, vertreten durch …, Anschrift, Kontakt]
+
+Datenschutzbeauftragte oder Datenschutzbeauftragter: [Name, Kontakt]
+
+## Aufruf der Website
+
+Beim Aufruf jeder Seite verarbeitet der Webserver technisch notwendige Angaben: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge sowie Browser und Betriebssystem. Sie werden in Protokolldateien gespeichert, um den Betrieb und die Sicherheit des Angebots zu gewährleisten, und nach [Frist] gelöscht. Betreiber des Servers ist [Universität Kassel, IT-Servicezentrum, oder Hostinganbieter]. Rechtsgrundlage ist [Art. 6 Abs. 1 lit. e DSGVO in Verbindung mit … bzw. Art. 6 Abs. 1 lit. f DSGVO].
+
+Das Portal setzt keine Cookies, verwendet keine Analyse- oder Trackingwerkzeuge und lädt keine Inhalte von anderen Servern, auch keine Schriftarten.
+
+## Rechner
+
+Die Rechner arbeiten ausschließlich in Ihrem Browser. Eingegebene Werte, Alter und Geschlecht werden weder an den Server noch an Dritte übertragen und nicht gespeichert. Geladen werden nur die Normtabellen des Portals; die abgerufenen Adressen enthalten keine Angaben zur ausgewerteten Person. Wenn Sie die Seite schließen oder neu laden, sind die Eingaben gelöscht.
+
+## Kontaktaufnahme
+
+Wenn Sie uns per E-Mail schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten, und löschen sie, wenn sie dafür nicht mehr benötigt werden.
+
+## Ihre Rechte
+
+[Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Beschwerde beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit; Formulierung nach Vorlage der Universität]

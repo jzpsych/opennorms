@@ -1,0 +1,51 @@
+project:
+  type: website
+  output-dir: _site
+  # nur die Seiten rendern, nicht README.md oder LIZENZEN.md
+  render:
+    - "*.qmd"
+    - "instrumente/*.qmd"
+    - "rechner/*.qmd"
+  # Dateien, die der Rechner zur Laufzeit lädt, unverändert mitkopieren
+  resources:
+    - "js/**"
+    - "daten/**"
+    - "materialien/**"
+
+lang: de
+
+website:
+  title: "Instrumente zur Persönlichkeitsdiagnostik"
+  description: "Fragebögen, Normen und Auswertungshilfen aus dem Fachgebiet Differentielle Psychologie der Universität Kassel."
+  search:
+    location: navbar
+    type: textbox
+  navbar:
+    left:
+      - href: index.qmd
+        text: Start
+      - href: instrumente.qmd
+        text: Instrumente
+      - href: rechner/pid5.qmd
+        text: PID-5-Rechner
+      - href: ueber.qmd
+        text: Über das Portal
+  page-footer:
+    left: "Prototyp des Fachgebiets Differentielle Psychologie, Universität Kassel"
+    right:
+      - text: Impressum
+        href: impressum.qmd
+      - text: Datenschutz
+        href: datenschutz.qmd
+
+format:
+  html:
+    theme:
+      - default
+      - assets/portal.scss
+    toc: true
+    toc-title: "Auf dieser Seite"
+    smooth-scroll: true
+    anchor-sections: false
+    # keine externen Schriften, Skripte oder Formelsätze laden
+    html-math-method: plain

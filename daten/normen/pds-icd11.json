@@ -1,0 +1,636 @@
+{
+ "instrument": "PDS-ICD-11",
+ "name": "Personality Disorder Severity ICD-11",
+ "rohwert": {
+  "bezeichnung": "PDS-ICD-11-Gesamtwert",
+  "art": "summe",
+  "items": 14,
+  "item_min": 0,
+  "item_max": 3,
+  "summe_min": 0,
+  "summe_max": 32,
+  "dezimalen": 0,
+  "erklaerung": "Summe der 14 Items nach dem Auswertungsschema (Items 1–10: 2-1-0-1-2, Items 11–14: 0-1-2-3)"
+ },
+ "quellen": [
+  {
+   "id": "zimmermann2023_deskriptiv",
+   "art": "publiziert",
+   "titel": "Publizierte Normen, deskriptiv",
+   "kurz": "Zimmermann et al. (2023)",
+   "zitation": "Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. Psychological Assessment, 35(3), 257–268. https://doi.org/10.1037/pas0001199",
+   "fundstelle": "Online-Supplement, Tabelle S6 (Tdes)",
+   "stichprobe": "Online-Panel, N = 1.228, 18 bis 74 Jahre",
+   "kennwert": "T",
+   "methode": "T-Werte aus der kumulativen Prozentrangverteilung der Gesamtwerte, gesamt oder je Altersgruppe",
+   "hinweis": "Die Autoren bezeichnen die Normen als vorläufig: Die Stichprobe stammt aus einem Online-Panel, Menschen mit geringer Bildung waren unterrepräsentiert, und die Erhebung fiel in die COVID-19-Pandemie. Für die höchsten Gesamtwerte nennt die Tabelle keine deskriptiven T-Werte.",
+   "bezugsgruppen": [
+    "gesamt",
+    "alter"
+   ],
+   "gruppen": [
+    {
+     "id": "gesamt",
+     "name": "Gesamtstichprobe, 18–74 Jahre",
+     "n": 1228
+    },
+    {
+     "id": "a_18_30",
+     "name": "18–30 Jahre",
+     "alter": [
+      18,
+      30
+     ],
+     "n": 183
+    },
+    {
+     "id": "a_31_40",
+     "name": "31–40 Jahre",
+     "alter": [
+      31,
+      40
+     ],
+     "n": 220
+    },
+    {
+     "id": "a_41_50",
+     "name": "41–50 Jahre",
+     "alter": [
+      41,
+      50
+     ],
+     "n": 179
+    },
+    {
+     "id": "a_51_60",
+     "name": "51–60 Jahre",
+     "alter": [
+      51,
+      60
+     ],
+     "n": 303
+    },
+    {
+     "id": "a_61_74",
+     "name": "61–74 Jahre",
+     "alter": [
+      61,
+      74
+     ],
+     "n": 343
+    }
+   ],
+   "spalten": [
+    "gesamt",
+    "a_18_30",
+    "a_31_40",
+    "a_41_50",
+    "a_51_60",
+    "a_61_74"
+   ],
+   "zeilen": [
+    [
+     0,
+     38,
+     32,
+     36,
+     39,
+     39,
+     40
+    ],
+    [
+     1,
+     42,
+     36,
+     40,
+     42,
+     43,
+     44
+    ],
+    [
+     2,
+     45,
+     39,
+     44,
+     46,
+     46,
+     47
+    ],
+    [
+     3,
+     48,
+     42,
+     47,
+     48,
+     49,
+     51
+    ],
+    [
+     4,
+     50,
+     45,
+     48,
+     50,
+     51,
+     54
+    ],
+    [
+     5,
+     52,
+     46,
+     49,
+     52,
+     54,
+     56
+    ],
+    [
+     6,
+     54,
+     48,
+     51,
+     54,
+     56,
+     59
+    ],
+    [
+     7,
+     56,
+     50,
+     53,
+     56,
+     58,
+     61
+    ],
+    [
+     8,
+     58,
+     52,
+     55,
+     58,
+     59,
+     63
+    ],
+    [
+     9,
+     59,
+     55,
+     56,
+     60,
+     60,
+     65
+    ],
+    [
+     10,
+     61,
+     57,
+     58,
+     62,
+     62,
+     66
+    ],
+    [
+     11,
+     63,
+     59,
+     61,
+     63,
+     63,
+     68
+    ],
+    [
+     12,
+     64,
+     60,
+     62,
+     63,
+     63,
+     69
+    ],
+    [
+     13,
+     65,
+     62,
+     63,
+     64,
+     64,
+     70
+    ],
+    [
+     14,
+     66,
+     63,
+     64,
+     65,
+     65,
+     72
+    ],
+    [
+     15,
+     67,
+     65,
+     65,
+     68,
+     67,
+     74
+    ],
+    [
+     16,
+     69,
+     67,
+     66,
+     70,
+     68,
+     75
+    ],
+    [
+     17,
+     70,
+     69,
+     68,
+     70,
+     69,
+     75
+    ],
+    [
+     18,
+     72,
+     70,
+     76,
+     70,
+     70,
+     75
+    ],
+    [
+     19,
+     72,
+     70,
+     76,
+     70,
+     70,
+     78
+    ],
+    [
+     20,
+     74,
+     70,
+     null,
+     75,
+     73,
+     78
+    ],
+    [
+     21,
+     75,
+     71,
+     null,
+     75,
+     73,
+     78
+    ],
+    [
+     22,
+     76,
+     75,
+     null,
+     75,
+     73,
+     78
+    ],
+    [
+     23,
+     78,
+     75,
+     null,
+     null,
+     77,
+     78
+    ],
+    [
+     24,
+     78,
+     75,
+     null,
+     null,
+     77,
+     78
+    ],
+    [
+     25,
+     82,
+     75,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     26,
+     82,
+     75,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "zimmermann2023_grm",
+   "art": "publiziert",
+   "titel": "Publizierte Normen, modellbasiert",
+   "kurz": "Zimmermann et al. (2023)",
+   "zitation": "Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. Psychological Assessment, 35(3), 257–268. https://doi.org/10.1037/pas0001199",
+   "fundstelle": "Online-Supplement, Tabelle S6 (TGRM)",
+   "stichprobe": "Online-Panel, N = 1.228, 18 bis 74 Jahre",
+   "kennwert": "T",
+   "methode": "EAP-Schätzungen im Graded-Response-Modell (nach Umkodierung der Antworten), in T-Werte transformiert",
+   "hinweis": "Die Autoren bezeichnen die Normen als vorläufig: Die Stichprobe stammt aus einem Online-Panel, Menschen mit geringer Bildung waren unterrepräsentiert, und die Erhebung fiel in die COVID-19-Pandemie.",
+   "bezugsgruppen": [
+    "gesamt"
+   ],
+   "gruppen": [
+    {
+     "id": "gesamt",
+     "name": "Gesamtstichprobe, 18–74 Jahre",
+     "n": 1228
+    }
+   ],
+   "spalten": [
+    "gesamt"
+   ],
+   "zeilen": [
+    [
+     0,
+     36
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     2,
+     44
+    ],
+    [
+     3,
+     47
+    ],
+    [
+     4,
+     49
+    ],
+    [
+     5,
+     51
+    ],
+    [
+     6,
+     53
+    ],
+    [
+     7,
+     55
+    ],
+    [
+     8,
+     56
+    ],
+    [
+     9,
+     58
+    ],
+    [
+     10,
+     59
+    ],
+    [
+     11,
+     60
+    ],
+    [
+     12,
+     62
+    ],
+    [
+     13,
+     63
+    ],
+    [
+     14,
+     64
+    ],
+    [
+     15,
+     66
+    ],
+    [
+     16,
+     67
+    ],
+    [
+     17,
+     68
+    ],
+    [
+     18,
+     70
+    ],
+    [
+     19,
+     71
+    ],
+    [
+     20,
+     72
+    ],
+    [
+     21,
+     74
+    ],
+    [
+     22,
+     75
+    ],
+    [
+     23,
+     76
+    ],
+    [
+     24,
+     78
+    ],
+    [
+     25,
+     80
+    ],
+    [
+     26,
+     81
+    ],
+    [
+     27,
+     83
+    ],
+    [
+     28,
+     85
+    ],
+    [
+     29,
+     87
+    ],
+    [
+     30,
+     88
+    ],
+    [
+     31,
+     89
+    ],
+    [
+     32,
+     90
+    ]
+   ],
+   "intervall": {
+    "art": "grenzen",
+    "niveau": 95,
+    "werte": [
+     [
+      24,
+      49
+     ],
+     [
+      29,
+      52
+     ],
+     [
+      34,
+      54
+     ],
+     [
+      37,
+      56
+     ],
+     [
+      40,
+      58
+     ],
+     [
+      43,
+      59
+     ],
+     [
+      45,
+      60
+     ],
+     [
+      47,
+      62
+     ],
+     [
+      49,
+      63
+     ],
+     [
+      51,
+      64
+     ],
+     [
+      52,
+      66
+     ],
+     [
+      54,
+      67
+     ],
+     [
+      55,
+      68
+     ],
+     [
+      56,
+      70
+     ],
+     [
+      58,
+      71
+     ],
+     [
+      59,
+      72
+     ],
+     [
+      60,
+      73
+     ],
+     [
+      62,
+      75
+     ],
+     [
+      63,
+      76
+     ],
+     [
+      64,
+      78
+     ],
+     [
+      65,
+      79
+     ],
+     [
+      67,
+      80
+     ],
+     [
+      68,
+      82
+     ],
+     [
+      69,
+      84
+     ],
+     [
+      71,
+      85
+     ],
+     [
+      72,
+      87
+     ],
+     [
+      73,
+      89
+     ],
+     [
+      75,
+      91
+     ],
+     [
+      76,
+      93
+     ],
+     [
+      78,
+      96
+     ],
+     [
+      79,
+      98
+     ],
+     [
+      79,
+      98
+     ],
+     [
+      81,
+      100
+     ]
+    ],
+    "erklaerung": "95-%-Konfidenzintervall laut Tabelle S6."
+   }
+  }
+ ]
+}

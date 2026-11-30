@@ -1,0 +1,61 @@
+---
+title: "Subjective Emptiness Scale"
+subtitle: "SES, deutsche Übersetzung"
+kuerzel: "SES"
+art: "Übersetzung"
+sprachen: "Deutsch"
+normen: "Bevölkerungsnormen"
+categories: [Selbsterleben]
+description: "Selbstbericht zum Erleben subjektiver Leere."
+---
+
+Die SES (Price et al., 2020) erfasst mit fünf Items, wie stark Menschen in den vergangenen zwei Wochen ein Gefühl innerer Leere erlebt haben. Die autorisierte deutsche Fassung wurde zuerst in einer diagnostisch gemischten Stichprobe stationärer Psychotherapiepatientinnen und -patienten eingesetzt (Konjusha et al., 2021) und anschließend in einer für Deutschland repräsentativen Stichprobe (*N* = 2.508) geprüft und normiert (Seifert et al., 2026). In beiden Studien erwies sich die Skala als eindimensional.
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Deutsche Übersetzung mit unabhängiger Vorwärts- und Rückübersetzung. Laut Konjusha et al. (2021) übersetzten A. Konjusha und J. Zimmermann unabhängig voneinander; die Rückübersetzung gab C. J. Hopwood als einer der Originalautoren frei</td></tr>
+<tr><th>Aufbau</th><td>5 Items, ein Gesamtwert; Bezugszeitraum: die vergangenen zwei Wochen</td></tr>
+<tr><th>Antwortformat</th><td>vierstufig, von 1 („stimmt überhaupt nicht“) bis 4 („stimmt voll und ganz“). Konjusha et al. (2021) kodierten die Antworten von 0 bis 3 (laut Preprint); die Normwerte von Seifert et al. (2026) gelten für die Kodierung 1 bis 4</td></tr>
+<tr><th>Auswertung</th><td>Summenwert 5 bis 20; höhere Werte bedeuten stärker erlebte Leere</td></tr>
+<tr><th>Kennwerte</th><td>McDonalds ω = .92 in der Bevölkerungsstichprobe; Cronbachs α = .91 in der Patientenstichprobe</td></tr>
+<tr><th>Normen</th><td>T-Werte ab 16 Jahren, gesamt sowie nach Geschlecht und Altersgruppe (Seifert et al., 2026)</td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Übersetzung; Freigabe der Originalautoren einholen (A. Price und C. J. Hopwood sind Koautoren). <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+</table>
+
+## Normwerte
+
+Seifert et al. (2026) berichten T-Werte für die Gesamtstichprobe (Tab. 3) sowie im Online-Anhang für Frauen und Männer nach Altersgruppen (Tab. S2 und S3). Ein Normwertrechner für die SES folgt.
+
+## Materialien
+
+Die deutsche Fassung („Innere Leere Skala“) ist im Anhang A des Preprints von Konjusha et al. (2021) veröffentlicht und hier wiedergegeben. Dort sind die Antworten von 0 bis 3 kodiert; die Normwerte von Seifert et al. (2026) beziehen sich auf die Kodierung 1 bis 4 (Summenwert 5 bis 20).
+
+### Deutsche Fassung
+
+*Anweisungen:* Im Folgenden finden Sie eine Liste von Aussagen, die verschiedene Gefühle oder Verhaltensweisen beschreiben. Geben Sie für jede Aussage an, wie sehr sie für Ihre Gefühle und Verhaltensweisen in den letzten zwei Wochen zutrifft. Ihre Antwort sollte sich darauf beziehen, ob Sie das Gefühl oder das Verhalten erlebt haben oder nicht. Es geht nicht darum, wie häufig Sie es erlebt haben. Bitte geben Sie die Antwort an, die Ihnen als erstes in den Sinn kommt.
+
+*Antwortskala:* Stimmt überhaupt nicht, Stimmt ein wenig, Stimmt weitgehend, Stimmt voll und ganz
+
+1. Ich fühle mich innerlich leer.
+2. Ich fühle mich in meinem eigenen Leben abwesend.
+3. Ich fühle mich unerfüllt, egal was ich mache.
+4. Ich fühle mich, als ob ich zum Leben gezwungen werde.
+5. Ich fühle mich ganz allein auf der Welt.
+
+Auswertung: Summe der fünf Items, keine umgepolten Items.
+
+::: {.status-platzhalter}
+**Noch nicht hinterlegt:** Fragebogen als PDF.
+:::
+
+## Literatur
+
+Konjusha, A., Hopwood, C. J., Price, A., Masuhr, O., & Zimmermann, J. (2021). Investigating the transdiagnostic value of subjective emptiness. *Journal of Personality Disorders, 35*(5), 788–800. <https://doi.org/10.1521/pedi_2021_35_510>
+
+Price, A. L., Mahler, H. I. M., & Hopwood, C. J. (2020). Construction and validation of a self-report Subjective Emptiness Scale. *Assessment, 29*, 397–409. <https://doi.org/10.1177/1073191120968275>
+
+Seifert, N. J., Lübke, L., Zimmermann, J., Hopwood, C. J., Brähler, E., Volz, M., Benecke, C., & Spitzer, C. (2026). Lässt sich Leere messen? Psychometrische Evaluation der deutschen Version der Subjective Emptiness Scale. *Psychotherapie, Psychosomatik, Medizinische Psychologie, 76*(1), 43–48. <https://doi.org/10.1055/a-2703-2617>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

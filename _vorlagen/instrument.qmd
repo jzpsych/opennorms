@@ -1,0 +1,33 @@
+---
+# Vorlage für eine neue Instrumentenseite: nach instrumente/<kuerzel>.qmd kopieren.
+# Die Felder title, kuerzel, art, sprachen und normen erscheinen in der Übersicht,
+# categories steuert den Themenfilter.
+title: "Vollständiger Name des Instruments"
+subtitle: "Kürzel, Fassung"
+kuerzel: "KÜRZEL"
+art: "Eigenentwicklung"          # Eigenentwicklung | Übersetzung | Adaption
+sprachen: "Deutsch"
+normen: "–"                      # z. B. "Bevölkerungsnormen, Rechner"
+categories: [Thema]
+description: "Ein Satz dazu, was das Instrument erfasst."
+---
+
+Zwei bis drei Sätze: was das Verfahren erfasst, für wen es gedacht ist, worauf es beruht.
+
+<table class="steckbrief">
+<tr><th>Art</th><td>…</td></tr>
+<tr><th>Aufbau</th><td>Itemzahl, Skalen</td></tr>
+<tr><th>Antwortformat</th><td>…</td></tr>
+<tr><th>Sprachen</th><td>…</td></tr>
+<tr><th>Rechte</th><td>Lizenz bzw. Bedingungen der Rechteinhaber</td></tr>
+</table>
+
+## Materialien
+
+- Fragebogen (PDF), Version, DOI
+- Auswertungsschlüssel und Syntax (R, SPSS)
+- Vorlagen für Onlineerhebungen (SoSci Survey, LimeSurvey, REDCap, formr)
+
+## Nutzung und Lizenz
+
+## Zitation

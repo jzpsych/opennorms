@@ -1,0 +1,1089 @@
+{
+ "instrument": "LPFS-BF 2.0",
+ "name": "Level of Personality Functioning Scale – Brief Form 2.0",
+ "rohwert": {
+  "bezeichnung": "LPFS-BF-Gesamtwert",
+  "art": "summe",
+  "items": 12,
+  "item_min": 1,
+  "item_max": 4,
+  "dezimalen": 0,
+  "erklaerung": "Summe der 12 Items (Antworten 1 bis 4)"
+ },
+ "quellen": [
+  {
+   "id": "spitzer2021",
+   "art": "publiziert",
+   "titel": "Publizierte Normen",
+   "kurz": "Spitzer et al. (2021)",
+   "zitation": "Spitzer, C., Müller, S., Kerber, A., Hutsebaut, J., Brähler, E., & Zimmermann, J. (2021). Die deutsche Version der Level of Personality Functioning Scale-Brief Form 2.0 (LPFS-BF): Faktorenstruktur, konvergente Validität und Normwerte in der Allgemeinbevölkerung. Psychotherapie, Psychosomatik, Medizinische Psychologie, 71(7), 284–293. https://doi.org/10.1055/a-1343-2396",
+   "fundstelle": "Tab. 5",
+   "stichprobe": "bevölkerungsrepräsentative Stichprobe, n = 2.470 (1.233 Männer, 1.237 Frauen)",
+   "kennwert": "T",
+   "methode": "T-Werte aus der relativen kumulativen Häufigkeitsverteilung",
+   "hinweis": "Die Tabellen enthalten nur beobachtete Gesamtwerte; für 39, 42, 45, 47 und 48 gibt es keine Werte. In den Tabellen nach Alter und Geschlecht enden die Spalten beim höchsten Wert, der in der jeweiligen Gruppe vorkam; einige Gruppen sind klein (Frauen unter 21 Jahren: n = 34).",
+   "bezugsgruppen": [
+    "gesamt",
+    "geschlecht",
+    "geschlecht_alter"
+   ],
+   "gruppen": [
+    {
+     "id": "gesamt",
+     "name": "Gesamtstichprobe",
+     "n": 2470
+    },
+    {
+     "id": "m",
+     "name": "Männer",
+     "geschlecht": "m",
+     "n": 1233
+    },
+    {
+     "id": "w",
+     "name": "Frauen",
+     "geschlecht": "w",
+     "n": 1237
+    },
+    {
+     "id": "w_u21",
+     "name": "Frauen, unter 21 Jahre",
+     "geschlecht": "w",
+     "alter": [
+      null,
+      20
+     ],
+     "n": 34,
+     "fundstelle": "Online-Anhang, Tab. 6"
+    },
+    {
+     "id": "w_21_30",
+     "name": "Frauen, 21–30 Jahre",
+     "geschlecht": "w",
+     "alter": [
+      21,
+      30
+     ],
+     "n": 163,
+     "fundstelle": "Online-Anhang, Tab. 6"
+    },
+    {
+     "id": "w_31_40",
+     "name": "Frauen, 31–40 Jahre",
+     "geschlecht": "w",
+     "alter": [
+      31,
+      40
+     ],
+     "n": 184,
+     "fundstelle": "Online-Anhang, Tab. 6"
+    },
+    {
+     "id": "w_41_50",
+     "name": "Frauen, 41–50 Jahre",
+     "geschlecht": "w",
+     "alter": [
+      41,
+      50
+     ],
+     "n": 218,
+     "fundstelle": "Online-Anhang, Tab. 6"
+    },
+    {
+     "id": "w_51_60",
+     "name": "Frauen, 51–60 Jahre",
+     "geschlecht": "w",
+     "alter": [
+      51,
+      60
+     ],
+     "n": 278,
+     "fundstelle": "Online-Anhang, Tab. 6"
+    },
+    {
+     "id": "w_61_70",
+     "name": "Frauen, 61–70 Jahre",
+     "geschlecht": "w",
+     "alter": [
+      61,
+      70
+     ],
+     "n": 178,
+     "fundstelle": "Online-Anhang, Tab. 6"
+    },
+    {
+     "id": "w_ue70",
+     "name": "Frauen, über 70 Jahre",
+     "geschlecht": "w",
+     "alter": [
+      71,
+      null
+     ],
+     "n": 182,
+     "fundstelle": "Online-Anhang, Tab. 6"
+    },
+    {
+     "id": "m_u21",
+     "name": "Männer, unter 21 Jahre",
+     "geschlecht": "m",
+     "alter": [
+      null,
+      20
+     ],
+     "n": 44,
+     "fundstelle": "Online-Anhang, Tab. 7"
+    },
+    {
+     "id": "m_21_30",
+     "name": "Männer, 21–30 Jahre",
+     "geschlecht": "m",
+     "alter": [
+      21,
+      30
+     ],
+     "n": 174,
+     "fundstelle": "Online-Anhang, Tab. 7"
+    },
+    {
+     "id": "m_31_40",
+     "name": "Männer, 31–40 Jahre",
+     "geschlecht": "m",
+     "alter": [
+      31,
+      40
+     ],
+     "n": 191,
+     "fundstelle": "Online-Anhang, Tab. 7"
+    },
+    {
+     "id": "m_41_50",
+     "name": "Männer, 41–50 Jahre",
+     "geschlecht": "m",
+     "alter": [
+      41,
+      50
+     ],
+     "n": 199,
+     "fundstelle": "Online-Anhang, Tab. 7"
+    },
+    {
+     "id": "m_51_60",
+     "name": "Männer, 51–60 Jahre",
+     "geschlecht": "m",
+     "alter": [
+      51,
+      60
+     ],
+     "n": 254,
+     "fundstelle": "Online-Anhang, Tab. 7"
+    },
+    {
+     "id": "m_61_70",
+     "name": "Männer, 61–70 Jahre",
+     "geschlecht": "m",
+     "alter": [
+      61,
+      70
+     ],
+     "n": 216,
+     "fundstelle": "Online-Anhang, Tab. 7"
+    },
+    {
+     "id": "m_ue70",
+     "name": "Männer, über 70 Jahre",
+     "geschlecht": "m",
+     "alter": [
+      71,
+      null
+     ],
+     "n": 155,
+     "fundstelle": "Online-Anhang, Tab. 7"
+    }
+   ],
+   "spalten": [
+    "gesamt",
+    "m",
+    "w",
+    "w_u21",
+    "w_21_30",
+    "w_31_40",
+    "w_41_50",
+    "w_51_60",
+    "w_61_70",
+    "w_ue70",
+    "m_u21",
+    "m_21_30",
+    "m_31_40",
+    "m_41_50",
+    "m_51_60",
+    "m_61_70",
+    "m_ue70"
+   ],
+   "zeilen": [
+    [
+     12,
+     45,
+     45,
+     44,
+     42,
+     42,
+     43,
+     46,
+     45,
+     45,
+     45,
+     40,
+     44,
+     46,
+     45,
+     44,
+     44,
+     47
+    ],
+    [
+     13,
+     46,
+     46,
+     46,
+     43,
+     43,
+     45,
+     47,
+     46,
+     47,
+     47,
+     43,
+     45,
+     47,
+     46,
+     45,
+     46,
+     49
+    ],
+    [
+     14,
+     48,
+     48,
+     48,
+     43,
+     45,
+     48,
+     48,
+     48,
+     49,
+     50,
+     43,
+     46,
+     48,
+     48,
+     47,
+     48,
+     50
+    ],
+    [
+     15,
+     50,
+     50,
+     50,
+     45,
+     49,
+     50,
+     50,
+     49,
+     50,
+     52,
+     45,
+     48,
+     50,
+     50,
+     49,
+     50,
+     52
+    ],
+    [
+     16,
+     51,
+     51,
+     51,
+     46,
+     50,
+     50,
+     51,
+     50,
+     51,
+     54,
+     45,
+     50,
+     50,
+     52,
+     51,
+     51,
+     54
+    ],
+    [
+     17,
+     53,
+     53,
+     52,
+     47,
+     50,
+     52,
+     53,
+     51,
+     53,
+     55,
+     48,
+     52,
+     53,
+     53,
+     53,
+     53,
+     55
+    ],
+    [
+     18,
+     54,
+     54,
+     53,
+     48,
+     53,
+     53,
+     53,
+     53,
+     54,
+     56,
+     48,
+     52,
+     54,
+     55,
+     55,
+     54,
+     57
+    ],
+    [
+     19,
+     55,
+     55,
+     54,
+     50,
+     55,
+     54,
+     54,
+     54,
+     55,
+     57,
+     51,
+     53,
+     55,
+     56,
+     56,
+     55,
+     58
+    ],
+    [
+     20,
+     56,
+     56,
+     56,
+     50,
+     56,
+     55,
+     56,
+     55,
+     56,
+     58,
+     51,
+     54,
+     56,
+     57,
+     57,
+     57,
+     59
+    ],
+    [
+     21,
+     57,
+     57,
+     57,
+     50,
+     57,
+     56,
+     57,
+     56,
+     57,
+     59,
+     52,
+     55,
+     57,
+     58,
+     58,
+     58,
+     61
+    ],
+    [
+     22,
+     58,
+     58,
+     58,
+     50,
+     58,
+     58,
+     59,
+     57,
+     59,
+     60,
+     53,
+     56,
+     59,
+     59,
+     59,
+     59,
+     62
+    ],
+    [
+     23,
+     59,
+     60,
+     59,
+     50,
+     59,
+     59,
+     60,
+     58,
+     60,
+     63,
+     55,
+     57,
+     60,
+     61,
+     59,
+     59,
+     63
+    ],
+    [
+     24,
+     61,
+     61,
+     60,
+     51,
+     60,
+     59,
+     61,
+     60,
+     62,
+     65,
+     58,
+     58,
+     61,
+     61,
+     60,
+     61,
+     66
+    ],
+    [
+     25,
+     62,
+     62,
+     62,
+     51,
+     61,
+     60,
+     63,
+     61,
+     63,
+     66,
+     59,
+     59,
+     61,
+     62,
+     61,
+     62,
+     68
+    ],
+    [
+     26,
+     63,
+     63,
+     63,
+     55,
+     62,
+     62,
+     64,
+     63,
+     64,
+     66,
+     61,
+     60,
+     62,
+     63,
+     63,
+     63,
+     68
+    ],
+    [
+     27,
+     64,
+     64,
+     64,
+     55,
+     64,
+     62,
+     65,
+     65,
+     65,
+     67,
+     62,
+     61,
+     63,
+     63,
+     64,
+     64,
+     69
+    ],
+    [
+     28,
+     65,
+     65,
+     65,
+     62,
+     66,
+     63,
+     65,
+     66,
+     67,
+     67,
+     62,
+     62,
+     64,
+     64,
+     66,
+     65,
+     69
+    ],
+    [
+     29,
+     66,
+     65,
+     66,
+     62,
+     67,
+     64,
+     66,
+     66,
+     67,
+     68,
+     65,
+     63,
+     66,
+     65,
+     66,
+     66,
+     69
+    ],
+    [
+     30,
+     67,
+     67,
+     67,
+     64,
+     68,
+     65,
+     66,
+     68,
+     70,
+     70,
+     67,
+     64,
+     66,
+     66,
+     68,
+     66,
+     71
+    ],
+    [
+     31,
+     68,
+     68,
+     68,
+     66,
+     68,
+     66,
+     67,
+     70,
+     73,
+     70,
+     70,
+     65,
+     68,
+     67,
+     69,
+     67,
+     75
+    ],
+    [
+     32,
+     69,
+     69,
+     69,
+     69,
+     68,
+     67,
+     67,
+     70,
+     73,
+     71,
+     70,
+     67,
+     69,
+     69,
+     69,
+     68,
+     75
+    ],
+    [
+     33,
+     70,
+     70,
+     70,
+     69,
+     70,
+     67,
+     70,
+     71,
+     73,
+     73,
+     70,
+     69,
+     72,
+     70,
+     71,
+     70,
+     75
+    ],
+    [
+     34,
+     72,
+     72,
+     72,
+     null,
+     70,
+     69,
+     72,
+     72,
+     73,
+     75,
+     null,
+     70,
+     73,
+     71,
+     72,
+     71,
+     75
+    ],
+    [
+     35,
+     72,
+     72,
+     72,
+     null,
+     70,
+     69,
+     72,
+     74,
+     73,
+     75,
+     null,
+     70,
+     76,
+     72,
+     72,
+     71,
+     75
+    ],
+    [
+     36,
+     74,
+     74,
+     74,
+     null,
+     71,
+     70,
+     76,
+     77,
+     73,
+     null,
+     null,
+     75,
+     76,
+     72,
+     74,
+     71,
+     null
+    ],
+    [
+     37,
+     75,
+     75,
+     76,
+     null,
+     75,
+     71,
+     76,
+     77,
+     null,
+     null,
+     null,
+     null,
+     76,
+     76,
+     74,
+     71,
+     null
+    ],
+    [
+     38,
+     76,
+     76,
+     76,
+     null,
+     75,
+     71,
+     76,
+     77,
+     null,
+     null,
+     null,
+     null,
+     76,
+     76,
+     null,
+     72,
+     null
+    ],
+    [
+     40,
+     78,
+     79,
+     76,
+     null,
+     null,
+     71,
+     76,
+     77,
+     null,
+     null,
+     null,
+     null,
+     null,
+     76,
+     null,
+     76,
+     null
+    ],
+    [
+     41,
+     78,
+     82,
+     76,
+     null,
+     null,
+     71,
+     76,
+     77,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     76,
+     null
+    ],
+    [
+     43,
+     79,
+     82,
+     77,
+     null,
+     null,
+     71,
+     null,
+     77,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     76,
+     null
+    ],
+    [
+     44,
+     80,
+     82,
+     79,
+     null,
+     null,
+     73,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     76,
+     null
+    ],
+    [
+     46,
+     82,
+     82,
+     82,
+     null,
+     null,
+     75,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     76,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "gemeinsame_metrik",
+   "art": "gemeinsame_metrik",
+   "titel": "Gemeinsame Metrik",
+   "kurz": "Zimmermann et al. (2020)",
+   "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
+   "fundstelle": "Online-Supplement, Tabelle S4",
+   "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "kennwert": "T",
+   "dezimalen_kennwert": 1,
+   "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "rohwert_hinweis": "LPFS-BF-Gesamtwert",
+   "abgleich": "raster",
+   "bezugsgruppen": [
+    "gesamt"
+   ],
+   "gruppen": [
+    {
+     "id": "gesamt",
+     "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)"
+    }
+   ],
+   "spalten": [
+    "gesamt"
+   ],
+   "zeilen": [
+    [
+     12,
+     41.04
+    ],
+    [
+     13,
+     44.14
+    ],
+    [
+     14,
+     46.24
+    ],
+    [
+     15,
+     47.9
+    ],
+    [
+     16,
+     49.29
+    ],
+    [
+     17,
+     50.5
+    ],
+    [
+     18,
+     51.6
+    ],
+    [
+     19,
+     52.6
+    ],
+    [
+     20,
+     53.55
+    ],
+    [
+     21,
+     54.44
+    ],
+    [
+     22,
+     55.31
+    ],
+    [
+     23,
+     56.14
+    ],
+    [
+     24,
+     56.96
+    ],
+    [
+     25,
+     57.76
+    ],
+    [
+     26,
+     58.55
+    ],
+    [
+     27,
+     59.34
+    ],
+    [
+     28,
+     60.13
+    ],
+    [
+     29,
+     60.91
+    ],
+    [
+     30,
+     61.69
+    ],
+    [
+     31,
+     62.47
+    ],
+    [
+     32,
+     63.25
+    ],
+    [
+     33,
+     64.04
+    ],
+    [
+     34,
+     64.83
+    ],
+    [
+     35,
+     65.64
+    ],
+    [
+     36,
+     66.46
+    ],
+    [
+     37,
+     67.3
+    ],
+    [
+     38,
+     68.16
+    ],
+    [
+     39,
+     69.05
+    ],
+    [
+     40,
+     69.98
+    ],
+    [
+     41,
+     70.96
+    ],
+    [
+     42,
+     71.99
+    ],
+    [
+     43,
+     73.1
+    ],
+    [
+     44,
+     74.3
+    ],
+    [
+     45,
+     75.64
+    ],
+    [
+     46,
+     77.17
+    ],
+    [
+     47,
+     78.98
+    ],
+    [
+     48,
+     81.21
+    ]
+   ],
+   "intervall": {
+    "art": "standardfehler",
+    "niveau": 95,
+    "z": 1.96,
+    "faktor": 7.766,
+    "werte": [
+     0.54,
+     0.44,
+     0.39,
+     0.35,
+     0.32,
+     0.3,
+     0.29,
+     0.28,
+     0.28,
+     0.27,
+     0.27,
+     0.27,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.26,
+     0.27,
+     0.27,
+     0.27,
+     0.27,
+     0.28,
+     0.28,
+     0.29,
+     0.3,
+     0.31,
+     0.33,
+     0.35,
+     0.38,
+     0.42,
+     0.47
+    ],
+    "erklaerung": "Ungefähres 95-%-Intervall: T ± 1,96 × Standardfehler. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten."
+   }
+  }
+ ]
+}

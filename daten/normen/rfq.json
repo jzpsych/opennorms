@@ -1,0 +1,172 @@
+{
+ "instrument": "RFQ-6",
+ "name": "Reflective Functioning Questionnaire, 6-Item-Skala",
+ "rohwert": {
+  "bezeichnung": "RFQ-6-Mittelwert",
+  "art": "mittelwert",
+  "items": 6,
+  "item_min": 1,
+  "item_max": 7,
+  "dezimalen": 2,
+  "erklaerung": "Mittelwert der Items 1, 2, 3, 5, 6 und 8 (Antworten 1 bis 7, ohne Umkodierung)"
+ },
+ "quellen": [
+  {
+   "id": "spitzer2021",
+   "art": "publiziert",
+   "titel": "Publizierte Normen",
+   "kurz": "Spitzer et al. (2021)",
+   "zitation": "Spitzer, C., Zimmermann, J., Brähler, E., Euler, S., Wendt, L. P., & Müller, S. (2021). Die deutsche Version des Reflective Functioning Questionnaire (RFQ): Eine teststatistische Überprüfung in der Allgemeinbevölkerung. Psychotherapie, Psychosomatik, Medizinische Psychologie, 71(3–4), 124–131. https://doi.org/10.1055/a-1234-6317",
+   "fundstelle": "Tab. 4",
+   "stichprobe": "repräsentative Allgemeinbevölkerung, n = 2.447 (1.311 Frauen, 1.136 Männer)",
+   "kennwert": "PR",
+   "richtung": "kennwert_zu_rohwert",
+   "methode": "Tabelliert ist der Skalenwert, der zu einem Prozentrang gehört (in Schritten von 5). Der Rechner gibt deshalb einen Bereich an.",
+   "hinweis": "Höhere Werte bedeuten mehr Unsicherheit über mentale Zustände.",
+   "bezugsgruppen": [
+    "gesamt",
+    "geschlecht"
+   ],
+   "gruppen": [
+    {
+     "id": "gesamt",
+     "name": "Gesamtstichprobe",
+     "n": 2447
+    },
+    {
+     "id": "w",
+     "name": "Frauen",
+     "geschlecht": "w",
+     "n": 1311
+    },
+    {
+     "id": "m",
+     "name": "Männer",
+     "geschlecht": "m",
+     "n": 1136
+    }
+   ],
+   "spalten": [
+    "gesamt",
+    "w",
+    "m"
+   ],
+   "zeilen": [
+    [
+     5,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     10,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     15,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     20,
+     1.17,
+     1.17,
+     1.17
+    ],
+    [
+     25,
+     1.33,
+     1.33,
+     1.33
+    ],
+    [
+     30,
+     1.5,
+     1.5,
+     1.33
+    ],
+    [
+     35,
+     1.67,
+     1.67,
+     1.5
+    ],
+    [
+     40,
+     1.83,
+     1.83,
+     1.67
+    ],
+    [
+     45,
+     2.0,
+     2.0,
+     1.83
+    ],
+    [
+     50,
+     2.17,
+     2.17,
+     2.0
+    ],
+    [
+     55,
+     2.33,
+     2.33,
+     2.17
+    ],
+    [
+     60,
+     2.5,
+     2.5,
+     2.33
+    ],
+    [
+     65,
+     2.67,
+     2.67,
+     2.67
+    ],
+    [
+     70,
+     2.83,
+     3.0,
+     2.83
+    ],
+    [
+     75,
+     3.0,
+     3.17,
+     3.0
+    ],
+    [
+     80,
+     3.33,
+     3.33,
+     3.17
+    ],
+    [
+     85,
+     3.5,
+     3.67,
+     3.5
+    ],
+    [
+     90,
+     4.0,
+     4.0,
+     3.83
+    ],
+    [
+     95,
+     4.5,
+     4.5,
+     4.33
+    ]
+   ]
+  }
+ ]
+}

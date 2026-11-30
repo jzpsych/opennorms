@@ -1,0 +1,63 @@
+---
+title: "Realness Scale"
+subtitle: "RS, deutsche Übersetzung"
+kuerzel: "RS"
+art: "Übersetzung"
+sprachen: "Deutsch"
+normen: "–"
+categories: [Selbsterleben]
+description: "Selbstbericht zum Erleben von Echtheit als Kernmerkmal von Authentizität."
+---
+
+Die Realness Scale erfasst, wie sehr Menschen ihre Gedanken, Gefühle und Wünsche anderen gegenüber offen zeigen, auch wenn das Kosten haben kann. Hopwood et al. (2021) verstehen dieses „Echtsein“ als Kernmerkmal von Authentizität und haben die Skala in einer Reihe von neun Studien entwickelt und geprüft. In der neunten Studie wurde sie ins Deutsche übersetzt und an 204 Personen aus der Allgemeinbevölkerung untersucht.
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Deutsche Übersetzung: von zwei zweisprachigen Forschenden übersetzt, auf eine Konsensfassung geeinigt und von einer dritten Person rückübersetzt</td></tr>
+<tr><th>Aufbau</th><td>12 Items, davon 6 umgepolt (nach dem Wortlaut der deutschen Items: 1, 2, 3, 4, 7 und 9); ein Gesamtwert</td></tr>
+<tr><th>Antwortformat</th><td>vierstufig: „Trifft nicht zu“ (1), „Trifft etwas zu“ (2), „Trifft weitgehend zu“ (3), „Trifft vollkommen zu“ (4); im Original „False“, „Slightly True“, „Mainly True“, „Very True“</td></tr>
+<tr><th>Kennwerte</th><td>Deutsche Fassung: ein inhaltlicher Faktor plus Methodenfaktor für die umgepolten Items mit angemessener Passung; Cronbachs α = .85. Positive Zusammenhänge mit Extraversion und interpersonaler Kompetenz, negative mit Neurotizismus und Angst vor negativer Bewertung</td></tr>
+<tr><th>Normen</th><td>keine</td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Übersetzung; Freigabe mit der Originalautorengruppe um C. J. Hopwood abstimmen. <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+</table>
+
+## Materialien
+
+Die englischen Items stehen im Anhang von Hopwood et al. (2021). Die Daten aller neun Studien sind laut Artikel auf OSF verfügbar. Die deutsche Fassung wurde in Studie 9 von Hopwood et al. (2021) eingesetzt; ihr Wortlaut ist in der Masterarbeit von Dumat (2019, Anhang F) dokumentiert und hier wiedergegeben.
+
+### Deutsche Fassung
+
+*Anweisung:* Bitte lesen Sie sich die folgenden Aussagen durch und beurteilen Sie auf der nebenstehenden Skala, inwiefern jede Aussage im Allgemeinen auf Sie zutrifft.
+
+*Antwortskala:* Trifft nicht zu (1), Trifft etwas zu (2), Trifft weitgehend zu (3), Trifft vollkommen zu (4)
+
+| Nr. | Item | Polung |
+|----:|------|:------:|
+| 1 | Manchmal sage ich eher, was die Leute hören wollen als was ich will. | − |
+| 2 | Ich tue, was die Situation erfordert, auch wenn das nicht meinem Empfinden entspricht. | − |
+| 3 | Andere halten mich vielleicht für unecht. | − |
+| 4 | Es würde mich viel Überwindung kosten, jemandem zu sagen, dass er/sie mich verletzt hat. | − |
+| 5 | Ich sage die Wahrheit, auch wenn es andere unglücklich macht. | + |
+| 6 | Ich sage, was ich glaube, auch wenn es den Leuten nicht gefällt. | + |
+| 7 | Ich verhalte mich manchmal so, als würde ich den Überzeugungen anderer zustimmen. | − |
+| 8 | Ich neige dazu, anderen genau das zu sagen, was ich denke, auch wenn das Konflikte auslöst. | + |
+| 9 | Ich vermeide es, Wünsche mitzuteilen, die andere vielleicht nicht gutheißen. | − |
+| 10 | Ich äußere meine Bedürfnisse und Wünsche direkt. | + |
+| 11 | Ich teile meine Gefühle anderen mit, auch wenn es sie stört. | + |
+| 12 | Ich sage den Leuten, was ich will, auch wenn sie vielleicht nicht das Gleiche wollen. | + |
+
+: Deutsche Realness Scale nach Dumat (2019, Anhang F). Die Polung (− = umgepolt) ist aus dem Wortlaut abgeleitet und entspricht der Angabe „6 umgepolt“; der Auswertungsschlüssel des Artikels wurde noch nicht abgeglichen. {.table-sm}
+
+::: {.status-platzhalter}
+**Noch nicht hinterlegt:** Fragebogen als PDF.
+:::
+
+## Literatur
+
+Dumat, D. M. (2019). *Being real within the context of interpersonal and socially challenging situations* [Masterarbeit, Universität Kassel, Institut für Psychologie].
+
+Hopwood, C. J., Good, E. W., Levendosky, A. A., Zimmermann, J., Dumat, D., Finkel, E. A., Eastwick, P. W., & Bleidorn, W. (2021). Realness is a core feature of authenticity. *Journal of Research in Personality, 92*, 104086. <https://doi.org/10.1016/j.jrp.2021.104086>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

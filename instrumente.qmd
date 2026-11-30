@@ -1,0 +1,26 @@
+---
+title: "Instrumente"
+subtitle: "Verfahren aus dem Fachgebiet: eigene Entwicklungen, Übersetzungen und Adaptionen"
+toc: false
+listing:
+  id: instrumentenliste
+  contents: "instrumente/*.qmd"
+  type: table
+  sort: "title"
+  fields: [title, kuerzel, art, sprachen, normen]
+  field-display-names:
+    title: "Instrument"
+    kuerzel: "Kürzel"
+    art: "Art"
+    sprachen: "Sprachen"
+    normen: "Normen"
+  sort-ui: [title, kuerzel, art]
+  filter-ui: true
+  categories: true
+  page-size: 50
+---
+
+Jede Seite nennt, was das Verfahren erfasst, wie es zitiert wird, wo die Fragebögen erhältlich sind und unter welchen Bedingungen Sie sie verwenden dürfen. **Art** unterscheidet eigene Entwicklungen von Übersetzungen und Adaptionen fremder Verfahren; bei Letzteren liegen die Rechte bei den Originalautorinnen und -autoren. Ein Strich in der Spalte **Normen** heißt: keine Normen publiziert oder noch nicht erfasst. Wo „Rechner“ steht, rechnet die Instrumentenseite Rohwerte direkt in Normwerte um.
+
+::: {#instrumentenliste}
+:::

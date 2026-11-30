@@ -1,0 +1,193 @@
+{
+ "instrument": "SASPD",
+ "name": "Standardized Assessment of Severity of Personality Disorder",
+ "rohwert": {
+  "bezeichnung": "SASPD-Summenwert",
+  "art": "summe",
+  "items": 9,
+  "item_min": 0,
+  "item_max": 3,
+  "dezimalen": 0,
+  "erklaerung": "Summe der 9 Items (Antworten 0 bis 3)"
+ },
+ "quellen": [
+  {
+   "id": "gemeinsame_metrik",
+   "art": "gemeinsame_metrik",
+   "titel": "Gemeinsame Metrik",
+   "kurz": "Zimmermann et al. (2020)",
+   "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
+   "fundstelle": "Online-Supplement, Tabelle S4",
+   "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "kennwert": "T",
+   "dezimalen_kennwert": 1,
+   "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "rohwert_hinweis": "SASPD-Summenwert",
+   "abgleich": "raster",
+   "bezugsgruppen": [
+    "gesamt"
+   ],
+   "gruppen": [
+    {
+     "id": "gesamt",
+     "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)"
+    }
+   ],
+   "spalten": [
+    "gesamt"
+   ],
+   "zeilen": [
+    [
+     0,
+     39.09
+    ],
+    [
+     1,
+     42.01
+    ],
+    [
+     2,
+     44.71
+    ],
+    [
+     3,
+     47.16
+    ],
+    [
+     4,
+     49.43
+    ],
+    [
+     5,
+     51.55
+    ],
+    [
+     6,
+     53.58
+    ],
+    [
+     7,
+     55.55
+    ],
+    [
+     8,
+     57.48
+    ],
+    [
+     9,
+     59.36
+    ],
+    [
+     10,
+     61.18
+    ],
+    [
+     11,
+     62.95
+    ],
+    [
+     12,
+     64.66
+    ],
+    [
+     13,
+     66.34
+    ],
+    [
+     14,
+     67.98
+    ],
+    [
+     15,
+     69.6
+    ],
+    [
+     16,
+     71.19
+    ],
+    [
+     17,
+     72.77
+    ],
+    [
+     18,
+     74.34
+    ],
+    [
+     19,
+     75.91
+    ],
+    [
+     20,
+     77.49
+    ],
+    [
+     21,
+     79.1
+    ],
+    [
+     22,
+     80.74
+    ],
+    [
+     23,
+     82.42
+    ],
+    [
+     24,
+     84.16
+    ],
+    [
+     25,
+     85.96
+    ],
+    [
+     26,
+     87.79
+    ],
+    [
+     27,
+     89.17
+    ]
+   ],
+   "intervall": {
+    "art": "standardfehler",
+    "niveau": 95,
+    "z": 1.96,
+    "faktor": 7.766,
+    "werte": [
+     0.65,
+     0.62,
+     0.6,
+     0.58,
+     0.57,
+     0.57,
+     0.56,
+     0.56,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.57,
+     0.57,
+     0.57,
+     0.57,
+     0.58,
+     0.58,
+     0.59,
+     0.59
+    ],
+    "erklaerung": "Ungefähres 95-%-Intervall: T ± 1,96 × Standardfehler. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten."
+   }
+  }
+ ]
+}

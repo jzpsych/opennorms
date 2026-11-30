@@ -1,0 +1,74 @@
+---
+title: "Instrumente zur Persönlichkeitsdiagnostik"
+subtitle: "Fragebögen, Normen und Auswertungshilfen aus dem Fachgebiet Differentielle Psychologie der Universität Kassel"
+toc: false
+---
+
+::: {.callout-note appearance="simple"}
+**Prototyp.** Diese Fassung zeigt Aufbau und Funktionsweise des geplanten Portals. Beschreibungen, Rechtsangaben, Impressum und Datenschutzerklärung sind noch nicht vollständig.
+:::
+
+```{=html}
+<figure class="t-skala">
+<svg viewBox="0 0 800 142" role="img" aria-labelledby="tskala-titel tskala-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="tskala-titel">T-Wert-Skala mit Beispielwert</title>
+  <desc id="tskala-text">Skala von 20 bis 80. Der Median der Bevölkerung liegt bei 50, ab 60 gilt ein Wert als leicht, ab 65 als mäßig und ab 70 als stark erhöht. Beispiel: T = 63 mit 95-Prozent-Intervall von 57 bis 69.</desc>
+  <style>
+    .tk-text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: currentColor; }
+    .tk-mitte { text-anchor: middle; }
+    @media (max-width: 560px) { .tk-band { display: none; } }
+  </style>
+  <rect x="520" y="30" width="60" height="60" fill="#fdf0d5"/>
+  <rect x="580" y="30" width="60" height="60" fill="#f8c9a0"/>
+  <rect x="640" y="30" width="120" height="60" fill="#f28e7a" fill-opacity="0.85"/>
+  <text class="tk-text tk-band tk-mitte" x="550" y="22">leicht</text>
+  <text class="tk-text tk-band tk-mitte" x="610" y="22">mäßig</text>
+  <text class="tk-text tk-band tk-mitte" x="700" y="22">stark erhöht</text>
+  <line x1="400" x2="400" y1="30" y2="90" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text class="tk-text tk-band" x="392" y="22" text-anchor="end">Median der Bevölkerung</text>
+  <line x1="484" x2="628" y1="60" y2="60" style="stroke: var(--pr-intervall-farbe, #1f4e79)" stroke-width="10"/>
+  <circle cx="556" cy="60" r="7.5" fill="currentColor" style="stroke: var(--bs-body-bg, #ffffff)" stroke-width="2"/>
+  <line x1="40" x2="760" y1="90" y2="90" stroke="currentColor" stroke-width="1.3"/>
+  <g stroke="currentColor" stroke-width="1.3">
+    <line x1="40" x2="40" y1="90" y2="97"/><line x1="160" x2="160" y1="90" y2="97"/><line x1="280" x2="280" y1="90" y2="97"/>
+    <line x1="400" x2="400" y1="90" y2="97"/><line x1="520" x2="520" y1="90" y2="97"/><line x1="640" x2="640" y1="90" y2="97"/>
+    <line x1="760" x2="760" y1="90" y2="97"/>
+  </g>
+  <g class="tk-text tk-mitte">
+    <text x="40" y="114">20</text><text x="160" y="114">30</text><text x="280" y="114">40</text><text x="400" y="114">50</text>
+    <text x="520" y="114">60</text><text x="640" y="114">70</text><text x="760" y="114">80</text>
+  </g>
+  <text class="tk-text" x="40" y="138" fill-opacity="0.75">T-Wert</text>
+</svg>
+<figcaption>So zeigt der Rechner jeden Wert: Der Punkt ist der T-Wert, der Balken das 95&nbsp;%-Intervall für den wahren Wert der Person. Bei Kurzformen sind die Intervalle breit, und ein einzelner Punktwert über 70 kann auch mit einer nur leicht erhöhten Ausprägung vereinbar sein.</figcaption>
+</figure>
+```
+
+:::: {.ueberblick}
+
+::: {.eintrag}
+### [Instrumente](instrumente.qmd)
+
+Vierzehn Verfahren zu Persönlichkeitsfunktionsniveau, Persönlichkeitsmerkmalen, Beziehungsmustern und Mentalisierung, mit Literatur, Bezugsquellen und, soweit die Rechte es erlauben, zum Herunterladen. Für IPO-16, LPFS-BF 2.0, SES und RFQ-6 rechnet die Instrumentenseite Rohwerte direkt in Normwerte um.
+:::
+
+::: {.eintrag}
+### [PID-5-Rechner](rechner/pid5.qmd)
+
+Bevölkerungsrepräsentative Normwerte für den PID-5 und seine Kurzformen, jeweils mit Intervall. Die Berechnung läuft in Ihrem Browser; Eingaben werden nicht übertragen.
+:::
+
+::: {.eintrag}
+### [Über das Portal](ueber.qmd)
+
+Wofür die Werkzeuge gedacht sind, unter welchen Bedingungen Sie die Materialien nutzen können und wie Sie sie zitieren.
+:::
+
+::::
+
+## Grundsätze
+
+- **Offen nutzbar.** Eigene Instrumente, die PID-5-Normen und der Code stehen unter freien Lizenzen. Bei übersetzten Verfahren gelten die Bedingungen der Originalrechteinhaber; die jeweilige Instrumentenseite nennt sie.
+- **Rechnen ohne Datenübertragung.** Auswertungen laufen vollständig in Ihrem Browser. Das Portal setzt keine Cookies, verwendet keine Analysewerkzeuge und lädt nichts von fremden Servern.
+- **Nachvollziehbar.** Jedes Ergebnis nennt Normquelle und Bezugsgruppe. Der Code ist öffentlich und wird bei jeder Änderung geprüft: der PID-5-Rechner gegen die publizierte R-Auswertung, die übrigen Rechner gegen Werte aus den gedruckten Normtabellen.
+- **Kein Ersatz für die klinische Beurteilung.** Die Werkzeuge unterstützen die fachkundige Interpretation durch Fachpersonen. Sie stellen keine Diagnosen.

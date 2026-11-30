@@ -1,0 +1,7 @@
+/_site/
+/.quarto/
+/tests/referenzfaelle.json
+__pycache__/
+.DS_Store
+
+**/*.quarto_ipynb

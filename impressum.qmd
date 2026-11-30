@@ -1,0 +1,13 @@
+---
+title: "Impressum"
+---
+
+::: {.status-platzhalter}
+**Platzhalter.** Das Impressum richtet sich danach, wer das Portal betreibt. Betreibt es die Universität, kann es auf deren Impressum verweisen oder es übernehmen.
+:::
+
+[Anbieter: Universität Kassel, Anschrift, vertreten durch …]
+
+[Inhaltlich verantwortlich: Prof. Dr. Johannes Zimmermann, Fachgebiet Differentielle Psychologie, Anschrift]
+
+[Kontakt: E-Mail, Telefon]

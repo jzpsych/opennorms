@@ -1,0 +1,43 @@
+---
+title: "OPD-Konfliktfragebogen"
+subtitle: "OPD-KFB, deutschsprachige Version (im Artikel: OPD-KF)"
+kuerzel: "OPD-KFB"
+art: "Eigenentwicklung"
+sprachen: "Deutsch"
+normen: "–"
+categories: [Konflikte, OPD]
+description: "Selbstbericht zu psychodynamischen Konflikten nach der Operationalisierten Psychodynamischen Diagnostik."
+---
+
+Der OPD-Konfliktfragebogen erfasst im Selbstbericht, wie Menschen unbewusste Konflikte im Sinne der Operationalisierten Psychodynamischen Diagnostik (OPD) bewältigen. Seine 66 Items bilden für sechs Konflikte je einen aktiven und einen passiven Bewältigungsmodus ab, dazu die abgewehrte Konflikt- und Gefühlswahrnehmung. Die Items wurden aus einer Betaversion mit 163 Items anhand von Expertenurteilen und psychometrischen Kriterien ausgewählt, auf Grundlage einer Stichprobe von 534 Personen (Benecke et al., 2018).
+
+::: {.callout-important appearance="simple"}
+**Vorläufige Fassung.** Laut den Autorinnen und Autoren ist diese erste Version ein Forschungsinstrument. Sie muss weiterentwickelt und validiert werden, bevor ein Einsatz in der Praxis, etwa zum Screening, empfohlen werden kann.
+:::
+
+::: {.callout-note appearance="simple"}
+**Zurückgestellt.** Inzwischen gibt es eine Kurzform des OPD-Konfliktfragebogens, an der J. Zimmermann nicht beteiligt war. Diese Seite wird zu einem späteren Zeitpunkt überarbeitet; Materialien werden vorerst nicht hinterlegt.
+:::
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Entwicklung der Autorengruppe auf Grundlage der OPD</td></tr>
+<tr><th>Aufbau</th><td>66 Items in 13 Skalen: aktiver und passiver Modus für die Konflikte Abhängigkeit vs. Individuation, Unterwerfung vs. Kontrolle, Versorgung vs. Autarkie, Selbstwert, Schuld und ödipaler Konflikt sowie die abgewehrte Konflikt- und Gefühlswahrnehmung. Für den Identitätskonflikt fanden sich nicht genug geeignete Items</td></tr>
+<tr><th>Antwortformat</th><td>fünfstufig, von „trifft gar nicht zu“ bis „trifft völlig zu“</td></tr>
+<tr><th>Auswertung</th><td>Skalenmittelwerte</td></tr>
+<tr><th>Kennwerte</th><td>Einige Skalen mit eher niedriger interner Konsistenz; fünf inhaltlich interpretierbare Faktoren über die 13 Skalen; inkrementelle Validität gegenüber strukturellen Defiziten bei der Vorhersage von Belastung und Lebenszufriedenheit</td></tr>
+<tr><th>Normen</th><td>keine</td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Rechte der Autorengruppe; gegebenenfalls mit dem Arbeitskreis OPD abstimmen. <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+</table>
+
+## Materialien
+
+Vorerst keine Materialien (siehe Hinweis oben). Die vollständige Itemliste der Betaversion steht im Online-Anhang des Artikels (Tabelle A1).
+
+## Literatur
+
+Benecke, C., Henkel, M., Doering, S., Jakobsen, T., Stasch, M., Dahlbender, R., Alhabbo, S., & Zimmermann, J. (2018). Der OPD-Konfliktfragebogen. *Zeitschrift für Psychosomatische Medizin und Psychotherapie, 64*(4), 380–393. <https://doi.org/10.13109/zptm.2018.64.4.380>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

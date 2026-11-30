@@ -1,0 +1,28 @@
+---
+title: "PID-5: Normwerte berechnen"
+subtitle: "Bevölkerungsrepräsentative Normen für den PID-5, den PID-5-SF, den PID5BF+M und den PID-5-BF"
+toc: false
+css: ../assets/rechner.css
+---
+
+::: {.pr-nicht-drucken}
+Der Rechner setzt Summenwerte oder Itemantworten in Beziehung zu den Normen der deutschen Allgemeinbevölkerung (Zimmermann, Kerber, Kemper & Weweck, 2026). Sie erhalten T-Werte und Perzentile für alle Skalen des gewählten Fragebogens, zu jedem T-Wert ein 95&nbsp;%-Intervall für den wahren Wert und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
+
+::: {.callout-tip appearance="simple"}
+**Ihre Eingaben bleiben auf diesem Gerät.** Die Berechnung läuft vollständig in Ihrem Browser. Es werden keine Eingaben übertragen oder gespeichert; geladen werden nur die Normtabellen dieser Website. Geben Sie trotzdem keine Namen ein.
+:::
+
+::: {.callout-note appearance="simple"}
+**Wofür der Rechner gedacht ist.** Er ist die digitale Fassung der publizierten Normtabellen und unterstützt Forschung, Lehre und die fachkundige Interpretation durch Fachpersonen. Er stellt keine Diagnose und ersetzt keine klinische Beurteilung.
+:::
+
+Die Fragebögen selbst erhalten Sie bei den Rechteinhabern; Bezugsquellen und Literatur stehen auf der [Seite zum PID-5](../instrumente/pid5.qmd).
+:::
+
+```{=html}
+<div id="pid5-rechner" class="pid5-rechner">
+  <p>Der Rechner wird geladen …</p>
+  <noscript><p>Der Rechner benötigt JavaScript. Alle Berechnungen finden in Ihrem Browser statt.</p></noscript>
+</div>
+<script type="module" src="../js/pid5-rechner.js"></script>
+```

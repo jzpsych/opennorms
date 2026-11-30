@@ -1,0 +1,47 @@
+---
+title: "Certainty About Mental States Questionnaire"
+subtitle: "CAMSQ, deutsch- und englischsprachige Fassung"
+kuerzel: "CAMSQ"
+art: "Eigenentwicklung"
+sprachen: "Deutsch, Englisch"
+normen: "–"
+categories: [Mentalisierung]
+description: "Selbstbericht zur Gewissheit über eigene mentale Zustände und die anderer Menschen."
+---
+
+Der CAMSQ erfasst im Selbstbericht, wie sicher sich Menschen darin sind, ihre eigenen mentalen Zustände und die anderer Menschen zu erkennen. Die deutsche und die englische Fassung wurden parallel entwickelt und rückübersetzt (Müller, Wendt & Zimmermann, 2023).
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Eigenentwicklung des Fachgebiets</td></tr>
+<tr><th>Aufbau</th><td>20 Items, je 10 für die Skalen Self-Certainty und Other-Certainty</td></tr>
+<tr><th>Antwortformat</th><td>siebenstufige Häufigkeitsskala, von 1 („never“) bis 7 („always“)</td></tr>
+<tr><th>Auswertung</th><td>Mittelwert der Items je Skala. Die Other-Self-Discrepancy ist die Differenz Other-Certainty minus Self-Certainty; die Autoren empfehlen, sie mit bedingungsbasierter Regression zu analysieren (Humberg et al., 2018), weil die einfache Differenz mit beiden Skalen konfundiert ist</td></tr>
+<tr><th>Sprachen</th><td>Deutsch, Englisch</td></tr>
+<tr><th>Rechte</th><td>CC BY-NC-ND 4.0 laut Validierungsartikel. Übersetzungen und andere Ableitungen, etwa Kurzformen, dürfen nur mit Zustimmung der Autoren veröffentlicht oder verbreitet werden</td></tr>
+</table>
+
+## Materialien
+
+Die deutsche und die englische Fassung für die Papier-und-Bleistift-Erhebung sind offen zugänglich unter <https://osf.io/ea5nx/>. Dort liegen auch Präregistrierung, Daten und Analyseskripte der Validierungsstudie.
+
+::: {.status-platzhalter}
+**Muster für eine Downloadseite.** Hier können zusätzlich ein Auswertungsschlüssel, eine R-Syntax und Vorlagen für Onlineerhebungen stehen, jeweils mit Versionsnummer und DOI. Die Dateien liegen dauerhaft archiviert, etwa im Open Test Archive oder bei Zenodo; diese Seite verweist dorthin.
+:::
+
+## Nutzung und Lizenz
+
+Der CAMSQ steht unter der Lizenz CC BY-NC-ND 4.0. Er darf für nichtkommerzielle Zwecke unverändert verwendet und weitergegeben werden, wenn die Quelle genannt wird. Übersetzungen und andere Ableitungen wie Kurzformen brauchen vor einer Veröffentlichung oder Weitergabe die Zustimmung der Autoren.
+
+Eine italienische Fassung haben De Salve et al. (in press) validiert.
+
+## Zitation
+
+Müller, S., Wendt, L. P., & Zimmermann, J. (2023). Development and validation of the Certainty About Mental States Questionnaire (CAMSQ): A self-report measure of mentalizing oneself and others. *Assessment, 30*(3), 651–674. <https://doi.org/10.1177/10731911211061280>
+
+## Weitere Literatur
+
+De Salve, F., Rossi, C., Müller, S., Wendt, L. P., Zimmermann, J., & Oasi, O. (in press). The Italian Certainty About Mental States Questionnaire: Validation and links to schizotypy and psychoticism. *Assessment*. <https://doi.org/10.1177/10731911261492700>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>
