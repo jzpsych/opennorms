@@ -12,10 +12,14 @@ Eingaben aus einem normpipe-Lauf (https://github.com/jzpsych/normpipe):
 Ergebnis ist eine Normgrundlage (ein Eintrag in `quellen`) im Format der Dateien
 daten/normen/*.json, mit
     zeilen        Rohwert und T-Wert je Bezugsgruppe
-    intervalle    drei Intervallarten je Bezugsgruppe, soweit vorhanden:
-                    individuell  T_cond_lo/T_cond_hi (Messfehler der Person)
-                    normwert     T_lo/T_hi (Unsicherheit des Normwerts)
-                    integriert   T_int_lo/T_int_hi (beides zusammen; Standard)
+    intervall     ein Intervall je Bezugsgruppe, gewählt mit --intervall:
+                    integriert   T_int_lo/T_int_hi: Messungenauigkeit und
+                                 Unsicherheit der Normwerte (Standard)
+                    individuell  T_cond_lo/T_cond_hi: Messungenauigkeit bei
+                                 festen Normwerten
+                    keines       nur Punktwerte
+                  Das Normband T_lo/T_hi beschreibt nur die Unsicherheit des
+                  Normwerts, nicht die Person, und wird nicht übernommen.
     prozentraenge pctl_med in Prozent je Bezugsgruppe
     extrapoliert  Marke von normpipe (Prozentrang unter 0,5 % oder über 99,5 %)
 
@@ -46,11 +50,11 @@ GESCHLECHT_SPALTEN = {"gender", "sex", "geschlecht"}
 ALTER_SPALTEN = {"age_group", "age", "alter", "altersgruppe"}
 GESCHLECHT_WERTE = {"f": "w", "w": "w", "female": "w", "weiblich": "w", "m": "m", "male": "m", "maennlich": "m", "männlich": "m"}
 ART_REIHENFOLGE = ["gesamt", "geschlecht", "alter", "geschlecht_alter"]
-INTERVALLE = [
-    ("individuell", "cond", "Intervall für den wahren Wert der Person bei feststehenden Normen: berücksichtigt die Messungenauigkeit des Fragebogens."),
-    ("normwert", "", "Intervall für den Normwert selbst: berücksichtigt, dass die Normen aus einer Stichprobe geschätzt sind."),
-    ("integriert", "int", "Intervall für den wahren Wert der Person, das Messungenauigkeit und Unsicherheit der Normen zusammenfasst."),
-]
+# Intervalle aus normpipe: Spaltenkürzel und wie normpipe sie berechnet
+INTERVALLE = {
+    "integriert": ("int", "normpipe mischt dafür die A-posteriori-Verteilungen über Ziehungen der Itemparameter und der Normwerte."),
+    "individuell": ("cond", "normpipe berechnet es bei festen Itemparametern und Normwerten aus der A-posteriori-Verteilung des Merkmals zum Summenwert (Populationsprior der Bezugsgruppe)."),
+}
 
 
 class Fehler(Exception):
@@ -205,40 +209,35 @@ def baue_quelle(args):
     def spalte(z, name):
         return zahl(z.get(name)) if z is not None else None
 
-    zeilen, prozentraenge, extrapoliert = [], [], []
-    werte = {iv: [] for iv, _, _ in INTERVALLE}
+    kuerzel, erklaerung = INTERVALLE.get(args.intervall, (None, None))
+    if kuerzel and f"T_{kuerzel}_lo" not in kopf:
+        raise Fehler(f"Die Tabelle enthält kein Intervall {args.intervall!r} (Spalten T_{kuerzel}_lo, T_{kuerzel}_hi).")
+
+    zeilen, prozentraenge, extrapoliert, iv_werte = [], [], [], []
     for roh in raster:
         zeile = [round(roh + verschiebung, 6)]
-        pr, ex = [], []
-        iv_zeile = {iv: [] for iv, _, _ in INTERVALLE}
+        pr, ex, iv_zeile = [], [], []
         for c in zellen:
             z = index.get((c, roh))
             zeile.append(runde(spalte(z, "T"), d))
             p = spalte(z, "pctl_med")
             pr.append(None if p is None else runde(100 * p, 1))
             ex.append(bool(z is not None and wahr(z.get("extrapolation"))))
-            for iv, kuerzel, _ in INTERVALLE:
-                lo_name = f"T_{kuerzel}_lo" if kuerzel else "T_lo"
-                hi_name = f"T_{kuerzel}_hi" if kuerzel else "T_hi"
-                lo, hi = spalte(z, lo_name), spalte(z, hi_name)
-                iv_zeile[iv].append(None if lo is None or hi is None else [runde(lo, d), runde(hi, d)])
+            if kuerzel:
+                lo, hi = spalte(z, f"T_{kuerzel}_lo"), spalte(z, f"T_{kuerzel}_hi")
+                iv_zeile.append(None if lo is None or hi is None else [runde(lo, d), runde(hi, d)])
         zeilen.append(zeile)
         prozentraenge.append(pr)
         extrapoliert.append(ex)
-        for iv in werte:
-            werte[iv].append(iv_zeile[iv])
+        iv_werte.append(iv_zeile)
 
-    probs = (lauf.get("uncertainty") or {}).get("probs") or [0.025, 0.975]
-    niveau = round(100 * (probs[1] - probs[0]))
-    intervalle = []
-    for iv, kuerzel, text in INTERVALLE:
-        spalten_da = (f"T_{kuerzel}_lo" if kuerzel else "T_lo") in kopf
-        if not spalten_da or all(w is None for zeile in werte[iv] for w in zeile):
-            continue
-        intervalle.append({"id": iv, "art": "grenzen", "niveau": niveau, "je_spalte": True,
-                           "werte": werte[iv], "erklaerung": f"{niveau}-%-{text}"})
-    if not intervalle:
-        raise Fehler("Die Tabelle enthält keine Intervalle.")
+    intervall = None
+    if kuerzel:
+        if all(w is None for zeile in iv_werte for w in zeile):
+            raise Fehler(f"Das Intervall {args.intervall!r} ist in der Tabelle leer.")
+        probs = (lauf.get("uncertainty") or {}).get("probs") or [0.025, 0.975]
+        intervall = {"typ": args.intervall, "art": "grenzen", "niveau": round(100 * (probs[1] - probs[0])),
+                     "je_spalte": True, "werte": iv_werte, "erklaerung": erklaerung}
 
     konvention = (lauf.get("uncertainty") or {}).get("pctl_convention")
     prozentrang = {"midpoint": "mitte", "cumulative": "kumulativ"}.get(konvention)
@@ -288,10 +287,10 @@ def baue_quelle(args):
         "gruppen": gruppen,
         "spalten": [g["id"] for g in gruppen],
         "zeilen": zeilen,
-        "intervalle": intervalle,
-        "intervall_standard": "integriert" if any(i["id"] == "integriert" for i in intervalle) else intervalle[0]["id"],
-        "prozentraenge": prozentraenge,
     })
+    if intervall:
+        quelle["intervall"] = intervall
+    quelle["prozentraenge"] = prozentraenge
     if any(any(z) for z in extrapoliert):
         quelle["extrapoliert"] = extrapoliert
     quelle["erzeugt_mit"] = ", ".join(erzeugt)
@@ -313,9 +312,11 @@ def main(argv=None):
     p.add_argument("--fundstelle")
     p.add_argument("--stichprobe")
     p.add_argument("--hinweis")
-    p.add_argument("--methode", default="Bayesianische Normen, berechnet mit normpipe: T-Werte und Prozentränge je Bezugsgruppe, "
-                                         "dazu Intervalle für den Messfehler der Person, für die Unsicherheit des Normwerts "
-                                         "und für beides zusammen")
+    p.add_argument("--methode", default="Bayesianische Normen, berechnet mit normpipe: Prozentränge und T-Werte je Bezugsgruppe "
+                                         "als Median über Ziehungen eines bayesianischen Bootstraps "
+                                         "(Dirichlet-Prior über die möglichen Rohwerte)")
+    p.add_argument("--intervall", choices=["integriert", "individuell", "keines"], default="integriert",
+                   help="Intervall der Normgrundlage: integriert (Standard), individuell (bei festen Normwerten) oder keines")
     p.add_argument("--dezimalen", type=int, default=1, help="Nachkommastellen der T-Werte und Intervallgrenzen")
     p.add_argument("--verschiebung", default="auto", help="Rohwertverschiebung oder auto")
     ziel = p.add_mutually_exclusive_group()
@@ -333,7 +334,7 @@ def main(argv=None):
         instrument.setdefault("formatversion", 2)
         Path(args.instrument).write_text(json.dumps(instrument, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"{args.instrument}: Normgrundlage {quelle['id']!r} eingetragen ({len(quelle['zeilen'])} Rohwerte, "
-              f"{len(quelle['gruppen'])} Bezugsgruppen, Intervalle: {', '.join(i['id'] for i in quelle['intervalle'])}).")
+              f"{len(quelle['gruppen'])} Bezugsgruppen, Intervall: {quelle.get('intervall', {}).get('typ', 'keines')}).")
     elif args.ausgabe:
         Path(args.ausgabe).write_text(text, encoding="utf-8")
     else:

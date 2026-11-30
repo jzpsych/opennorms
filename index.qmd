@@ -93,7 +93,7 @@ Sieben Rechner für Fragebögen zur Persönlichkeit und ihren Störungen. Sie ge
   </g>
   <text class="tk-text" x="40" y="138" fill-opacity="0.75">T-Wert</text>
 </svg>
-<figcaption>Der Punkt ist der T-Wert, der Balken das 95&nbsp;%-Intervall. T&nbsp;50 entspricht dem Durchschnitt der Bezugsgruppe, zehn T-Punkte einer Standardabweichung; ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht. Wo eine Normgrundlage kein Intervall liefert, ist der Wert trotzdem nur eine Schätzung; bei Kurzformen sind die Intervalle breit.</figcaption>
+<figcaption>Der Punkt ist der T-Wert, der Balken das 95-%-Intervall. T&nbsp;50 entspricht dem Durchschnitt der Bezugsgruppe, zehn T-Punkte einer Standardabweichung; ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht. Wo eine Normgrundlage kein Intervall liefert, ist der Wert trotzdem nur eine Schätzung; bei Kurzformen sind die Intervalle breit.</figcaption>
 </figure>
 ```
 ::::

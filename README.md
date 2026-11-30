@@ -15,6 +15,7 @@ index.qmd                   Startseite
 instrumente.qmd             Instrumentenliste (Listing mit Filtern aus _listing-instrumente.ejs)
 instrumente/*.qmd           eine Seite je Instrument; die Kopfdaten speisen die Liste
 rechner/index.qmd           Übersicht der Normrechner, Erläuterung der Normgrundlagen
+normwerte.qmd               Arten von Punktwerten und Intervallen, Übersicht der Normgrundlagen
 rechner/<instrument>.qmd    eine Seite je Rechner; rechner/_hinweise.qmd enthält die gemeinsamen Hinweise
 _kacheln-rechner.qmd        Kacheln der Rechner für Startseite und Übersicht
 ueber.qmd, impressum.qmd, datenschutz.qmd, 404.qmd
@@ -86,8 +87,8 @@ Der Klicktest öffnet jede Seite der Sitemap und die Fehlerseite bei 1280 und
 andere Server, Cookies und Browserspeicher, Verstöße gegen WCAG 2.2 A/AA
 (axe-core), waagrechte Scrollleisten, fehlende oder doppelte Hauptüberschriften,
 Links ins Leere und fehlende Sprungziele. In jedem Rechner trägt er die
-Beispielwerte ein und wertet jede Kombination aus Normgrundlage, Bezugsgruppe,
-Geschlecht und Intervallart aus; Itemeingabe, Schnelleingabe und
+Beispielwerte ein und wertet jede Kombination aus Normgrundlage, Bezugsgruppe
+und Geschlecht aus; Itemeingabe, Schnelleingabe und
 Gesamtwerteingabe müssen dasselbe Ergebnis liefern. Neue Seiten und Rechner
 erfasst er über die Sitemap von selbst.
 
@@ -129,10 +130,17 @@ Ergebnis.
   `stichprobe`, `n`, `methode`, `hinweis`. `art` ist `publiziert`,
   `gemeinsame_metrik` oder `normpipe`. `grundlage` bestimmt den erklärenden
   Text: `verteilung` (beobachtete Verteilung der Normstichprobe), `modell`
-  (IRT-Modell), `gemeinsame_metrik` oder `bayes` (normpipe). `prozentrang`
-  nennt die Konvention der Prozentränge: `kumulativ` (Anteil mit gleichem oder
-  niedrigerem Rohwert) oder `mitte` (Anteil mit niedrigerem Rohwert plus die
-  Hälfte des Anteils mit gleichem Rohwert).
+  (IRT-Modell), `gemeinsame_metrik` oder `bayes` (normpipe).
+- Punktwert: Bei `grundlage` `modell` und `gemeinsame_metrik` ist der T-Wert
+  eine modellbasierte Schätzung des wahren Werts. Bei T-Werten aus einer
+  Verteilung (`verteilung`, `bayes`) nennt `prozentrang` die Konvention:
+  `kumulativ` (Anteil mit gleichem oder niedrigerem Rohwert) oder `mitte`
+  (Anteil mit niedrigerem Rohwert plus die Hälfte des Anteils mit gleichem
+  Rohwert); `transformation: "linear"` kennzeichnet lineare T-Werte aus
+  Mittelwert und Standardabweichung. Den Prozentrang im Ergebnis nimmt der
+  Rechner aus `prozentraenge` (normpipe) oder rechnet ihn aus dem T-Wert über
+  die Normalverteilung zurück; bei linearen T-Werten nennt er keinen. Die Arten
+  erklärt die Seite `normwerte.qmd`.
 - Tabelle: `kennwert` (`T` oder `PR`), `dezimalen_kennwert`,
   `bezugsgruppen` (`gesamt`, `geschlecht`, `alter`, `geschlecht_alter`),
   `gruppen` (je `id`, `name`, `geschlecht`, `alter` als [von, bis] mit `null`
@@ -146,14 +154,14 @@ Ergebnis.
   und nimmt die passende Zeile. Nötig, weil Tabelle S4 der gemeinsamen Metrik
   Mittelwerte anders rundet (3,625 steht dort als 3,62) als die übrigen
   Normtabellen.
-- Intervalle: `intervall` für eine einzige Intervallart oder `intervalle` als
-  Liste, aus der man im Rechner wählt. Jede Art hat eine `id` (`individuell`:
-  Messfehler der Person; `normwert`: Unsicherheit des Normwerts; `integriert`:
-  beides zusammen), `art` (`grenzen`: Unter- und Obergrenze je Zeile;
+- Intervall: höchstens eines je Normgrundlage, in `intervall` mit `typ`
+  (`individuell`: Konfidenzintervall um den geschätzten wahren Wert bei festen
+  Normwerten, gilt ohne Angabe; `integriert`: zusätzlich die Unsicherheit der
+  Normwerte), `art` (`grenzen`: Unter- und Obergrenze je Zeile;
   `standardfehler`: Standardfehler je Zeile mit `faktor` für die Umrechnung in
   T-Punkte und `z`), `niveau`, `werte` (bei `je_spalte: true` je Zeile und
-  Gruppe) und `erklaerung`. `intervall_standard` legt die voreingestellte Art
-  fest.
+  Gruppe) und `erklaerung` (wie das Intervall berechnet ist). Ein Intervall
+  nur für die Unsicherheit des Normwerts (Normband) wird nicht übernommen.
 - Mit `"verfuegbar": false` und `grund` erscheint eine Grundlage ausgegraut
   mit Begründung.
 
@@ -180,9 +188,11 @@ node tests/normen.mjs
 
 `--version` und `--skala` wählen die Tabelle aus `norm_tables.csv`. Das Werkzeug
 übernimmt T-Werte, Prozentränge, die Prozentrangkonvention, das Intervallniveau
-und die effektiven Gruppengrößen, dazu die drei Intervallarten (`individuell`,
-`normwert`, `integriert`; voreingestellt ist `integriert`) und die Marken für
-extrapolierte Werte. Bezugsgruppen nach Geschlecht und Altersgruppen werden aus
+und die effektiven Gruppengrößen, dazu ein Intervall und die Marken für
+extrapolierte Werte. `--intervall` wählt das Intervall: `integriert`
+(Voreinstellung, `T_int_lo`/`T_int_hi`), `individuell` (bei festen Normwerten,
+`T_cond_lo`/`T_cond_hi`) oder `keines`. Das Normband `T_lo`/`T_hi` wird nicht
+übernommen. Bezugsgruppen nach Geschlecht und Altersgruppen werden aus
 den Zellen von normpipe abgeleitet. normpipe zählt die Antworten ab 0; die
 Rohwerte werden auf den Bereich des Instruments verschoben, und beide Enden
 müssen dabei übereinstimmen. Weitere Angaben (`--titel`, `--kurz`,
@@ -224,7 +234,8 @@ Server-Protokollen sichtbar machen.
 - Summenwerte sind Pflichtfelder. Bei der Kodierung 1 bis 4 meldet der Rechner
   Summen unterhalb der Zahl beantworteter Items als Fehler, statt sie
   stillschweigend auf 0 zu setzen.
-- Zahlen mit Dezimalkomma; Intervalle als [untere Grenze; obere Grenze].
+- Zahlen mit Dezimalkomma; Intervalle als untere–obere Grenze und Prozentränge
+  wie in den übrigen Rechnern.
 - Zusätzlich: Beispielperson zum Ausprobieren, Schnelleingabe einer
   Ziffernfolge, Export der Tabelle als CSV.
 

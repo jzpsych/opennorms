@@ -17,11 +17,11 @@ Die Rechner setzen publizierte Normtabellen und Normmodelle digital um. Sie dien
 
 ## Normgrundlagen
 
-Für ein Instrument kann es mehrere Normgrundlagen geben: verteilungsbasierte Normtabellen aus den Validierungsartikeln, modellbasierte Normen, die gemeinsame Metrik für den Schweregrad von Persönlichkeitsstörungen und bayesianische Normen. Der Rechner lässt Sie wählen, beschreibt jede Grundlage mit Stichprobe, Verfahren, Bezugsgruppen und Fundstelle und nennt sie im Ergebnis. Eine Übersicht der Grundlagen und Intervallarten steht auf der Seite [Normrechner](rechner/index.qmd#normgrundlagen).
+Für ein Instrument kann es mehrere Normgrundlagen geben: verteilungsbasierte Normtabellen aus den Validierungsartikeln, modellbasierte Normen, die gemeinsame Metrik für den Schweregrad von Persönlichkeitsstörungen und bayesianische Normen. Der Rechner lässt Sie wählen, beschreibt jede Grundlage mit Stichprobe, Verfahren, Bezugsgruppen und Fundstelle und nennt sie im Ergebnis. Welche Arten von Punktwerten und Intervallen es gibt und welche Grundlage welche verwendet, erklärt die Seite [Normwerte und Intervalle](normwerte.qmd).
 
 ## normpipe
 
-Neue Normen entstehen mit [normpipe](https://github.com/jzpsych/normpipe), einem offenen R-Paket. Es verallgemeinert das Verfahren, mit dem die PID-5-Normen berechnet wurden, auf weitere Instrumente: Aus den Rohdaten einer Normstichprobe schätzt es Normtabellen für frei wählbare Bezugsgruppen, jeweils mit Intervallen. Die Rechner übernehmen diese Tabellen direkt und können drei Arten von Intervallen anzeigen: für den Messfehler der Person, für die Unsicherheit des Normwerts und für beides zusammen.
+Neue Normen entstehen mit [normpipe](https://github.com/jzpsych/normpipe), einem offenen R-Paket. Es verallgemeinert das Verfahren, mit dem die PID-5-Normen berechnet wurden, auf weitere Instrumente: Aus den Rohdaten einer Normstichprobe schätzt es Normtabellen für frei wählbare Bezugsgruppen, jeweils mit Intervallen. Die Rechner übernehmen diese Tabellen direkt, mit Prozenträngen und dem integrierten Intervall, das Messungenauigkeit und Unsicherheit der Normwerte zusammenfasst.
 
 ## Nutzungsbedingungen
 
@@ -32,7 +32,7 @@ Neue Normen entstehen mit [normpipe](https://github.com/jzpsych/normpipe), einem
 
 ## Zitieren
 
-Zitieren Sie bitte das Instrument und, wenn Sie Normwerte berichten, die Normquelle sowie die verwendete Bezugsgruppe. Der Ergebnisbogen des Rechners enthält beides, dazu die Version des Rechners, etwa: Open Norms, Normrechner LPFS-BF 2.0, Version 1.0.0 (opennorms.org).
+Zitieren Sie bitte das Instrument und, wenn Sie Normwerte berichten, die Normquelle sowie die verwendete Bezugsgruppe. Der Ergebnisbogen des Rechners enthält beides, dazu die Version des Rechners, etwa: Open Norms, Normrechner LPFS-BF 2.0, Version 1.1.0 (opennorms.org).
 
 ## Technik und Prüfung
 

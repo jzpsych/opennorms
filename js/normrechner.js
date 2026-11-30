@@ -3,14 +3,17 @@
 // daten/normen/<instrument>.json. Alles läuft im Browser; Eingaben verlassen
 // das Gerät nicht.
 //
-// Aufbau wie der PID-5-Rechner: 1 Einstellungen (Normgrundlage, Intervall,
-// Eingabeart, Bezugsgruppe), 2 Eingabe (Gesamtwert oder Itemantworten),
-// dann das Ergebnis als druckbarer Ergebnisbogen.
+// Aufbau wie der PID-5-Rechner: 1 Einstellungen (Normgrundlage, Eingabeart,
+// Bezugsgruppe), 2 Eingabe (Gesamtwert oder Itemantworten), dann das Ergebnis
+// als druckbarer Ergebnisbogen. Jede Normgrundlage bringt ihre Art des
+// Punktwerts und höchstens ein Intervall mit; einen eigenen Schalter für
+// Intervalle gibt es nicht.
 
-import { auswerten, bereich, leseZahl, summenbereich, itemPlan, intervallArten, KERN_VERSION } from "./normen-kern.js";
+import { auswerten, bereich, leseZahl, summenbereich, itemPlan, intervallArt, punktwertArt, prozentrangZu, KERN_VERSION } from "./normen-kern.js";
 
 const wurzel = document.querySelector(".normrechner[data-instrument]");
 const BASIS = new URL("../daten/normen/", import.meta.url);
+const UEBERSICHT = new URL("../normwerte.html", import.meta.url).href;
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const zahl = (x) => typeof x === "number" && Number.isFinite(x);
@@ -26,60 +29,96 @@ const BEZUG = {
 };
 const BEREICH = { leicht: "leicht erhöht", maessig: "mäßig erhöht", stark: "stark erhöht" };
 
-// Arten von Normgrundlagen
+// Herkunft der Normgrundlage, wo sie mehr erklärt als die Art des Punktwerts
 const GRUNDLAGE = {
-  verteilung: {
-    kurz: "verteilungsbasiert",
-    name: "Verteilungsbasierte Normen",
-    text: "Die Normwerte beruhen auf der beobachteten Verteilung der Rohwerte in der Normstichprobe. Sie sind Punktwerte ohne Angabe ihrer Genauigkeit.",
-  },
-  modell: {
-    kurz: "modellbasiert",
-    name: "Modellbasierte Normen",
-    text: "Die Normwerte sind Schätzungen aus einem Messmodell der Item-Response-Theorie, das in der Normstichprobe geschätzt wurde. Zu jedem Wert gehört ein Intervall für die Messgenauigkeit.",
-  },
   gemeinsame_metrik: {
-    kurz: "gemeinsame Metrik",
     name: "Gemeinsame Metrik",
     text: "Mehrere Fragebögen zum selben Merkmal sind über ein gemeinsames IRT-Modell auf eine T-Skala gebracht, die auf die Allgemeinbevölkerung bezogen ist. So lassen sich Werte verschiedener Fragebögen vergleichen.",
   },
   bayes: {
-    kurz: "normpipe",
     name: "Bayesianische Normen (normpipe)",
-    text: "Die Normen sind mit normpipe berechnet, einem bayesianischen Verfahren, das zu jedem Normwert angibt, wie genau er ist: für den Messfehler der Person, für die Unsicherheit der Normen und für beides zusammen.",
+    text: "Die Normen sind mit normpipe berechnet. Das Verfahren schätzt die Verteilung der Rohwerte in jeder Bezugsgruppe bayesianisch und gibt an, wie genau die Normwerte sind.",
   },
 };
 
-// Intervallarten
+// Arten des Punktwerts, erklärt auf der Seite „Normwerte und Intervalle“
+const PUNKTWERT = {
+  kumulativ: {
+    kurz: "kumulative Häufigkeitsverteilung",
+    name: "T-Werte aus der kumulativen Häufigkeitsverteilung",
+    text: "Der Prozentrang ist der Anteil der Normstichprobe mit gleichem oder niedrigerem Rohwert, der T-Wert der Wert der Normalverteilung mit diesem Prozentrang (Flächentransformation).",
+  },
+  mitte: {
+    kurz: "Prozentrangmitte",
+    name: "T-Werte aus der Mitte des Prozentrangs",
+    text: "Der Prozentrang ist der Anteil der Normstichprobe mit niedrigerem Rohwert plus die Hälfte des Anteils mit gleichem Rohwert, der T-Wert der Wert der Normalverteilung mit diesem Prozentrang (Flächentransformation).",
+  },
+  linear: {
+    kurz: "linear nach Mittelwert und Standardabweichung",
+    name: "Lineare T-Werte",
+    text: "T = 50 + 10 × (Rohwert − Mittelwert) / Standardabweichung, mit Mittelwert und Standardabweichung der Normstichprobe. Die Form der Rohwertverteilung bleibt erhalten.",
+  },
+  modell: {
+    kurz: "modellbasiert",
+    name: "Modellbasierte Schätzung des wahren Werts",
+    text: "Ein Messmodell der Item-Response-Theorie schätzt aus dem Rohwert die Merkmalsausprägung der Person. Der T-Wert bezieht sich auf die Verteilung des Merkmals in der Bezugsgruppe: 50 ist ihr Mittelwert, 10 ihre Standardabweichung.",
+  },
+  prozentrang: {
+    kurz: "Prozentrangtabelle",
+    name: "Prozentränge",
+    text: "Die Tabelle nennt zu Prozenträngen die zugehörigen Rohwerte. Der Rechner gibt den Prozentrang oder Prozentrangbereich des Rohwerts an.",
+  },
+};
+
+// Intervallarten, höchstens eine je Normgrundlage
 const INTERVALL = {
   individuell: {
-    name: "Individuell",
-    kurz: "Messfehler der Person",
-    text: "Bereich für den wahren Wert der Person, der die Messungenauigkeit des Fragebogens berücksichtigt; die Normwerte gelten dabei als fest.",
-  },
-  normwert: {
-    name: "Normbezogen",
-    kurz: "Unsicherheit des Normwerts",
-    text: "Bereich für den Normwert dieses Rohwerts, der berücksichtigt, dass die Normen aus einer Stichprobe geschätzt sind.",
+    name: "Konfidenzintervall um den geschätzten wahren Wert",
+    kurz: (niveau) => `${niveau}-%-Konfidenzintervall`,
+    text: "Es berücksichtigt die Messungenauigkeit des Fragebogens; die Normwerte gelten dabei als fest.",
   },
   integriert: {
-    name: "Integriert",
-    kurz: "Messfehler und Normunsicherheit",
-    text: "Bereich für den wahren Wert der Person, der die Messungenauigkeit und die Unsicherheit der Normen zusammen berücksichtigt.",
+    name: "Integriertes Intervall",
+    kurz: (niveau) => `integriertes ${niveau}-%-Intervall`,
+    text: "Bereich für den wahren Wert der Person. Es berücksichtigt die Messungenauigkeit des Fragebogens und zusätzlich die Unsicherheit der Normwerte, die aus einer Stichprobe geschätzt sind.",
   },
 };
-const intervallName = (id) => INTERVALL[id]?.name ?? id;
+const grossAnfang = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-const PROZENTRANG = {
-  kumulativ: "kumulativ: Anteil der Normstichprobe mit gleichem oder niedrigerem Rohwert",
-  mitte: "Mitte: Anteil der Normstichprobe mit niedrigerem Rohwert plus die Hälfte des Anteils mit gleichem Rohwert",
+// Prozentrang für die Anzeige: unter 0,5 als „< 1“, ab 99,5 als „> 99“
+function prWert(p) {
+  if (p < 0.5) return "&lt;&nbsp;1";
+  if (p >= 99.5) return "&gt;&nbsp;99";
+  return fmt(p, 0);
+}
+
+// Prozentrang zu einem Ergebnis (prozentrangZu), kurz für die Tabelle oder als Satzteil
+function prozentrangText(pr, kurz = false) {
+  if (!pr) return "–";
+  if (pr.status === "genau") return prWert(pr.wert);
+  if (pr.status === "zwischen") {
+    const [a, b] = [prWert(pr.von), prWert(pr.bis)];
+    return a === b ? a : kurz ? `${a}–${b}` : `zwischen ${a} und ${b}`;
+  }
+  const g = prWert(pr.grenze);
+  if (pr.status === "ueber") return pr.grenze >= 99.5 ? g : kurz ? `≥&nbsp;${g}` : `mindestens ${g}`;
+  if (pr.status === "unter") return pr.grenze < 0.5 ? g : kurz ? `≤&nbsp;${g}` : `höchstens ${g}`;
+  return "–";
+}
+
+// Was der Prozentrang bedeutet, je nach Art des Punktwerts
+const PROZENTRANG_BEDEUTUNG = {
+  kumulativ: "welcher Anteil der Bezugsgruppe einen niedrigeren oder gleichen Rohwert hat",
+  mitte: "welcher Anteil der Bezugsgruppe einen niedrigeren Rohwert hat, zuzüglich der Hälfte des Anteils mit gleichem Rohwert",
+  modell: "welcher Anteil der Bezugsgruppe eine niedrigere Merkmalsausprägung hat als die für die Person geschätzte",
+  prozentrang: "welcher Anteil der Bezugsgruppe einen niedrigeren oder gleichen Wert hat",
 };
 
 let def;
 let plan;
 let letztesErgebnis = null;
 const zustand = {
-  quelle: null, intervall: null, modus: "gesamt", wertModus: "summe", wert: "",
+  quelle: null, modus: "gesamt", wertModus: "summe", wert: "",
   art: "gesamt", geschlecht: "", alter: "", antworten: {}, beispiel: false,
 };
 
@@ -95,18 +134,31 @@ function bezugListe(q) {
 }
 
 function intervallKurz(q) {
-  const arten = intervallArten(q);
-  if (!arten.length) return "ohne Intervall";
-  if (arten.length === 1) return `mit ${arten[0].niveau}-%-Intervall`;
-  return `${arten.length} Intervallarten`;
+  const iv = intervallArt(q);
+  return iv ? INTERVALL[iv.typ].kurz(iv.niveau) : "ohne Intervall";
 }
 
 function kurzinfo(q) {
-  const teile = [GRUNDLAGE[q.grundlage]?.kurz];
+  const pw = PUNKTWERT[punktwertArt(q)].kurz;
+  const teile = [q.grundlage === "gemeinsame_metrik" ? `gemeinsame Metrik, ${pw}` : q.grundlage === "bayes" ? `${pw}, bayesianisch geschätzt` : pw];
   if (zahl(q.n)) teile.push(`N = ${fmt(q.n)}`);
   teile.push(`Bezugsgruppen: ${bezugListe(q)}`);
   teile.push(intervallKurz(q));
-  return teile.filter(Boolean).join(" · ");
+  return teile.join(" · ");
+}
+
+// Woher der Prozentrang im Ergebnis stammt
+function prozentrangDoku(q) {
+  const art = punktwertArt(q);
+  if (art === "prozentrang") return null;
+  if (art === "linear") return "Nicht angegeben: Lineare T-Werte lassen sich nur bei normalverteilten Rohwerten in Prozentränge umrechnen.";
+  if (art === "modell") return "Anteil der Bezugsgruppe mit niedrigerer Merkmalsausprägung als der für die Person geschätzte Wert, aus dem T-Wert über die Normalverteilung berechnet.";
+  const konvention = art === "mitte"
+    ? "Anteil der Normstichprobe mit niedrigerem Rohwert plus die Hälfte des Anteils mit gleichem Rohwert"
+    : "Anteil der Normstichprobe mit gleichem oder niedrigerem Rohwert";
+  if (q.prozentraenge) return `${konvention}, aus der Normtabelle.`;
+  const genau = (q.dezimalen_kennwert ?? 0) === 0 ? " Weil die Tabelle ganze T-Werte nennt, ist er auf etwa zwei Punkte genau." : "";
+  return `${konvention}. Die Tabelle nennt T-Werte; der Rechner rechnet sie über die Normalverteilung in Prozentränge zurück.${genau}`;
 }
 
 function gruppenText(q) {
@@ -128,20 +180,24 @@ function gruppenText(q) {
 
 function dokuHTML(q) {
   const g = GRUNDLAGE[q.grundlage];
-  const arten = intervallArten(q);
+  const pw = PUNKTWERT[punktwertArt(q)];
+  const iv = intervallArt(q);
   const zeilen = [];
   if (g) zeilen.push(["Art", `<b>${esc(g.name)}.</b> ${esc(g.text)}`]);
+  zeilen.push(["Punktwert", `<b>${esc(pw.name)}.</b> ${esc(pw.text)}`]);
   if (q.methode) zeilen.push(["Verfahren", esc(satz(q.methode))]);
   if (q.stichprobe) zeilen.push(["Stichprobe", esc(satz(q.stichprobe))]);
   zeilen.push(["Bezugsgruppen", gruppenText(q) + "."]);
-  if (q.prozentrang && PROZENTRANG[q.prozentrang]) zeilen.push(["Prozentrang", esc(PROZENTRANG[q.prozentrang]) + "."]);
-  zeilen.push(["Intervall", arten.length
-    ? arten.map((a) => `<b>${esc(intervallName(a.id))}</b> (${esc(INTERVALL[a.id]?.kurz ?? "")}): ${esc(satz(a.erklaerung ?? INTERVALL[a.id]?.text))}`).join("<br>")
+  const pr = prozentrangDoku(q);
+  if (pr) zeilen.push(["Prozentrang", esc(pr)]);
+  zeilen.push(["Intervall", iv
+    ? `<b>${esc(INTERVALL[iv.typ].name)}.</b> ${esc(INTERVALL[iv.typ].text)}${iv.erklaerung ? " " + esc(satz(iv.erklaerung)) : ""}`
     : "Keines. Die Tabelle nennt Punktwerte; die Messungenauigkeit des Fragebogens ist darin nicht abgebildet."]);
   if (q.fundstelle) zeilen.push(["Fundstelle", esc(satz(q.fundstelle))]);
   if (q.hinweis) zeilen.push(["Hinweis", esc(satz(q.hinweis))]);
   if (q.zitation) zeilen.push(["Quelle", mitLinks(q.zitation)]);
   if (q.erzeugt_mit) zeilen.push(["Berechnet mit", mitLinks(q.erzeugt_mit)]);
+  zeilen.push(["Überblick", `Alle Arten von Punktwerten und Intervallen: <a href="${UEBERSICHT}">Normwerte und Intervalle</a>`]);
   return `<dl class="nr-doku-liste">${zeilen.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
 }
 
@@ -165,15 +221,6 @@ function grundlagenHTML() {
       <details class="nr-doku"><summary>Was steckt dahinter?</summary>${dokuHTML(q)}</details>
     </div>`;
   }).join("");
-}
-
-function intervallHTML() {
-  const arten = intervallArten(quelle());
-  if (arten.length < 2) return "";
-  return `<fieldset class="pr-gruppe pr-breit nr-intervallwahl"><legend>Intervall</legend>
-    ${radios("intervall", arten.map((a) => [a.id, `${esc(intervallName(a.id))}:`, esc(INTERVALL[a.id]?.kurz ?? "")]), zustand.intervall)}
-    <p class="pr-hilfe">Die Normgrundlage liefert mehrere Intervalle. Welches passt, hängt von der Frage ab: Wie genau ist der Wert dieser Person gemessen (individuell), wie genau ist die Norm selbst (normbezogen), oder beides (integriert)?</p>
-  </fieldset>`;
 }
 
 function bezugHTML() {
@@ -212,8 +259,8 @@ function formularHTML() {
       </div>
       <fieldset class="pr-gruppe pr-breit"><legend>Normgrundlage</legend>
         <div class="nr-grundlagen">${grundlagenHTML()}</div>
+        <p class="pr-hilfe">Was die Arten von Normwerten und Intervallen unterscheidet, steht unter <a href="${UEBERSICHT}">Normwerte und Intervalle</a>.</p>
       </fieldset>
-      <div class="nr-intervall-ort">${intervallHTML()}</div>
       <div class="pr-spalten">
         ${plan ? `<fieldset class="pr-gruppe"><legend>Eingabe</legend>${radios("modus", [
           ["gesamt", def.rohwert.art === "mittelwert" ? "Gesamtwert (Mittel- oder Summenwert)" : "Gesamtwert (Summenwert)"],
@@ -291,7 +338,6 @@ function zeigeEingabe() {
 }
 
 function zeigeEinstellungen() {
-  wurzel.querySelector(".nr-intervall-ort").innerHTML = intervallHTML();
   wurzel.querySelector(".nr-bezug").innerHTML = bezugHTML();
   const person = wurzel.querySelector(".pr-person");
   person.innerHTML = personHTML();
@@ -353,23 +399,24 @@ function kennwertHTML(e) {
     if (r.status === "unter") return `<p class="nr-wert">Prozentrang unter ${r.grenze}</p>`;
     return `<p>Für diese Gruppe enthält die Tabelle keine Werte.</p>`;
   }
+  const pr = prozentrangZu(q, r);
+  const prText = pr ? `<p class="nr-prozentrang">Prozentrang ${prozentrangText(pr)}</p>` : "";
   if (r.status === "genau") {
     const iv = r.intervall;
     const ivText = iv
-      ? `<p class="nr-intervall">${iv.niveau}-%-Intervall${intervallArten(q).length > 1 ? ` (${esc(intervallName(iv.typ))})` : ""}: T&nbsp;${fmt(iv.unten, st)} bis ${fmt(iv.oben, st)}</p>` : "";
-    const pr = zahl(r.prozentrang) ? `<p class="nr-intervall">Prozentrang ${fmt(r.prozentrang, 0)}</p>` : "";
-    return `<p class="nr-wert">T&nbsp;=&nbsp;${fmt(r.wert, st)} ${badge(r.wert, st)}</p>${ivText}${pr}${tSkala(r.wert, iv?.unten, iv?.oben)}`;
+      ? `<p class="nr-intervall">${esc(grossAnfang(INTERVALL[iv.typ].kurz(iv.niveau)))}: T&nbsp;${fmt(iv.unten, st)} bis ${fmt(iv.oben, st)}</p>` : "";
+    return `<p class="nr-wert">T&nbsp;=&nbsp;${fmt(r.wert, st)} ${badge(r.wert, st)}</p>${prText}${ivText}${tSkala(r.wert, iv?.unten, iv?.oben)}`;
   }
   if (r.status === "zwischen") {
-    return `<p class="nr-wert">T&nbsp;zwischen ${fmt(r.unten.wert, st)} und ${fmt(r.oben.wert, st)}</p>
+    return `<p class="nr-wert">T&nbsp;zwischen ${fmt(r.unten.wert, st)} und ${fmt(r.oben.wert, st)}</p>${prText}
       <p class="pr-klein">Der Rohwert ${fmt(e.roh, dz)} kommt in der Tabelle nicht vor. Die benachbarten Zeilen sind ${fmt(r.unten.roh, dz)} (T&nbsp;${fmt(r.unten.wert, st)}) und ${fmt(r.oben.roh, dz)} (T&nbsp;${fmt(r.oben.wert, st)}).</p>${tSkala(null, r.unten.wert, r.oben.wert)}`;
   }
   if (r.status === "ueber") {
-    return `<p class="nr-wert">T&nbsp;≥&nbsp;${fmt(r.grenze.wert, st)} ${badge(r.grenze.wert, st)}</p>
+    return `<p class="nr-wert">T&nbsp;≥&nbsp;${fmt(r.grenze.wert, st)} ${badge(r.grenze.wert, st)}</p>${prText}
       <p class="pr-klein">Der Rohwert liegt über dem höchsten Wert, den die Tabelle für diese Gruppe nennt (${fmt(r.grenze.roh, dz)}).</p>${tSkala(null, r.grenze.wert, 80)}`;
   }
   if (r.status === "unter") {
-    return `<p class="nr-wert">T&nbsp;≤&nbsp;${fmt(r.grenze.wert, st)}</p>
+    return `<p class="nr-wert">T&nbsp;≤&nbsp;${fmt(r.grenze.wert, st)}</p>${prText}
       <p class="pr-klein">Der Rohwert liegt unter dem niedrigsten Wert der Tabelle (${fmt(r.grenze.roh, dz)}).</p>${tSkala(null, 20, r.grenze.wert)}`;
   }
   return `<p>Für diese Gruppe enthält die Tabelle keine Werte.</p>`;
@@ -414,18 +461,20 @@ function tabelleHTML(e) {
   const st = q.dezimalen_kennwert ?? 0;
   const iv = r.intervall;
   const spalteKennwert = q.kennwert === "PR" ? "Prozentrang" : "T-Wert";
+  // Neben T-Werten steht der Prozentrang, außer bei linearen T-Werten
+  const mitPR = q.kennwert !== "PR" && punktwertArt(q) !== "linear";
   const einordnung = q.kennwert !== "PR" && r.status === "genau" ? (BEREICH[bereich(Number(r.wert.toFixed(st)))] ?? "–") : "–";
   const spalteIntervall = iv ? `${iv.niveau}-%-Intervall` : "Intervall";
   // data-titel beschriftet die Werte, wenn die Tabelle auf schmalen Bildschirmen als Liste erscheint
   let zeilen = `<tr class="pr-gesamt"><th scope="row">${esc(def.rohwert.bezeichnung)}</th><td class="num" data-titel="Rohwert">${rohwertText(e)}</td>
-    <td class="num" data-titel="${spalteKennwert}">${normwertZelle(e)}</td><td class="num" data-titel="${spalteIntervall}">${iv ? `${fmt(iv.unten, st)}–${fmt(iv.oben, st)}` : "–"}</td><td data-titel="Einordnung">${einordnung}</td></tr>`;
+    <td class="num" data-titel="${spalteKennwert}">${normwertZelle(e)}</td>${mitPR ? `<td class="num" data-titel="Prozentrang">${prozentrangText(prozentrangZu(q, r), true)}</td>` : ""}<td class="num" data-titel="${spalteIntervall}">${iv ? `${fmt(iv.unten, st)}–${fmt(iv.oben, st)}` : "–"}</td><td data-titel="Einordnung">${einordnung}</td></tr>`;
   for (const s of e.items?.subskalen ?? []) {
     const bereichText = s.art === "mittelwert" ? `${fmt(s.min, s.dezimalen)} bis ${fmt(s.max, s.dezimalen)}` : `${fmt(s.min)} bis ${fmt(s.max)}`;
     zeilen += `<tr><th scope="row">${esc(s.name)} <span class="pr-leise">(${s.items.length} Items, ${s.art === "mittelwert" ? "Mittelwert" : "Summe"} ${bereichText})</span></th>
-      <td class="num" data-titel="Rohwert">${fmt(s.roh, s.dezimalen)}</td><td colspan="3" class="pr-leise">keine Normen</td></tr>`;
+      <td class="num" data-titel="Rohwert">${fmt(s.roh, s.dezimalen)}</td><td colspan="${mitPR ? 4 : 3}" class="pr-leise">keine Normen</td></tr>`;
   }
   return `<div class="pr-tabelle-rahmen" tabindex="0" role="region" aria-label="Ergebnistabelle"><table class="pr-tabelle nr-werte"><thead><tr><th scope="col">Skala</th><th scope="col" class="num">Rohwert</th>
-    <th scope="col" class="num">${spalteKennwert}</th><th scope="col" class="num">${spalteIntervall}</th><th scope="col">Einordnung</th></tr></thead>
+    <th scope="col" class="num">${spalteKennwert}</th>${mitPR ? '<th scope="col" class="num">Prozentrang</th>' : ""}<th scope="col" class="num">${spalteIntervall}</th><th scope="col">Einordnung</th></tr></thead>
     <tbody>${zeilen}</tbody></table></div>`;
 }
 
@@ -443,17 +492,37 @@ function hinweiseHTML(e) {
 function fussnotenHTML(e) {
   const q = e.quelle;
   const iv = e.ergebnis.intervall;
-  const arten = intervallArten(q);
+  const art = punktwertArt(q);
+  const pr = prozentrangZu(q, e.ergebnis);
   const teile = [];
   if (iv) {
-    const a = arten.find((x) => x.id === iv.typ);
-    teile.push(satz(a?.erklaerung ?? INTERVALL[iv.typ]?.text));
-  } else if (q.kennwert !== "PR" && e.ergebnis.status === "genau" && !arten.length) {
+    const erklaerung = intervallArt(q).erklaerung;
+    teile.push(`${grossAnfang(INTERVALL[iv.typ].kurz(iv.niveau))}: ${INTERVALL[iv.typ].text}${erklaerung ? " " + satz(erklaerung) : ""}`);
+  } else if (q.kennwert !== "PR" && e.ergebnis.status === "genau" && !intervallArt(q)) {
     teile.push("Die Tabelle nennt Punktwerte ohne Intervall; die Messungenauigkeit des Fragebogens ist darin nicht abgebildet.");
+  }
+  if (pr?.herkunft === "umgerechnet") {
+    teile.push(art === "modell"
+      ? "Der Prozentrang folgt aus dem T-Wert über die Normalverteilung, die das Messmodell für das Merkmal annimmt."
+      : `Der Prozentrang ist aus dem T-Wert der Tabelle über die Normalverteilung zurückgerechnet${(q.dezimalen_kennwert ?? 0) === 0 ? " und bei ganzzahligen T-Werten auf etwa zwei Punkte genau" : ""}.`);
   }
   if (q.kennwert !== "PR") teile.push("Einordnung nach den üblichen Orientierungswerten: ab T 60 leicht, ab T 65 mäßig, ab T 70 stark erhöht.");
   if (e.items?.subskalen?.length) teile.push("Für die Subskalen gibt es keine Normen; angegeben sind ihre Rohwerte.");
   return `<p class="pr-klein">${teile.map(esc).join(" ")}</p>`;
+}
+
+function lesehilfeHTML(q) {
+  const art = punktwertArt(q);
+  const pr = PROZENTRANG_BEDEUTUNG[art];
+  const absaetze = [];
+  if (q.kennwert !== "PR") {
+    absaetze.push("Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Durchschnitt, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht.");
+  }
+  if (pr) absaetze.push(`Der <b>Prozentrang</b> gibt an, ${pr}.`);
+  absaetze.push("Ein <b>Intervall</b> zeigt, wie genau ein Wert ist. Wo eine Normgrundlage keines liefert, ist der Wert trotzdem nur eine Schätzung. Kurze Fragebögen messen ungenauer als lange.");
+  absaetze.push(`Was die Arten von Punktwerten und Intervallen unterscheidet, erklärt die Seite <a href="${UEBERSICHT}">Normwerte und Intervalle</a>.`);
+  absaetze.push("Normwerte unterstützen die fachkundige Interpretation. Sie stellen keine Diagnose.");
+  return `<div class="nr-lesehilfe">${absaetze.map((a) => `<p>${a}</p>`).join("")}</div>`;
 }
 
 function ergebnisHTML(e) {
@@ -462,13 +531,12 @@ function ergebnisHTML(e) {
   const eingabe = e.items ? `Itemantworten (${e.items.beantwortet} von ${e.items.n} Items)` : "Gesamtwert";
   const fundstelle = e.gruppe.fundstelle ?? q.fundstelle;
   const nText = zahl(e.gruppe.n) ? ` (n&nbsp;=&nbsp;${fmt(e.gruppe.n)})` : zahl(e.gruppe.n_eff) ? ` (effektives n&nbsp;=&nbsp;${fmt(e.gruppe.n_eff)})` : "";
-  const arten = intervallArten(q);
   return `<div class="pr-ergebnis-kopf">
       <div>${zustand.beispiel ? '<p class="pr-beispiel-marke">Beispieldaten einer erfundenen Person</p>' : ""}
         <h2 id="nr-ergebnis-titel">Ergebnis: ${esc(def.instrument)}</h2>
         <p class="pr-meta">Eingabe: ${eingabe}<br>
           Normgrundlage: ${esc(q.titel)}, ${esc(q.kurz)}${fundstelle ? `, ${esc(fundstelle)}` : ""}<br>
-          Bezugsgruppe: ${esc(e.gruppe.name)}${nText}${arten.length > 1 && e.ergebnis.intervall ? `<br>Intervall: ${esc(intervallName(e.ergebnis.intervall.typ))} (${esc(INTERVALL[e.ergebnis.intervall.typ]?.kurz ?? "")})` : ""}<br>
+          Bezugsgruppe: ${esc(e.gruppe.name)}${nText}<br>
           Ausgewertet am ${datum}.</p></div>
       <label class="pr-chiffre">Chiffre oder Notiz für den Ausdruck <input type="text" maxlength="60" autocomplete="off"></label>
     </div>
@@ -478,14 +546,7 @@ function ergebnisHTML(e) {
     ${tabelleHTML(e)}
     ${fussnotenHTML(e)}
     <details class="nr-doku nr-doku-ergebnis"><summary>Normgrundlage: Was steckt dahinter?</summary>${dokuHTML(q)}</details>
-    <details class="nr-doku nr-doku-ergebnis"><summary>So lesen Sie das Ergebnis</summary>
-      <div class="nr-lesehilfe">
-        <p>Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Durchschnitt, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht.</p>
-        <p>Der <b>Prozentrang</b> gibt an, welcher Anteil der Bezugsgruppe einen niedrigeren oder gleichen Wert hat.</p>
-        <p>Ein <b>Intervall</b> zeigt, wie genau ein Wert ist. Wo eine Normgrundlage keines liefert, ist der Wert trotzdem nur eine Schätzung. Kurze Fragebögen messen ungenauer als lange.</p>
-        <p>Normwerte unterstützen die fachkundige Interpretation. Sie stellen keine Diagnose.</p>
-      </div>
-    </details>
+    <details class="nr-doku nr-doku-ergebnis"><summary>So lesen Sie das Ergebnis</summary>${lesehilfeHTML(q)}</details>
     <div class="pr-quelle">
       <p><b>Normen:</b> ${mitLinks(q.zitation)}</p>
       <p><b>Auswertung:</b> Open Norms, Normrechner ${esc(def.instrument)}, Version ${esc(KERN_VERSION)} (opennorms.org). Berechnet im Browser; die Eingaben wurden nicht übertragen oder gespeichert.</p>
@@ -513,7 +574,6 @@ function rechne({ scrollen = true } = {}) {
   const alter = leseZahl(zustand.alter);
   const eingabe = {
     quelle: zustand.quelle,
-    intervall: zustand.intervall,
     wahl: { art: zustand.art, geschlecht: zustand.geschlecht, alter: Number.isNaN(alter) ? NaN : alter },
   };
   if (zustand.modus === "items" && plan) {
@@ -568,7 +628,7 @@ function ladeBeispiel() {
   const q = verfuegbar()[0];
   const art = ["geschlecht_alter", "alter", "geschlecht", "gesamt"].find((a) => q.bezugsgruppen.includes(a));
   Object.assign(zustand, {
-    quelle: q.id, intervall: intervallArten(q)[0]?.id ?? null, art, geschlecht: "w", alter: "34",
+    quelle: q.id, art, geschlecht: "w", alter: "34",
     modus: plan ? "items" : "gesamt", wertModus: def.rohwert.art === "mittelwert" ? "mittelwert" : "summe", wert: "",
   });
   zustand.antworten = Object.fromEntries(Object.entries(def.rohwert.itemeingabe?.beispiel ?? {}).map(([k, v]) => [Number(k), String(v)]));
@@ -586,12 +646,9 @@ function binde() {
     const t = ev.target;
     if (t.name === "quelle") {
       zustand.quelle = t.value;
-      const arten = intervallArten(quelle());
-      if (!arten.some((a) => a.id === zustand.intervall)) zustand.intervall = quelle().intervall_standard ?? arten[0]?.id ?? null;
       zeigeEinstellungen();
       ergebnisVeraltet();
-    } else if (t.name === "intervall") { zustand.intervall = t.value; ergebnisVeraltet(); }
-    else if (t.name === "modus") { zustand.modus = t.value; zeigeEingabe(); ergebnisVeraltet(); }
+    } else if (t.name === "modus") { zustand.modus = t.value; zeigeEingabe(); ergebnisVeraltet(); }
     else if (t.name === "wertModus") { zustand.wertModus = t.value; zeigeEingabe(); ergebnisVeraltet(); }
     else if (t.name === "art") { zustand.art = t.value; zeigeEinstellungen(); ergebnisVeraltet(); }
     else if (t.name === "geschlecht") { zustand.geschlecht = t.value; ergebnisVeraltet(); }
@@ -690,7 +747,6 @@ async function start() {
     return;
   }
   zustand.quelle = q.id;
-  zustand.intervall = q.intervall_standard ?? intervallArten(q)[0]?.id ?? null;
   zustand.art = q.bezugsgruppen[0];
   zustand.wertModus = def.rohwert.art === "mittelwert" ? "mittelwert" : "summe";
   wurzel.innerHTML = formularHTML();

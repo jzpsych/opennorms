@@ -482,6 +482,51 @@ main dd {
   }
 }
 
+// Seite „Normwerte und Intervalle“: eine Karte je Art von Punktwert oder Intervall
+.normarten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+
+  // Quarto macht aus den Einträgen mit Überschrift <section>-Elemente
+  > * {
+    border: 1px solid $border-color;
+    border-top: 3px solid $tinte;
+    border-radius: 0.6rem;
+    padding: 0.9rem 1.1rem 0.4rem;
+    background: #fff;
+    min-width: 0;
+  }
+
+  h3 {
+    font-size: 1.12rem;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+}
+
+.uebersicht {
+  dt {
+    margin-top: 0.9rem;
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0.15rem 0 0 1.1rem;
+    max-width: 44rem;
+  }
+}
+
+.literatur p {
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
+}
+
 // Hinweiskästen der Rechtstexte
 .entwurf {
   border-left: 4px solid $band-maessig;

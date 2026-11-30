@@ -7,7 +7,7 @@ css: ../assets/rechner.css
 ---
 
 ::: {.pr-nicht-drucken}
-Der Rechner setzt den Gesamtwert der PDS-ICD-11 oder die 14 Itemantworten in Beziehung zu den vorläufigen Normen von Zimmermann et al. (2023): deskriptiv aus der Verteilung der Gesamtwerte, gesamt oder nach Alter, oder modellbasiert aus dem Graded-Response-Modell mit 95-%-Intervall. Bei der Itemeingabe wertet der Rechner die bipolaren Items nach dem Auswertungsschema aus. Sie erhalten einen T-Wert und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
+Der Rechner setzt den Gesamtwert der PDS-ICD-11 oder die 14 Itemantworten in Beziehung zu den vorläufigen Normen von Zimmermann et al. (2023): deskriptiv aus der Verteilung der Gesamtwerte, gesamt oder nach Alter, oder modellbasiert aus dem Graded-Response-Modell mit 95-%-Intervall. Bei der Itemeingabe wertet der Rechner die bipolaren Items nach dem Auswertungsschema aus. Sie erhalten einen T-Wert mit Prozentrang und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
 
 {{< include _hinweise.qmd >}}
 

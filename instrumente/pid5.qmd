@@ -18,7 +18,7 @@ Der PID-5 (Krueger et al., 2012) erfasst die 25 maladaptiven Persönlichkeitsfac
 <tr><th>Art</th><td>Deutsche Übersetzung (Zimmermann et al., 2014) des Originals der American Psychiatric Association</td></tr>
 <tr><th>Aufbau</th><td>vier Fassungen: PID-5 mit 220 Items, PID-5-SF mit 100, PID5BF+M mit 36 und PID-5-BF mit 25 Items (siehe Fassungen)</td></tr>
 <tr><th>Antwortformat</th><td>vierstufig, kodiert von 0 bis 3</td></tr>
-<tr><th>Normen</th><td>bevölkerungsrepräsentativ, nach Alter und Geschlecht, mit 95&nbsp;%-Intervall (Zimmermann et al., 2026). <a href="../rechner/pid5.html">Normrechner</a></td></tr>
+<tr><th>Normen</th><td>bevölkerungsrepräsentativ, nach Alter und Geschlecht, mit 95-%-Intervall (Zimmermann et al., 2026). <a href="../rechner/pid5.html">Normrechner</a></td></tr>
 <tr><th>Sprachen</th><td>Deutsch, Englisch (Original)</td></tr>
 <tr><th>Rechte</th><td>Itemtexte: American Psychiatric Association; Normtabellen: CC BY 4.0</td></tr>
 </table>
@@ -42,7 +42,7 @@ Die American Psychiatric Association stellt den PID-5 für Forschung und klinisc
 
 ## Normen
 
-Die Normen beruhen auf einer probabilistischen Referenzstichprobe des GESIS Panels (*N* = 4.727) und drei Ergänzungsstichproben, die den vollständigen PID-5 ausgefüllt haben (*N* = 2.471). Sie liegen für die Gesamtbevölkerung, für Geschlecht und Altersgruppe sowie altersgenau vor. Zu jedem T-Wert gehört ein 95&nbsp;%-Intervall für den wahren Wert, das die Messungenauigkeit des Instruments und die Unsicherheit der Normen zusammenfasst.
+Die Normen beruhen auf einer probabilistischen Referenzstichprobe des GESIS Panels (*N* = 4.727) und drei Ergänzungsstichproben, die den vollständigen PID-5 ausgefüllt haben (*N* = 2.471). Sie liegen für die Gesamtbevölkerung, für Geschlecht und Altersgruppe sowie altersgenau vor. Zu jedem T-Wert gehört ein 95-%-Intervall für den wahren Wert, das die Messungenauigkeit des Instruments und die Unsicherheit der Normen zusammenfasst.
 
 Der [PID-5-Rechner](../rechner/pid5.qmd) wertet Summenwerte oder Itemantworten aller vier Fassungen aus. Die vollständigen Normtabellen, das Supplement und der Analysecode sind archiviert unter <https://doi.org/10.5281/zenodo.22280403> und <https://osf.io/hwxnj> (CC BY 4.0).
 

@@ -275,7 +275,8 @@ async function pruefeNormrechner(seite, ort) {
     }
   }
 
-  // Jede Kombination aus Normgrundlage, Bezugsgruppe, Geschlecht und Intervallart
+  // Jede Kombination aus Normgrundlage, Bezugsgruppe und Geschlecht; zu jedem
+  // Normwert gehört ein Prozentrang (bei T-Werten umgerechnet oder aus der Tabelle)
   for (const quelle of await werteVon(seite, "quelle")) {
     await seite.check(`input[name="quelle"][value="${quelle}"]`);
     for (const art of await werteVon(seite, "art")) {
@@ -284,12 +285,11 @@ async function pruefeNormrechner(seite, ort) {
       const geschlechter = art.includes("geschlecht") ? await werteVon(seite, "geschlecht") : [null];
       for (const g of geschlechter) {
         if (g) await seite.check(`input[name="geschlecht"][value="${g}"]`);
-        const intervalle = await werteVon(seite, "intervall");
-        for (const iv of intervalle.length ? intervalle : [null]) {
-          if (iv) await seite.check(`input[name="intervall"][value="${iv}"]`);
-          const was = [quelle, art, g, iv].filter(Boolean).join(", ");
-          if (await auswerten(seite, ort, "#nr-ergebnis", was) && !/\d/.test(await kennwert())) melde(ort, `${was}: Ergebnis ohne Normwert`);
-        }
+        const was = [quelle, art, g].filter(Boolean).join(", ");
+        if (!(await auswerten(seite, ort, "#nr-ergebnis", was))) continue;
+        const text = await kennwert();
+        if (!/\d/.test(text)) melde(ort, `${was}: Ergebnis ohne Normwert`);
+        else if (!/Prozentrang/.test(text)) melde(ort, `${was}: Ergebnis ohne Prozentrang`);
       }
     }
   }
@@ -299,6 +299,8 @@ async function pruefePid5(seite, ort) {
   await beispielAuswerten(seite, ort, "#pr-ergebnis");
   const zeilen = await seite.locator("#pr-ergebnis table tbody tr").count();
   if (zeilen < 25) melde(ort, `Die Beispielauswertung zeigt nur ${zeilen} Tabellenzeilen`);
+  const kopf = await seite.locator("#pr-ergebnis table thead").first().innerText();
+  if (!/Prozentrang/.test(kopf) || !/Intervall/.test(kopf)) melde(ort, `Die Ergebnistabelle nennt nicht Prozentrang und Intervall: ${kopf.replace(/\s+/g, " ")}`);
   for (const rahmen of await werteVon(seite, "rahmen")) {
     await seite.check(`input[name="rahmen"][value="${rahmen}"]`);
     await auswerten(seite, ort, "#pr-ergebnis", `Bezugsgruppe ${rahmen}`);

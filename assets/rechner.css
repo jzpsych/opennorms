@@ -235,7 +235,8 @@
   background: var(--pr-flaeche);
 }
 .rechner .nr-wert { font-size: 1.7rem; font-weight: 700; margin: 0 0 0.2rem; font-variant-numeric: tabular-nums; }
-.rechner .nr-intervall { margin: 0 0 0.2rem; font-variant-numeric: tabular-nums; }
+.rechner .nr-intervall, .rechner .nr-prozentrang { margin: 0 0 0.2rem; font-variant-numeric: tabular-nums; }
+.rechner .nr-prozentrang { font-weight: 600; }
 .rechner .nr-band {
   display: inline-block;
   font-size: 0.9rem;
@@ -261,6 +262,7 @@
   .rechner .nr-doku-liste { grid-template-columns: 1fr; gap: 0.1rem; }
   .rechner .nr-doku-liste dd { margin-bottom: 0.4rem; }
   .rechner .nr-wert { font-size: 1.45rem; }
+  .rechner .pr-abbildung.nr-kennwert { padding: 0.7rem 0.45rem 0.4rem; }
 }
 
 /* Druck: nur der Ergebnisbogen */

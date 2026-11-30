@@ -7,7 +7,7 @@ css: ../assets/rechner.css
 ---
 
 ::: {.pr-nicht-drucken}
-Der Rechner setzt den Gesamtwert der LPFS-BF 2.0 oder die 12 Itemantworten in Beziehung zu den Normen der deutschen Allgemeinbevölkerung (Spitzer et al., 2021) oder zur gemeinsamen Metrik für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020). Bei der Itemeingabe berechnet er auch die Subskalen Selbst und Interpersonal. Sie erhalten einen T-Wert, bei der gemeinsamen Metrik mit 95-%-Intervall, und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
+Der Rechner setzt den Gesamtwert der LPFS-BF 2.0 oder die 12 Itemantworten in Beziehung zu den Normen der deutschen Allgemeinbevölkerung (Spitzer et al., 2021) oder zur gemeinsamen Metrik für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020). Bei der Itemeingabe berechnet er auch die Subskalen Selbst und Interpersonal. Sie erhalten einen T-Wert mit Prozentrang, bei der gemeinsamen Metrik mit 95-%-Intervall, und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
 
 {{< include _hinweise.qmd >}}
 

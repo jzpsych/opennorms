@@ -1,11 +1,15 @@
 // pid5-rechner.js – Oberfläche des PID-5-Normwertrechners.
 // Bindet sich an <div id="pid5-rechner"> und rechnet vollständig im Browser.
+// Aufbau wie die übrigen Normrechner (normrechner.js): Einstellungen mit
+// Normgrundlage, Eingabe, dann der Ergebnisbogen mit Profil, Tabellen und
+// aufklappbaren Erläuterungen.
 
 import { auswerten, KERN_VERSION } from "./pid5-kern.js";
 import { ladeDefinition, ladeTexte, ladeManifest, ladeZellnormen, ladeAltersnormen } from "./pid5-laden.js";
 import { profilDomaenen, profilFacetten } from "./pid5-grafik.js";
 
 const wurzel = document.getElementById("pid5-rechner");
+const UEBERSICHT = new URL("../normwerte.html", import.meta.url).href;
 
 const VERSIONEN = [
   ["full", "PID-5", "220 Items"],
@@ -18,11 +22,12 @@ const DOMAENEN_REIHENFOLGE = ["negative_affectivity", "detachment", "antagonism"
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const zahl = (x) => typeof x === "number" && Number.isFinite(x);
 const fmt = (x, stellen = 1) => (zahl(x) ? x.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen }) : "–");
-const fmtPerzentil = (p) => {
+// Prozentrang (Anteil 0 bis 1) für die Anzeige, wie in den übrigen Normrechnern
+const fmtProzentrang = (p) => {
   if (!zahl(p)) return "–";
   const v = Math.round(100 * p);
-  if (v >= 100) return "&gt; 99";
-  if (v <= 0) return "&lt; 1";
+  if (v >= 100) return "&gt;&nbsp;99";
+  if (v <= 0) return "&lt;&nbsp;1";
   return String(v);
 };
 const ersetze = (vorlage, werte) => Object.entries(werte).reduce((t, [k, v]) => t.split(`{${k}}`).join(v), vorlage);
@@ -90,6 +95,24 @@ function radios(name, optionen, aktuell) {
     ` <span>${text}${zusatz ? ` <span class="pr-leise">${zusatz}</span>` : ""}</span></label>`).join("");
 }
 
+// Beschreibung der Normgrundlage (texte.normgrundlage) als Liste wie in den übrigen Rechnern
+function dokuHTML() {
+  const zeilen = [...texte.normgrundlage.doku];
+  zeilen.push(["Quelle", `${esc(manifest.quelle)} Normtabellen: <a href="${esc(manifest.archiv)}">${esc(manifest.archiv)}</a> (${esc(manifest.lizenz)}).`]);
+  zeilen.push(["Überblick", `Alle Arten von Punktwerten und Intervallen: <a href="${UEBERSICHT}">Normwerte und Intervalle</a>`]);
+  return `<dl class="nr-doku-liste">${zeilen.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+}
+
+function grundlageHTML() {
+  const g = texte.normgrundlage;
+  return `<div class="nr-grundlage">
+      <label class="pr-wahl"><input type="radio" name="quelle" value="preprint_v2" checked>
+        <span><b>${esc(g.titel)}</b> <span class="pr-leise">${esc(g.kurz)}</span><br>
+        <span class="pr-leise">${esc(g.kurzinfo)}</span></span></label>
+      <details class="nr-doku"><summary>Was steckt dahinter?</summary>${dokuHTML()}</details>
+    </div>`;
+}
+
 function formularHTML() {
   const fr = texte.frame_choices;
   const gc = texte.gender_choices;
@@ -101,6 +124,10 @@ function formularHTML() {
         <button type="button" class="btn btn-outline-secondary btn-sm" data-aktion="beispiel">Beispielwerte eintragen</button>
         <span class="pr-leise">Eine erfundene Person, um den Rechner auszuprobieren.</span>
       </div>
+      <fieldset class="pr-gruppe pr-breit"><legend>Normgrundlage</legend>
+        <div class="nr-grundlagen">${grundlageHTML()}</div>
+        <p class="pr-hilfe">Was die Arten von Normwerten und Intervallen unterscheidet, steht unter <a href="${UEBERSICHT}">Normwerte und Intervalle</a>.</p>
+      </fieldset>
       <div class="pr-spalten">
         <fieldset class="pr-gruppe"><legend>Instrument</legend>${radios("version", VERSIONEN, zustand.version)}</fieldset>
         <fieldset class="pr-gruppe"><legend>Eingabe</legend>${radios("modus", [
@@ -295,15 +322,15 @@ function tabelleHTML(zeilen, labels, { primaer = [], koepfe = {}, gesamt = false
   const R = texte.results;
   let html = `<div class="pr-tabelle-rahmen" tabindex="0" role="region" aria-label="${esc(titel)}"><table class="pr-tabelle"><thead><tr>
     <th scope="col">${R.col_scale}</th><th scope="col" class="num">${R.col_items}</th><th scope="col" class="num">${R.col_sum}</th>
-    <th scope="col" class="num">${R.col_mean}</th><th scope="col" class="num">${R.col_T}</th><th scope="col" class="num">${R.col_ci}</th>
-    <th scope="col" class="num">${R.col_pctl}</th></tr></thead><tbody>`;
+    <th scope="col" class="num">${R.col_mean}</th><th scope="col" class="num">${R.col_T}</th><th scope="col" class="num">${R.col_pctl}</th>
+    <th scope="col" class="num">${R.col_ci}</th></tr></thead><tbody>`;
   for (const z of zeilen) {
     if (koepfe[z.scale]) html += `<tr class="pr-kopfzeile"><th colspan="7" scope="colgroup">${esc(koepfe[z.scale])}</th></tr>`;
     const klasse = z.scale === "total" && gesamt ? "pr-gesamt" : primaer.includes(z.scale) ? "pr-primaer" : "";
-    const ki = zahl(z.T_lo) && zahl(z.T_hi) ? `[${fmt(z.T_lo)}; ${fmt(z.T_hi)}]` : "–";
+    const ki = zahl(z.T_lo) && zahl(z.T_hi) ? `${fmt(z.T_lo)}–${fmt(z.T_hi)}` : "–";
     html += `<tr${klasse ? ` class="${klasse}"` : ""}><th scope="row">${esc(labels[z.scale])}</th>
       <td class="num">${z.n_answered}/${z.n_items}</td><td class="num">${fmt(z.sum, 0)}</td><td class="num">${fmt(z.raw, 2)}</td>
-      <td class="num"><b>${fmt(z.T)}</b>${markierungen(z)}</td><td class="num">${ki}</td><td class="num">${fmtPerzentil(z.pctl)}</td></tr>`;
+      <td class="num"><b>${fmt(z.T)}</b>${markierungen(z)}</td><td class="num">${fmtProzentrang(z.pctl)}</td><td class="num">${ki}</td></tr>`;
   }
   return html + "</tbody></table></div>";
 }
@@ -338,16 +365,28 @@ function ergebnisHTML(erg) {
   const datum = new Date().toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
   const domLabels = { ...bez().domaenen, total: bez().gesamt };
 
+  const g = texte.normgrundlage;
+  const beantwortet = Object.values(ablage("antworten")).filter((v) => v !== "" && v !== undefined).length;
+  const eingabe = zustand.modus === "items" ? `${R.mode_items} (${beantwortet} von ${i.items} Items)` : R.mode_scores;
+  const bandTexte = [R.severity_labels.mild, R.severity_labels.moderate, R.severity_labels.severe];
+  const zeilenD = [...erg.domaenen, erg.gesamt];
+
   let html = `<div class="pr-ergebnis-kopf">
     <div>${zustand.beispiel ? '<p class="pr-beispiel-marke">Beispieldaten einer erfundenen Person</p>' : ""}
       <h2 id="pr-ergebnis-titel">${R.heading}: ${esc(name)}</h2>
-      <p class="pr-meta">${ersetze(R.instrument_line, { instrument: esc(name), mode: zustand.modus === "items" ? R.mode_items : R.mode_scores })}
-      Kodierung ${zustand.kodierung === 1 ? "1 bis 4" : "0 bis 3"}.<br>${ersetze(R.frame_line, { frame: esc(frText) })}<br>Ausgewertet am ${datum}.</p></div>
+      <p class="pr-meta">Eingabe: ${eingabe}, Kodierung ${zustand.kodierung === 1 ? "1 bis 4" : "0 bis 3"}<br>
+        Normgrundlage: ${esc(g.titel)}, ${esc(g.kurz)}<br>
+        Bezugsgruppe: ${esc(frText)}<br>
+        Ausgewertet am ${datum}.</p></div>
     <label class="pr-chiffre">Chiffre oder Notiz für den Ausdruck <input type="text" maxlength="60" autocomplete="off"></label>
   </div>`;
   for (const h of erg.rahmen.hinweise) html += `<div class="pr-hinweis">${R[h]}</div>`;
 
-  const zeilenD = [...erg.domaenen, erg.gesamt];
+  // Das Domänenprofil steht vorn, wie der Kennwert in den übrigen Rechnern
+  html += `<figure class="pr-abbildung nr-kennwert"><h3>${R.fig_domains_heading}</h3>` +
+    profilDomaenen(zeilenD, zeilenD.map((z) => domLabels[z.scale]), bandTexte, name, frText) +
+    `<figcaption class="pr-klein">${R.fig_caption_domains}</figcaption></figure>`;
+
   html += `<h3>${R.table_domains_heading}</h3>` + tabelleHTML(zeilenD, domLabels, { gesamt: true, titel: R.table_domains_heading });
   html += `<p class="pr-klein">${texte.total.footnote}</p>`;
   let fehlend = zeilenD.some((z) => z.flag_missing);
@@ -372,11 +411,6 @@ function ergebnisHTML(erg) {
   const naeherung = erg.rahmen.frame === "age" && [...zeilenD, ...(erg.facetten || [])].some((z) => z.approx);
   if (naeherung) html += `<p class="pr-klein">${R.footnote_age_interval}</p>`;
 
-  const bandTexte = [R.severity_labels.mild, R.severity_labels.moderate, R.severity_labels.severe];
-  html += `<figure class="pr-abbildung"><h3>${R.fig_domains_heading}</h3>` +
-    profilDomaenen(zeilenD, zeilenD.map((z) => domLabels[z.scale]), bandTexte, name, frText) +
-    `<figcaption class="pr-klein">${R.fig_caption_domains}</figcaption></figure>`;
-
   if (erg.facetten) {
     const gruppen = Object.entries(def.facetten_anzeige).map(([d, facetten]) => ({
       titel: bez().domaenen[d],
@@ -391,7 +425,9 @@ function ergebnisHTML(erg) {
 
   if (zustand.modus === "items") html += hoheItemsHTML(erg);
 
-  html += `<h3>${R.how_to_read_heading}</h3><div class="pr-info">${R.how_to_read}</div>`;
+  html += `<details class="nr-doku nr-doku-ergebnis"><summary>Normgrundlage: Was steckt dahinter?</summary>${dokuHTML()}</details>`;
+  html += `<details class="nr-doku nr-doku-ergebnis"><summary>${R.how_to_read_heading}</summary><div class="nr-lesehilfe">${R.how_to_read}
+    <p>Was die Arten von Punktwerten und Intervallen unterscheidet, erklärt die Seite <a href="${UEBERSICHT}">Normwerte und Intervalle</a>.</p></div></details>`;
   html += `<div class="pr-quelle"><p><b>Normen:</b> ${esc(manifest.quelle)} Normtabellen: <a href="${esc(manifest.archiv)}">${esc(manifest.archiv)}</a> (${esc(manifest.lizenz)}), Stand der Normdateien ${esc(manifest.erzeugt)}.</p>
     <p><b>Auswertung:</b> Open Norms, Normrechner PID-5, Version ${esc(KERN_VERSION)} (opennorms.org). Berechnet im Browser; die Eingaben wurden nicht übertragen oder gespeichert.
     Die Ergebnisse ersetzen keine klinische Beurteilung.</p></div>`;
@@ -409,8 +445,8 @@ function ergebnisHTML(erg) {
 function csvAus(erg) {
   const labels = { ...bez().domaenen, ...bez().facetten, total: bez().gesamt };
   const z = (x, s = 1) => (zahl(x) ? x.toFixed(s).replace(".", ",") : "");
-  const kopf = ["Ebene", "Skala", "Items beantwortet", "Items gesamt", "Summe", "Mittelwert", "T-Wert", "KI unten", "KI oben",
-    "Perzentil", "weniger als 80 % beantwortet", "extrapoliert"];
+  const kopf = ["Ebene", "Skala", "Items beantwortet", "Items gesamt", "Summe", "Mittelwert", "T-Wert", "Intervall unten", "Intervall oben",
+    "Prozentrang", "weniger als 80 % beantwortet", "extrapoliert"];
   const ebene = { domain: "Domäne", facet: "Facette", total: "Gesamt" };
   const zeilen = [...erg.domaenen, erg.gesamt, ...(erg.facetten || [])].map((r) => [
     ebene[r.level], labels[r.scale], r.n_answered, r.n_items, z(r.sum, 0), z(r.raw, 4), z(r.T), z(r.T_lo), z(r.T_hi),
@@ -576,6 +612,14 @@ function binde() {
       wurzel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
+
+  // Im Ausdruck die aufgeklappten Erläuterungen zeigen
+  let geoeffnet = [];
+  window.addEventListener("beforeprint", () => {
+    geoeffnet = [...wurzel.querySelectorAll("#pr-ergebnis details:not([open])")];
+    geoeffnet.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener("afterprint", () => { geoeffnet.forEach((d) => { d.open = false; }); geoeffnet = []; });
 }
 
 // --------------------------------------------------------------------------

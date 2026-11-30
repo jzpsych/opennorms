@@ -1192,7 +1192,7 @@
      0.41,
      0.44
     ],
-    "erklaerung": "Ungefähres 95-%-Intervall: T ± 1,96 × Standardfehler. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten."
+    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten."
    }
   }
  ]
