@@ -4,12 +4,14 @@
  "name": "Standardized Assessment of Severity of Personality Disorder",
  "rohwert": {
   "bezeichnung": "SASPD-Summenwert",
+  "bezeichnung_en": "SASPD sum score",
   "art": "summe",
   "items": 9,
   "item_min": 0,
   "item_max": 3,
   "dezimalen": 0,
   "erklaerung": "Summe der 9 Items (Antworten 0 bis 3)",
+  "erklaerung_en": "Sum of the 9 items (responses 0 to 3)",
   "itemeingabe": {
    "bloecke": [
     {
@@ -37,6 +39,7 @@
     }
    ],
    "hinweis": "Je Bereich eintragen, die wievielte der vier Aussagen angekreuzt wurde (1 bis 4, von oben gezählt). Der Rechner vergibt dafür 0 bis 3 Punkte.",
+   "hinweis_en": "For each area, enter which of the four statements was marked (1 to 4, counted from the top). The calculator assigns 0 to 3 points.",
    "beispiel": {
     "1": 2,
     "2": 3,
@@ -56,14 +59,19 @@
    "art": "gemeinsame_metrik",
    "grundlage": "gemeinsame_metrik",
    "titel": "Gemeinsame Metrik",
+   "titel_en": "Common metric",
    "kurz": "Zimmermann et al. (2020)",
    "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
    "fundstelle": "Online-Supplement, Tabelle S4",
+   "fundstelle_en": "Online supplement, Table S4",
    "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "stichprobe_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
    "kennwert": "T",
    "dezimalen_kennwert": 1,
    "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "methode_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
    "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "hinweis_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
    "rohwert_hinweis": "SASPD-Summenwert",
    "abgleich": "raster",
    "bezugsgruppen": [
@@ -72,7 +80,8 @@
    "gruppen": [
     {
      "id": "gesamt",
-     "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)"
+     "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)",
+     "name_en": "General population (referenced via the IPO-16 norm sample)"
     }
    ],
    "spalten": [
@@ -228,7 +237,8 @@
      0.59,
      0.59
     ],
-    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten."
+    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
+    "erklaerung_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
    }
   }
  ]

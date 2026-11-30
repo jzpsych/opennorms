@@ -32,6 +32,10 @@ Rohwerte: normpipe zählt die Antworten ab 0. Mit `--verschiebung auto` (Standar
 wird das Raster so verschoben, dass es zum Rohwertbereich des Instruments passt;
 beide Enden müssen dabei übereinstimmen, sonst bricht das Werkzeug ab.
 
+Die Website ist zweisprachig: Zu jedem angezeigten Text schreibt das Werkzeug
+auch die englische Fassung (Feld_en). Eigene Texte wie --titel oder --stichprobe
+brauchen deshalb ihr Gegenstück (--titel-en, --stichprobe-en).
+
 Ohne --einfuegen und --ausgabe wird die Normgrundlage auf die Standardausgabe
 geschrieben. Mit --einfuegen wird sie in die Instrumentdatei eingetragen (eine
 Grundlage mit derselben id wird ersetzt).
@@ -50,11 +54,20 @@ GESCHLECHT_SPALTEN = {"gender", "sex", "geschlecht"}
 ALTER_SPALTEN = {"age_group", "age", "alter", "altersgruppe"}
 GESCHLECHT_WERTE = {"f": "w", "w": "w", "female": "w", "weiblich": "w", "m": "m", "male": "m", "maennlich": "m", "männlich": "m"}
 ART_REIHENFOLGE = ["gesamt", "geschlecht", "alter", "geschlecht_alter"]
-# Intervalle aus normpipe: Spaltenkürzel und wie normpipe sie berechnet
+# Intervalle aus normpipe: Spaltenkürzel und wie normpipe sie berechnet (deutsch, englisch)
 INTERVALLE = {
-    "integriert": ("int", "normpipe mischt dafür die A-posteriori-Verteilungen über Ziehungen der Itemparameter und der Normwerte."),
-    "individuell": ("cond", "normpipe berechnet es bei festen Itemparametern und Normwerten aus der A-posteriori-Verteilung des Merkmals zum Summenwert (Populationsprior der Bezugsgruppe)."),
+    "integriert": ("int",
+                   "normpipe mischt dafür die A-posteriori-Verteilungen über Ziehungen der Itemparameter und der Normwerte.",
+                   "normpipe mixes the posterior distributions over draws of the item parameters and the norm values."),
+    "individuell": ("cond",
+                    "normpipe berechnet es bei festen Itemparametern und Normwerten aus der A-posteriori-Verteilung des Merkmals zum Summenwert (Populationsprior der Bezugsgruppe).",
+                    "normpipe computes it with fixed item parameters and norm values from the posterior distribution of the trait given the sum score (population prior of the reference group)."),
 }
+TITEL = ("Normen mit normpipe", "Norms computed with normpipe")
+METHODE = ("Bayesianische Normen, berechnet mit normpipe: Prozentränge und T-Werte je Bezugsgruppe "
+           "als Median über Ziehungen eines bayesianischen Bootstraps (Dirichlet-Prior über die möglichen Rohwerte)",
+           "Bayesian norms computed with normpipe: percentile ranks and T scores per reference group "
+           "as the median over draws of a Bayesian bootstrap (Dirichlet prior over the possible raw scores)")
 
 
 class Fehler(Exception):
@@ -92,21 +105,24 @@ def altersgrenzen(text):
     return [von, bis]
 
 
-def altersname(alter):
+def altersname(alter, englisch=False):
     von, bis = alter
     if von is None and bis is None:
-        return "alle Altersgruppen"
+        return "all age groups" if englisch else "alle Altersgruppen"
     if bis is None:
-        return f"ab {von} Jahre"
+        return f"{von} years and older" if englisch else f"ab {von} Jahre"
     if von is None:
-        return f"bis {bis} Jahre"
-    return f"{von}–{bis} Jahre"
+        return f"up to {bis} years" if englisch else f"bis {bis} Jahre"
+    return f"{von}–{bis} years" if englisch else f"{von}–{bis} Jahre"
+
+
+GESCHLECHT_NAMEN = {"w": ("Frauen", "Women"), "m": ("Männer", "Men")}
 
 
 def gruppe_aus_zelle(zelle, werte, variablen):
     """Gruppe im Format der Normdateien aus einer normpipe-Zelle."""
     if zelle == "overall":
-        return {"id": "gesamt", "name": "Gesamtstichprobe"}, "gesamt"
+        return {"id": "gesamt", "name": "Gesamtstichprobe", "name_en": "Total sample"}, "gesamt"
     geschlecht = alter = None
     for v in variablen:
         w = (werte.get(v) or "").strip()
@@ -122,13 +138,15 @@ def gruppe_aus_zelle(zelle, werte, variablen):
             raise Fehler(f"Gruppenvariable {v!r} wird vom Normrechner nicht unterstützt (Zelle {zelle!r}).")
     if geschlecht and alter:
         teil = "_".join("x" if a is None else str(a) for a in alter)
-        name = ("Frauen" if geschlecht == "w" else "Männer") + ", " + altersname(alter)
-        return {"id": f"{geschlecht}_{teil}", "name": name, "geschlecht": geschlecht, "alter": alter}, "geschlecht_alter"
+        de, en = GESCHLECHT_NAMEN[geschlecht]
+        return {"id": f"{geschlecht}_{teil}", "name": f"{de}, {altersname(alter)}", "name_en": f"{en}, {altersname(alter, True)}",
+                "geschlecht": geschlecht, "alter": alter}, "geschlecht_alter"
     if geschlecht:
-        return {"id": geschlecht, "name": "Frauen" if geschlecht == "w" else "Männer", "geschlecht": geschlecht}, "geschlecht"
+        de, en = GESCHLECHT_NAMEN[geschlecht]
+        return {"id": geschlecht, "name": de, "name_en": en, "geschlecht": geschlecht}, "geschlecht"
     if alter:
         teil = "_".join("x" if a is None else str(a) for a in alter)
-        return {"id": f"a_{teil}", "name": altersname(alter), "alter": alter}, "alter"
+        return {"id": f"a_{teil}", "name": altersname(alter), "name_en": altersname(alter, True), "alter": alter}, "alter"
     raise Fehler(f"Zelle {zelle!r} hat keine Gruppenmerkmale.")
 
 
@@ -157,6 +175,17 @@ def lies_tabelle(pfad, version, skala):
         raise Fehler(f"Keine Zeilen für Version {version!r} und Skala {skala!r}. Vorhanden: "
                      + ", ".join(f"{v}/{s}" for v, s in paare))
     return auswahl, variablen, kopf
+
+
+def zweisprachig(args, name, standard=None):
+    """(deutsch, englisch) zu einem Text der Normgrundlage; ein eigener Text braucht beide Fassungen."""
+    de, en = getattr(args, name), getattr(args, name + "_en")
+    if de is None and en is None and standard:
+        return standard
+    if not de or not en:
+        raise Fehler(f"--{name} und --{name}-en gehören zusammen: Die Website ist zweisprachig, "
+                     "jeder angezeigte Text braucht eine deutsche und eine englische Fassung.")
+    return de, en
 
 
 def baue_quelle(args):
@@ -209,7 +238,7 @@ def baue_quelle(args):
     def spalte(z, name):
         return zahl(z.get(name)) if z is not None else None
 
-    kuerzel, erklaerung = INTERVALLE.get(args.intervall, (None, None))
+    kuerzel, erklaerung, erklaerung_en = INTERVALLE.get(args.intervall, (None, None, None))
     if kuerzel and f"T_{kuerzel}_lo" not in kopf:
         raise Fehler(f"Die Tabelle enthält kein Intervall {args.intervall!r} (Spalten T_{kuerzel}_lo, T_{kuerzel}_hi).")
 
@@ -237,19 +266,23 @@ def baue_quelle(args):
             raise Fehler(f"Das Intervall {args.intervall!r} ist in der Tabelle leer.")
         probs = (lauf.get("uncertainty") or {}).get("probs") or [0.025, 0.975]
         intervall = {"typ": args.intervall, "art": "grenzen", "niveau": round(100 * (probs[1] - probs[0])),
-                     "je_spalte": True, "werte": iv_werte, "erklaerung": erklaerung}
+                     "je_spalte": True, "werte": iv_werte, "erklaerung": erklaerung, "erklaerung_en": erklaerung_en}
 
     konvention = (lauf.get("uncertainty") or {}).get("pctl_convention")
     prozentrang = {"midpoint": "mitte", "cumulative": "kumulativ"}.get(konvention)
     n = lauf.get("reference_n")
     erzeugt = [f"normpipe {lauf.get('normpipe_version', '?')} (https://github.com/jzpsych/normpipe)"]
+    erzeugt_en = list(erzeugt)
     if lauf.get("format_version") is not None:
         erzeugt.append(f"Ausgabeformat {lauf['format_version']}")
+        erzeugt_en.append(f"output format {lauf['format_version']}")
     hashwert = (lauf.get("instrument") or {}).get("configuration_hash")
     if hashwert:
         erzeugt.append(f"Konfiguration {hashwert[:12]}")
+        erzeugt_en.append(f"configuration {hashwert[:12]}")
     if lauf.get("created"):
         erzeugt.append(f"erstellt {lauf['created']}")
+        erzeugt_en.append(f"created {lauf['created']}")
 
     quelle = {
         "id": args.id,
@@ -260,26 +293,31 @@ def baue_quelle(args):
         quelle["prozentrang"] = prozentrang
     if isinstance(n, (int, float)):
         quelle["n"] = int(n)
-    quelle.update({
-        "titel": args.titel,
-        "kurz": args.kurz or args.titel,
-        "zitation": args.zitation,
-    })
+    titel, titel_en = zweisprachig(args, "titel", TITEL)
+    quelle.update({"titel": titel, "titel_en": titel_en})
+    if args.kurz:
+        quelle["kurz"] = args.kurz
+    else:
+        quelle.update({"kurz": titel, "kurz_en": titel_en})
+    quelle["zitation"] = args.zitation
     if args.fundstelle:
-        quelle["fundstelle"] = args.fundstelle
+        quelle["fundstelle"], quelle["fundstelle_en"] = zweisprachig(args, "fundstelle")
     if args.stichprobe:
-        quelle["stichprobe"] = args.stichprobe
+        quelle["stichprobe"], quelle["stichprobe_en"] = zweisprachig(args, "stichprobe")
     elif isinstance(n, (int, float)):
         quelle["stichprobe"] = "Normstichprobe, N = " + f"{int(n):,}".replace(",", ".")
+        quelle["stichprobe_en"] = f"Norm sample, N = {int(n):,}"
     else:
-        quelle["stichprobe"] = "Normstichprobe"
+        quelle.update({"stichprobe": "Normstichprobe", "stichprobe_en": "Norm sample"})
+    methode, methode_en = zweisprachig(args, "methode", METHODE)
     quelle.update({
         "kennwert": "T",
         "dezimalen_kennwert": d,
-        "methode": args.methode,
+        "methode": methode,
+        "methode_en": methode_en,
     })
     if args.hinweis:
-        quelle["hinweis"] = args.hinweis
+        quelle["hinweis"], quelle["hinweis_en"] = zweisprachig(args, "hinweis")
     if r["art"] == "mittelwert":
         quelle["abgleich"] = "raster"
     quelle.update({
@@ -294,6 +332,7 @@ def baue_quelle(args):
     if any(any(z) for z in extrapoliert):
         quelle["extrapoliert"] = extrapoliert
     quelle["erzeugt_mit"] = ", ".join(erzeugt)
+    quelle["erzeugt_mit_en"] = ", ".join(erzeugt_en)
     quelle["normpipe"] = {"version": args.version, "skala": args.skala, "verschiebung": verschiebung}
     return instrument, quelle
 
@@ -307,14 +346,14 @@ def main(argv=None):
     p.add_argument("--skala", required=True, help="Skala in normpipe, etwa total")
     p.add_argument("--id", required=True, help="id der Normgrundlage, etwa normpipe")
     p.add_argument("--zitation", required=True, help="vollständige Quellenangabe der Normen")
-    p.add_argument("--titel", default="Normen mit normpipe")
+    p.add_argument("--titel", help=f"Titel der Normgrundlage (Standard: {TITEL[0]})")
     p.add_argument("--kurz", help="Kurzbeleg, etwa Autorin et al. (2027)")
     p.add_argument("--fundstelle")
     p.add_argument("--stichprobe")
     p.add_argument("--hinweis")
-    p.add_argument("--methode", default="Bayesianische Normen, berechnet mit normpipe: Prozentränge und T-Werte je Bezugsgruppe "
-                                         "als Median über Ziehungen eines bayesianischen Bootstraps "
-                                         "(Dirichlet-Prior über die möglichen Rohwerte)")
+    p.add_argument("--methode", help="Beschreibung des Verfahrens (Standard: bayesianischer Bootstrap mit normpipe)")
+    for name in ("titel", "fundstelle", "stichprobe", "hinweis", "methode"):
+        p.add_argument(f"--{name}-en", help=f"englische Fassung von --{name}")
     p.add_argument("--intervall", choices=["integriert", "individuell", "keines"], default="integriert",
                    help="Intervall der Normgrundlage: integriert (Standard), individuell (bei festen Normwerten) oder keines")
     p.add_argument("--dezimalen", type=int, default=1, help="Nachkommastellen der T-Werte und Intervallgrenzen")

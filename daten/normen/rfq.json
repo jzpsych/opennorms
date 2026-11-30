@@ -4,12 +4,14 @@
  "name": "Reflective Functioning Questionnaire, 6-Item-Skala",
  "rohwert": {
   "bezeichnung": "RFQ-6-Mittelwert",
+  "bezeichnung_en": "RFQ-6 mean score",
   "art": "mittelwert",
   "items": 6,
   "item_min": 1,
   "item_max": 7,
   "dezimalen": 2,
   "erklaerung": "Mittelwert der Items 1, 2, 3, 5, 6 und 8 (Antworten 1 bis 7, ohne Umkodierung)",
+  "erklaerung_en": "Mean of items 1, 2, 3, 5, 6, and 8 (responses 1 to 7, without recoding)",
   "itemeingabe": {
    "bloecke": [
     {
@@ -28,6 +30,7 @@
     }
    ],
    "hinweis": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („stimme gar nicht zu“) bis 7 („stimme völlig zu“), ohne Umkodierung. Die Items 4 und 7 des Bogens gehen in die RFQ-6 nicht ein und werden hier nicht abgefragt.",
+   "hinweis_en": "Enter the responses as they were marked: 1 (“stimme gar nicht zu” [strongly disagree]) to 7 (“stimme völlig zu” [strongly agree]), without recoding. Items 4 and 7 of the form are not part of the RFQ-6 and are not asked for here.",
    "beispiel": {
     "1": 3,
     "2": 2,
@@ -45,14 +48,19 @@
    "grundlage": "verteilung",
    "n": 2447,
    "titel": "Publizierte Normen",
+   "titel_en": "Published norms",
    "kurz": "Spitzer et al. (2021)",
    "zitation": "Spitzer, C., Zimmermann, J., Brähler, E., Euler, S., Wendt, L. P., & Müller, S. (2021). Die deutsche Version des Reflective Functioning Questionnaire (RFQ): Eine teststatistische Überprüfung in der Allgemeinbevölkerung. Psychotherapie, Psychosomatik, Medizinische Psychologie, 71(3–4), 124–131. https://doi.org/10.1055/a-1234-6317",
    "fundstelle": "Tab. 4",
+   "fundstelle_en": "Table 4",
    "stichprobe": "repräsentative Allgemeinbevölkerung, n = 2.447 (1.311 Frauen, 1.136 Männer)",
+   "stichprobe_en": "Representative general population, n = 2,447 (1,311 women, 1,136 men)",
    "kennwert": "PR",
    "richtung": "kennwert_zu_rohwert",
    "methode": "Tabelliert ist der Skalenwert, der zu einem Prozentrang gehört (in Schritten von 5). Der Rechner gibt deshalb einen Bereich an.",
+   "methode_en": "The table lists the scale score that corresponds to each percentile rank (in steps of 5). The calculator therefore reports a range.",
    "hinweis": "Höhere Werte bedeuten mehr Unsicherheit über mentale Zustände.",
+   "hinweis_en": "Higher scores indicate more uncertainty about mental states.",
    "bezugsgruppen": [
     "gesamt",
     "geschlecht"
@@ -61,17 +69,20 @@
     {
      "id": "gesamt",
      "name": "Gesamtstichprobe",
+     "name_en": "Total sample",
      "n": 2447
     },
     {
      "id": "w",
      "name": "Frauen",
+     "name_en": "Women",
      "geschlecht": "w",
      "n": 1311
     },
     {
      "id": "m",
      "name": "Männer",
+     "name_en": "Men",
      "geschlecht": "m",
      "n": 1136
     }

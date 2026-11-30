@@ -4,12 +4,14 @@
  "name": "Skala zur Erfassung des Funktionsniveaus der Persönlichkeit (LPFS-SR)",
  "rohwert": {
   "bezeichnung": "SEFP-S-Mittelwert",
+  "bezeichnung_en": "SEFP-S mean score",
   "art": "mittelwert",
   "items": 80,
   "item_min": 1,
   "item_max": 4,
   "dezimalen": 2,
   "erklaerung": "Mittelwert der 80 Items (Antworten 1 bis 4), die 12 Items zu adaptiven Aspekten umgepolt",
+  "erklaerung_en": "Mean of the 80 items (responses 1 to 4), with the 12 items on adaptive aspects reverse-scored",
   "itemeingabe": {
    "bloecke": [
     {
@@ -116,10 +118,12 @@
     76
    ],
    "hinweis": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („stimmt überhaupt nicht“) bis 4 („stimmt voll und ganz“). Die zwölf Items zu adaptiven Aspekten (1, 4, 11, 14, 26, 37, 39, 40, 44, 51, 61 und 76) polt der Rechner um.",
+   "hinweis_en": "Enter the responses as they were marked: 1 (“stimmt überhaupt nicht” [not at all true]) to 4 (“stimmt voll und ganz” [completely true]). The calculator reverse-scores the twelve items on adaptive aspects (1, 4, 11, 14, 26, 37, 39, 40, 44, 51, 61, and 76).",
    "subskalen": [
     {
      "id": "identitaet",
      "name": "Identität",
+     "name_en": "Identity",
      "items": [
       4,
       7,
@@ -151,6 +155,7 @@
     {
      "id": "selbststeuerung",
      "name": "Selbststeuerung",
+     "name_en": "Self-direction",
      "items": [
       1,
       14,
@@ -180,6 +185,7 @@
     {
      "id": "empathie",
      "name": "Empathie",
+     "name_en": "Empathy",
      "items": [
       2,
       11,
@@ -204,6 +210,7 @@
     {
      "id": "naehe",
      "name": "Nähe",
+     "name_en": "Intimacy",
      "items": [
       3,
       5,
@@ -320,14 +327,19 @@
    "art": "gemeinsame_metrik",
    "grundlage": "gemeinsame_metrik",
    "titel": "Gemeinsame Metrik",
+   "titel_en": "Common metric",
    "kurz": "Zimmermann et al. (2020)",
    "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
    "fundstelle": "Online-Supplement, Tabelle S4",
+   "fundstelle_en": "Online supplement, Table S4",
    "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "stichprobe_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
    "kennwert": "T",
    "dezimalen_kennwert": 1,
    "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "methode_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
    "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "hinweis_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
    "rohwert_hinweis": "SEFP-S-Mittelwert (LPFS-SR)",
    "abgleich": "raster",
    "bezugsgruppen": [
@@ -336,7 +348,8 @@
    "gruppen": [
     {
      "id": "gesamt",
-     "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)"
+     "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)",
+     "name_en": "General population (referenced via the IPO-16 norm sample)"
     }
    ],
    "spalten": [
@@ -1557,7 +1570,8 @@
      0.49,
      0.5
     ],
-    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten."
+    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
+    "erklaerung_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
    }
   }
  ]
