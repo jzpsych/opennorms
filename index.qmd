@@ -49,7 +49,7 @@ toc: false
 ::: {.eintrag}
 ### [Instrumente](instrumente.qmd)
 
-Vierzehn Verfahren zu Persönlichkeitsfunktionsniveau, Persönlichkeitsmerkmalen, Beziehungsmustern und Mentalisierung, mit Literatur, Bezugsquellen und, soweit die Rechte es erlauben, zum Herunterladen. Für IPO-16, LPFS-BF 2.0, SES und RFQ-6 rechnet die Instrumentenseite Rohwerte direkt in Normwerte um.
+Vierzehn Verfahren zu Persönlichkeitsfunktionsniveau, Persönlichkeitsmerkmalen, Beziehungsmustern und Mentalisierung, mit Literatur, Bezugsquellen und, soweit die Rechte es erlauben, zum Herunterladen. Für IPO-16, LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11 und RFQ-6 rechnet die Instrumentenseite Rohwerte direkt in Normwerte um.
 :::
 
 ::: {.eintrag}
