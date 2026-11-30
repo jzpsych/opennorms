@@ -1,32 +1,34 @@
 ---
-title: "Datenschutz"
-subtitle: "Entwurf zur Abstimmung mit der oder dem Datenschutzbeauftragten der Universität"
+title: "Datenschutzerklärung"
 ---
 
-::: {.status-platzhalter}
-**Entwurf.** Die Angaben in eckigen Klammern hängen davon ab, wer das Portal betreibt und wo es liegt.
-:::
+## Verantwortlicher
 
-## Verantwortliche Stelle
+Prof. Dr. Johannes Zimmermann\
+Moritzstr. 2\
+34127 Kassel\
+E-Mail: <jz@uni-kassel.de>
 
-[Universität Kassel, vertreten durch …, Anschrift, Kontakt]
+## Bereitstellung der Website
 
-Datenschutzbeauftragte oder Datenschutzbeauftragter: [Name, Kontakt]
+Open Norms wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. Beim Aufruf einer Seite verarbeitet GitHub die technisch nötigen Verbindungsdaten. Nach eigenen Angaben speichert GitHub dabei die IP-Adresse der Besucherinnen und Besucher zu Sicherheitszwecken ([GitHub Docs: Was ist GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website.
 
-## Aufruf der Website
+Die Daten können in die USA übermittelt werden. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission (Art. 45 DSGVO). Wie lange GitHub die Daten speichert, richtet sich nach dem Zweck der Erhebung und nach gesetzlichen Pflichten; eine feste Frist nennt GitHub nicht. Einzelheiten stehen in der [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-Beim Aufruf jeder Seite verarbeitet der Webserver technisch notwendige Angaben: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge sowie Browser und Betriebssystem. Sie werden in Protokolldateien gespeichert, um den Betrieb und die Sicherheit des Angebots zu gewährleisten, und nach [Frist] gelöscht. Betreiber des Servers ist [Universität Kassel, IT-Servicezentrum, oder Hostinganbieter]. Rechtsgrundlage ist [Art. 6 Abs. 1 lit. e DSGVO in Verbindung mit … bzw. Art. 6 Abs. 1 lit. f DSGVO].
+Open Norms setzt keine Cookies, verwendet keine Analyse- oder Trackingwerkzeuge und lädt keine Inhalte von anderen Servern, auch keine Schriftarten. Verweise auf andere Websites, etwa zu Artikeln oder Materialien, sind gewöhnliche Links; Daten fließen dorthin erst, wenn Sie einen Link anklicken.
 
-Das Portal setzt keine Cookies, verwendet keine Analyse- oder Trackingwerkzeuge und lädt keine Inhalte von anderen Servern, auch keine Schriftarten.
+## Normrechner
 
-## Rechner
+Die Rechner arbeiten ausschließlich in Ihrem Browser. Eingegebene Werte, Alter und Geschlecht werden weder an den Server noch an Dritte übertragen und nicht gespeichert. Geladen werden nur die Normtabellen von Open Norms; die abgerufenen Adressen enthalten keine Angaben zur ausgewerteten Person. Wenn Sie die Seite schließen oder neu laden, sind die Eingaben gelöscht.
 
-Die Rechner arbeiten ausschließlich in Ihrem Browser. Eingegebene Werte, Alter und Geschlecht werden weder an den Server noch an Dritte übertragen und nicht gespeichert. Geladen werden nur die Normtabellen des Portals; die abgerufenen Adressen enthalten keine Angaben zur ausgewerteten Person. Wenn Sie die Seite schließen oder neu laden, sind die Eingaben gelöscht.
+## Kontakt per E-Mail
 
-## Kontaktaufnahme
-
-Wenn Sie uns per E-Mail schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten, und löschen sie, wenn sie dafür nicht mehr benötigt werden.
+Wenn Sie per E-Mail Kontakt aufnehmen, werden Ihre Angaben verarbeitet, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt in der Beantwortung Ihrer Anfrage. Die Angaben werden gelöscht, wenn sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
 
 ## Ihre Rechte
 
-[Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Beschwerde beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit; Formulierung nach Vorlage der Universität]
+Sie haben das Recht auf Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20) sowie das Recht, der Verarbeitung aufgrund berechtigter Interessen zu widersprechen (Art. 21). Wenden Sie sich dazu an die oben genannte Adresse.
+
+Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), etwa beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.
+
+Stand: November 2026

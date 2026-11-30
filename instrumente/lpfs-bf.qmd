@@ -4,13 +4,15 @@ subtitle: "LPFS-BF 2.0, deutsche Übersetzung"
 kuerzel: "LPFS-BF 2.0"
 art: "Übersetzung"
 sprachen: "Deutsch"
-normen: "Bevölkerungsnormen, gemeinsame Metrik, Rechner"
-categories: [Persönlichkeitsfunktionsniveau, DSM-5]
+normen: "Bevölkerungsnormen, gemeinsame Metrik"
+bereich: "Persönlichkeitsfunktionsniveau"
+rechner: "lpfs-bf"
 description: "Kurzskala zum Funktionsniveau der Persönlichkeit nach dem Alternativen DSM-5-Modell."
-css: ../assets/normen.css
 ---
 
 Die LPFS-BF 2.0 (Weekers et al., 2019) erfasst mit 12 Items das Funktionsniveau der Persönlichkeit nach Kriterium A des Alternativen DSM-5-Modells für Persönlichkeitsstörungen, getrennt nach Problemen mit dem Selbst und Problemen in Beziehungen. Die deutsche Fassung wurde in einer repräsentativen Bevölkerungsstichprobe (*n* = 2.470) und einer zweiten nichtklinischen Stichprobe (*n* = 849) geprüft und normiert; die Zwei-Faktoren-Struktur des Originals ließ sich in beiden Stichproben bestätigen (Spitzer et al., 2021).
+
+[Normwert berechnen](../rechner/lpfs-bf.qmd){.btn .btn-primary .knopf-rechner}
 
 <table class="steckbrief">
 <tr><th>Art</th><td>Deutsche Übersetzung, rückübersetzt und vom Autor des Originals (J. Hutsebaut) freigegeben</td></tr>
@@ -18,9 +20,9 @@ Die LPFS-BF 2.0 (Weekers et al., 2019) erfasst mit 12 Items das Funktionsniveau 
 <tr><th>Antwortformat</th><td>vierstufig: „trifft überhaupt nicht zu“ (1), „trifft eher nicht zu“ (2), „trifft eher zu“ (3), „trifft genau zu“ (4)</td></tr>
 <tr><th>Auswertung</th><td>Summenwerte: Gesamtwert 12 bis 48; Subskalen Selbst (Items 1–6) und Interpersonal (Items 7–12) je 6 bis 24</td></tr>
 <tr><th>Kennwerte</th><td>McDonalds ω für den Gesamtwert .93 und .94, für die Subskalen .83 bis .90</td></tr>
-<tr><th>Normen</th><td>T-Werte des Gesamtwerts für die Bevölkerung, gesamt, nach Geschlecht und nach Geschlecht und Alter; Mittelwert (T 50) bei 15, T 70 bei 33. Dazu die gemeinsame Metrik mit Intervall. Rechner unten</td></tr>
+<tr><th>Normen</th><td>T-Werte des Gesamtwerts für die Bevölkerung, gesamt, nach Geschlecht und nach Geschlecht und Alter; Mittelwert (T 50) bei 15, T 70 bei 33. Dazu die gemeinsame Metrik mit Intervall. <a href="../rechner/lpfs-bf.html">Normrechner</a></td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
-<tr><th>Rechte</th><td>Übersetzung; die deutsche Fassung ist auf der Website von De Viersprong, dem Institut des Originalautors J. Hutsebaut, öffentlich abrufbar (Link unter Materialien)</td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren. Die deutsche Fassung ist bei De Viersprong, dem Institut des Originalautors J. Hutsebaut, frei abrufbar (Link unter Materialien).</td></tr>
 </table>
 
 ## Normwerte
@@ -29,15 +31,12 @@ Der Rechner verwendet Tab. 5 aus Spitzer et al. (2021) mit T-Werten des Gesamtwe
 
 Als zweite Normgrundlage steht die gemeinsame Metrik zur Verfügung (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Gesamtwert von 17 und T 70 einem Gesamtwert von 40. Die Werte weichen von den publizierten Normen ab, weil beide Grundlagen auf unterschiedlichen Stichproben und Verfahren beruhen. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler).
 
-```{=html}
-<div class="normen-rechner" data-instrument="lpfs-bf"><p>Der Normwertrechner wird geladen …</p><noscript><p>Der Normwertrechner benötigt JavaScript. Die Berechnung findet in Ihrem Browser statt.</p></noscript></div>
-<script type="module" src="../js/normen-rechner.js"></script>
-```
+Der [Normrechner für die LPFS-BF 2.0](../rechner/lpfs-bf.qmd) wertet den Gesamtwert oder die 12 Itemantworten aus und nennt dabei auch die Summen der beiden Subskalen; Normen gibt es nur für den Gesamtwert.
 
 ## Materialien
 
 - Deutsche Fassung LPFS-BF 2.0 (PDF), öffentlich abrufbar bei De Viersprong: <https://www.deviersprong.nl/wp-content/uploads/2021/09/LPFS-BF-German-adapted-2021.pdf>
-- Dieselbe Fassung mit Hinweisen zur Auswertung (Word): [LPFS-BF_German_adapted_2021.docx](../materialien/lpfs-bf/LPFS-BF_German_adapted_2021.docx). Laut den Hinweisen im Fragebogen ist dies eine leicht überarbeitete Fassung der ersten deutschen Übersetzung, überarbeitet von André Kerber, Steffen Müller, Katharina Rek und Johannes Zimmermann im März 2019.
+- Dieselbe Fassung mit Hinweisen zur Auswertung (PDF): [LPFS-BF-2.0_deutsch.pdf](../materialien/lpfs-bf/LPFS-BF-2.0_deutsch.pdf). Laut den Hinweisen ist dies eine leicht überarbeitete Fassung der ersten deutschen Übersetzung, überarbeitet von André Kerber, Steffen Müller, Katharina Rek und Johannes Zimmermann im März 2019.
 
 ## Literatur
 

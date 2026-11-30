@@ -1,4 +1,5 @@
 {
+ "formatversion": 2,
  "instrument": "IPO-16",
  "name": "Inventar der Persönlichkeitsorganisation, 16-Item-Version",
  "rohwert": {
@@ -8,12 +9,62 @@
   "item_min": 1,
   "item_max": 5,
   "dezimalen": 2,
-  "erklaerung": "Mittelwert der 16 Items (Antworten 1 bis 5)"
+  "erklaerung": "Mittelwert der 16 Items (Antworten 1 bis 5)",
+  "itemeingabe": {
+   "bloecke": [
+    {
+     "items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "werte": [
+      1,
+      5
+     ]
+    }
+   ],
+   "hinweis": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („trifft nie zu“) bis 5 („trifft immer zu“).",
+   "beispiel": {
+    "1": 3,
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 2,
+    "6": 3,
+    "7": 2,
+    "8": 3,
+    "9": 3,
+    "10": 2,
+    "11": 3,
+    "12": 2,
+    "13": 3,
+    "14": 2,
+    "15": 3,
+    "16": 3
+   }
+  }
  },
  "quellen": [
   {
    "id": "zimmermann2015",
    "art": "publiziert",
+   "grundlage": "verteilung",
+   "prozentrang": "kumulativ",
+   "n": 2502,
    "titel": "Publizierte Normen",
    "kurz": "Zimmermann et al. (2015)",
    "zitation": "Zimmermann, J., Benecke, C., Hörz-Sagstetter, S., & Dammann, G. (2015). Normierung der deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). Zeitschrift für Psychosomatische Medizin und Psychotherapie, 61(1), 5–18. https://doi.org/10.13109/zptm.2015.61.1.5",
@@ -782,6 +833,7 @@
   {
    "id": "gemeinsame_metrik",
    "art": "gemeinsame_metrik",
+   "grundlage": "gemeinsame_metrik",
    "titel": "Gemeinsame Metrik",
    "kurz": "Zimmermann et al. (2020)",
    "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
@@ -1068,6 +1120,7 @@
     ]
    ],
    "intervall": {
+    "typ": "individuell",
     "art": "standardfehler",
     "niveau": 95,
     "z": 1.96,

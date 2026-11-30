@@ -4,8 +4,8 @@ subtitle: "RS, deutsche Übersetzung"
 kuerzel: "RS"
 art: "Übersetzung"
 sprachen: "Deutsch"
-normen: "–"
-categories: [Selbsterleben]
+normen: "keine hinterlegt"
+bereich: "Selbsterleben"
 description: "Selbstbericht zum Erleben von Echtheit als Kernmerkmal von Authentizität."
 ---
 
@@ -18,7 +18,7 @@ Die Realness Scale erfasst, wie sehr Menschen ihre Gedanken, Gefühle und Wünsc
 <tr><th>Kennwerte</th><td>Deutsche Fassung: ein inhaltlicher Faktor plus Methodenfaktor für die umgepolten Items mit angemessener Passung; Cronbachs α = .85. Positive Zusammenhänge mit Extraversion und interpersonaler Kompetenz, negative mit Neurotizismus und Angst vor negativer Bewertung</td></tr>
 <tr><th>Normen</th><td>keine</td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
-<tr><th>Rechte</th><td>Übersetzung; Freigabe mit der Originalautorengruppe um C. J. Hopwood abstimmen. <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
 </table>
 
 ## Materialien
@@ -46,11 +46,7 @@ Die englischen Items stehen im Anhang von Hopwood et al. (2021). Die Daten aller
 | 11 | Ich teile meine Gefühle anderen mit, auch wenn es sie stört. | + |
 | 12 | Ich sage den Leuten, was ich will, auch wenn sie vielleicht nicht das Gleiche wollen. | + |
 
-: Deutsche Realness Scale nach Dumat (2019, Anhang F). Die Polung (− = umgepolt) ist aus dem Wortlaut abgeleitet und entspricht der Angabe „6 umgepolt“; der Auswertungsschlüssel des Artikels wurde noch nicht abgeglichen. {.table-sm}
-
-::: {.status-platzhalter}
-**Noch nicht hinterlegt:** Fragebogen als PDF.
-:::
+: Deutsche Realness Scale nach Dumat (2019, Anhang F). Die Polung (− = umgepolt) ist aus dem Wortlaut abgeleitet und entspricht der Angabe von sechs umgepolten Items; mit einem veröffentlichten Auswertungsschlüssel ist sie nicht abgeglichen. {.table-sm}
 
 ## Literatur
 

@@ -1,0 +1,16 @@
+---
+title: "Seite nicht gefunden"
+pagetitle: "Seite nicht gefunden: Open Norms"
+toc: false
+search: false
+---
+
+::: {.fehlerseite}
+Diese Adresse gibt es auf Open Norms nicht. Vielleicht wurde die Seite verschoben oder die Adresse ist unvollständig.
+
+::: {.knopfzeile}
+[Zur Startseite](/index.qmd){.btn .btn-primary}
+[Normrechner](/rechner/index.qmd){.btn .btn-outline-primary}
+[Instrumente](/instrumente.qmd){.btn .btn-outline-primary}
+:::
+:::

@@ -6,32 +6,45 @@ project:
     - "*.qmd"
     - "instrumente/*.qmd"
     - "rechner/*.qmd"
-  # Dateien, die der Rechner zur Laufzeit lädt, unverändert mitkopieren
+  # Dateien, die die Rechner zur Laufzeit laden, unverändert mitkopieren
   resources:
     - "js/**"
     - "daten/**"
     - "materialien/**"
+    - "assets/og-bild.png"
+  # Quarto-Modul ohne Browserspeicher, siehe Skript
+  post-render: werkzeuge/nach_dem_rendern.py
 
 lang: de
 
 website:
-  title: "Instrumente zur Persönlichkeitsdiagnostik"
-  description: "Fragebögen, Normen und Auswertungshilfen aus dem Fachgebiet Differentielle Psychologie der Universität Kassel."
+  title: "Open Norms"
+  description: "Normwerte für psychologische Fragebögen: Normrechner mit offen dokumentierten Normgrundlagen, dazu Instrumente und Materialien."
+  site-url: https://opennorms.org
+  favicon: assets/favicon.svg
+  open-graph:
+    locale: de_DE
+    site-name: Open Norms
+    image: /assets/og-bild.png
+    image-alt: "Open Norms: Normwerte für psychologische Fragebögen"
+    image-width: 1200
+    image-height: 630
   search:
     location: navbar
     type: textbox
   navbar:
+    title: "Open Norms"
+    logo: assets/favicon.svg
+    logo-alt: "Startseite"
     left:
-      - href: index.qmd
-        text: Start
+      - href: rechner/index.qmd
+        text: Normrechner
       - href: instrumente.qmd
         text: Instrumente
-      - href: rechner/pid5.qmd
-        text: PID-5-Rechner
       - href: ueber.qmd
-        text: Über das Portal
+        text: Über
   page-footer:
-    left: "Prototyp des Fachgebiets Differentielle Psychologie, Universität Kassel"
+    left: "Open Norms · Johannes Zimmermann"
     right:
       - text: Impressum
         href: impressum.qmd

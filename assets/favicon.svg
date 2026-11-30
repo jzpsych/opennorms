@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Open Norms</title>
+  <rect width="64" height="64" rx="14" fill="#1f4e79"/>
+  <path d="M7 47 C 19 47, 21 17, 32 17 S 45 47, 57 47" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="45.5" cy="38" r="5.5" fill="#f28e7a" stroke="#1f4e79" stroke-width="2"/>
+</svg>

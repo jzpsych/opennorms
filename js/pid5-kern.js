@@ -11,7 +11,7 @@
 //   norms_<version>.csv    Normtabellen Gesamtbevölkerung / Geschlecht x Altersgruppe
 //   alter_<version>.json   altersgenaue Normen (kompakt, verlustfrei umgewandelt)
 
-export const KERN_VERSION = "0.1.0 (Prototyp, entspricht pid5_platform.R 2026-09-14)";
+export const KERN_VERSION = "1.0.0 (entspricht pid5_platform.R 2026-09-14)";
 
 // ---------------------------------------------------------------------------
 // Numerik, wie R sie verwendet

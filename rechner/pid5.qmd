@@ -20,7 +20,7 @@ Die Fragebögen selbst erhalten Sie bei den Rechteinhabern; Bezugsquellen und Li
 :::
 
 ```{=html}
-<div id="pid5-rechner" class="pid5-rechner">
+<div id="pid5-rechner" class="pid5-rechner rechner">
   <p>Der Rechner wird geladen …</p>
   <noscript><p>Der Rechner benötigt JavaScript. Alle Berechnungen finden in Ihrem Browser statt.</p></noscript>
 </div>

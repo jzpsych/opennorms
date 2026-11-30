@@ -4,8 +4,8 @@ subtitle: "PDD, deutsch- und englischsprachige Version"
 kuerzel: "PDD"
 art: "Eigenentwicklung"
 sprachen: "Deutsch, Englisch"
-normen: "–"
-categories: [Persönlichkeitsdynamik]
+normen: "keine hinterlegt"
+bereich: "Persönlichkeitsdynamik"
 description: "Tagebuchverfahren zur Erfassung der Dynamik von Persönlichkeit im Alltag."
 ---
 
@@ -20,7 +20,7 @@ Das Personality Dynamics Diary ist ein Tagebuchverfahren. Die Person schätzt je
 <tr><th>Auswertung</th><td>Personenmittelwerte der Skalen und Zusammenhänge innerhalb der Person über die Tage, etwa zwischen Situationen und Verhalten</td></tr>
 <tr><th>Normen</th><td>keine</td></tr>
 <tr><th>Sprachen</th><td>Deutsch, Englisch</td></tr>
-<tr><th>Rechte</th><td>Eigene Rechte der Autorengruppe; Lizenz festlegen. <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+<tr><th>Rechte</th><td>Die Rechte liegen bei der Autorengruppe; der Tagebuchbogen trägt den Vermerk „(c) Zimmermann &amp; Wright, 2014“.</td></tr>
 </table>
 
 Die Skalen erreichten eine akzeptable Reliabilität innerhalb und zwischen Personen. Die klinischen Studien stützen Reliabilität, Validität und klinischen Nutzen, zeigen aber auch Hürden in der Praxis und den Bedarf an weiterer Replikation (Zimmermann et al., 2019).
@@ -29,11 +29,7 @@ Die Skalen erreichten eine akzeptable Reliabilität innerhalb und zwischen Perso
 
 Die Itemformulierungen auf Deutsch und Englisch stehen in den Anhängen A und B von Zimmermann et al. (2019).
 
-- Deutscher Tagebuchbogen für einen Tag (Word, Vermerk „(c) Zimmermann & Wright, 2014“): [PDD_final.doc](../materialien/pdd/PDD_final.doc). Abschnitt A enthält die 11 Situationen, Abschnitt B die 21 Erlebens- und Verhaltensweisen, jeweils mit einem Freitextfeld.
-
-::: {.status-platzhalter}
-**Noch nicht hinterlegt:** Vorlage für Smartphone-Erhebungen, Auswertungsskript und eine Vorlage für die Rückmeldung an Therapeutinnen und Therapeuten.
-:::
+- Deutscher Tagebuchbogen für einen Tag (PDF, zwei Seiten): [PDD_deutsch.pdf](../materialien/pdd/PDD_deutsch.pdf). Abschnitt A enthält die 11 Situationen, Abschnitt B die 21 Erlebens- und Verhaltensweisen, jeweils mit einem Freitextfeld.
 
 ## Literatur
 

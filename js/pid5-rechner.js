@@ -291,9 +291,9 @@ function markierungen(z) {
   return f;
 }
 
-function tabelleHTML(zeilen, labels, { primaer = [], koepfe = {}, gesamt = false } = {}) {
+function tabelleHTML(zeilen, labels, { primaer = [], koepfe = {}, gesamt = false, titel = "" } = {}) {
   const R = texte.results;
-  let html = `<div class="pr-tabelle-rahmen"><table class="pr-tabelle"><thead><tr>
+  let html = `<div class="pr-tabelle-rahmen" tabindex="0" role="region" aria-label="${esc(titel)}"><table class="pr-tabelle"><thead><tr>
     <th scope="col">${R.col_scale}</th><th scope="col" class="num">${R.col_items}</th><th scope="col" class="num">${R.col_sum}</th>
     <th scope="col" class="num">${R.col_mean}</th><th scope="col" class="num">${R.col_T}</th><th scope="col" class="num">${R.col_ci}</th>
     <th scope="col" class="num">${R.col_pctl}</th></tr></thead><tbody>`;
@@ -326,7 +326,7 @@ function hoheItemsHTML(erg) {
   const zeilen = intern.map((k) => ({ pos: position.get(k), k })).sort((a, b) => a.pos - b.pos)
     .map(({ pos, k }) => `<tr><td class="num">${pos}</td><td>${esc(skala(k))}${i.umgepolt.includes(k) ? ` <span class="pr-leise">(${R.reversed_marker})</span>` : ""}</td></tr>`).join("");
   return html + `<p>${R.high_items_text} Die Itemtexte stehen im Fragebogen.</p>
-    <div class="pr-tabelle-rahmen"><table class="pr-tabelle pr-schmal"><thead><tr><th scope="col" class="num">Nr. im Bogen</th>
+    <div class="pr-tabelle-rahmen" tabindex="0" role="region" aria-label="${esc(R.high_items_heading)}"><table class="pr-tabelle pr-schmal"><thead><tr><th scope="col" class="num">Nr. im Bogen</th>
     <th scope="col">${R.col_item_facet}</th></tr></thead><tbody>${zeilen}</tbody></table></div>`;
 }
 
@@ -348,7 +348,7 @@ function ergebnisHTML(erg) {
   for (const h of erg.rahmen.hinweise) html += `<div class="pr-hinweis">${R[h]}</div>`;
 
   const zeilenD = [...erg.domaenen, erg.gesamt];
-  html += `<h3>${R.table_domains_heading}</h3>` + tabelleHTML(zeilenD, domLabels, { gesamt: true });
+  html += `<h3>${R.table_domains_heading}</h3>` + tabelleHTML(zeilenD, domLabels, { gesamt: true, titel: R.table_domains_heading });
   html += `<p class="pr-klein">${texte.total.footnote}</p>`;
   let fehlend = zeilenD.some((z) => z.flag_missing);
   let extrap = zeilenD.some((z) => z.flag_extrap);
@@ -359,7 +359,7 @@ function ergebnisHTML(erg) {
     for (const [d, f] of Object.entries(def.facetten_anzeige)) koepfe[f[0]] = bez().domaenen[d];
     const primaer = Object.values(def.facetten_anzeige).length ? Object.keys(def.facetten_anzeige).flatMap((d) => i.domaenen[d]) : [];
     const ft = ordnung.map((f) => erg.facetten.find((z) => z.scale === f));
-    html += `<h3>${R.table_facets_heading}</h3>` + tabelleHTML(ft, bez().facetten, { primaer, koepfe });
+    html += `<h3>${R.table_facets_heading}</h3>` + tabelleHTML(ft, bez().facetten, { primaer, koepfe, titel: R.table_facets_heading });
     html += `<p class="pr-klein">${R.footnote_facets_primary}</p>`;
     fehlend = fehlend || ft.some((z) => z.flag_missing);
     extrap = extrap || ft.some((z) => z.flag_extrap);
@@ -393,12 +393,12 @@ function ergebnisHTML(erg) {
 
   html += `<h3>${R.how_to_read_heading}</h3><div class="pr-info">${R.how_to_read}</div>`;
   html += `<div class="pr-quelle"><p><b>Normen:</b> ${esc(manifest.quelle)} Normtabellen: <a href="${esc(manifest.archiv)}">${esc(manifest.archiv)}</a> (${esc(manifest.lizenz)}), Stand der Normdateien ${esc(manifest.erzeugt)}.</p>
-    <p><b>Auswertung:</b> PID-5-Normwertrechner, Version ${esc(KERN_VERSION)}. Berechnet im Browser; die Eingaben wurden nicht übertragen oder gespeichert.
+    <p><b>Auswertung:</b> Open Norms, Normrechner PID-5, Version ${esc(KERN_VERSION)} (opennorms.org). Berechnet im Browser; die Eingaben wurden nicht übertragen oder gespeichert.
     Die Ergebnisse ersetzen keine klinische Beurteilung.</p></div>`;
   html += VORSCHAU
     ? `<div class="pr-aktionen pr-nicht-drucken">
         <button type="button" class="btn btn-outline-secondary" data-aktion="neu">Neue Auswertung</button>
-        <span class="pr-leise">Drucken, Speichern als PDF und CSV-Export sind in dieser Vorschau abgeschaltet; im Portal stehen sie hier.</span></div>`
+        <span class="pr-leise">Drucken, Speichern als PDF und CSV-Export sind in dieser Vorschau abgeschaltet; auf opennorms.org stehen sie hier.</span></div>`
     : `<div class="pr-aktionen pr-nicht-drucken">
         <button type="button" class="btn btn-primary" data-aktion="drucken">Drucken oder als PDF speichern</button>
         <button type="button" class="btn btn-outline-secondary" data-aktion="csv">Tabelle als CSV speichern</button>

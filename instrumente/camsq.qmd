@@ -4,8 +4,8 @@ subtitle: "CAMSQ, deutsch- und englischsprachige Fassung"
 kuerzel: "CAMSQ"
 art: "Eigenentwicklung"
 sprachen: "Deutsch, Englisch"
-normen: "–"
-categories: [Mentalisierung]
+normen: "keine hinterlegt"
+bereich: "Mentalisierung"
 description: "Selbstbericht zur Gewissheit über eigene mentale Zustände und die anderer Menschen."
 ---
 
@@ -16,6 +16,7 @@ Der CAMSQ erfasst im Selbstbericht, wie sicher sich Menschen darin sind, ihre ei
 <tr><th>Aufbau</th><td>20 Items, je 10 für die Skalen Self-Certainty und Other-Certainty</td></tr>
 <tr><th>Antwortformat</th><td>siebenstufige Häufigkeitsskala, von 1 („never“) bis 7 („always“)</td></tr>
 <tr><th>Auswertung</th><td>Mittelwert der Items je Skala. Die Other-Self-Discrepancy ist die Differenz Other-Certainty minus Self-Certainty; die Autoren empfehlen, sie mit bedingungsbasierter Regression zu analysieren (Humberg et al., 2018), weil die einfache Differenz mit beiden Skalen konfundiert ist</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt</td></tr>
 <tr><th>Sprachen</th><td>Deutsch, Englisch</td></tr>
 <tr><th>Rechte</th><td>CC BY-NC-ND 4.0 laut Validierungsartikel. Übersetzungen und andere Ableitungen, etwa Kurzformen, dürfen nur mit Zustimmung der Autoren veröffentlicht oder verbreitet werden</td></tr>
 </table>
@@ -23,10 +24,6 @@ Der CAMSQ erfasst im Selbstbericht, wie sicher sich Menschen darin sind, ihre ei
 ## Materialien
 
 Die deutsche und die englische Fassung für die Papier-und-Bleistift-Erhebung sind offen zugänglich unter <https://osf.io/ea5nx/>. Dort liegen auch Präregistrierung, Daten und Analyseskripte der Validierungsstudie.
-
-::: {.status-platzhalter}
-**Muster für eine Downloadseite.** Hier können zusätzlich ein Auswertungsschlüssel, eine R-Syntax und Vorlagen für Onlineerhebungen stehen, jeweils mit Versionsnummer und DOI. Die Dateien liegen dauerhaft archiviert, etwa im Open Test Archive oder bei Zenodo; diese Seite verweist dorthin.
-:::
 
 ## Nutzung und Lizenz
 

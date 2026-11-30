@@ -1,0 +1,38 @@
+---
+title: "Normrechner"
+subtitle: "Rohwerte in Normwerte umrechnen, mit offen dokumentierter Normgrundlage"
+description: "Sieben Normrechner für Fragebögen zur Persönlichkeit und ihren Störungen, mit wählbarer Normgrundlage und druckbarem Ergebnisbogen."
+page-layout: full
+toc: false
+---
+
+::::: {.seite-breit}
+
+Jeder Rechner hat eine eigene Seite. Sie geben einen Gesamtwert oder die Itemantworten vom Bogen ein, wählen Normgrundlage und Bezugsgruppe und erhalten einen Ergebnisbogen zum Drucken oder Speichern als PDF. Die Berechnung läuft vollständig in Ihrem Browser; Eingaben werden nicht übertragen.
+
+{{< include ../_kacheln-rechner.qmd >}}
+
+:::: {.abschnitt}
+## Normgrundlagen
+
+Für ein Instrument kann es mehrere Normgrundlagen geben. Der Rechner lässt Sie wählen, beschreibt zu jeder Grundlage Stichprobe, Verfahren, Bezugsgruppen und Genauigkeit und nennt sie im Ergebnis.
+
+- **Verteilungsbasierte Normen** sind die Normtabellen aus den Validierungsartikeln, unverändert übernommen. Ihre T-Werte oder Prozentränge beruhen auf der beobachteten Verteilung der Rohwerte in der Normstichprobe; Intervalle nennen sie nicht. Der Rechner schlägt den Rohwert nach und interpoliert nicht: Fehlt ein Rohwert in der Tabelle, nennt er die benachbarten Zeilen.
+- **Modellbasierte Normen** schätzen die Ausprägung des Merkmals mit einem Modell der Item-Response-Theorie, das in der Normstichprobe geschätzt wurde, und geben dazu ein Intervall an. So bei der PDS-ICD-11.
+- **Die gemeinsame Metrik** bringt sechs Selbstberichtsmaße des Schweregrads von Persönlichkeitsstörungen über ein IRT-Modell auf eine T-Skala, die auf die Allgemeinbevölkerung bezogen ist (Zimmermann et al., 2020). Damit lassen sich Werte verschiedener Fragebögen vergleichen; für einzelne Personen ist die Umrechnung mit erheblicher Unsicherheit verbunden. Sie steht für IPO-16, LPFS-BF 2.0, SEFP-S und SASPD zur Verfügung.
+- **Bayesianische Normen** liefern zu jedem Normwert Intervalle, die auch die Unsicherheit der Normen selbst enthalten. So sind die PID-5-Normen berechnet. Das offene R-Paket [normpipe](https://github.com/jzpsych/normpipe) verallgemeinert dieses Verfahren für weitere Instrumente; die Rechner übernehmen seine Normtabellen direkt.
+::::
+
+:::: {.abschnitt}
+## Intervalle
+
+Ein Normwert ist eine Schätzung. Je nach Normgrundlage gibt der Rechner dazu ein Intervall aus; liefert eine Grundlage mehrere, wählen Sie das passende:
+
+- **Individuell:** der Bereich für den wahren Wert der Person, der die Messungenauigkeit des Fragebogens berücksichtigt. Diese Art liefern die modellbasierten Normen der PDS-ICD-11 und die gemeinsame Metrik.
+- **Normbezogen:** der Bereich für den Normwert selbst, der berücksichtigt, dass die Normen aus einer Stichprobe geschätzt sind.
+- **Integriert:** beides zusammen. Der PID-5-Rechner zeigt dieses Intervall.
+
+Die meisten publizierten Normtabellen enthalten keine Intervalle. Auch dort ist ein einzelner Wert nur eine Schätzung, und bei Kurzformen ist die Unsicherheit groß.
+::::
+
+:::::

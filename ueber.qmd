@@ -1,38 +1,43 @@
 ---
-title: "Über das Portal"
+title: "Über Open Norms"
+description: "Zweck, Herkunft und Technik von Open Norms, dazu Normgrundlagen, normpipe, Nutzungsbedingungen und Zitierhinweise."
 ---
 
 ## Zweck
 
-Das Portal sammelt Fragebögen, die im Fachgebiet Differentielle Psychologie der Universität Kassel entwickelt, übersetzt oder adaptiert wurden. Es stellt Beschreibungen, Literatur und, soweit die Rechte es erlauben, die Materialien selbst bereit. Für Verfahren mit publizierten Normen bietet es Rechner an, die Rohwerte in Normwerte umrechnen.
+Open Norms rechnet Rohwerte psychologischer Fragebögen in Normwerte um und legt offen, worauf jede Norm beruht: Stichprobe, Verfahren, Bezugsgruppe und Genauigkeit. Dazu beschreibt es vierzehn Verfahren mit Literatur und, soweit die Rechte es erlauben, mit den Materialien selbst.
+
+## Herkunft
+
+Open Norms bündelt Verfahren, an deren Entwicklung, Übersetzung oder Adaption Johannes Zimmermann zusammen mit den jeweiligen Koautorinnen und Koautoren beteiligt war. Er ist Professor für Differentielle Psychologie an der Universität Kassel ([Profil](https://www.uni-kassel.de/fb01/institute/institut-fuer-psychologie/fachgebiete/differentielle-psychologie/prof-dr-johannes-zimmermann.html)) und Anbieter dieser Website.
 
 ## Wofür die Rechner gedacht sind
 
-Die Rechner sind digitale Fassungen publizierter Normtabellen. Sie dienen der Forschung, der Lehre und der fachkundigen Interpretation von Testergebnissen durch Fachpersonen. Sie stellen keine Diagnosen, geben keine Behandlungsempfehlungen und ersetzen keine klinische Beurteilung. Wo eine Normgrundlage Intervalle liefert, zeigt der Rechner sie an: beim PID-5, bei der gemeinsamen Metrik und bei den modellbasierten Normen der PDS-ICD-11. Interpretieren Sie diese Intervalle, nicht nur die Punktwerte. Die meisten publizierten Normtabellen enthalten keine Intervalle; auch dort ist ein einzelner Wert aber nur eine Schätzung.
+Die Rechner setzen publizierte Normtabellen und Normmodelle digital um. Sie dienen der Forschung, der Lehre und der fachkundigen Interpretation von Testergebnissen durch Fachpersonen. Sie stellen keine Diagnosen, geben keine Behandlungsempfehlungen und ersetzen keine klinische Beurteilung. Wo eine Normgrundlage Intervalle liefert, zeigt der Rechner sie an; interpretieren Sie dann das Intervall, nicht nur den Punktwert. Die meisten publizierten Normtabellen enthalten keine Intervalle, aber auch dort ist ein einzelner Wert nur eine Schätzung.
 
 ## Normgrundlagen
 
-Für ein Instrument kann es mehr als eine Normgrundlage geben. Der Rechner auf der Instrumentenseite lässt Sie wählen und nennt im Ergebnis immer, welche Grundlage und welche Bezugsgruppe verwendet wurde.
+Für ein Instrument kann es mehrere Normgrundlagen geben: verteilungsbasierte Normtabellen aus den Validierungsartikeln, modellbasierte Normen, die gemeinsame Metrik für den Schweregrad von Persönlichkeitsstörungen und bayesianische Normen. Der Rechner lässt Sie wählen, beschreibt jede Grundlage mit Stichprobe, Verfahren, Bezugsgruppen und Fundstelle und nennt sie im Ergebnis. Eine Übersicht der Grundlagen und Intervallarten steht auf der Seite [Normrechner](rechner/index.qmd#normgrundlagen).
 
-- **Publizierte Normen.** Die Normtabelle aus dem Validierungsartikel oder seinem Online-Supplement, unverändert übernommen. Der Rechner schlägt den Rohwert nach und interpoliert nicht. Fehlt ein Rohwert in der Tabelle, nennt er die benachbarten Zeilen. Nennt die Tabelle ein Konfidenzintervall, wie die modellbasierten Normen der PDS-ICD-11, gibt der Rechner es mit aus.
-- **Gemeinsame Metrik.** Zimmermann et al. (2020) haben sechs Selbstberichtsmaße des Schweregrads von Persönlichkeitsstörungen über ein IRT-Modell auf eine gemeinsame T-Skala gebracht, bezogen auf die Allgemeinbevölkerung. Damit lassen sich Werte verschiedener Fragebögen vergleichen; für einzelne Personen ist die Umrechnung mit erheblicher Unsicherheit verbunden. Die Option steht bei IPO-16, LPFS-BF 2.0, SEFP-S und SASPD zur Verfügung. Grundlage ist Tabelle S4 im Online-Supplement des Artikels; sie nennt zu jedem möglichen Gesamtwert einen T-Wert und einen Standardfehler, aus dem der Rechner ein ungefähres 95-%-Intervall bildet.
-- **Bayesianische Normen.** Die PID-5-Normen beruhen auf einem bayesianischen Modell, das zu jedem T-Wert ein 95&nbsp;%-Intervall für den wahren Wert liefert. Das Intervall fasst die Messungenauigkeit des Instruments und die Unsicherheit der Normen zusammen. Dieses Vorgehen ist auch für weitere Instrumente geplant.
+## normpipe
+
+Neue Normen entstehen mit [normpipe](https://github.com/jzpsych/normpipe), einem offenen R-Paket. Es verallgemeinert das Verfahren, mit dem die PID-5-Normen berechnet wurden, auf weitere Instrumente: Aus den Rohdaten einer Normstichprobe schätzt es Normtabellen für frei wählbare Bezugsgruppen, jeweils mit Intervallen. Die Rechner übernehmen diese Tabellen direkt und können drei Arten von Intervallen anzeigen: für den Messfehler der Person, für die Unsicherheit des Normwerts und für beides zusammen.
 
 ## Nutzungsbedingungen
 
-- **Eigene Instrumente:** Die Lizenz steht auf der jeweiligen Instrumentenseite.
-- **Übersetzte und adaptierte Instrumente:** Es gelten die Bedingungen der Originalrechteinhaber. Diese sind auf der jeweiligen Seite genannt.
-- **Normtabellen:** Die PID-5-Normen stehen unter CC BY 4.0. Die übrigen Normwerte stammen aus den auf der Instrumentenseite genannten Zeitschriftenartikeln; die Rechte an diesen Artikeln liegen bei den Verlagen. Bitte zitieren Sie in jedem Fall die angegebene Quelle.
-- **Programmcode:** MIT-Lizenz. Der Code ist öffentlich und darf in andere Anwendungen übernommen werden.
+- **Eigene Instrumente:** Die Bedingungen stehen auf der jeweiligen Instrumentenseite.
+- **Übersetzte und adaptierte Instrumente:** Die Rechte am Original liegen bei den Originalautorinnen und -autoren. Wo eine Fassung frei verfügbar ist, nennt die Instrumentenseite die Quelle.
+- **Normtabellen:** Die PID-5-Normen stehen unter CC BY 4.0. Die übrigen Normwerte stammen aus den auf den Instrumentenseiten genannten Zeitschriftenartikeln; die Rechte an diesen Artikeln liegen bei den Verlagen. Bitte zitieren Sie in jedem Fall die angegebene Quelle.
+- **Programmcode:** MIT-Lizenz. Der [Code](https://github.com/jzpsych/opennorms) ist öffentlich und darf in andere Anwendungen übernommen werden.
 
 ## Zitieren
 
-Zitieren Sie bitte das Instrument und, wenn Sie Normwerte berichten, die Normquelle sowie die verwendete Bezugsgruppe. Der Ergebnisbogen des Rechners enthält beides.
+Zitieren Sie bitte das Instrument und, wenn Sie Normwerte berichten, die Normquelle sowie die verwendete Bezugsgruppe. Der Ergebnisbogen des Rechners enthält beides, dazu die Version des Rechners, etwa: Open Norms, Normrechner LPFS-BF 2.0, Version 1.0.0 (opennorms.org).
 
 ## Technik und Prüfung
 
-Die Seiten sind statisch; es gibt keine Datenbank und keine Benutzerkonten. Die Rechner laufen als JavaScript im Browser. Der PID-5-Rechner wird bei jeder Änderung automatisch mit der R-Auswertung verglichen, die den publizierten Normen zugrunde liegt. Die übrigen Normtabellen sind aus den Artikeln übertragen und werden automatisch gegen Werte geprüft, die direkt aus den gedruckten Tabellen abgelesen wurden. Quellcode, Normdateien und Prüfprotokolle sind öffentlich.
+Die Seiten sind statisch; es gibt keine Datenbank und keine Benutzerkonten. Die Rechner laufen als JavaScript im Browser, und Eingaben verlassen das Gerät nicht. Der PID-5-Rechner wird automatisch mit der R-Auswertung verglichen, die den publizierten Normen zugrunde liegt. Die übrigen Normtabellen sind aus den Artikeln übertragen und werden automatisch gegen Werte geprüft, die direkt aus den gedruckten Tabellen abgelesen wurden. Vor jeder Veröffentlichung öffnet ein automatischer Test alle Rechnerseiten, wertet Beispielwerte aus und prüft die Seiten auf Barrierefreiheit. Quellcode, Normdateien und Tests liegen öffentlich auf [GitHub](https://github.com/jzpsych/opennorms).
 
 ## Kontakt
 
-Prof. Dr. Johannes Zimmermann, Fachgebiet Differentielle Psychologie, Universität Kassel, <jz@uni-kassel.de>
+Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

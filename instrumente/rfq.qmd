@@ -4,10 +4,10 @@ subtitle: "RFQ, deutsche Version, mit der Kurzskala RFQ-6"
 kuerzel: "RFQ"
 art: "Übersetzung"
 sprachen: "Deutsch"
-normen: "Bevölkerungsnormen (RFQ-6), Rechner"
-categories: [Mentalisierung]
+normen: "Bevölkerungsnormen (RFQ-6)"
+bereich: "Mentalisierung"
+rechner: "rfq"
 description: "Kurzfragebogen zum Mentalisieren; deutsche Fassung mit der eindimensionalen Kurzskala RFQ-6 und Prozenträngen."
-css: ../assets/normen.css
 ---
 
 Der RFQ (Fonagy et al., 2016) soll mit acht Items (RFQ-8) zwei Formen beeinträchtigten Mentalisierens erfassen: Unsicherheit über mentale Zustände (RFQ_U, Hypomentalisieren) und Gewissheit über mentale Zustände (RFQ_C, Hypermentalisieren). In einer großen Stichprobe der deutschen Allgemeinbevölkerung ließ sich diese Zwei-Skalen-Struktur nicht bestätigen; die Items bilden im Wesentlichen eine einzige Dimension ab. Spitzer et al. (2021) empfehlen deshalb eine Skala aus sechs Items (RFQ-6) und berichten dafür Prozentrangnormen.
@@ -16,25 +16,24 @@ Der RFQ (Fonagy et al., 2016) soll mit acht Items (RFQ-8) zwei Formen beeinträc
 **Zur Verwendung.** Die Autorinnen und Autoren der deutschen Studie sehen den Einsatz des RFQ-8 in Klinik und Forschung wegen seiner teststatistischen Mängel sehr kritisch, besonders für die Erfassung von Hypermentalisieren. Die RFQ-6 misst Unsicherheit über mentale Zustände. Eine ausführlichere Prüfung der Validität enthält Müller et al. (2022). Ein weiteres Verfahren aus dem Fachgebiet, das die Gewissheit über eigene und fremde mentale Zustände getrennt erfasst, ist der [CAMSQ](camsq.qmd).
 :::
 
+[Normwert berechnen](../rechner/rfq.qmd){.btn .btn-primary .knopf-rechner}
+
 <table class="steckbrief">
 <tr><th>Art</th><td>Deutsche Version des RFQ-8 (Fonagy et al., 2016)</td></tr>
 <tr><th>Aufbau</th><td>RFQ-8: 8 Items. RFQ-6: die Items 1, 2, 3, 5, 6 und 8; Item 7 lud kaum auf dem gemeinsamen Faktor, Item 4 überschneidet sich inhaltlich und statistisch mit Item 3</td></tr>
 <tr><th>Antwortformat</th><td>siebenstufig, von 1 („stimme gar nicht zu“) bis 7 („stimme völlig zu“)</td></tr>
 <tr><th>Auswertung</th><td>RFQ-6: Mittelwert der Antworten ohne Umkodierung (1 bis 7); höhere Werte bedeuten mehr Unsicherheit über mentale Zustände. Im Original werden die Antworten für RFQ_C und RFQ_U unterschiedlich umkodiert, und vier Items zählen für beide Skalen</td></tr>
 <tr><th>Kennwerte</th><td>RFQ-6: McDonalds ω = .88</td></tr>
-<tr><th>Normen</th><td>Prozentränge des RFQ-6 für die Allgemeinbevölkerung, gesamt und nach Geschlecht. Rechner unten</td></tr>
+<tr><th>Normen</th><td>Prozentränge des RFQ-6 für die Allgemeinbevölkerung, gesamt und nach Geschlecht. <a href="../rechner/rfq.html">Normrechner</a></td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
-<tr><th>Rechte</th><td>Übersetzung eines fremden Verfahrens. Die deutsche Version ist laut Spitzer et al. (2021) auf der <a href="https://www.ucl.ac.uk/psychoanalysis/research/reflective-functioning-questionnaire-rfq">RFQ-Seite des University College London</a> frei zugänglich; die Nutzungsbedingungen dort gelten. <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren. Die deutsche Version ist laut Spitzer et al. (2021) auf der <a href="https://www.ucl.ac.uk/psychoanalysis/research/reflective-functioning-questionnaire-rfq">RFQ-Seite des University College London</a> frei zugänglich; dort gelten die Nutzungsbedingungen.</td></tr>
 </table>
 
 ## Normwerte für die RFQ-6
 
 Tab. 4 in Spitzer et al. (2021) nennt zu jedem Prozentrang von 5 bis 95, in Fünferschritten, den zugehörigen RFQ-6-Mittelwert. Der Rechner gibt deshalb an, in welchem Prozentrangbereich ein Wert liegt. Mehrere Prozentränge können denselben Wert haben; dann nennt der Rechner den ganzen Bereich. Für den RFQ gibt es keine gemeinsame Metrik.
 
-```{=html}
-<div class="normen-rechner" data-instrument="rfq"><p>Der Normwertrechner wird geladen …</p><noscript><p>Der Normwertrechner benötigt JavaScript. Die Berechnung findet in Ihrem Browser statt.</p></noscript></div>
-<script type="module" src="../js/normen-rechner.js"></script>
-```
+Der [Normrechner für die RFQ-6](../rechner/rfq.qmd) wertet den Mittelwert oder die Antworten auf die sechs Items aus.
 
 ## Materialien
 

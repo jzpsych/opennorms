@@ -4,18 +4,22 @@ subtitle: "PID-5, deutsche Übersetzung, mit den Kurzformen PID-5-SF, PID5BF+M u
 kuerzel: "PID-5"
 art: "Übersetzung"
 sprachen: "Deutsch, Englisch"
-normen: "Bevölkerungsnormen, Rechner"
-categories: [Persönlichkeitsmerkmale, DSM-5, ICD-11]
+normen: "Bevölkerungsnormen mit Intervall"
+bereich: "Persönlichkeitsmerkmale"
+rechner: "pid5"
 description: "Maladaptive Persönlichkeitsmerkmale des Alternativen DSM-5-Modells für Persönlichkeitsstörungen; mit Kurzformen und bevölkerungsrepräsentativen Normen."
 ---
 
 Der PID-5 (Krueger et al., 2012) erfasst die 25 maladaptiven Persönlichkeitsfacetten des Alternativen DSM-5-Modells für Persönlichkeitsstörungen. Die Facetten sind fünf Domänen zugeordnet: Negative Affektivität, Verschlossenheit, Antagonismus, Enthemmtheit und Psychotizismus. Der PID5BF+M ergänzt Anankasmus und bildet damit auch die Merkmalsdomänen der ICD-11 ab.
 
+[Normwert berechnen](../rechner/pid5.qmd){.btn .btn-primary .knopf-rechner}
+
 <table class="steckbrief">
 <tr><th>Art</th><td>Deutsche Übersetzung (Zimmermann et al., 2014) des Originals der American Psychiatric Association</td></tr>
+<tr><th>Aufbau</th><td>vier Fassungen: PID-5 mit 220 Items, PID-5-SF mit 100, PID5BF+M mit 36 und PID-5-BF mit 25 Items (siehe Fassungen)</td></tr>
 <tr><th>Antwortformat</th><td>vierstufig, kodiert von 0 bis 3</td></tr>
-<tr><th>Normen</th><td>bevölkerungsrepräsentativ, nach Alter und Geschlecht (Zimmermann et al., 2026)</td></tr>
-<tr><th>Auswertung</th><td><a href="../rechner/pid5.html">PID-5-Rechner</a> im Browser</td></tr>
+<tr><th>Normen</th><td>bevölkerungsrepräsentativ, nach Alter und Geschlecht, mit 95&nbsp;%-Intervall (Zimmermann et al., 2026). <a href="../rechner/pid5.html">Normrechner</a></td></tr>
+<tr><th>Sprachen</th><td>Deutsch, Englisch (Original)</td></tr>
 <tr><th>Rechte</th><td>Itemtexte: American Psychiatric Association; Normtabellen: CC BY 4.0</td></tr>
 </table>
 

@@ -1,4 +1,5 @@
 {
+ "formatversion": 2,
  "instrument": "RFQ-6",
  "name": "Reflective Functioning Questionnaire, 6-Item-Skala",
  "rohwert": {
@@ -8,12 +9,41 @@
   "item_min": 1,
   "item_max": 7,
   "dezimalen": 2,
-  "erklaerung": "Mittelwert der Items 1, 2, 3, 5, 6 und 8 (Antworten 1 bis 7, ohne Umkodierung)"
+  "erklaerung": "Mittelwert der Items 1, 2, 3, 5, 6 und 8 (Antworten 1 bis 7, ohne Umkodierung)",
+  "itemeingabe": {
+   "bloecke": [
+    {
+     "items": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      8
+     ],
+     "werte": [
+      1,
+      7
+     ]
+    }
+   ],
+   "hinweis": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („stimme gar nicht zu“) bis 7 („stimme völlig zu“), ohne Umkodierung. Die Items 4 und 7 des Bogens gehen in die RFQ-6 nicht ein und werden hier nicht abgefragt.",
+   "beispiel": {
+    "1": 3,
+    "2": 2,
+    "3": 4,
+    "5": 3,
+    "6": 2,
+    "8": 3
+   }
+  }
  },
  "quellen": [
   {
    "id": "spitzer2021",
    "art": "publiziert",
+   "grundlage": "verteilung",
+   "n": 2447,
    "titel": "Publizierte Normen",
    "kurz": "Spitzer et al. (2021)",
    "zitation": "Spitzer, C., Zimmermann, J., Brähler, E., Euler, S., Wendt, L. P., & Müller, S. (2021). Die deutsche Version des Reflective Functioning Questionnaire (RFQ): Eine teststatistische Überprüfung in der Allgemeinbevölkerung. Psychotherapie, Psychosomatik, Medizinische Psychologie, 71(3–4), 124–131. https://doi.org/10.1055/a-1234-6317",

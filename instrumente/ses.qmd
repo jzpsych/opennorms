@@ -5,7 +5,7 @@ kuerzel: "SES"
 art: "Übersetzung"
 sprachen: "Deutsch"
 normen: "Bevölkerungsnormen"
-categories: [Selbsterleben]
+bereich: "Selbsterleben"
 description: "Selbstbericht zum Erleben subjektiver Leere."
 ---
 
@@ -19,12 +19,12 @@ Die SES (Price et al., 2020) erfasst mit fünf Items, wie stark Menschen in den 
 <tr><th>Kennwerte</th><td>McDonalds ω = .92 in der Bevölkerungsstichprobe; Cronbachs α = .91 in der Patientenstichprobe</td></tr>
 <tr><th>Normen</th><td>T-Werte ab 16 Jahren, gesamt sowie nach Geschlecht und Altersgruppe (Seifert et al., 2026)</td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
-<tr><th>Rechte</th><td>Übersetzung; Freigabe der Originalautoren einholen (A. Price und C. J. Hopwood sind Koautoren). <span class="text-muted">(vorläufige Einschätzung)</span></td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
 </table>
 
 ## Normwerte
 
-Seifert et al. (2026) berichten T-Werte für die Gesamtstichprobe (Tab. 3) sowie im Online-Anhang für Frauen und Männer nach Altersgruppen (Tab. S2 und S3). Ein Normwertrechner für die SES folgt.
+Seifert et al. (2026) berichten T-Werte für die Gesamtstichprobe (Tab. 3) sowie im Online-Anhang für Frauen und Männer nach Altersgruppen (Tab. S2 und S3).
 
 ## Materialien
 
@@ -43,10 +43,6 @@ Die deutsche Fassung („Innere Leere Skala“) ist im Anhang A des Preprints vo
 5. Ich fühle mich ganz allein auf der Welt.
 
 Auswertung: Summe der fünf Items, keine umgepolten Items.
-
-::: {.status-platzhalter}
-**Noch nicht hinterlegt:** Fragebogen als PDF.
-:::
 
 ## Literatur
 
