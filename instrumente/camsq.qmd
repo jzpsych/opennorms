@@ -43,6 +43,6 @@ De Salve, F., Rossi, C., Müller, S., Wendt, L. P., Zimmermann, J., & Oasi, O. (
 
 Fragen zur Verwendung, zu Übersetzungen und Adaptionen:
 
-- Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>
-- Sascha Müller, <Sascha.Mueller@med.uni-rostock.de>
+- Dr. Sascha Müller, <Sascha.Mueller@med.uni-rostock.de>
 - Dr. Leon Wendt, <l.wendt@uni-kassel.de>
+- Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>
