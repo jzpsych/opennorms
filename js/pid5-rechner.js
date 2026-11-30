@@ -2,26 +2,28 @@
 // Bindet sich an <div id="pid5-rechner"> und rechnet vollständig im Browser.
 // Aufbau wie die übrigen Normrechner (normrechner.js): Einstellungen mit
 // Normgrundlage, Eingabe, dann der Ergebnisbogen mit Profil, Tabellen und
-// aufklappbaren Erläuterungen.
+// aufklappbaren Erläuterungen. Die Ergebnistexte stehen in
+// daten/pid5/texte_<sprache>.json, die übrigen Texte laufen über t() (sprache.js).
 
 import { auswerten, KERN_VERSION } from "./pid5-kern.js";
 import { ladeDefinition, ladeTexte, ladeManifest, ladeZellnormen, ladeAltersnormen } from "./pid5-laden.js";
 import { profilDomaenen, profilFacetten } from "./pid5-grafik.js";
+import { t, aktuelleSprache, gebietsschema } from "./sprache.js";
 
 const wurzel = document.getElementById("pid5-rechner");
 const UEBERSICHT = new URL("../normwerte.html", import.meta.url).href;
 
 const VERSIONEN = [
-  ["full", "PID-5", "220 Items"],
-  ["sf", "PID-5-SF", "100 Items"],
-  ["bfplus_m", "PID5BF+M", "36 Items"],
-  ["bf", "PID-5-BF", "25 Items"],
+  ["full", "PID-5", t("{n} Items", { n: 220 })],
+  ["sf", "PID-5-SF", t("{n} Items", { n: 100 })],
+  ["bfplus_m", "PID5BF+M", t("{n} Items", { n: 36 })],
+  ["bf", "PID-5-BF", t("{n} Items", { n: 25 })],
 ];
 const DOMAENEN_REIHENFOLGE = ["negative_affectivity", "detachment", "antagonism", "disinhibition", "psychoticism", "anankastia"];
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const zahl = (x) => typeof x === "number" && Number.isFinite(x);
-const fmt = (x, stellen = 1) => (zahl(x) ? x.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen }) : "–");
+const fmt = (x, stellen = 1) => (zahl(x) ? x.toLocaleString(gebietsschema(), { minimumFractionDigits: stellen, maximumFractionDigits: stellen }) : "–");
 // Prozentrang (Anteil 0 bis 1) für die Anzeige, wie in den übrigen Normrechnern
 const fmtProzentrang = (p) => {
   if (!zahl(p)) return "–";
@@ -30,7 +32,11 @@ const fmtProzentrang = (p) => {
   if (v <= 0) return "&lt;&nbsp;1";
   return String(v);
 };
-const ersetze = (vorlage, werte) => Object.entries(werte).reduce((t, [k, v]) => t.split(`{${k}}`).join(v), vorlage);
+const ersetze = (vorlage, werte) => Object.entries(werte).reduce((s, [k, v]) => s.split(`{${k}}`).join(v), vorlage);
+const uebersichtLink = () => `<a href="${UEBERSICHT}">${t("Normwerte und Intervalle")}</a>`;
+const archivLink = () => `<a href="${esc(manifest.archiv)}">${esc(manifest.archiv)}</a>`;
+// Antwortkodierung 0 bis 3 (Standard) oder 1 bis 4
+const kodierungText = (k) => (k === 1 ? t("{von} bis {bis}", { von: 1, bis: 4 }) : t("{von} bis {bis}", { von: 0, bis: 3 }));
 
 // Erfundene Beispielperson zum Ausprobieren (PID-5, Summenwerte, Kodierung 0 bis 3)
 const BEISPIEL = {
@@ -58,7 +64,7 @@ const zustand = {
 // --------------------------------------------------------------------------
 
 const inst = () => def.instrumente[zustand.version];
-const bez = () => def.bezeichnungen.de;
+const bez = () => def.bezeichnungen[aktuelleSprache()] ?? def.bezeichnungen.de;
 
 function eingabeSkalen() {
   // Skalen der Summeneingabe in Anzeigereihenfolge, mit Domänen-Zwischenüberschriften
@@ -98,8 +104,8 @@ function radios(name, optionen, aktuell) {
 // Beschreibung der Normgrundlage (texte.normgrundlage) als Liste wie in den übrigen Rechnern
 function dokuHTML() {
   const zeilen = [...texte.normgrundlage.doku];
-  zeilen.push(["Quelle", `${esc(manifest.quelle)} Normtabellen: <a href="${esc(manifest.archiv)}">${esc(manifest.archiv)}</a> (${esc(manifest.lizenz)}).`]);
-  zeilen.push(["Überblick", `Alle Arten von Punktwerten und Intervallen: <a href="${UEBERSICHT}">Normwerte und Intervalle</a>`]);
+  zeilen.push([t("Quelle"), t("{quelle} Normtabellen: {link} ({lizenz}).", { quelle: esc(manifest.quelle), link: archivLink(), lizenz: esc(manifest.lizenz) })]);
+  zeilen.push([t("Überblick"), t("Alle Arten von Punktwerten und Intervallen: {link}", { link: uebersichtLink() })]);
   return `<dl class="nr-doku-liste">${zeilen.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
 }
 
@@ -109,7 +115,7 @@ function grundlageHTML() {
       <label class="pr-wahl"><input type="radio" name="quelle" value="preprint_v2" checked>
         <span><b>${esc(g.titel)}</b> <span class="pr-leise">${esc(g.kurz)}</span><br>
         <span class="pr-leise">${esc(g.kurzinfo)}</span></span></label>
-      <details class="nr-doku"><summary>Was steckt dahinter?</summary>${dokuHTML()}</details>
+      <details class="nr-doku"><summary>${t("Was steckt dahinter?")}</summary>${dokuHTML()}</details>
     </div>`;
 }
 
@@ -119,32 +125,32 @@ function formularHTML() {
   return `
   <form class="pr-form" novalidate>
     <section class="pr-karte" aria-labelledby="pr-s1">
-      <h2 id="pr-s1" class="pr-schritt"><span aria-hidden="true">1</span> Einstellungen</h2>
+      <h2 id="pr-s1" class="pr-schritt"><span aria-hidden="true">1</span> ${t("Einstellungen")}</h2>
       <div class="pr-beispiel-zeile">
-        <button type="button" class="btn btn-outline-secondary btn-sm" data-aktion="beispiel">Beispielwerte eintragen</button>
-        <span class="pr-leise">Eine erfundene Person, um den Rechner auszuprobieren.</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-aktion="beispiel">${t("Beispielwerte eintragen")}</button>
+        <span class="pr-leise">${t("Eine erfundene Person, um den Rechner auszuprobieren.")}</span>
       </div>
-      <fieldset class="pr-gruppe pr-breit"><legend>Normgrundlage</legend>
+      <fieldset class="pr-gruppe pr-breit"><legend>${t("Normgrundlage")}</legend>
         <div class="nr-grundlagen">${grundlageHTML()}</div>
-        <p class="pr-hilfe">Was die Arten von Normwerten und Intervallen unterscheidet, steht unter <a href="${UEBERSICHT}">Normwerte und Intervalle</a>.</p>
+        <p class="pr-hilfe">${t("Was die Arten von Normwerten und Intervallen unterscheidet, steht unter {link}.", { link: uebersichtLink() })}</p>
       </fieldset>
       <div class="pr-spalten">
-        <fieldset class="pr-gruppe"><legend>Instrument</legend>${radios("version", VERSIONEN, zustand.version)}</fieldset>
-        <fieldset class="pr-gruppe"><legend>Eingabe</legend>${radios("modus", [
-          ["summen", "Summenwerte der Skalen"], ["items", "Itemantworten vom Bogen übertragen"]], zustand.modus)}</fieldset>
-        <fieldset class="pr-gruppe"><legend>Kodierung der Antworten</legend>${radios("kodierung", [
-          ["0", "0 bis 3", "(Standard des PID-5)"], ["1", "1 bis 4"]], zustand.kodierung)}</fieldset>
+        <fieldset class="pr-gruppe"><legend>${t("Instrument")}</legend>${radios("version", VERSIONEN, zustand.version)}</fieldset>
+        <fieldset class="pr-gruppe"><legend>${t("Eingabe")}</legend>${radios("modus", [
+          ["summen", t("Summenwerte der Skalen")], ["items", t("Itemantworten vom Bogen übertragen")]], zustand.modus)}</fieldset>
+        <fieldset class="pr-gruppe"><legend>${t("Kodierung der Antworten")}</legend>${radios("kodierung", [
+          ["0", kodierungText(0), t("(Standard des PID-5)")], ["1", kodierungText(1)]], zustand.kodierung)}</fieldset>
       </div>
-      <fieldset class="pr-gruppe pr-breit"><legend>Bezugsgruppe der Normwerte</legend>
+      <fieldset class="pr-gruppe pr-breit"><legend>${t("Bezugsgruppe der Normwerte")}</legend>
         ${radios("rahmen", [["overall", fr.overall], ["cell", fr.cell], ["age", fr.age]], zustand.rahmen)}
         <p class="pr-hilfe">${texte.frame_help}</p>
       </fieldset>
       <div class="pr-person"${zustand.rahmen === "overall" ? " hidden" : ""}>
-        <label class="pr-feld">Alter der Person in Jahren
+        <label class="pr-feld">${t("Alter der Person in Jahren")}
           <input type="number" name="alter" min="18" max="110" step="1" inputmode="numeric" value="${esc(zustand.alter)}" aria-describedby="pr-f-alter">
           <span class="pr-fehler" id="pr-f-alter" aria-live="polite"></span>
         </label>
-        <fieldset class="pr-gruppe"><legend>Geschlecht der Person</legend>
+        <fieldset class="pr-gruppe"><legend>${t("Geschlecht der Person")}</legend>
           ${radios("geschlecht", [["f", gc.f], ["m", gc.m], ["d", gc.d]], zustand.geschlecht)}
           <span class="pr-fehler" id="pr-f-geschlecht" aria-live="polite"></span>
           <p class="pr-hilfe">${texte.gender_help}</p>
@@ -152,11 +158,11 @@ function formularHTML() {
       </div>
     </section>
     <section class="pr-karte" aria-labelledby="pr-s2">
-      <h2 id="pr-s2" class="pr-schritt"><span aria-hidden="true">2</span> Eingabe</h2>
+      <h2 id="pr-s2" class="pr-schritt"><span aria-hidden="true">2</span> ${t("Eingabe")}</h2>
       <div id="pr-eingabe"></div>
     </section>
     <div class="pr-aktionen">
-      <button type="submit" class="btn btn-primary pr-knopf">Auswerten</button>
+      <button type="submit" class="btn btn-primary pr-knopf">${t("Auswerten")}</button>
       <span class="pr-status" role="status" aria-live="polite"></span>
     </div>
   </form>
@@ -166,7 +172,7 @@ function formularHTML() {
 function summenHTML() {
   const s = ablage("summen");
   const m = ablage("fehlend");
-  const ebene = inst().facetten_berichten ? "Facetten" : "Domänen";
+  const anleitung = inst().facetten_berichten ? t("Summenwerte der Facetten eintragen.") : t("Summenwerte der Domänen eintragen.");
   let zeilen = "";
   for (const g of eingabeSkalen()) {
     if (g.kopf) zeilen += `<tr class="pr-kopfzeile"><th colspan="4" scope="colgroup">${esc(g.kopf)}</th></tr>`;
@@ -174,20 +180,20 @@ function summenHTML() {
       zeilen += `<tr${sk.primaer ? ' class="pr-primaer"' : ""}>
         <th scope="row">${esc(sk.label)}</th>
         <td class="num">${sk.n}</td>
-        <td class="num"><input type="number" min="0" step="1" inputmode="numeric" data-summe="${sk.name}" value="${esc(s[sk.name] ?? "")}" aria-label="${esc(sk.label)}: Summenwert" aria-describedby="pr-f-${sk.name}"></td>
-        <td class="num pr-fehlspalte"><input type="number" min="0" max="${sk.n}" step="1" inputmode="numeric" data-fehlend="${sk.name}" value="${esc(m[sk.name] ?? "")}" placeholder="0" aria-label="${esc(sk.label)}: nicht beantwortete Items"></td>
+        <td class="num"><input type="number" min="0" step="1" inputmode="numeric" data-summe="${sk.name}" value="${esc(s[sk.name] ?? "")}" aria-label="${esc(t("{skala}: Summenwert", { skala: sk.label }))}" aria-describedby="pr-f-${sk.name}"></td>
+        <td class="num pr-fehlspalte"><input type="number" min="0" max="${sk.n}" step="1" inputmode="numeric" data-fehlend="${sk.name}" value="${esc(m[sk.name] ?? "")}" placeholder="0" aria-label="${esc(t("{skala}: nicht beantwortete Items", { skala: sk.label }))}"></td>
       </tr><tr class="pr-fehlerzeile"><td colspan="4"><span class="pr-fehler" id="pr-f-${sk.name}" aria-live="polite"></span></td></tr>`;
     }
   }
   return `
-    <p class="pr-hilfe">Summenwerte der ${ebene} eintragen.</p>
+    <p class="pr-hilfe">${anleitung}</p>
     <div class="pr-hilfe">${texte.scores_instruction}</div>
-    <fieldset class="pr-gruppe pr-zeile"><legend>Wurden alle Items des Fragebogens beantwortet?</legend>
-      ${radios("vollstaendig", [["ja", "Ja"], ["nein", "Nein, einzelne Items fehlen"]], zustand.vollstaendig ? "ja" : "nein")}
+    <fieldset class="pr-gruppe pr-zeile"><legend>${t("Wurden alle Items des Fragebogens beantwortet?")}</legend>
+      ${radios("vollstaendig", [["ja", t("Ja")], ["nein", t("Nein, einzelne Items fehlen")]], zustand.vollstaendig ? "ja" : "nein")}
     </fieldset>
     <div class="pr-eingabe-rahmen"><table class="pr-eingabetabelle${zustand.vollstaendig ? " pr-ohne-fehlend" : ""}">
-      <thead><tr><th scope="col">Skala</th><th scope="col" class="num">Items</th><th scope="col" class="num">Summenwert</th>
-      <th scope="col" class="num pr-fehlspalte">nicht beantwortet</th></tr></thead>
+      <thead><tr><th scope="col">${t("Skala")}</th><th scope="col" class="num">${t("Items")}</th><th scope="col" class="num">${t("Summenwert")}</th>
+      <th scope="col" class="num pr-fehlspalte">${t("nicht beantwortet")}</th></tr></thead>
       <tbody>${zeilen}</tbody>
     </table></div>`;
 }
@@ -195,23 +201,23 @@ function summenHTML() {
 function itemsHTML() {
   const a = ablage("antworten");
   const n = inst().items;
-  const erlaubt = zustand.kodierung === 1 ? "1 bis 4" : "0 bis 3";
+  const erlaubt = kodierungText(zustand.kodierung);
   let raster = "";
   for (let start = 1; start <= n; start += 10) {
     const ende = Math.min(n, start + 9);
     let felder = "";
     for (let p = start; p <= ende; p++) {
-      felder += `<label class="pr-item"><span>${p}</span><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" data-pos="${p}" value="${esc(a[p] ?? "")}" aria-label="Item ${p}"></label>`;
+      felder += `<label class="pr-item"><span>${p}</span><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" data-pos="${p}" value="${esc(a[p] ?? "")}" aria-label="${t("Item {nr}", { nr: p })}"></label>`;
     }
     raster += `<div class="pr-itemzeile"><span class="pr-itemzeile-kopf">${start}–${ende}</span>${felder}</div>`;
   }
   return `
-    <p class="pr-hilfe">Antworten in der Reihenfolge des Papierbogens eintragen (${erlaubt}). Nicht beantwortete Items bleiben leer.
-    Nach jeder Ziffer springt die Eingabe zum nächsten Item. Umgepolte Items so eintragen, wie sie angekreuzt wurden; die Umpolung übernimmt der Rechner.</p>
-    <details class="pr-schnell"><summary>Schnelleingabe: alle Antworten als Ziffernfolge einfügen</summary>
-      <p class="pr-hilfe">Ziffern nacheinander, Leerzeichen und Kommas werden ignoriert. Fehlende Antworten als Punkt oder Bindestrich.</p>
-      <textarea rows="3" class="pr-schnellfeld" aria-label="Antworten als Ziffernfolge"></textarea>
-      <button type="button" class="btn btn-outline-secondary btn-sm" data-aktion="schnell">Übernehmen</button>
+    <p class="pr-hilfe">${t("Antworten in der Reihenfolge des Papierbogens eintragen ({erlaubt}). Nicht beantwortete Items bleiben leer.", { erlaubt })}
+    ${t("Nach jeder Ziffer springt die Eingabe zum nächsten Item. Umgepolte Items so eintragen, wie sie angekreuzt wurden; die Umpolung übernimmt der Rechner.")}</p>
+    <details class="pr-schnell"><summary>${t("Schnelleingabe: alle Antworten als Ziffernfolge einfügen")}</summary>
+      <p class="pr-hilfe">${t("Ziffern nacheinander, Leerzeichen und Kommas werden ignoriert. Fehlende Antworten als Punkt oder Bindestrich.")}</p>
+      <textarea rows="3" class="pr-schnellfeld" aria-label="${t("Antworten als Ziffernfolge")}"></textarea>
+      <button type="button" class="btn btn-outline-secondary btn-sm" data-aktion="schnell">${t("Übernehmen")}</button>
     </details>
     <div class="pr-itemraster">${raster}</div>
     <p class="pr-zaehler" aria-live="polite"></p>
@@ -229,7 +235,7 @@ function zaehleItems() {
   const n = inst().items;
   const anzahl = Object.values(a).filter((v) => v !== "" && v !== undefined).length;
   const z = wurzel.querySelector(".pr-zaehler");
-  if (z) z.textContent = `${anzahl} von ${n} Items beantwortet`;
+  if (z) z.textContent = t("{anzahl} von {n} Items beantwortet", { anzahl, n });
 }
 
 // --------------------------------------------------------------------------
@@ -250,9 +256,9 @@ function pruefe() {
   if (zustand.rahmen !== "overall") {
     const a = Number(zustand.alter);
     if (zustand.alter === "" || !Number.isInteger(a) || a < 18 || a > 110) {
-      ok = setzeFehler("pr-f-alter", "Bitte ein ganzzahliges Alter zwischen 18 und 110 Jahren eingeben.") && ok;
+      ok = setzeFehler("pr-f-alter", t("Bitte ein ganzzahliges Alter zwischen {min} und {max} Jahren eingeben.", { min: 18, max: 110 })) && ok;
     }
-    if (!zustand.geschlecht) ok = setzeFehler("pr-f-geschlecht", "Bitte auswählen.") && ok;
+    if (!zustand.geschlecht) ok = setzeFehler("pr-f-geschlecht", t("Bitte auswählen.")) && ok;
   }
 
   if (zustand.modus === "summen") {
@@ -266,13 +272,13 @@ function pruefe() {
         if (!Number.isInteger(fehlend) || fehlend < 0 || fehlend > sk.n) {
           text = ersetze(texte.error_too_many_missing, { n: sk.n });
         } else if (s[sk.name] === "" || s[sk.name] === undefined) {
-          text = fehlend === sk.n ? "" : "Bitte den Summenwert eintragen.";
+          text = fehlend === sk.n ? "" : t("Bitte den Summenwert eintragen.");
         } else {
           const wert = Number(s[sk.name]);
           const beantwortet = sk.n - fehlend;
-          if (!Number.isInteger(wert) || wert < 0) text = "Bitte eine ganze Zahl ab 0 eintragen.";
+          if (!Number.isInteger(wert) || wert < 0) text = t("Bitte eine ganze Zahl ab 0 eintragen.");
           else if (wert > (3 + k) * beantwortet) text = texte.error_sum_too_high;
-          else if (k === 1 && wert < beantwortet) text = "Bei der Kodierung 1 bis 4 ist der Summenwert mindestens so groß wie die Zahl der beantworteten Items.";
+          else if (k === 1 && wert < beantwortet) text = t("Bei der Kodierung 1 bis 4 ist der Summenwert mindestens so groß wie die Zahl der beantworteten Items.");
         }
         if (text) {
           ok = setzeFehler("pr-f-" + sk.name, text) && ok;
@@ -293,8 +299,8 @@ function pruefe() {
         wurzel.querySelector(`[data-pos="${pos}"]`)?.classList.add("pr-ungueltig");
       } else beantwortet++;
     }
-    if (falsch) ok = setzeFehler("pr-f-items", `${falsch} Eingabe(n) außerhalb des Bereichs ${lo} bis ${lo + 3} (rot markiert).`) && ok;
-    else if (!beantwortet) ok = setzeFehler("pr-f-items", "Bitte mindestens eine Antwort eintragen.") && ok;
+    if (falsch) ok = setzeFehler("pr-f-items", t("{anzahl} Eingabe(n) außerhalb des Bereichs {von} bis {bis} (rot markiert).", { anzahl: falsch, von: lo, bis: lo + 3 })) && ok;
+    else if (!beantwortet) ok = setzeFehler("pr-f-items", t("Bitte mindestens eine Antwort eintragen.")) && ok;
   }
   return ok;
 }
@@ -352,8 +358,8 @@ function hoheItemsHTML(erg) {
   };
   const zeilen = intern.map((k) => ({ pos: position.get(k), k })).sort((a, b) => a.pos - b.pos)
     .map(({ pos, k }) => `<tr><td class="num">${pos}</td><td>${esc(skala(k))}${i.umgepolt.includes(k) ? ` <span class="pr-leise">(${R.reversed_marker})</span>` : ""}</td></tr>`).join("");
-  return html + `<p>${R.high_items_text} Die Itemtexte stehen im Fragebogen.</p>
-    <div class="pr-tabelle-rahmen" tabindex="0" role="region" aria-label="${esc(R.high_items_heading)}"><table class="pr-tabelle pr-schmal"><thead><tr><th scope="col" class="num">Nr. im Bogen</th>
+  return html + `<p>${R.high_items_text} ${t("Die Itemtexte stehen im Fragebogen.")}</p>
+    <div class="pr-tabelle-rahmen" tabindex="0" role="region" aria-label="${esc(R.high_items_heading)}"><table class="pr-tabelle pr-schmal"><thead><tr><th scope="col" class="num">${t("Nr. im Bogen")}</th>
     <th scope="col">${R.col_item_facet}</th></tr></thead><tbody>${zeilen}</tbody></table></div>`;
 }
 
@@ -362,23 +368,23 @@ function ergebnisHTML(erg) {
   const i = inst();
   const name = bez().instrumente[zustand.version];
   const frText = rahmenText(erg.rahmen);
-  const datum = new Date().toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
+  const datum = new Date().toLocaleDateString(gebietsschema(), { year: "numeric", month: "long", day: "numeric" });
   const domLabels = { ...bez().domaenen, total: bez().gesamt };
 
   const g = texte.normgrundlage;
   const beantwortet = Object.values(ablage("antworten")).filter((v) => v !== "" && v !== undefined).length;
-  const eingabe = zustand.modus === "items" ? `${R.mode_items} (${beantwortet} von ${i.items} Items)` : R.mode_scores;
+  const eingabe = zustand.modus === "items" ? t("{modus} ({beantwortet} von {n} Items)", { modus: R.mode_items, beantwortet, n: i.items }) : R.mode_scores;
   const bandTexte = [R.severity_labels.mild, R.severity_labels.moderate, R.severity_labels.severe];
   const zeilenD = [...erg.domaenen, erg.gesamt];
 
   let html = `<div class="pr-ergebnis-kopf">
-    <div>${zustand.beispiel ? '<p class="pr-beispiel-marke">Beispieldaten einer erfundenen Person</p>' : ""}
+    <div>${zustand.beispiel ? `<p class="pr-beispiel-marke">${t("Beispieldaten einer erfundenen Person")}</p>` : ""}
       <h2 id="pr-ergebnis-titel">${R.heading}: ${esc(name)}</h2>
-      <p class="pr-meta">Eingabe: ${eingabe}, Kodierung ${zustand.kodierung === 1 ? "1 bis 4" : "0 bis 3"}<br>
-        Normgrundlage: ${esc(g.titel)}, ${esc(g.kurz)}<br>
-        Bezugsgruppe: ${esc(frText)}<br>
-        Ausgewertet am ${datum}.</p></div>
-    <label class="pr-chiffre">Chiffre oder Notiz für den Ausdruck <input type="text" maxlength="60" autocomplete="off"></label>
+      <p class="pr-meta">${t("Eingabe: {eingabe}, Kodierung {kodierung}", { eingabe, kodierung: kodierungText(zustand.kodierung) })}<br>
+        ${t("Normgrundlage: {norm}", { norm: `${esc(g.titel)}, ${esc(g.kurz)}` })}<br>
+        ${t("Bezugsgruppe: {gruppe}", { gruppe: esc(frText) })}<br>
+        ${t("Ausgewertet am {datum}.", { datum })}</p></div>
+    <label class="pr-chiffre">${t("Chiffre oder Notiz für den Ausdruck")} <input type="text" maxlength="60" autocomplete="off"></label>
   </div>`;
   for (const h of erg.rahmen.hinweise) html += `<div class="pr-hinweis">${R[h]}</div>`;
 
@@ -425,37 +431,48 @@ function ergebnisHTML(erg) {
 
   if (zustand.modus === "items") html += hoheItemsHTML(erg);
 
-  html += `<details class="nr-doku nr-doku-ergebnis"><summary>Normgrundlage: Was steckt dahinter?</summary>${dokuHTML()}</details>`;
+  html += `<details class="nr-doku nr-doku-ergebnis"><summary>${t("Normgrundlage: Was steckt dahinter?")}</summary>${dokuHTML()}</details>`;
   html += `<details class="nr-doku nr-doku-ergebnis"><summary>${R.how_to_read_heading}</summary><div class="nr-lesehilfe">${R.how_to_read}
-    <p>Was die Arten von Punktwerten und Intervallen unterscheidet, erklärt die Seite <a href="${UEBERSICHT}">Normwerte und Intervalle</a>.</p></div></details>`;
-  html += `<div class="pr-quelle"><p><b>Normen:</b> ${esc(manifest.quelle)} Normtabellen: <a href="${esc(manifest.archiv)}">${esc(manifest.archiv)}</a> (${esc(manifest.lizenz)}), Stand der Normdateien ${esc(manifest.erzeugt)}.</p>
-    <p><b>Auswertung:</b> Open Norms, Normrechner PID-5, Version ${esc(KERN_VERSION)} (opennorms.org). Berechnet im Browser; die Eingaben wurden nicht übertragen oder gespeichert.
-    Die Ergebnisse ersetzen keine klinische Beurteilung.</p></div>`;
+    <p>${t("Was die Arten von Punktwerten und Intervallen unterscheidet, erklärt die Seite {link}.", { link: uebersichtLink() })}</p></div></details>`;
+  html += `<div class="pr-quelle"><p><b>${t("Normen:")}</b> ${t("{quelle} Normtabellen: {link} ({lizenz}), Stand der Normdateien {datum}.", {
+    quelle: esc(manifest.quelle), link: archivLink(), lizenz: esc(manifest.lizenz), datum: esc(manifest.erzeugt) })}</p>
+    <p><b>${t("Auswertung:")}</b> ${t("Open Norms, Normrechner {instrument}, Version {version} (opennorms.org). Berechnet im Browser; die Eingaben wurden nicht übertragen oder gespeichert.", {
+    instrument: "PID-5", version: esc(KERN_VERSION) })}
+    ${t("Die Ergebnisse ersetzen keine klinische Beurteilung.")}</p></div>`;
   html += VORSCHAU
     ? `<div class="pr-aktionen pr-nicht-drucken">
-        <button type="button" class="btn btn-outline-secondary" data-aktion="neu">Neue Auswertung</button>
-        <span class="pr-leise">Drucken, Speichern als PDF und CSV-Export sind in dieser Vorschau abgeschaltet; auf opennorms.org stehen sie hier.</span></div>`
+        <button type="button" class="btn btn-outline-secondary" data-aktion="neu">${t("Neue Auswertung")}</button>
+        <span class="pr-leise">${t("Drucken, Speichern als PDF und CSV-Export sind in dieser Vorschau abgeschaltet; auf opennorms.org stehen sie hier.")}</span></div>`
     : `<div class="pr-aktionen pr-nicht-drucken">
-        <button type="button" class="btn btn-primary" data-aktion="drucken">Drucken oder als PDF speichern</button>
-        <button type="button" class="btn btn-outline-secondary" data-aktion="csv">Tabelle als CSV speichern</button>
-        <button type="button" class="btn btn-outline-secondary" data-aktion="neu">Neue Auswertung</button></div>`;
+        <button type="button" class="btn btn-primary" data-aktion="drucken">${t("Drucken oder als PDF speichern")}</button>
+        <button type="button" class="btn btn-outline-secondary" data-aktion="csv">${t("Tabelle als CSV speichern")}</button>
+        <button type="button" class="btn btn-outline-secondary" data-aktion="neu">${t("Neue Auswertung")}</button></div>`;
   return html;
 }
 
 function csvAus(erg) {
   const labels = { ...bez().domaenen, ...bez().facetten, total: bez().gesamt };
-  const z = (x, s = 1) => (zahl(x) ? x.toFixed(s).replace(".", ",") : "");
-  const kopf = ["Ebene", "Skala", "Items beantwortet", "Items gesamt", "Summe", "Mittelwert", "T-Wert", "Intervall unten", "Intervall oben",
-    "Prozentrang", "weniger als 80 % beantwortet", "extrapoliert"];
-  const ebene = { domain: "Domäne", facet: "Facette", total: "Gesamt" };
+  // Deutsch: Semikolon und Dezimalkomma; Englisch: Komma und Dezimalpunkt
+  const deutsch = aktuelleSprache() === "de";
+  const trenner = deutsch ? ";" : ",";
+  const z = (x, s = 1) => (zahl(x) ? (deutsch ? x.toFixed(s).replace(".", ",") : x.toFixed(s)) : "");
+  const kopf = [t("Ebene"), t("Skala"), t("Items beantwortet"), t("Items gesamt"), t("Summe"), t("Mittelwert"), t("T-Wert"),
+    t("Intervall unten"), t("Intervall oben"), t("Prozentrang"), t("weniger als 80 % beantwortet"), t("extrapoliert")];
+  const ebene = { domain: t("Domäne"), facet: t("Facette"), total: t("Gesamt") };
+  const ja = t("ja");
+  const nein = t("nein");
   const zeilen = [...erg.domaenen, erg.gesamt, ...(erg.facetten || [])].map((r) => [
     ebene[r.level], labels[r.scale], r.n_answered, r.n_items, z(r.sum, 0), z(r.raw, 4), z(r.T), z(r.T_lo), z(r.T_hi),
-    z(zahl(r.pctl) ? r.pctl * 100 : null, 1), r.flag_missing ? "ja" : "nein", r.flag_extrap ? "ja" : "nein"]);
+    z(zahl(r.pctl) ? r.pctl * 100 : null, 1), r.flag_missing ? ja : nein, r.flag_extrap ? ja : nein]);
   const meta = [
-    [`# ${bez().instrumente[zustand.version]}; Bezugsgruppe: ${rahmenText(erg.rahmen)}; Kodierung ${zustand.kodierung === 1 ? "1 bis 4" : "0 bis 3"}`],
-    [`# Normen: ${manifest.quelle} (${manifest.lizenz}); Rechner ${KERN_VERSION}`]];
-  const feld = (v) => (/[;"\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-  return "﻿" + [...meta, kopf, ...zeilen].map((r) => r.map(feld).join(";")).join("\r\n");
+    ["# " + t("{instrument}; Bezugsgruppe: {gruppe}; Kodierung {kodierung}", {
+      instrument: bez().instrumente[zustand.version], gruppe: rahmenText(erg.rahmen), kodierung: kodierungText(zustand.kodierung) })],
+    ["# " + t("Normen: {quelle} ({lizenz}); Rechner {version}", { quelle: manifest.quelle, lizenz: manifest.lizenz, version: KERN_VERSION })]];
+  const feld = (v) => {
+    const s = String(v);
+    return s.includes(trenner) || /["\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return "\ufeff" + [...meta, kopf, ...zeilen].map((r) => r.map(feld).join(trenner)).join("\r\n");
 }
 
 let letztesErgebnis = null;
@@ -463,11 +480,11 @@ let letztesErgebnis = null;
 async function rechne({ scrollen = true } = {}) {
   const status = wurzel.querySelector(".pr-status");
   if (!pruefe()) {
-    status.textContent = "Bitte die markierten Angaben prüfen.";
+    status.textContent = t("Bitte die markierten Angaben prüfen.");
     wurzel.querySelector(".pr-ungueltig, .pr-fehler:not(:empty)")?.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
-  status.textContent = "Normtabellen werden geladen …";
+  status.textContent = t("Normtabellen werden geladen …");
   try {
     const mitAlter = zustand.rahmen === "age" && ["f", "m"].includes(zustand.geschlecht);
     const [zellen, alter] = await Promise.all([ladeZellnormen(zustand.version), mitAlter ? ladeAltersnormen(zustand.version) : null]);
@@ -517,52 +534,52 @@ function ergebnisVeraltet() {
   const ziel = wurzel.querySelector("#pr-ergebnis");
   if (ziel && !ziel.hidden) {
     ziel.hidden = true;
-    wurzel.querySelector(".pr-status").textContent = "Eingaben geändert: bitte erneut auswerten.";
+    wurzel.querySelector(".pr-status").textContent = t("Eingaben geändert: bitte erneut auswerten.");
   }
 }
 
 function binde() {
   wurzel.addEventListener("change", (ev) => {
-    const t = ev.target;
-    if (t.name === "version") { zustand.version = t.value; zeigeEingabe(); ergebnisVeraltet(); }
-    else if (t.name === "modus") { zustand.modus = t.value; zeigeEingabe(); ergebnisVeraltet(); }
-    else if (t.name === "kodierung") { zustand.kodierung = Number(t.value); if (zustand.modus === "items") zeigeEingabe(); ergebnisVeraltet(); }
-    else if (t.name === "rahmen") {
-      zustand.rahmen = t.value;
-      wurzel.querySelector(".pr-person").hidden = t.value === "overall";
+    const el = ev.target;
+    if (el.name === "version") { zustand.version = el.value; zeigeEingabe(); ergebnisVeraltet(); }
+    else if (el.name === "modus") { zustand.modus = el.value; zeigeEingabe(); ergebnisVeraltet(); }
+    else if (el.name === "kodierung") { zustand.kodierung = Number(el.value); if (zustand.modus === "items") zeigeEingabe(); ergebnisVeraltet(); }
+    else if (el.name === "rahmen") {
+      zustand.rahmen = el.value;
+      wurzel.querySelector(".pr-person").hidden = el.value === "overall";
       ergebnisVeraltet();
-    } else if (t.name === "geschlecht") { zustand.geschlecht = t.value; ergebnisVeraltet(); }
-    else if (t.name === "vollstaendig") {
-      zustand.vollstaendig = t.value === "ja";
+    } else if (el.name === "geschlecht") { zustand.geschlecht = el.value; ergebnisVeraltet(); }
+    else if (el.name === "vollstaendig") {
+      zustand.vollstaendig = el.value === "ja";
       wurzel.querySelector(".pr-eingabetabelle").classList.toggle("pr-ohne-fehlend", zustand.vollstaendig);
       ergebnisVeraltet();
     }
   });
 
   wurzel.addEventListener("input", (ev) => {
-    const t = ev.target;
-    if (t.name === "alter") { zustand.alter = t.value; ergebnisVeraltet(); return; }
-    if (t.dataset.summe) { ablage("summen")[t.dataset.summe] = t.value; ergebnisVeraltet(); return; }
-    if (t.dataset.fehlend) { ablage("fehlend")[t.dataset.fehlend] = t.value; ergebnisVeraltet(); return; }
-    if (t.dataset.pos) {
-      const v = t.value.trim();
-      ablage("antworten")[t.dataset.pos] = v;
-      t.classList.remove("pr-ungueltig");
+    const el = ev.target;
+    if (el.name === "alter") { zustand.alter = el.value; ergebnisVeraltet(); return; }
+    if (el.dataset.summe) { ablage("summen")[el.dataset.summe] = el.value; ergebnisVeraltet(); return; }
+    if (el.dataset.fehlend) { ablage("fehlend")[el.dataset.fehlend] = el.value; ergebnisVeraltet(); return; }
+    if (el.dataset.pos) {
+      const v = el.value.trim();
+      ablage("antworten")[el.dataset.pos] = v;
+      el.classList.remove("pr-ungueltig");
       zaehleItems();
       ergebnisVeraltet();
       if (v !== "") {
-        const naechstes = wurzel.querySelector(`[data-pos="${Number(t.dataset.pos) + 1}"]`);
+        const naechstes = wurzel.querySelector(`[data-pos="${Number(el.dataset.pos) + 1}"]`);
         if (naechstes) { naechstes.focus(); naechstes.select(); }
       }
     }
   });
 
   wurzel.addEventListener("keydown", (ev) => {
-    const t = ev.target;
-    if (!t.dataset || !t.dataset.pos) return;
-    const pos = Number(t.dataset.pos);
-    const geh = (p) => { const el = wurzel.querySelector(`[data-pos="${p}"]`); if (el) { ev.preventDefault(); el.focus(); el.select(); } };
-    if (ev.key === "Backspace" && t.value === "") geh(pos - 1);
+    const el = ev.target;
+    if (!el.dataset || !el.dataset.pos) return;
+    const pos = Number(el.dataset.pos);
+    const geh = (p) => { const nachbar = wurzel.querySelector(`[data-pos="${p}"]`); if (nachbar) { ev.preventDefault(); nachbar.focus(); nachbar.select(); } };
+    if (ev.key === "Backspace" && el.value === "") geh(pos - 1);
     else if (ev.key === "ArrowRight") geh(pos + 1);
     else if (ev.key === "ArrowLeft") geh(pos - 1);
     else if (ev.key === "ArrowDown") geh(pos + 10);
@@ -631,7 +648,7 @@ async function start() {
   try {
     [def, texte, manifest] = await Promise.all([ladeDefinition(), ladeTexte(), ladeManifest()]);
   } catch (e) {
-    wurzel.innerHTML = `<p class="pr-hinweis">Der Rechner konnte nicht geladen werden (${esc(e.message)}).</p>`;
+    wurzel.innerHTML = `<p class="pr-hinweis">${t("Der Rechner konnte nicht geladen werden ({meldung}).", { meldung: esc(e.message) })}</p>`;
     return;
   }
   wurzel.innerHTML = formularHTML();

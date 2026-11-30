@@ -11,7 +11,9 @@
 //   norms_<version>.csv    Normtabellen Gesamtbevölkerung / Geschlecht x Altersgruppe
 //   alter_<version>.json   altersgenaue Normen (kompakt, verlustfrei umgewandelt)
 
-export const KERN_VERSION = "1.0.0 (entspricht pid5_platform.R 2026-09-14)";
+import { t } from "./sprache.js";
+
+export const KERN_VERSION = t("{version} (entspricht {referenz})", { version: "1.0.0", referenz: "pid5_platform.R 2026-09-14" });
 
 // ---------------------------------------------------------------------------
 // Numerik, wie R sie verwendet
@@ -45,8 +47,8 @@ export function mittelR(werte) {
   let s = 0;
   let fehler = 0;
   for (const x of werte) {
-    const [t, e] = zweiSumme(s, x);
-    s = t;
+    const [summe, e] = zweiSumme(s, x);
+    s = summe;
     fehler += e;
   }
   const [hoch, tief] = zweiSumme(s, fehler);
@@ -133,7 +135,7 @@ export function zellnormenAus(csvText) {
 
 // alter_<version>.json -> Nachschlagestruktur
 export function altersnormenAus(json) {
-  if (json.format !== "pid5-altersnormen-1") throw new Error("Unbekanntes Format der altersgenauen Normen");
+  if (json.format !== "pid5-altersnormen-1") throw new Error(t("Unbekanntes Format der altersgenauen Normen"));
   return { art: "alter", alter: json.alter, skalen: json.skalen };
 }
 
@@ -364,7 +366,7 @@ export function normiere(def, zeilen, normen, fr, band = null) {
 // normen  = { zellen: zellnormenAus(...), alter: altersnormenAus(...) | null }
 export function auswerten(def, eingabe, normen) {
   const { version, modus } = eingabe;
-  if (!def.instrumente[version]) throw new Error("Unbekannte Version: " + version);
+  if (!def.instrumente[version]) throw new Error(t("Unbekannte Version: {version}", { version }));
   const inst = def.instrumente[version];
   const fr = loeseRahmen(def, eingabe.rahmen, eingabe.geschlecht, eingabe.alter,
     eingabe.rahmen === "age" && !!normen.alter);

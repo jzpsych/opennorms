@@ -1,6 +1,6 @@
 ---
-title: "Seite nicht gefunden"
-pagetitle: "Seite nicht gefunden: Open Norms"
+title: "Seite nicht gefunden · Page not found"
+pagetitle: "Seite nicht gefunden · Page not found: Open Norms"
 toc: false
 search: false
 ---
@@ -12,5 +12,15 @@ Diese Adresse gibt es auf Open Norms nicht. Vielleicht wurde die Seite verschobe
 [Zur Startseite](/index.qmd){.btn .btn-primary}
 [Normrechner](/rechner/index.qmd){.btn .btn-outline-primary}
 [Instrumente](/instrumente.qmd){.btn .btn-outline-primary}
+:::
+
+::: {lang="en"}
+This address does not exist on Open Norms. The page may have moved, or the address may be incomplete.
+
+::: {.knopfzeile}
+[Home](/en/index.html){.btn .btn-primary}
+[Calculators](/en/rechner/index.html){.btn .btn-outline-primary}
+[Instruments](/en/instrumente.html){.btn .btn-outline-primary}
+:::
 :::
 :::

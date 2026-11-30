@@ -1,0 +1,54 @@
+---
+title: "Inventory of Personality Organization"
+subtitle: "IPO, German translation, with the short forms IPO-16 and IPO-30"
+kuerzel: "IPO"
+art: "Translation"
+sprachen: "German"
+normen: "Population norms (IPO-16), common metric"
+bereich: "Personality organization"
+rechner: "ipo16"
+description: "Personality organization according to Kernberg; German version with the short forms IPO-16 and IPO-30."
+---
+
+The Inventory of Personality Organization (IPO; Lenzenweger et al., 2001) assesses by self-report structural impairments in the sense of Kernberg's model, with the main scales identity diffusion, primitive defenses, and impaired reality testing. The short form IPO-16 consists of 16 items that the German-language IPO versions have in common and measures the severity of structural impairment with a total score (Zimmermann et al., 2013). Population-representative norms are available for it (Zimmermann et al., 2015). The short form IPO-30 implements a bifactor model: a general factor of personality functioning and three specific factors (Hörz-Sagstetter et al., 2021).
+
+[Calculate norm values](../rechner/ipo16.qmd){.btn .btn-primary .knopf-rechner}
+
+<table class="steckbrief">
+<tr><th>Type</th><td>German translation with two short forms</td></tr>
+<tr><th>Structure</th><td>IPO-16: 16 items, one total score. IPO-30: 30 items, a general factor and the specific factors aggression, reality testing, and moral values; constructed from the German 83-item version</td></tr>
+<tr><th>Response format</th><td>Five-point: “trifft nie zu” [never true] (1), “trifft selten zu” [rarely true] (2), “trifft gelegentlich zu” [sometimes true] (3), “trifft oft zu” [often true] (4), “trifft immer zu” [always true] (5)</td></tr>
+<tr><th>Scoring</th><td>IPO-16: mean of the 16 items (1 to 5)</td></tr>
+<tr><th>Psychometric properties</th><td>IPO-16: Cronbach's α = .85 in three clinical samples with a total of 1,300 people; two-month retest reliability .85; critical difference for change 0.66</td></tr>
+<tr><th>Norms</th><td>IPO-16: population-representative (<em>N</em> = 2,502), separately by gender and six age groups; plus the common metric with interval. <a href="../rechner/ipo16.html">Norm calculator</a></td></tr>
+<tr><th>Languages</th><td>German</td></tr>
+<tr><th>Rights</th><td>The rights to the original belong to the original authors.</td></tr>
+</table>
+
+## Norm values for the IPO-16
+
+The calculator looks up the IPO-16 mean score in the norm tables in the appendix of Zimmermann et al. (2015). The tables list mean scores from 1.00 to 3.50, separately by gender and age group; there are no norms for the total sample. As a second set of norms, the common metric for the severity of personality disorder is available (Zimmermann et al., 2020, Table S4 in the online supplement). There, T 50 corresponds to a mean score of 1.69 and T 70 to a mean score of 3.56. For each possible score, the table gives a T score and a standard error; from these, the calculator reports an approximate 95% interval (T ± 1.96 standard errors). The authors recommend the conversion mainly for entire data sets; for individual cases, it involves considerable uncertainty.
+
+The [IPO-16 norm calculator](../rechner/ipo16.qmd) scores the mean score or the 16 item responses; there you choose between the two sets of norms.
+
+## Materials
+
+- IPO-16 questionnaire with instructions (PDF, one page, in German): [IPO-16_deutsch.pdf](../materialien/ipo/IPO-16_deutsch.pdf)
+
+The construction and the loading matrix of the IPO-30 are described in the online supplement of Hörz-Sagstetter et al. (2021).
+
+## References
+
+Hörz-Sagstetter, S., Volkert, J., Rentrop, M., Benecke, C., Gremaud-Heitz, D. J., Unterrainer, H.-F., Schauenburg, H., Seidler, D., Buchheim, A., Doering, S., Feil, M. G., Clarkin, J. F., Dammann, G., & Zimmermann, J. (2021). A bifactor model of personality organization. *Journal of Personality Assessment, 103*(2), 149–160. <https://doi.org/10.1080/00223891.2019.1705463>
+
+Lenzenweger, M. F., Clarkin, J. F., Kernberg, O. F., & Foelsch, P. A. (2001). The Inventory of Personality Organization: Psychometric properties, factorial composition, and criterion relations with affect, aggressive dyscontrol, psychosis proneness, and self-domains in a nonclinical sample. *Psychological Assessment, 13*, 577–591.
+
+Zimmermann, J., Benecke, C., Hörz, S., Rentrop, M., Peham, D., Bock, A., Wallner, T., Schauenburg, H., Frommer, J., Huber, D., Clarkin, J. F., & Dammann, G. (2013). Validierung einer deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). *Diagnostica, 59*(1), 3–16. <https://doi.org/10.1026/0012-1924/a000076>
+
+Zimmermann, J., Benecke, C., Hörz-Sagstetter, S., & Dammann, G. (2015). Normierung der deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). *Zeitschrift für Psychosomatische Medizin und Psychotherapie, 61*(1), 5–18. <https://doi.org/10.13109/zptm.2015.61.1.5>
+
+Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. *Psychopathology, 53*(3–4), 168–178. <https://doi.org/10.1159/000507377>
+
+## Contact
+
+Questions about use, translations, and adaptations: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

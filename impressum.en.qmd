@@ -1,0 +1,23 @@
+---
+title: "Legal notice"
+toc: false
+---
+
+::: {.callout-note appearance="simple"}
+This is a translation for convenience. The German [Impressum](../impressum.html){hreflang="de" lang="de"} is legally binding.
+:::
+
+## Information pursuant to Section 5 of the German Digital Services Act (DDG)
+
+Prof. Dr. Johannes Zimmermann\
+Moritzstr. 2\
+34127 Kassel\
+Germany
+
+## Contact
+
+Email: <jz@uni-kassel.de>
+
+## Content
+
+The instrument pages describe instruments that Johannes Zimmermann helped develop, translate, or adapt. The rights to translated and adapted instruments belong to the original authors; the norm values come from the publications named in each case. The providers of external pages to which Open Norms links are responsible for their content.

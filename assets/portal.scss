@@ -78,6 +78,57 @@ h1, h2, h3, h4 {
   font-weight: 500;
 }
 
+// Sprachumschalter rechts in der Kopfzeile (setzt werkzeuge/rendern.py ein)
+.quarto-navbar-tools .sprachwahl {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  color: $tinte;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $tinte-hell;
+    border-color: $tinte;
+    color: $tinte-dunkel;
+  }
+}
+
+// Am Telefon nur „EN“ oder „DE“, damit Umschalter und Suche in eine Zeile passen;
+// der ausgeschriebene Name bleibt für Vorlesesoftware erhalten
+.sprachwahl-kurz {
+  display: none;
+}
+
+@media (max-width: 575.98px) {
+  .quarto-navbar-tools .sprachwahl {
+    margin-left: 0;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .sprachwahl-kurz {
+    display: inline;
+  }
+
+  .sprachwahl-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
 // Fußzeile
 .nav-footer {
   border-top: 1px solid $border-color;

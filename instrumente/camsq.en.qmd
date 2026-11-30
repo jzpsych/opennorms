@@ -1,0 +1,48 @@
+---
+title: "Certainty About Mental States Questionnaire"
+subtitle: "CAMSQ, German and English versions"
+kuerzel: "CAMSQ"
+art: "Original development"
+sprachen: "German, English"
+normen: "None available"
+bereich: "Mentalizing"
+description: "Self-report measure of certainty about one's own mental states and those of other people."
+---
+
+The CAMSQ assesses by self-report how certain people are in recognizing their own mental states and those of other people. The German and English versions were developed in parallel and back-translated (Müller, Wendt, & Zimmermann, 2023).
+
+<table class="steckbrief">
+<tr><th>Type</th><td>Original development of the research group</td></tr>
+<tr><th>Structure</th><td>20 items, 10 each for the Self-Certainty and Other-Certainty scales</td></tr>
+<tr><th>Response format</th><td>Seven-point frequency scale, from 1 (“never”) to 7 (“always”)</td></tr>
+<tr><th>Scoring</th><td>Mean of the items per scale. The Other-Self-Discrepancy is the difference Other-Certainty minus Self-Certainty; the authors recommend analyzing it with condition-based regression analysis (Humberg et al., 2018), because the simple difference is confounded with both scales</td></tr>
+<tr><th>Norms</th><td>None available</td></tr>
+<tr><th>Languages</th><td>German, English</td></tr>
+<tr><th>Rights</th><td>CC BY-NC-ND 4.0 according to the validation article. Translations and other derivatives, such as short forms, may be published or distributed only with the authors' consent</td></tr>
+</table>
+
+## Materials
+
+The German and English paper-and-pencil versions are openly available at <https://osf.io/ea5nx/>. The preregistration, data, and analysis scripts of the validation study are available there as well.
+
+## Use and license
+
+The CAMSQ is licensed under CC BY-NC-ND 4.0. It may be used and shared unchanged for noncommercial purposes if the source is credited. Translations and other derivatives, such as short forms, require the authors' consent before they are published or shared.
+
+An Italian version was validated by De Salve et al. (in press).
+
+## Citation
+
+Müller, S., Wendt, L. P., & Zimmermann, J. (2023). Development and validation of the Certainty About Mental States Questionnaire (CAMSQ): A self-report measure of mentalizing oneself and others. *Assessment, 30*(3), 651–674. <https://doi.org/10.1177/10731911211061280>
+
+## Further reading
+
+De Salve, F., Rossi, C., Müller, S., Wendt, L. P., Zimmermann, J., & Oasi, O. (in press). The Italian Certainty About Mental States Questionnaire: Validation and links to schizotypy and psychoticism. *Assessment*. <https://doi.org/10.1177/10731911261492700>
+
+## Contact
+
+Questions about use, translations, and adaptations:
+
+- Dr. Sascha Müller, <Sascha.Mueller@med.uni-rostock.de>
+- Dr. Leon Wendt, <l.wendt@uni-kassel.de>
+- Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

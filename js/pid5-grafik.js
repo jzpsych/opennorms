@@ -3,6 +3,8 @@
 // Farben der Bereiche wie dort; Text, Punkte und Achsen folgen der Textfarbe,
 // damit die Grafik im hellen und dunklen Design sowie im Druck lesbar ist.
 
+import { t } from "./sprache.js";
+
 const BAND_FARBEN = ["#fdf0d5", "#f8c9a0", "#f28e7a"]; // leicht, mäßig, stark erhöht
 const SCHWELLEN = [60, 65, 70];
 
@@ -47,7 +49,7 @@ export function profilDomaenen(zeilen, beschriftungen, bandTexte, titel, unterti
   const W = 760, H = 410, L = 54, R = 118, O = 14, U = 78;
   const pw = W - L - R, ph = H - O - U;
   const [ymin, ymax] = achsenGrenzen(zeilen.flatMap((z) => [z.T_lo, z.T]), zeilen.flatMap((z) => [z.T_hi, z.T]));
-  const y = (t) => O + (ymax - Math.min(Math.max(t, ymin), ymax)) / (ymax - ymin) * ph;
+  const y = (w) => O + (ymax - Math.min(Math.max(w, ymin), ymax)) / (ymax - ymin) * ph;
   const n = zeilen.length;
   const schritt = pw / (n + 0.6);
   const x = (i) => L + (i + 0.8) * schritt;
@@ -60,23 +62,23 @@ export function profilDomaenen(zeilen, beschriftungen, bandTexte, titel, unterti
     if (bis > von) teile.push(`<rect x="${L}" y="${r1(y(bis))}" width="${pw}" height="${r1(y(von) - y(bis))}" fill="${BAND_FARBEN[b]}"/>`);
   }
   teile.push(`</g>`);
-  for (let t = Math.ceil(ymin / 10) * 10; t <= ymax; t += 10) {
-    teile.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(t))}" y2="${r1(y(t))}" stroke="currentColor" stroke-opacity="0.12"/>`);
-    teile.push(`<text x="${L - 8}" y="${r1(y(t) + 4)}" text-anchor="end" font-size="12" fill="currentColor">${t}</text>`);
+  for (let w = Math.ceil(ymin / 10) * 10; w <= ymax; w += 10) {
+    teile.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(w))}" y2="${r1(y(w))}" stroke="currentColor" stroke-opacity="0.12"/>`);
+    teile.push(`<text x="${L - 8}" y="${r1(y(w) + 4)}" text-anchor="end" font-size="12" fill="currentColor">${w}</text>`);
   }
   for (const s of SCHWELLEN) {
     if (s > ymin && s < ymax) teile.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(s))}" y2="${r1(y(s))}" stroke="currentColor" stroke-opacity="0.45" stroke-width="0.8"/>`);
   }
   teile.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(50))}" y2="${r1(y(50))}" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.2" stroke-dasharray="6 4"/>`);
-  bandTexte.forEach((t, b) => {
+  bandTexte.forEach((w, b) => {
     const s = SCHWELLEN[b];
-    if (s < ymax) teile.push(`<text x="${L + pw + 8}" y="${r1(y(s + 0.6))}" font-size="11.5" fill="currentColor" opacity="0.8">${esc(t)}</text>`);
+    if (s < ymax) teile.push(`<text x="${L + pw + 8}" y="${r1(y(s + 0.6))}" font-size="11.5" fill="currentColor" opacity="0.8">${esc(w)}</text>`);
   });
   const trenn = L + (n - 1 + 0.3) * schritt;
   teile.push(`<line x1="${r1(trenn)}" x2="${r1(trenn)}" y1="${O}" y2="${O + ph}" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="2 4"/>`);
   teile.push(`<line x1="${L}" x2="${L}" y1="${O}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
   teile.push(`<line x1="${L}" x2="${L + pw}" y1="${O + ph}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
-  teile.push(`<text transform="translate(16 ${r1(O + ph / 2)}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">T-Wert</text>`);
+  teile.push(`<text transform="translate(16 ${r1(O + ph / 2)}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${esc(t("T-Wert"))}</text>`);
 
   zeilen.forEach((z, i) => {
     const xi = x(i);
@@ -87,8 +89,8 @@ export function profilDomaenen(zeilen, beschriftungen, bandTexte, titel, unterti
     if (zahl(z.T)) teile.push(punkt(gesamt ? "raute" : "kreis", xi, y(z.T), z.flag_missing, gesamt ? 6 : 5.5));
     const zeilenText = umbrechen(beschriftungen[i]);
     const versatz = (i % 2) * 30; // wie guide_axis(n.dodge = 2)
-    zeilenText.forEach((t, k) => {
-      teile.push(`<text x="${r1(xi)}" y="${O + ph + 18 + versatz + k * 14}" text-anchor="middle" font-size="12.5" fill="currentColor"${gesamt ? ' font-weight="600"' : ""}>${esc(t)}</text>`);
+    zeilenText.forEach((w, k) => {
+      teile.push(`<text x="${r1(xi)}" y="${O + ph + 18 + versatz + k * 14}" text-anchor="middle" font-size="12.5" fill="currentColor"${gesamt ? ' font-weight="600"' : ""}>${esc(w)}</text>`);
     });
   });
 
@@ -107,7 +109,7 @@ export function profilFacetten(gruppen, titel, untertitel) {
   const ph = gruppen.length * GH + alle.length * ZH;
   const H = O + ph + U;
   const [xmin, xmax] = achsenGrenzen(alle.flatMap((z) => [z.T_lo, z.T]), alle.flatMap((z) => [z.T_hi, z.T]));
-  const x = (t) => L + (Math.min(Math.max(t, xmin), xmax) - xmin) / (xmax - xmin) * pw;
+  const x = (w) => L + (Math.min(Math.max(w, xmin), xmax) - xmin) / (xmax - xmin) * pw;
   const teile = [];
 
   teile.push(`<g opacity="0.55">`);
@@ -117,16 +119,16 @@ export function profilFacetten(gruppen, titel, untertitel) {
     if (bis > von) teile.push(`<rect x="${r1(x(von))}" y="${O}" width="${r1(x(bis) - x(von))}" height="${ph}" fill="${BAND_FARBEN[b]}"/>`);
   }
   teile.push(`</g>`);
-  for (let t = Math.ceil(xmin / 10) * 10; t <= xmax; t += 10) {
-    teile.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(t))}" x2="${r1(x(t))}" stroke="currentColor" stroke-opacity="0.12"/>`);
-    teile.push(`<text x="${r1(x(t))}" y="${O + ph + 18}" text-anchor="middle" font-size="12" fill="currentColor">${t}</text>`);
+  for (let w = Math.ceil(xmin / 10) * 10; w <= xmax; w += 10) {
+    teile.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(w))}" x2="${r1(x(w))}" stroke="currentColor" stroke-opacity="0.12"/>`);
+    teile.push(`<text x="${r1(x(w))}" y="${O + ph + 18}" text-anchor="middle" font-size="12" fill="currentColor">${w}</text>`);
   }
   for (const s of SCHWELLEN) {
     if (s > xmin && s < xmax) teile.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(s))}" x2="${r1(x(s))}" stroke="currentColor" stroke-opacity="0.45" stroke-width="0.8"/>`);
   }
   teile.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(50))}" x2="${r1(x(50))}" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.2" stroke-dasharray="6 4"/>`);
   teile.push(`<line x1="${L}" x2="${L + pw}" y1="${O + ph}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
-  teile.push(`<text x="${r1(L + pw / 2)}" y="${O + ph + 40}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">T-Wert</text>`);
+  teile.push(`<text x="${r1(L + pw / 2)}" y="${O + ph + 40}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${esc(t("T-Wert"))}</text>`);
 
   let yy = O;
   for (const g of gruppen) {

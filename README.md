@@ -3,14 +3,16 @@
 Quarto-Website für [opennorms.org](https://opennorms.org): Seiten zu vierzehn
 Verfahren der Persönlichkeitsdiagnostik, eine filterbare Instrumentenliste und
 Normrechner für PID-5 (mit PID-5-SF, PID5BF+M und PID-5-BF), IPO-16,
-LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11 und RFQ-6. Alles rechnet im Browser. Es
-gibt keinen Server-Code, keine Datenbank, keine Cookies und keine Abrufe bei
-fremden Servern.
+LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11 und RFQ-6, auf Deutsch und unter `/en/`
+auf Englisch. Alles rechnet im Browser. Es gibt keinen Server-Code, keine
+Datenbank, keine Cookies und keine Abrufe bei fremden Servern.
 
 ## Aufbau
 
 ```
-_quarto.yml                 Website-Einstellungen, Navigation, Fußzeile, Vorschaubild
+_quarto.yml                 gemeinsame Website-Einstellungen, Vorschaubild
+_quarto-de.yml, _quarto-en.yml  je Sprache: Beschreibung, Navigation, Fußzeile
+*.en.qmd, *.en.ejs          englische Schwester jeder Seite und Vorlage (siehe Englische Fassung)
 index.qmd                   Startseite
 instrumente.qmd             Instrumentenliste (Listing mit Filtern aus _listing-instrumente.ejs)
 instrumente/*.qmd           eine Seite je Instrument; die Kopfdaten speisen die Liste
@@ -21,19 +23,21 @@ _kacheln-rechner.qmd        Kacheln der Rechner für Startseite und Übersicht
 ueber.qmd, impressum.qmd, datenschutz.qmd, 404.qmd
 assets/portal.scss          Gestaltung (nur Systemschriften)
 assets/rechner.css          Rechner und druckbarer Ergebnisbogen
-assets/favicon.svg          Symbol; assets/og-bild.png ist das Vorschaubild für geteilte Links
+assets/favicon.svg          Symbol; assets/og-bild.png (og-bild.en.png) ist das Vorschaubild für geteilte Links
 js/normen-kern.js           Normwerte nachschlagen (ohne Seitenbezug, läuft auch in Node)
 js/normrechner.js           Oberfläche der Normrechner
 js/pid5-kern.js             PID-5: Skalenwerte, Bezugsgruppe, Normwerte (ohne Seitenbezug)
 js/pid5-laden.js            PID-5: lädt Schlüssel, Texte und Normtabellen
 js/pid5-grafik.js           PID-5: Profilgrafiken als SVG
 js/pid5-rechner.js          PID-5: Oberfläche
+js/sprache.js               Sprache der Seite; t() und feld() wählen deutsche oder englische Texte
+js/englisch.js              Wörterbuch der Rechner: deutscher Text → englischer Text
 daten/normen/*.json         je Instrument: Rohwert, Itemeingabe und Normgrundlagen
 daten/pid5/skalen.json      PID-5: Auswertungsschlüssel (aus pid5_platform.R, ohne Itemtexte)
-daten/pid5/texte_de.json    PID-5: Texte der Ergebnisdarstellung
+daten/pid5/texte_de.json    PID-5: Texte der Ergebnisdarstellung (texte_en.json auf Englisch)
 daten/pid5/normen/          PID-5: Normtabellen (CC BY 4.0) und manifest.json mit Prüfsummen
 materialien/<instrument>/   Fragebögen und Begleitmaterial zum Herunterladen
-werkzeuge/                  Normtabellen aufbereiten (nur Python-Standardbibliothek)
+werkzeuge/                  Website erzeugen (rendern.py), Normtabellen aufbereiten (nur Python-Standardbibliothek)
 tests/                      Prüfungen der Rechenkerne, Abgleich mit R, Klicktest der Website
 _vorlagen/instrument.qmd    Vorlage für neue Instrumentenseiten
 ```
@@ -41,9 +45,13 @@ _vorlagen/instrument.qmd    Vorlage für neue Instrumentenseiten
 ## Ansehen und veröffentlichen
 
 ```
-quarto preview              # lokale Vorschau mit automatischem Neuladen
-quarto render               # erzeugt den Ordner _site/
+quarto preview                  # lokale Vorschau der deutschen Fassung mit automatischem Neuladen
+python3 werkzeuge/rendern.py    # erzeugt _site/ mit beiden Sprachen (englisch unter _site/en/)
 ```
+
+`rendern.py` findet Quarto über den Suchpfad oder die Umgebungsvariable
+`QUARTO`. `quarto render` allein erzeugt nur die deutsche Fassung, ohne
+Sprachumschalter.
 
 `_site/` kann auf jeden Webserver kopiert werden; serverseitige Software ist
 nicht nötig. Die Rechner laden ihre Tabellen per `fetch()`. Eine einzelne
@@ -62,6 +70,7 @@ bestanden sind, wird die Website veröffentlicht.
 node tests/einheit.mjs                      # PID-5-Kern, Sekunden, ohne R
 node tests/normen.mjs                       # Normdateien: Aufbau, Tabellenwerte, Itemeingabe
 node tests/normpipe.mjs                     # Übernahme von normpipe-Normtabellen (braucht python3)
+node tests/sprache.mjs                      # englische Texte der Rechner und Normdateien vollständig
 Rscript tests/referenz_aus_r.R              # Referenzfälle mit pid5_platform.R
 node tests/vergleich_mit_r.mjs              # JavaScript gegen R
 node tests/klicktest.mjs <adresse>          # fertige Website im Browser
@@ -82,18 +91,22 @@ gezählt.
 
 ### Klicktest
 
-Der Klicktest öffnet jede Seite der Sitemap und die Fehlerseite bei 1280 und
-390 Pixeln Breite. Er meldet Skriptfehler, fehlgeschlagene Abrufe, Anfragen an
-andere Server, Cookies und Browserspeicher, Verstöße gegen WCAG 2.2 A/AA
-(axe-core), waagrechte Scrollleisten, fehlende oder doppelte Hauptüberschriften,
-Links ins Leere und fehlende Sprungziele. In jedem Rechner trägt er die
+Der Klicktest öffnet jede Seite der Sitemap, deutsch und englisch, und die
+Fehlerseite bei 1280 und 390 Pixeln Breite. Er meldet Skriptfehler,
+Konsolenmeldungen (auch fehlende Übersetzungen), fehlgeschlagene Abrufe,
+Anfragen an andere Server, Cookies und Browserspeicher, Verstöße gegen WCAG 2.2
+A/AA (axe-core), waagrechte Scrollleisten, fehlende oder doppelte
+Hauptüberschriften, Links ins Leere und fehlende Sprungziele. Er prüft, dass es
+jede Seite in beiden Sprachen gibt, dass sie ihre Sprache angibt und der
+Sprachumschalter zur selben Seite in der anderen Sprache führt, und sucht auf
+englischen Seiten nach deutschen Wörtern der Oberfläche. In jedem Rechner trägt er die
 Beispielwerte ein und wertet jede Kombination aus Normgrundlage, Bezugsgruppe
 und Geschlecht aus; Itemeingabe, Schnelleingabe und
 Gesamtwerteingabe müssen dasselbe Ergebnis liefern. Neue Seiten und Rechner
 erfasst er über die Sitemap von selbst.
 
 ```
-quarto render
+python3 werkzeuge/rendern.py
 npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
 npx playwright install chromium
 (cd _site && python3 -m http.server 8000 --bind 127.0.0.1) &
@@ -197,8 +210,52 @@ den Zellen von normpipe abgeleitet. normpipe zählt die Antworten ab 0; die
 Rohwerte werden auf den Bereich des Instruments verschoben, und beide Enden
 müssen dabei übereinstimmen. Weitere Angaben (`--titel`, `--kurz`,
 `--fundstelle`, `--stichprobe`, `--methode`, `--hinweis`) beschreiben die
-Grundlage im Rechner; `--help` listet alle Optionen. Ohne `--einfuegen` schreibt
-das Werkzeug die Grundlage auf die Standardausgabe.
+Grundlage im Rechner. Jede dieser Angaben braucht ihre englische Fassung
+(`--titel-en`, `--stichprobe-en` usw.); fehlt eine, bricht das Werkzeug ab.
+Titel und Methode haben in beiden Sprachen eine Voreinstellung. `--help` listet
+alle Optionen. Ohne `--einfuegen` schreibt das Werkzeug die Grundlage auf die
+Standardausgabe.
+
+## Englische Fassung
+
+Jede Seite `<name>.qmd` und jede Vorlage `<name>.ejs` hat eine englische
+Schwester `<name>.en.qmd` bzw. `<name>.en.ejs` im selben Ordner, auch die
+eingebundenen Teile wie `_kacheln-rechner.en.qmd` und `rechner/_hinweise.en.qmd`;
+`assets/og-bild.en.png` ist das englische Vorschaubild. Nur die Fehlerseite
+`404.qmd` ist zweisprachig und gibt es einmal. `werkzeuge/rendern.py` erzeugt
+zuerst die deutsche Fassung, kopiert das Projekt dann in einen temporären
+Ordner, setzt dort die Schwestern an die Stelle der deutschen Dateien und
+erzeugt mit `quarto render --profile en` die englische Fassung unter `_site/en/`.
+Die Adressen bleiben gleich (`/instrumente/rfq.html` und
+`/en/instrumente/rfq.html`). Danach setzt das Skript in jede Seite den
+Sprachumschalter zur Gegenseite und `hreflang`-Verweise und führt die Sitemaps
+zusammen. Fehlt eine Schwester, bricht es vor dem ersten Lauf ab.
+
+Konventionen:
+
+- Fragebogentexte bleiben deutsch. Antwortstufen stehen deutsch in
+  Anführungszeichen, mit englischer Wiedergabe in eckigen Klammern; ganze
+  deutsche Abschnitte tragen `lang="de"`. Literaturangaben bleiben unverändert.
+- Impressum und Datenschutz verweisen darauf, dass die deutsche Fassung
+  verbindlich ist.
+- Die Rechner schreiben jeden angezeigten Text als `t("deutscher Text")`;
+  `js/englisch.js` nennt die englische Fassung, mit denselben Platzhaltern in
+  geschweiften Klammern. Braucht derselbe deutsche Text an einer Stelle eine
+  andere Übersetzung, steht ein Stichwort davor: `t("Skala|stark erhöht")`
+  zeigt auf Deutsch „stark erhöht“ und hat einen eigenen Eintrag.
+- In den Normdateien steht neben jedem angezeigten Text die englische Fassung
+  mit der Endung `_en` (`titel_en`, `stichprobe_en`, `name_en` der Gruppen
+  usw.). `kurz`, `zitation` und `instrument` lauten in beiden Sprachen meist
+  gleich und brauchen `_en` nur, wenn sie abweichen.
+- Auf englischen Seiten exportiert der PID-5-Rechner CSV mit Komma als
+  Trennzeichen und Dezimalpunkt.
+
+`tests/sprache.mjs` prüft, dass jeder Text der Rechner übersetzt ist und kein
+Eintrag des Wörterbuchs verwaist, dass die Normdateien alle englischen Felder
+haben und dass `daten/pid5/texte_de.json` und `texte_en.json` dieselben
+Schlüssel tragen. Fehlt im Browser trotzdem eine Übersetzung, bleibt der
+deutsche Text stehen, und die Konsole meldet es; der Klicktest zählt das als
+Fehler.
 
 ## PID-5-Normen aktualisieren
 
@@ -218,13 +275,16 @@ Server-Protokollen sichtbar machen.
 ## Inhalte pflegen
 
 - **Neue Instrumentenseite:** `_vorlagen/instrument.qmd` nach
-  `instrumente/<kuerzel>.qmd` kopieren und ausfüllen; sie erscheint
-  automatisch in der Instrumentenliste.
-- **Neuer Rechner:** Normdatei `daten/normen/<instrument>.json` anlegen,
-  eine bestehende Rechnerseite nach `rechner/<instrument>.qmd` kopieren und
-  anpassen, auf der Instrumentenseite `rechner: "<instrument>"` eintragen und
-  den Knopf „Normwert berechnen“ setzen, die Kachel in `_kacheln-rechner.qmd`
-  ergänzen und Stichproben der Tabelle in `tests/normen.mjs` aufnehmen.
+  `instrumente/<kuerzel>.qmd` und `_vorlagen/instrument.en.qmd` nach
+  `instrumente/<kuerzel>.en.qmd` kopieren und ausfüllen; die Seite erscheint
+  automatisch in der Instrumentenliste beider Sprachen.
+- **Neuer Rechner:** Normdatei `daten/normen/<instrument>.json` mit den
+  englischen Feldern anlegen, eine bestehende Rechnerseite samt englischer
+  Schwester nach `rechner/<instrument>.qmd` und `rechner/<instrument>.en.qmd`
+  kopieren und anpassen, auf der Instrumentenseite `rechner: "<instrument>"`
+  eintragen und den Knopf „Normwert berechnen“ setzen, die Kachel in
+  `_kacheln-rechner.qmd` und `_kacheln-rechner.en.qmd` ergänzen und Stichproben
+  der Tabelle in `tests/normen.mjs` aufnehmen.
 
 ## PID-5-Rechner und formr-Fassung
 

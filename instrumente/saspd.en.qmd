@@ -1,0 +1,52 @@
+---
+title: "Standardized Assessment of Severity of Personality Disorder"
+subtitle: "SASPD, German translation"
+kuerzel: "SASPD"
+art: "Translation"
+sprachen: "German"
+normen: "Common metric"
+bereich: "Level of personality functioning"
+rechner: "saspd"
+description: "Brief screening for the severity of personality disorder."
+---
+
+The SASPD (Olajide et al., 2018) is a nine-item screening instrument for the severity of personality disorder, developed according to the original proposal for ICD-11. Each item describes a separate characteristic, such as losing one's temper easily, not trusting others, or being excessively orderly, and has its own response descriptions graded by severity. The German translation (Zimmermann & Leising, 2015) was tested in three nonclinical and three clinical samples with a total of 1,991 people (Rek et al., 2020).
+
+[Calculate norm values](../rechner/saspd.qmd){.btn .btn-primary .knopf-rechner}
+
+<table class="steckbrief">
+<tr><th>Type</th><td>German translation (Zimmermann &amp; Leising, 2015, unpublished)</td></tr>
+<tr><th>Structure</th><td>9 items on the five trait domains of the original ICD-11 proposal: negative affectivity (3 items), detachment (2), dissociality (2), anankastia (1), and disinhibition (1)</td></tr>
+<tr><th>Response format</th><td>Four levels from 0 to 3, with descriptions specific to each item; for each area, the person marks the statement that best describes them in general</td></tr>
+<tr><th>Scoring</th><td>Sum score 0 to 27</td></tr>
+<tr><th>Psychometric properties</th><td>A unidimensional model did not fit, whereas a three-factor model fit well. McDonald's ω for the total score .78 (clinical) and .70 (nonclinical). Strong associations with other severity measures, but also with general symptom distress</td></tr>
+<tr><th>Norms</th><td>No published norm tables; common metric with interval. <a href="../rechner/saspd.html">Norm calculator</a></td></tr>
+<tr><th>Languages</th><td>German</td></tr>
+<tr><th>Rights</th><td>The rights to the original belong to the original authors.</td></tr>
+</table>
+
+## Norm values
+
+There are no published norm tables for the German SASPD. The calculator uses the common metric for the severity of personality disorder (Zimmermann et al., 2020, Table S4 in the online supplement). There, T 50 corresponds to a sum score of 4 and T 70 to a sum score of 15. For each possible score, the table gives a T score and a standard error; from these, the calculator reports an approximate 95% interval (T ± 1.96 standard errors). The measurement precision of the SASPD total score was consistently below .70 in this study; the intervals are correspondingly wide (about ±8 to ±10 T points).
+
+The [SASPD norm calculator](../rechner/saspd.qmd) scores the sum score or the nine item responses.
+
+## Materials
+
+- German questionnaire with instructions (PDF, two pages): [SASPD_deutsch.pdf](../materialien/saspd/SASPD_deutsch.pdf)
+
+The questionnaire does not show the points assigned to the responses.
+
+## References
+
+Olajide, K., Munjiza, J., Moran, P., O'Connell, L., Newton-Howes, G., Bassett, P., … Crawford, M. J. (2018). Development and psychometric properties of the Standardized Assessment of Severity of Personality Disorder (SASPD). *Journal of Personality Disorders, 32*(1), 44–56.
+
+Rek, K., Thielmann, I., Henkel, M., Crawford, M., Piccirilli, L., Graff, A., Mestel, R., & Zimmermann, J. (2020). A psychometric evaluation of the Standardized Assessment of Severity of Personality Disorder (SASPD) in nonclinical and clinical German samples. *Psychological Assessment, 32*(10), 984–990. <https://doi.org/10.1037/pas0000926>
+
+Zimmermann, J., & Leising, D. (2015). *Deutsche Übersetzung der Standardized Assessment of Severity of Personality Disorder (SASPD)* \[Unpublished instrument\].
+
+Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. *Psychopathology, 53*(3–4), 168–178. <https://doi.org/10.1159/000507377>
+
+## Contact
+
+Questions about use, translations, and adaptations: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

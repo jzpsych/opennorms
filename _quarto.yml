@@ -1,11 +1,15 @@
 project:
   type: website
   output-dir: _site
-  # nur die Seiten rendern, nicht README.md oder LIZENZEN.md
+  # nur die Seiten rendern, nicht README.md oder LIZENZEN.md; die englischen
+  # Schwesterdateien (*.en.qmd) rendert werkzeuge/rendern.py in einem eigenen Lauf
   render:
     - "*.qmd"
     - "instrumente/*.qmd"
     - "rechner/*.qmd"
+    - "!*.en.qmd"
+    - "!instrumente/*.en.qmd"
+    - "!rechner/*.en.qmd"
   # Dateien, die die Rechner zur Laufzeit laden, unverändert mitkopieren
   resources:
     - "js/**"
@@ -15,18 +19,18 @@ project:
   # Quarto-Modul ohne Browserspeicher, siehe Skript
   post-render: werkzeuge/nach_dem_rendern.py
 
-lang: de
+# Sprachfassungen: _quarto-de.yml (Voreinstellung) und _quarto-en.yml
+profile:
+  default: de
+  group:
+    - [de, en]
 
 website:
   title: "Open Norms"
-  description: "Normwerte für psychologische Fragebögen: Normrechner mit offen dokumentierten Normgrundlagen, dazu Instrumente und Materialien."
-  site-url: https://opennorms.org
   favicon: assets/favicon.svg
   open-graph:
-    locale: de_DE
     site-name: Open Norms
     image: /assets/og-bild.png
-    image-alt: "Open Norms: Normwerte für psychologische Fragebögen"
     image-width: 1200
     image-height: 630
   search:
@@ -35,21 +39,6 @@ website:
   navbar:
     title: "Open Norms"
     logo: assets/favicon.svg
-    logo-alt: "Startseite"
-    left:
-      - href: rechner/index.qmd
-        text: Normrechner
-      - href: instrumente.qmd
-        text: Instrumente
-      - href: ueber.qmd
-        text: Über
-  page-footer:
-    left: "Open Norms · Johannes Zimmermann"
-    right:
-      - text: Impressum
-        href: impressum.qmd
-      - text: Datenschutz
-        href: datenschutz.qmd
 
 format:
   html:
@@ -57,7 +46,6 @@ format:
       - default
       - assets/portal.scss
     toc: true
-    toc-title: "Auf dieser Seite"
     smooth-scroll: true
     anchor-sections: false
     # keine externen Schriften, Skripte oder Formelsätze laden

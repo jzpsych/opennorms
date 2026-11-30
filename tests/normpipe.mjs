@@ -43,9 +43,11 @@ const frau25 = { art: "geschlecht_alter", geschlecht: "w", alter: 25 };
 pruefe("Gruppen: Gesamtnorm zuerst, Geschlecht × Alter mit ganzen Jahren, effektives n", () => {
   assert.deepEqual(quelle.bezugsgruppen, ["gesamt", "geschlecht_alter"]);
   assert.deepEqual(quelle.spalten, ["gesamt", "w_18_39", "w_40_x", "m_18_39", "m_40_x"]);
-  assert.deepEqual(quelle.gruppen[1], { id: "w_18_39", name: "Frauen, 18–39 Jahre", geschlecht: "w", alter: [18, 39], n_eff: 210 });
+  assert.deepEqual(quelle.gruppen[1], { id: "w_18_39", name: "Frauen, 18–39 Jahre", name_en: "Women, 18–39 years", geschlecht: "w", alter: [18, 39], n_eff: 210 });
   assert.deepEqual(quelle.gruppen[2].alter, [40, null]);
   assert.equal(quelle.gruppen[2].name, "Frauen, ab 40 Jahre");
+  assert.equal(quelle.gruppen[2].name_en, "Women, 40 years and older");
+  assert.equal(quelle.gruppen[0].name_en, "Total sample");
 });
 
 pruefe("Rohwerte auf die Kodierung des Instruments verschoben (normpipe 0 bis 9 -> 3 bis 12)", () => {
@@ -60,6 +62,20 @@ pruefe("Kopfdaten: bayesianische Grundlage, Prozentrang nach Mittenkonvention, N
   assert.equal(quelle.stichprobe, "Normstichprobe, N = 800");
   assert.match(quelle.erzeugt_mit, /^normpipe 1\.0\.0 \(https:\/\/github\.com\/jzpsych\/normpipe\), Ausgabeformat 1, Konfiguration 0123456789ab/);
   assert.equal(punktwertArt(quelle), "mitte");
+});
+
+pruefe("Englische Fassung: jeder angezeigte Text auch als Feld_en, eigene Texte nur paarweise", () => {
+  assert.equal(quelle.titel_en, "Norms computed with normpipe");
+  assert.equal(quelle.stichprobe_en, "Norm sample, N = 800");
+  assert.match(quelle.methode_en, /^Bayesian norms computed with normpipe/);
+  assert.match(quelle.erzeugt_mit_en, /, output format 1, configuration 0123456789ab/);
+  assert.match(quelle.intervall.erklaerung_en, /^normpipe mixes the posterior distributions/);
+  const halb = umwandeln("--skala", "gesamt", "--stichprobe", "Online-Panel, N = 800");
+  assert.equal(halb.status, 1);
+  assert.match(halb.stderr, /--stichprobe und --stichprobe-en gehören zusammen/);
+  const paar = umwandeln("--skala", "gesamt", "--stichprobe", "Online-Panel, N = 800", "--stichprobe-en", "Online panel, N = 800");
+  assert.equal(paar.status, 0, paar.stderr);
+  assert.equal(JSON.parse(paar.stdout).stichprobe_en, "Online panel, N = 800");
 });
 
 pruefe("Ein Intervall je Normgrundlage: integriert als Standard, kein Normband, keine Liste von Intervallarten", () => {

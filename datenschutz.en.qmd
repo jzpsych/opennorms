@@ -1,0 +1,39 @@
+---
+title: "Privacy policy"
+---
+
+::: {.callout-note appearance="simple"}
+This is a translation for convenience. The German [Datenschutzerklärung](../datenschutz.html){hreflang="de" lang="de"} is legally binding.
+:::
+
+## Controller
+
+Prof. Dr. Johannes Zimmermann\
+Moritzstr. 2\
+34127 Kassel\
+Germany\
+Email: <jz@uni-kassel.de>
+
+## Hosting of the website
+
+Open Norms is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. When a page is accessed, GitHub processes the connection data that are technically necessary. According to GitHub, it logs the IP addresses of visitors for security purposes ([GitHub Docs: What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)). The legal basis is Art. 6(1)(f) GDPR; the legitimate interest lies in providing the website securely and reliably.
+
+The data may be transferred to the USA. GitHub is certified under the EU-U.S. Data Privacy Framework; the transfer is based on the adequacy decision of the European Commission (Art. 45 GDPR). How long GitHub stores the data depends on the purpose of collection and on legal obligations; GitHub does not state a fixed period. Details are in [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+Open Norms sets no cookies, uses no analytics or tracking tools, and loads no content from other servers, not even fonts. References to other websites, for example to articles or materials, are ordinary links; data flow there only when you click a link.
+
+## Norm calculators
+
+The calculators work exclusively in your browser. Entered values, age, and gender are neither transmitted to the server or to third parties nor stored. Only the norm tables of Open Norms are loaded; the requested addresses contain no information about the person being scored. When you close or reload the page, the entries are deleted.
+
+## Contact by email
+
+If you get in touch by email, your information is processed to answer your inquiry. The legal basis is Art. 6(1)(f) GDPR; the legitimate interest lies in answering your inquiry. The information is deleted when it is no longer needed for this purpose and no statutory retention obligations apply.
+
+## Your rights
+
+You have the right of access to your stored data (Art. 15 GDPR), to rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), and data portability (Art. 20), as well as the right to object to processing based on legitimate interests (Art. 21). To exercise these rights, please contact the address above.
+
+You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the Hessian Commissioner for Data Protection and Freedom of Information.
+
+Last updated: November 2026

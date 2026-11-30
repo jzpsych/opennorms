@@ -1,0 +1,29 @@
+# Deutsche Fassung (Voreinstellung); gemeinsame Einstellungen in _quarto.yml
+lang: de
+
+website:
+  description: "Normwerte für psychologische Fragebögen: Normrechner mit offen dokumentierten Normgrundlagen, dazu Instrumente und Materialien."
+  site-url: https://opennorms.org
+  open-graph:
+    locale: de_DE
+    image-alt: "Open Norms: Normwerte für psychologische Fragebögen"
+  navbar:
+    logo-alt: "Startseite"
+    left:
+      - href: rechner/index.qmd
+        text: Normrechner
+      - href: instrumente.qmd
+        text: Instrumente
+      - href: ueber.qmd
+        text: Über
+  page-footer:
+    left: "Open Norms · Johannes Zimmermann"
+    right:
+      - text: Impressum
+        href: impressum.qmd
+      - text: Datenschutz
+        href: datenschutz.qmd
+
+format:
+  html:
+    toc-title: "Auf dieser Seite"

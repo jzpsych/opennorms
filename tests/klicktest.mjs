@@ -1,7 +1,7 @@
 // Klicktest der fertigen Website.
 //
-// Öffnet jede Seite der Sitemap und die Fehlerseite bei 1280 und 390 Pixeln
-// Breite und prüft dabei:
+// Öffnet jede Seite der Sitemap (deutsche Seiten und englische unter en/) und
+// die Fehlerseite bei 1280 und 390 Pixeln Breite und prüft dabei:
 //   - keine Skriptfehler, Konsolenmeldungen oder fehlgeschlagenen Abrufe,
 //   - keine Anfragen an andere Server, keine Cookies, kein Browserspeicher,
 //   - Barrierefreiheit nach WCAG 2.2, Stufen A und AA (axe-core), mit
@@ -11,13 +11,17 @@
 //   - genau eine Hauptüberschrift je Seite,
 //   - erreichbare interne Links und vorhandene Sprungziele,
 //   - Rechnerübersicht und Instrumentenliste verlinken alle Seiten, die
-//     Filter der Instrumentenliste zeigen die passenden Zeilen.
+//     Filter der Instrumentenliste zeigen die passenden Zeilen,
+//   - jede Seite gibt es in beiden Sprachen, sie nennt ihre Sprache, und der
+//     Sprachumschalter führt zur selben Seite in der anderen Sprache,
+//   - auf englischen Seiten keine deutschen Wörter der Oberfläche, außer in
+//     Literaturangaben und in Abschnitten, die als Deutsch ausgezeichnet sind.
 // In jedem Rechner trägt der Test die Beispielwerte ein und wertet sie aus.
 // Danach rechnet er jede Kombination aus Normgrundlage, Bezugsgruppe,
 // Geschlecht und Intervallart durch. Itemeingabe, Schnelleingabe und
 // Gesamtwerteingabe müssen dasselbe Ergebnis liefern.
 //
-// Aufruf, nachdem `quarto render` den Ordner _site erzeugt hat:
+// Aufruf, nachdem `python3 werkzeuge/rendern.py` den Ordner _site erzeugt hat:
 //   (cd _site && python3 -m http.server 8000 --bind 127.0.0.1) &
 //   node tests/klicktest.mjs http://127.0.0.1:8000/
 // Benötigt die npm-Pakete playwright (mit Chromium) und axe-core.
@@ -47,6 +51,12 @@ let SITE = null; // Ursprung der veröffentlichten Website laut Sitemap
 // --------------------------------------------------------------------------
 
 const eigen = (u) => u.origin === BASIS.origin;
+
+// Englische Seiten liegen unter en/, alle anderen sind deutsch
+const sprache = (pfad) => (pfad.startsWith("en/") ? "en" : "de");
+const ohneSprache = (pfad) => pfad.replace(/^en\//, "");
+// dieselbe Seite in der anderen Sprache; die Fehlerseite führt zur englischen Startseite
+const gegenstueck = (pfad) => (pfad === "404.html" ? "en/index.html" : sprache(pfad) === "en" ? ohneSprache(pfad) : "en/" + pfad);
 
 // Adressen der veröffentlichten Website auf den Testserver umlenken
 function lokal(adresse) {
@@ -154,6 +164,38 @@ async function pruefeSpeicher(seite, ort) {
   if (s.schluessel.length) melde(ort, `Browserspeicher benutzt: ${s.schluessel.join(", ")}`);
 }
 
+async function pruefeSprache(seite, ort, pfad) {
+  const { lang, umschalter } = await seite.evaluate(() => ({
+    lang: document.documentElement.lang,
+    umschalter: [...document.querySelectorAll("a.sprachwahl")].map((a) => a.href),
+  }));
+  if (!lang.startsWith(sprache(pfad))) melde(ort, `Sprache der Seite „${lang}“ statt „${sprache(pfad)}“`);
+  if (umschalter.length !== 1) {
+    melde(ort, `${umschalter.length} Sprachumschalter statt einem`);
+    return;
+  }
+  const ziel = pfadVon(lokal(umschalter[0]));
+  if (ziel !== gegenstueck(pfad)) melde(ort, `Der Sprachumschalter führt zu ${ziel} statt zu ${gegenstueck(pfad)}`);
+}
+
+// Wörter, die nur in einer unübersetzten Oberfläche vorkommen
+const DEUTSCH = "\\b(Prozentrang|Prozentränge|Normgrundlage|Bezugsgruppe|Auswerten|Auswertung|Ergebnis|Normwert|Normwerte|Intervall|Gesamtwert|Summenwert|Mittelwert|Frauen|Männer|Jahre|Bitte|Seite|Eingabe)\\b";
+
+async function pruefeDeutsch(seite, ort) {
+  const funde = await seite.evaluate((quelle) => {
+    const muster = new RegExp(quelle, "g");
+    const ausgenommen = 'script, style, noscript, [lang^="de"], #references, #literatur, .literatur, .literaturangabe';
+    const gefunden = new Set();
+    const gang = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let t = gang.nextNode(); t; t = gang.nextNode()) {
+      if (t.parentElement?.closest(ausgenommen)) continue;
+      for (const m of t.textContent.matchAll(muster)) gefunden.add(m[0]);
+    }
+    return [...gefunden];
+  }, DEUTSCH);
+  if (funde.length) melde(ort, `Deutsche Wörter auf der englischen Seite: ${funde.join(", ")}`);
+}
+
 async function pruefeAxe(seite, ort, wann = "") {
   // Ruhezustand: kein Fokus, Maus abseits, Übergänge abgeschlossen. Erläuterungen
   // aufklappen, damit auch ihr Inhalt geprüft wird.
@@ -230,7 +272,7 @@ async function auswerten(seite, ort, ziel, was) {
 // --------------------------------------------------------------------------
 
 async function bereit(seite, pfad) {
-  if (pfad === "rechner/pid5.html") await seite.waitForSelector("#pid5-rechner form");
+  if (ohneSprache(pfad) === "rechner/pid5.html") await seite.waitForSelector("#pid5-rechner form");
   else await seite.waitForSelector('.normrechner[data-bereit="1"]');
 }
 
@@ -266,7 +308,7 @@ async function pruefeNormrechner(seite, ort) {
     }
 
     // Gesamtwert eingeben: bei Mittelwertskalen die Summe der Itemantworten
-    const summe = roh.match(/Summe\s+(\d+)/);
+    const summe = roh.match(/(?:Summe|Sum)\s+(\d+)/);
     await seite.check('input[name="modus"][value="gesamt"]');
     if (summe) await seite.check('input[name="wertModus"][value="summe"]');
     await seite.fill('input[name="wert"]', summe ? summe[1] : roh);
@@ -289,7 +331,7 @@ async function pruefeNormrechner(seite, ort) {
         if (!(await auswerten(seite, ort, "#nr-ergebnis", was))) continue;
         const text = await kennwert();
         if (!/\d/.test(text)) melde(ort, `${was}: Ergebnis ohne Normwert`);
-        else if (!/Prozentrang/.test(text)) melde(ort, `${was}: Ergebnis ohne Prozentrang`);
+        else if (!/Prozentrang|percentile rank/i.test(text)) melde(ort, `${was}: Ergebnis ohne Prozentrang`);
       }
     }
   }
@@ -300,7 +342,7 @@ async function pruefePid5(seite, ort) {
   const zeilen = await seite.locator("#pr-ergebnis table tbody tr").count();
   if (zeilen < 25) melde(ort, `Die Beispielauswertung zeigt nur ${zeilen} Tabellenzeilen`);
   const kopf = await seite.locator("#pr-ergebnis table thead").first().innerText();
-  if (!/Prozentrang/.test(kopf) || !/Intervall/.test(kopf)) melde(ort, `Die Ergebnistabelle nennt nicht Prozentrang und Intervall: ${kopf.replace(/\s+/g, " ")}`);
+  if (!/Prozentrang|percentile rank/i.test(kopf) || !/Intervall|interval/i.test(kopf)) melde(ort, `Die Ergebnistabelle nennt nicht Prozentrang und Intervall: ${kopf.replace(/\s+/g, " ")}`);
   for (const rahmen of await werteVon(seite, "rahmen")) {
     await seite.check(`input[name="rahmen"][value="${rahmen}"]`);
     await auswerten(seite, ort, "#pr-ergebnis", `Bezugsgruppe ${rahmen}`);
@@ -357,9 +399,13 @@ async function pruefeLinks() {
 // --------------------------------------------------------------------------
 
 const seiten = [...(await seitenliste()), "404.html"];
-const rechner = seiten.filter((p) => /^rechner\/.+\.html$/.test(p) && p !== "rechner/index.html");
-const instrumente = seiten.filter((p) => /^instrumente\/.+\.html$/.test(p));
+const rechner = seiten.filter((p) => /^(en\/)?rechner\/.+\.html$/.test(p) && ohneSprache(p) !== "rechner/index.html");
+const instrumente = seiten.filter((p) => /^(en\/)?instrumente\/.+\.html$/.test(p));
 if (!rechner.length) melde("sitemap.xml", "keine Rechnerseiten");
+if (!seiten.some((p) => sprache(p) === "en")) melde("sitemap.xml", "keine englischen Seiten");
+for (const p of seiten) {
+  if (!seiten.includes(gegenstueck(p))) melde("sitemap.xml", `${p} fehlt in der anderen Sprache (${gegenstueck(p)})`);
+}
 
 const browser = await chromium.launch();
 try {
@@ -375,17 +421,20 @@ try {
         if (h1 !== 1) melde(ort, `${h1} Hauptüberschriften (h1) statt einer`);
         if (breite === BREITEN[0]) {
           const ziele = await sammleLinks(seite, pfad);
-          const fehlt = (liste) => liste.filter((p) => !ziele.has(p)).join(", ");
-          if (pfad === "rechner/index.html" && fehlt(rechner)) melde(ort, `Die Übersicht verlinkt nicht: ${fehlt(rechner)}`);
-          if (pfad === "instrumente.html" && fehlt(instrumente)) melde(ort, `Die Liste verlinkt nicht: ${fehlt(instrumente)}`);
+          // Übersichten verlinken alle Seiten ihrer Sprache
+          const fehlt = (liste) => liste.filter((p) => sprache(p) === sprache(pfad) && !ziele.has(p)).join(", ");
+          if (ohneSprache(pfad) === "rechner/index.html" && fehlt(rechner)) melde(ort, `Die Übersicht verlinkt nicht: ${fehlt(rechner)}`);
+          if (ohneSprache(pfad) === "instrumente.html" && fehlt(instrumente)) melde(ort, `Die Liste verlinkt nicht: ${fehlt(instrumente)}`);
+          await pruefeSprache(seite, ort, pfad);
         }
         await pruefeBreite(seite, ort);
         await pruefeAxe(seite, ort);
-        if (pfad === "instrumente.html") await pruefeFilter(seite, ort);
+        if (ohneSprache(pfad) === "instrumente.html") await pruefeFilter(seite, ort);
+        const istPid5 = ohneSprache(pfad) === "rechner/pid5.html";
         if (istRechner) {
-          const ziel = pfad === "rechner/pid5.html" ? "#pr-ergebnis" : "#nr-ergebnis";
+          const ziel = istPid5 ? "#pr-ergebnis" : "#nr-ergebnis";
           if (breite === BREITEN[0]) {
-            if (pfad === "rechner/pid5.html") await pruefePid5(seite, ort);
+            if (istPid5) await pruefePid5(seite, ort);
             else await pruefeNormrechner(seite, ort);
           } else {
             await beispielAuswerten(seite, ort, ziel);
@@ -393,6 +442,8 @@ try {
           await pruefeBreite(seite, ort, " mit Ergebnis");
           await pruefeAxe(seite, ort, " mit Ergebnis");
         }
+        // nach den Auswertungen, damit auch die Ergebnisse geprüft sind
+        if (sprache(pfad) === "en" && breite === BREITEN[0]) await pruefeDeutsch(seite, ort);
         await pruefeSpeicher(seite, ort);
       } catch (e) {
         melde(ort, `Abbruch: ${String(e.message).split("\n")[0]}`);

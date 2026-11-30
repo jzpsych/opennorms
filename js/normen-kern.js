@@ -12,6 +12,8 @@
 // benachbarten Zeilen. Jede Normgrundlage legt fest, wie ihr Punktwert
 // entsteht (punktwertArt) und welches Intervall sie nennt (höchstens eines).
 
+import { t, feld } from "./sprache.js";
+
 export const KERN_VERSION = "1.1.0";
 
 const EPS = 1e-9;
@@ -51,13 +53,13 @@ export function bildeRohwert(def, eingabe) {
   const r = def.rohwert;
   const { modus, wert } = eingabe;
   if (wert === null || wert === undefined) return { fehler: "leer" };
-  if (!istZahl(wert)) return { fehler: "Bitte eine Zahl eingeben." };
+  if (!istZahl(wert)) return { fehler: t("Bitte eine Zahl eingeben.") };
   const { summeMin, summeMax } = summenbereich(r);
 
   if (modus === "summe") {
-    if (!Number.isInteger(wert)) return { fehler: "Der Summenwert ist eine ganze Zahl." };
+    if (!Number.isInteger(wert)) return { fehler: t("Der Summenwert ist eine ganze Zahl.") };
     if (wert < summeMin || wert > summeMax) {
-      return { fehler: `Der Summenwert liegt zwischen ${summeMin} und ${summeMax}.` };
+      return { fehler: t("Der Summenwert liegt zwischen {min} und {max}.", { min: summeMin, max: summeMax }) };
     }
     if (r.art === "summe") return { roh: wert, exakt: wert };
     const exakt = wert / r.items;
@@ -65,11 +67,11 @@ export function bildeRohwert(def, eingabe) {
   }
   if (modus === "mittelwert" && r.art === "mittelwert") {
     if (wert < r.item_min - EPS || wert > r.item_max + EPS) {
-      return { fehler: `Der Mittelwert liegt zwischen ${r.item_min} und ${r.item_max}.` };
+      return { fehler: t("Der Mittelwert liegt zwischen {min} und {max}.", { min: r.item_min, max: r.item_max }) };
     }
     return { roh: runde(wert, r.dezimalen), exakt: wert };
   }
-  return { fehler: "Diese Eingabeart passt nicht zum Instrument." };
+  return { fehler: t("Diese Eingabeart passt nicht zum Instrument.") };
 }
 
 // ---------------------------------------------------------------------------
@@ -111,7 +113,7 @@ const liste = (nummern) => nummern.join(", ");
 // beantwortet sind: Die Normtabellen beruhen auf vollständigen Bögen.
 export function werteItemsAus(def, antworten) {
   const plan = itemPlan(def);
-  if (!plan) return { fehler: "Für dieses Instrument ist keine Itemeingabe hinterlegt." };
+  if (!plan) return { fehler: t("Für dieses Instrument ist keine Itemeingabe hinterlegt.") };
   const punkte = {};
   const fehlend = [];
   const ungueltig = [];
@@ -136,17 +138,17 @@ export function werteItemsAus(def, antworten) {
     const dez = s.art === "mittelwert" ? (s.dezimalen ?? 2) : 0;
     const teiler = s.art === "mittelwert" ? s.items.length : 1;
     const roh = vollstaendig(s.items) ? runde(summeAus(s.items) / teiler, dez) : null;
-    return { id: s.id, name: s.name, art: s.art, items: s.items, dezimalen: dez, roh, min: min / teiler, max: max / teiler };
+    return { id: s.id, name: feld(s, "name"), art: s.art, items: s.items, dezimalen: dez, roh, min: min / teiler, max: max / teiler };
   });
 
   const ergebnis = { punkte, fehlend, ungueltig, beantwortet, n, summe: null, subskalen };
   if (ungueltig.length) {
-    const bereiche = [...new Set(plan.items.filter((it) => ungueltig.includes(it.nr)).map((it) => `${it.min} bis ${it.max}`))];
-    ergebnis.fehler = `Ungültige Eingabe bei Item ${liste(ungueltig)} (erlaubt: ${bereiche.join(" bzw. ")}).`;
+    const bereiche = [...new Set(plan.items.filter((it) => ungueltig.includes(it.nr)).map((it) => t("{von} bis {bis}", { von: it.min, bis: it.max })))];
+    ergebnis.fehler = t("Ungültige Eingabe bei Item {items} (erlaubt: {bereiche}).", { items: liste(ungueltig), bereiche: bereiche.join(t(" bzw. ")) });
   } else if (fehlend.length === n) {
     ergebnis.fehler = "leer";
   } else if (fehlend.length) {
-    ergebnis.fehler = `Es fehlen Antworten bei Item ${liste(fehlend)}. Die Normen beruhen auf vollständig beantworteten Bögen; bitte alle Items eintragen.`;
+    ergebnis.fehler = t("Es fehlen Antworten bei Item {items}. Die Normen beruhen auf vollständig beantworteten Bögen; bitte alle Items eintragen.", { items: liste(fehlend) });
   } else {
     ergebnis.summe = summeAus(plan.items.map((it) => it.nr));
   }
@@ -166,27 +168,27 @@ const imAlter = (g, alter) => {
 // Rückgabe: { gruppe } oder { fehler }
 export function bestimmeGruppe(quelle, wahl) {
   const { art, geschlecht, alter } = wahl;
-  if (!quelle.bezugsgruppen.includes(art)) return { fehler: "Für diese Normgrundlage gibt es diese Bezugsgruppe nicht." };
+  if (!quelle.bezugsgruppen.includes(art)) return { fehler: t("Für diese Normgrundlage gibt es diese Bezugsgruppe nicht.") };
   const gruppen = quelle.gruppen;
   if (art === "gesamt") {
     const g = gruppen.find((x) => x.id === "gesamt");
-    return g ? { gruppe: g } : { fehler: "Keine Gesamtnorm vorhanden." };
+    return g ? { gruppe: g } : { fehler: t("Keine Gesamtnorm vorhanden.") };
   }
   const mitGeschlecht = art !== "alter";
   if (mitGeschlecht && geschlecht !== "w" && geschlecht !== "m") return { fehler: "geschlecht" };
   if (art === "geschlecht") {
     const g = gruppen.find((x) => x.geschlecht === geschlecht && !x.alter);
-    return g ? { gruppe: g } : { fehler: "Keine Norm für dieses Geschlecht vorhanden." };
+    return g ? { gruppe: g } : { fehler: t("Keine Norm für dieses Geschlecht vorhanden.") };
   }
   if (alter === null || alter === undefined) return { fehler: "alter" };
-  if (!istZahl(alter) || !Number.isInteger(alter)) return { fehler: "Bitte das Alter in ganzen Jahren eingeben." };
+  if (!istZahl(alter) || !Number.isInteger(alter)) return { fehler: t("Bitte das Alter in ganzen Jahren eingeben.") };
   const kandidaten = gruppen.filter((x) => x.alter && (mitGeschlecht ? x.geschlecht === geschlecht : !x.geschlecht));
   const g = kandidaten.find((x) => imAlter(x, alter));
   if (g) return { gruppe: g };
   const unten = Math.min(...kandidaten.map((x) => x.alter[0] ?? -Infinity));
   const oben = Math.max(...kandidaten.map((x) => x.alter[1] ?? Infinity));
-  const spanne = `${Number.isFinite(unten) ? unten : "…"} bis ${Number.isFinite(oben) ? oben : "…"}`;
-  return { fehler: `Für ${alter} Jahre gibt es keine Normgruppe (Tabelle: ${spanne} Jahre).` };
+  const spanne = t("{von} bis {bis}", { von: Number.isFinite(unten) ? unten : "…", bis: Number.isFinite(oben) ? oben : "…" });
+  return { fehler: t("Für {alter} Jahre gibt es keine Normgruppe (Tabelle: {spanne} Jahre).", { alter, spanne }) };
 }
 
 // ---------------------------------------------------------------------------
@@ -374,8 +376,8 @@ export function bereich(t) {
 //             wahl: { art, geschlecht, alter } }
 export function auswerten(def, eingabe) {
   const quelle = def.quellen.find((q) => q.id === eingabe.quelle);
-  if (!quelle) return { fehler: { quelle: "Unbekannte Normgrundlage." } };
-  if (quelle.verfuegbar === false) return { fehler: { quelle: quelle.grund } };
+  if (!quelle) return { fehler: { quelle: t("Unbekannte Normgrundlage.") } };
+  if (quelle.verfuegbar === false) return { fehler: { quelle: feld(quelle, "grund") } };
   const fehler = {};
   let items = null;
   let roh;

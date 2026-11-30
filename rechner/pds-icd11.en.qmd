@@ -1,0 +1,23 @@
+---
+title: "PDS-ICD-11: Calculate norm values"
+subtitle: "Personality Disorder Severity ICD-11, German version"
+description: "Norm values for the PDS-ICD-11: preliminary descriptive and model-based norms."
+toc: false
+css: ../assets/rechner.css
+---
+
+::: {.pr-nicht-drucken}
+The calculator relates the PDS-ICD-11 total score or the 14 item responses to the preliminary norms of Zimmermann et al. (2023): descriptive, from the distribution of total scores, overall or by age, or model-based, from the graded response model with a 95% interval. With item entry, the calculator scores the bipolar items according to the scoring key. You get a T score with its percentile rank and a report to print or save as PDF.
+
+{{< include _hinweise.qmd >}}
+
+The questionnaire, scoring, and literature are on the [PDS-ICD-11 page](../instrumente/pds-icd11.qmd).
+:::
+
+```{=html}
+<div class="normrechner rechner" data-instrument="pds-icd11">
+  <p>The calculator is loading …</p>
+  <noscript><p>The calculator requires JavaScript. All calculations take place in your browser.</p></noscript>
+</div>
+<script type="module" src="../js/normrechner.js"></script>
+```

@@ -4,12 +4,14 @@
  "name": "Inventar der Persönlichkeitsorganisation, 16-Item-Version",
  "rohwert": {
   "bezeichnung": "IPO-16-Mittelwert",
+  "bezeichnung_en": "IPO-16 mean score",
   "art": "mittelwert",
   "items": 16,
   "item_min": 1,
   "item_max": 5,
   "dezimalen": 2,
   "erklaerung": "Mittelwert der 16 Items (Antworten 1 bis 5)",
+  "erklaerung_en": "Mean of the 16 items (responses 1 to 5)",
   "itemeingabe": {
    "bloecke": [
     {
@@ -38,6 +40,7 @@
     }
    ],
    "hinweis": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („trifft nie zu“) bis 5 („trifft immer zu“).",
+   "hinweis_en": "Enter the responses as they were marked: 1 (“trifft nie zu” [never true]) to 5 (“trifft immer zu” [always true]).",
    "beispiel": {
     "1": 3,
     "2": 2,
@@ -66,13 +69,18 @@
    "prozentrang": "kumulativ",
    "n": 2502,
    "titel": "Publizierte Normen",
+   "titel_en": "Published norms",
    "kurz": "Zimmermann et al. (2015)",
    "zitation": "Zimmermann, J., Benecke, C., Hörz-Sagstetter, S., & Dammann, G. (2015). Normierung der deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). Zeitschrift für Psychosomatische Medizin und Psychotherapie, 61(1), 5–18. https://doi.org/10.13109/zptm.2015.61.1.5",
    "fundstelle": "Anhang, Tabellen 1 und 2",
+   "fundstelle_en": "Appendix, Tables 1 and 2",
    "stichprobe": "bevölkerungsrepräsentative Umfrage, N = 2.502 (1.330 Frauen, 1.172 Männer)",
+   "stichprobe_en": "Population-representative survey, N = 2,502 (1,330 women, 1,172 men)",
    "kennwert": "T",
    "methode": "T-Werte aus der relativen kumulativen Häufigkeitsverteilung, getrennt nach Geschlecht und Altersgruppe",
+   "methode_en": "T scores from the relative cumulative frequency distribution, separately by gender and age group",
    "hinweis": "Tabelliert sind die häufigsten Mittelwerte von 1,00 bis 3,50. Die kritische Differenz für Veränderungen beträgt 0,66 (Retest über zwei Monate .85).",
+   "hinweis_en": "The table covers the most frequent mean scores from 1.00 to 3.50. The critical difference for change is 0.66 (two-month retest reliability .85).",
    "bezugsgruppen": [
     "geschlecht_alter"
    ],
@@ -80,6 +88,7 @@
     {
      "id": "w_u21",
      "name": "Frauen, unter 21 Jahre",
+     "name_en": "Women, under 21 years",
      "geschlecht": "w",
      "alter": [
       null,
@@ -90,6 +99,7 @@
     {
      "id": "w_21_30",
      "name": "Frauen, 21–30 Jahre",
+     "name_en": "Women, 21–30 years",
      "geschlecht": "w",
      "alter": [
       21,
@@ -100,6 +110,7 @@
     {
      "id": "w_31_40",
      "name": "Frauen, 31–40 Jahre",
+     "name_en": "Women, 31–40 years",
      "geschlecht": "w",
      "alter": [
       31,
@@ -110,6 +121,7 @@
     {
      "id": "w_41_65",
      "name": "Frauen, 41–65 Jahre",
+     "name_en": "Women, 41–65 years",
      "geschlecht": "w",
      "alter": [
       41,
@@ -120,6 +132,7 @@
     {
      "id": "w_66_75",
      "name": "Frauen, 66–75 Jahre",
+     "name_en": "Women, 66–75 years",
      "geschlecht": "w",
      "alter": [
       66,
@@ -130,6 +143,7 @@
     {
      "id": "w_ue75",
      "name": "Frauen, über 75 Jahre",
+     "name_en": "Women, over 75 years",
      "geschlecht": "w",
      "alter": [
       76,
@@ -140,6 +154,7 @@
     {
      "id": "m_u21",
      "name": "Männer, unter 21 Jahre",
+     "name_en": "Men, under 21 years",
      "geschlecht": "m",
      "alter": [
       null,
@@ -150,6 +165,7 @@
     {
      "id": "m_21_30",
      "name": "Männer, 21–30 Jahre",
+     "name_en": "Men, 21–30 years",
      "geschlecht": "m",
      "alter": [
       21,
@@ -160,6 +176,7 @@
     {
      "id": "m_31_40",
      "name": "Männer, 31–40 Jahre",
+     "name_en": "Men, 31–40 years",
      "geschlecht": "m",
      "alter": [
       31,
@@ -170,6 +187,7 @@
     {
      "id": "m_41_65",
      "name": "Männer, 41–65 Jahre",
+     "name_en": "Men, 41–65 years",
      "geschlecht": "m",
      "alter": [
       41,
@@ -180,6 +198,7 @@
     {
      "id": "m_66_75",
      "name": "Männer, 66–75 Jahre",
+     "name_en": "Men, 66–75 years",
      "geschlecht": "m",
      "alter": [
       66,
@@ -190,6 +209,7 @@
     {
      "id": "m_ue75",
      "name": "Männer, über 75 Jahre",
+     "name_en": "Men, over 75 years",
      "geschlecht": "m",
      "alter": [
       76,
@@ -835,14 +855,19 @@
    "art": "gemeinsame_metrik",
    "grundlage": "gemeinsame_metrik",
    "titel": "Gemeinsame Metrik",
+   "titel_en": "Common metric",
    "kurz": "Zimmermann et al. (2020)",
    "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
    "fundstelle": "Online-Supplement, Tabelle S4",
+   "fundstelle_en": "Online supplement, Table S4",
    "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "stichprobe_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
    "kennwert": "T",
    "dezimalen_kennwert": 1,
    "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "methode_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
    "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "hinweis_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
    "rohwert_hinweis": "IPO-16-Mittelwert",
    "abgleich": "raster",
    "bezugsgruppen": [
@@ -851,7 +876,8 @@
    "gruppen": [
     {
      "id": "gesamt",
-     "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)"
+     "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)",
+     "name_en": "General population (referenced via the IPO-16 norm sample)"
     }
    ],
    "spalten": [
@@ -1192,7 +1218,8 @@
      0.41,
      0.44
     ],
-    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten."
+    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
+    "erklaerung_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
    }
   }
  ]
