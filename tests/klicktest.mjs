@@ -6,7 +6,8 @@
 //   - keine Anfragen an andere Server, keine Cookies, kein Browserspeicher,
 //   - Barrierefreiheit nach WCAG 2.2, Stufen A und AA (axe-core), mit
 //     aufgeklappten Erläuterungen,
-//   - keine waagrechte Scrollleiste, auch nicht auf dem Telefon,
+//   - keine waagrechte Scrollleiste, auch nicht auf dem Telefon und auch
+//     nicht mit einer breiten Systemschrift,
 //   - genau eine Hauptüberschrift je Seite,
 //   - erreichbare interne Links und vorhandene Sprungziele,
 //   - Rechnerübersicht und Instrumentenliste verlinken alle Seiten, die
@@ -97,17 +98,48 @@ async function oeffne(kontext, pfad, breite) {
   return { seite, ort };
 }
 
+// Systemschriften sind verschieden breit, auf Linux-Rechnern ist es oft DejaVu
+// Sans. Die Breitenprüfung läuft deshalb zweimal: mit der Schrift, die der
+// Browser für die Seite wählt, und mit einer breiten Ersatzschrift.
+const BREITE_SCHRIFT = 'body, body * { font-family: "DejaVu Sans", Verdana, sans-serif !important; }';
+
+function ermittleUeberstand() {
+  const cw = document.documentElement.clientWidth;
+  const sw = document.documentElement.scrollWidth;
+  if (sw <= cw + 1) return null;
+  const beschreibe = (e) => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + [...e.classList].map((k) => "." + k).join("");
+  // Inhalt eines Bereichs mit eigener Scrollleiste verbreitert die Seite nicht
+  const eingefasst = (knoten) => {
+    for (let a = knoten.parentElement; a && a !== document.body; a = a.parentElement) {
+      if (getComputedStyle(a).overflowX !== "visible") return true;
+    }
+    return false;
+  };
+  const kandidaten = [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > cw + 1 && !eingefasst(e));
+  const funde = kandidaten.filter((e) => ![...e.children].some((k) => kandidaten.includes(k))).map(beschreibe);
+  // Ein langes Wort kann aus seinem Block ragen, ohne dass ein Element breiter wird
+  const gang = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let t = gang.nextNode(); t && funde.length < 4; t = gang.nextNode()) {
+    if (!t.textContent.trim() || eingefasst(t)) continue;
+    const bereich = document.createRange();
+    bereich.selectNodeContents(t);
+    if ([...bereich.getClientRects()].some((r) => r.right > cw + 1)) {
+      funde.push(`${beschreibe(t.parentElement)} „${t.textContent.trim().slice(0, 60)}“`);
+    }
+  }
+  return { sw, cw, funde: funde.slice(0, 4) };
+}
+
 async function pruefeBreite(seite, ort, wann = "") {
-  const zuBreit = await seite.evaluate(() => {
-    const cw = document.documentElement.clientWidth;
-    const sw = document.documentElement.scrollWidth;
-    if (sw <= cw + 1) return null;
-    const beschreibe = (e) => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + [...e.classList].map((k) => "." + k).join("");
-    const kandidaten = [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > cw + 1);
-    const innerste = kandidaten.filter((e) => ![...e.children].some((k) => kandidaten.includes(k)));
-    return { sw, cw, elemente: innerste.slice(0, 4).map(beschreibe) };
-  });
-  if (zuBreit) melde(ort, `Seite${wann} ist ${zuBreit.sw} px breit statt ${zuBreit.cw} px (ragt hinaus: ${zuBreit.elemente.join(", ")})`);
+  for (const schrift of ["", " bei breiter Schrift"]) {
+    const stil = schrift ? await seite.addStyleTag({ content: BREITE_SCHRIFT }) : null;
+    const zuBreit = await seite.evaluate(ermittleUeberstand);
+    if (stil) await stil.evaluate((s) => s.remove());
+    if (zuBreit) {
+      melde(ort, `Seite${wann} ist${schrift} ${zuBreit.sw} px breit statt ${zuBreit.cw} px (ragt hinaus: ${zuBreit.funde.join(", ") || "nicht ermittelt"})`);
+      return;
+    }
+  }
 }
 
 async function pruefeSpeicher(seite, ort) {

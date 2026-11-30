@@ -35,10 +35,21 @@ $btn-font-weight: 600;
 
 body {
   font-variant-numeric: tabular-nums;
+  // Ein Wort, das allein nicht in die Zeile passt, bricht um, statt die Seite
+  // zu verbreitern (Systemschriften sind verschieden breit)
+  overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4 {
   letter-spacing: -0.012em;
+}
+
+// Am Telefon wächst der Titel nicht über 6,1 % der Fensterbreite, damit lange
+// Wörter wie „Persönlichkeitsorganisation“ in eine Zeile passen
+@media (max-width: 575.98px) {
+  h1 {
+    font-size: min(calc(1.325rem + 0.9vw), 6.1vw);
+  }
 }
 
 // Kopfzeile mit Wortmarke
