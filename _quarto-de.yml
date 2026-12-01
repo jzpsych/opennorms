@@ -10,19 +10,19 @@ website:
   navbar:
     logo-alt: "Startseite"
     left:
-      - href: rechner/index.qmd
+      - href: calculators/index.qmd
         text: Normrechner
-      - href: instrumente.qmd
+      - href: instruments.qmd
         text: Instrumente
-      - href: ueber.qmd
+      - href: about.qmd
         text: Über
   page-footer:
     left: "Open Norms · Johannes Zimmermann"
     right:
       - text: Impressum
-        href: impressum.qmd
+        href: legal-notice.qmd
       - text: Datenschutz
-        href: datenschutz.qmd
+        href: privacy.qmd
 
 format:
   html:

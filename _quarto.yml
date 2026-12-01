@@ -2,24 +2,24 @@ project:
   type: website
   output-dir: _site
   # nur die Seiten rendern, nicht README.md, LICENSE.md oder docs/; die englischen
-  # Schwesterdateien (*.en.qmd) rendert werkzeuge/rendern.py in einem eigenen Lauf
+  # Schwesterdateien (*.en.qmd) rendert tools/render.py in einem eigenen Lauf
   render:
     - "*.qmd"
-    - "instrumente/*.qmd"
-    - "rechner/*.qmd"
+    - "instruments/*.qmd"
+    - "calculators/*.qmd"
     - "!*.en.qmd"
-    - "!instrumente/*.en.qmd"
-    - "!rechner/*.en.qmd"
+    - "!instruments/*.en.qmd"
+    - "!calculators/*.en.qmd"
   # Dateien, die die Rechner zur Laufzeit laden, unverändert mitkopieren. Der
   # Schrägstrich am Anfang bindet das Muster an den Projektordner; ohne ihn
-  # träfe "daten/**" auch die Rohdaten unter normierung/<instrument>/daten/
+  # träfe "data/**" auch die Rohdaten unter norming/<instrument>/data/
   resources:
     - "/js/**"
-    - "/daten/**"
-    - "/materialien/**"
-    - "/assets/og-bild.png"
+    - "/data/**"
+    - "/materials/**"
+    - "/assets/og-image.png"
   # Quarto-Modul ohne Browserspeicher, siehe Skript
-  post-render: werkzeuge/nach_dem_rendern.py
+  post-render: tools/post_render.py
 
 # Sprachfassungen: _quarto-de.yml (Voreinstellung) und _quarto-en.yml
 profile:
@@ -32,7 +32,7 @@ website:
   favicon: assets/favicon.svg
   open-graph:
     site-name: Open Norms
-    image: /assets/og-bild.png
+    image: /assets/og-image.png
     image-width: 1200
     image-height: 630
   search:

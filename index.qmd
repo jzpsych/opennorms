@@ -22,8 +22,8 @@ Open Norms rechnet Rohwerte in Normwerte um und legt offen, worauf jede Norm ber
 :::
 
 ::: {.knopfzeile}
-[Normwert berechnen](rechner/index.qmd){.btn .btn-primary .btn-lg}
-[Instrumente ansehen](instrumente.qmd){.btn .btn-outline-primary .btn-lg}
+[Normwert berechnen](calculators/index.qmd){.btn .btn-primary .btn-lg}
+[Instrumente ansehen](instruments.qmd){.btn .btn-outline-primary .btn-lg}
 :::
 :::::
 
@@ -55,7 +55,7 @@ Open Norms rechnet Rohwerte in Normwerte um und legt offen, worauf jede Norm ber
 
 Sieben Rechner für Fragebögen zur Persönlichkeit und ihren Störungen. Sie geben einen Gesamtwert oder die Itemantworten ein und wählen Normgrundlage und Bezugsgruppe; das Ergebnis nennt beides und lässt sich als Ergebnisbogen drucken.
 
-{{< include _kacheln-rechner.qmd >}}
+{{< include _calculator-tiles.qmd >}}
 ::::
 
 :::: {.abschnitt}

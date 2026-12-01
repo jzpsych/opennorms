@@ -1,0 +1,52 @@
+---
+title: "Standardized Assessment of Severity of Personality Disorder"
+subtitle: "SASPD, deutsche Übersetzung"
+kuerzel: "SASPD"
+art: "Übersetzung"
+sprachen: "Deutsch"
+normen: "gemeinsame Metrik"
+bereich: "Persönlichkeitsfunktionsniveau"
+rechner: "saspd"
+description: "Kurzes Screening zum Schweregrad von Persönlichkeitsstörungen."
+---
+
+Die SASPD (Olajide et al., 2018) ist ein Screening mit neun Items zum Schweregrad von Persönlichkeitsstörungen, entwickelt nach dem ursprünglichen Vorschlag für die ICD-11. Jedes Item beschreibt ein eigenes Merkmal, etwa leicht die Beherrschung zu verlieren, anderen nicht zu trauen oder übermäßig ordentlich zu sein, und hat eigene, nach Schwere gestufte Antwortbeschreibungen. Die deutsche Übersetzung (Zimmermann & Leising, 2015) wurde in drei nichtklinischen und drei klinischen Stichproben mit zusammen 1.991 Personen geprüft (Rek et al., 2020).
+
+[Normwert berechnen](../calculators/saspd.qmd){.btn .btn-primary .knopf-rechner}
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Deutsche Übersetzung (Zimmermann &amp; Leising, 2015, unveröffentlicht)</td></tr>
+<tr><th>Aufbau</th><td>9 Items zu den fünf Merkmalsbereichen des ursprünglichen ICD-11-Vorschlags: negative Affektivität (3 Items), Distanziertheit (2), Dissozialität (2), Anankasmus (1) und Enthemmung (1)</td></tr>
+<tr><th>Antwortformat</th><td>vier Stufen von 0 bis 3, mit eigenen Beschreibungen je Item; die Person kreuzt je Bereich die Aussage an, die sie im Allgemeinen am besten beschreibt</td></tr>
+<tr><th>Auswertung</th><td>Summenwert 0 bis 27</td></tr>
+<tr><th>Kennwerte</th><td>Ein eindimensionales Modell passte nicht, ein dreifaktorielles gut. McDonalds ω für den Gesamtwert .78 (klinisch) und .70 (nichtklinisch). Hohe Zusammenhänge mit anderen Schweregradmaßen, aber auch mit allgemeiner Symptombelastung</td></tr>
+<tr><th>Normen</th><td>keine publizierten Normtabellen; gemeinsame Metrik mit Intervall. <a href="../calculators/saspd.html">Normrechner</a></td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
+</table>
+
+## Normwerte
+
+Für die deutsche SASPD gibt es keine publizierten Normtabellen. Der Rechner verwendet die [gemeinsame Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Summenwert von 4 und T 70 einem Summenwert von 15. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler). Die Messgenauigkeit des SASPD-Gesamtwerts lag in dieser Studie durchgehend unter .70; entsprechend breit sind die Intervalle (rund ±8 bis ±10 T-Punkte).
+
+Der [Normrechner für die SASPD](../calculators/saspd.qmd) wertet den Summenwert oder die neun Itemantworten aus.
+
+## Materialien
+
+- Deutscher Fragebogen mit Instruktion (PDF, zwei Seiten): [SASPD_deutsch.pdf](../materials/saspd/SASPD_deutsch.pdf)
+
+Der Fragebogen nennt die Punktwerte der Antworten nicht.
+
+## Literatur
+
+Olajide, K., Munjiza, J., Moran, P., O'Connell, L., Newton-Howes, G., Bassett, P., … Crawford, M. J. (2018). Development and psychometric properties of the Standardized Assessment of Severity of Personality Disorder (SASPD). *Journal of Personality Disorders, 32*(1), 44–56.
+
+Rek, K., Thielmann, I., Henkel, M., Crawford, M., Piccirilli, L., Graff, A., Mestel, R., & Zimmermann, J. (2020). A psychometric evaluation of the Standardized Assessment of Severity of Personality Disorder (SASPD) in nonclinical and clinical German samples. *Psychological Assessment, 32*(10), 984–990. <https://doi.org/10.1037/pas0000926>
+
+Zimmermann, J., & Leising, D. (2015). *Deutsche Übersetzung der Standardized Assessment of Severity of Personality Disorder (SASPD)* \[Unveröffentlichtes Verfahren\].
+
+Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. *Psychopathology, 53*(3–4), 168–178. <https://doi.org/10.1159/000507377>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

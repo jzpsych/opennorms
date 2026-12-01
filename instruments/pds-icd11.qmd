@@ -1,0 +1,49 @@
+---
+title: "Personality Disorder Severity ICD-11"
+subtitle: "PDS-ICD-11, deutsche Version"
+kuerzel: "PDS-ICD-11"
+art: "Übersetzung"
+sprachen: "Deutsch"
+normen: "vorläufige Normen, auch modellbasiert mit Intervall"
+bereich: "Persönlichkeitsfunktionsniveau"
+rechner: "pds-icd11"
+description: "Kurzskala zum Schweregrad von Persönlichkeitsstörungen nach ICD-11."
+---
+
+Die PDS-ICD-11 (Bach et al., 2021) erfasst den Schweregrad einer Persönlichkeitsstörung so, wie die ICD-11 ihn beschreibt. Die 14 Items betreffen Beeinträchtigungen im Selbst (vier Items), in Beziehungen (vier Items), in der Regulation von Emotionen und Kognitionen (je ein Item) und im Verhalten (drei Items) sowie die allgemeine psychosoziale Beeinträchtigung (ein Item). Zu jedem Item wählt die Person aus bis zu fünf Beschreibungen die zutreffendste. Die deutsche Version wurde in einer Bevölkerungsstichprobe (*N* = 1.228) mit nominalen Antwortmodellen geprüft; das vorgesehene Auswertungsschema bestätigte sich mit wenigen Abweichungen (Zimmermann et al., 2023).
+
+[Normwert berechnen](../calculators/pds-icd11.qmd){.btn .btn-primary .knopf-rechner}
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Deutsche Übersetzung, von drei Autorinnen und Autoren der Studie übersetzt (laut Fragebogen Johannes Zimmermann, Leon P. Wendt und Sascha Müller), unabhängig rückübersetzt und von den Originalautoren freigegeben</td></tr>
+<tr><th>Aufbau</th><td>14 Items, davon 10 bipolar (die Extreme beschreiben entgegengesetzte Formen der Beeinträchtigung) und 4 unipolar</td></tr>
+<tr><th>Antwortformat</th><td>Auswahl der zutreffendsten von bis zu fünf Beschreibungen</td></tr>
+<tr><th>Auswertung</th><td>Unipolare Items von 0 bis 3. Bipolare Items werden so umkodiert, dass entgegengesetzte Beeinträchtigungen gleich zählen: Mitte 0, die beiden mittleren Kategorien 1, die beiden Extreme 2. Gesamtwert ist die Summe aller Items (0 bis 32). Laut Auswertungsanweisung zählt bei mehreren Kreuzen in einem Item die Antwort mit der höchsten Punktzahl</td></tr>
+<tr><th>Kennwerte</th><td>Eindimensionales Modell mit akzeptabler Passung; marginale Reliabilität .79, McDonalds ω für ordinale Items .85; Gesamtwert korreliert .74 mit der LPFS-BF 2.0</td></tr>
+<tr><th>Normen</th><td>deskriptive Normwerte des Gesamtwerts, gesamt und nach Alter, sowie modellbasierte Normwerte mit 95-%-Intervall (Tabelle S6 des Online-Supplements); laut Autoren vorläufig. <a href="../calculators/pds-icd11.html">Normrechner</a></td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
+</table>
+
+## Normwerte
+
+Zimmermann et al. (2023) berichten in Tabelle S6 des Online-Supplements zwei Arten von Normwerten für den Gesamtwert. Die deskriptiven T-Werte beruhen auf der kumulativen Häufigkeitsverteilung, für die Gesamtstichprobe und für fünf Altersgruppen von 18 bis 74 Jahren; nach Geschlecht getrennte Werte gibt es nicht. Die modellbasierten T-Werte sind EAP-Schätzungen aus dem Graded-Response-Modell und reichen über alle Gesamtwerte von 0 bis 32; zu jedem nennt die Tabelle ein 95-%-Konfidenzintervall, das der Rechner mit ausgibt.
+
+Beide Normen gelten als vorläufig: Die Stichprobe stammt aus einem Online-Panel, Menschen mit geringer Bildung waren unterrepräsentiert, und die Erhebung fiel in die COVID-19-Pandemie. Die PDS-ICD-11 gehört nicht zu den Verfahren der gemeinsamen Metrik.
+
+Der [Normrechner für die PDS-ICD-11](../calculators/pds-icd11.qmd) wertet den Gesamtwert oder die 14 Itemantworten aus; die bipolaren Items kodiert er dabei nach dem Auswertungsschema um.
+
+## Materialien
+
+- Deutsche Fassung mit Auswertungsanweisung: derzeit nicht online verfügbar. Der Fragebogen steht unter dem Copyright der Originalautoren; Übersetzung und Verwendung sind nach Absprache mit ihnen erlaubt. Deshalb liegt hier keine Kopie. Anfragen zur deutschen Fassung richten Sie bitte an die Kontaktadresse unten.
+- Daten, Materialien und R-Code der Validierungsstudie: <https://osf.io/zts7v/>
+
+## Literatur
+
+Bach, B., Brown, T. A., Mulder, R. T., Newton-Howes, G., Simonsen, E., & Sellbom, M. (2021). Development and initial evaluation of the ICD-11 personality disorder severity scale: PDS-ICD-11. *Personality and Mental Health, 15*(3), 223–236. <https://doi.org/10.1002/pmh.1510>
+
+Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. *Psychological Assessment, 35*(3), 257–268. <https://doi.org/10.1037/pas0001199>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

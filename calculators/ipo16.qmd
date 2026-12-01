@@ -1,0 +1,23 @@
+---
+title: "IPO-16: Normwerte berechnen"
+subtitle: "Inventar der Persönlichkeitsorganisation, 16-Item-Kurzform"
+description: "Normwerte für das IPO-16: bevölkerungsrepräsentative Normen nach Geschlecht und Alter, publiziert oder mit normpipe berechnet, und gemeinsame Metrik."
+toc: false
+css: ../assets/calculator.css
+---
+
+::: {.pr-nicht-drucken}
+Der Rechner setzt den Mittelwert des IPO-16 oder die 16 Itemantworten in Beziehung zu den bevölkerungsrepräsentativen Normen nach Geschlecht und Alter (Zimmermann et al., 2015), zur [gemeinsamen Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020) oder zu Normen, die mit [normpipe](https://github.com/jzpsych/normpipe) aus derselben Normstichprobe berechnet sind. Sie erhalten einen T-Wert mit Prozentrang, bei der gemeinsamen Metrik und den Normen aus normpipe mit 95-%-Intervall, und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
+
+{{< include _notes.qmd >}}
+
+Fragebogen, Auswertung und Literatur stehen auf der [Seite zum IPO](../instruments/ipo.qmd).
+:::
+
+```{=html}
+<div class="normrechner rechner" data-instrument="ipo16">
+  <p>Der Rechner wird geladen …</p>
+  <noscript><p>Der Rechner benötigt JavaScript. Alle Berechnungen finden in Ihrem Browser statt.</p></noscript>
+</div>
+<script type="module" src="../js/norm-calculator.js"></script>
+```

@@ -1,0 +1,61 @@
+---
+title: "Persönlichkeitsinventar für DSM-5"
+subtitle: "PID-5, deutsche Übersetzung, mit den Kurzformen PID-5-SF, PID5BF+M und PID-5-BF"
+kuerzel: "PID-5"
+art: "Übersetzung"
+sprachen: "Deutsch, Englisch"
+normen: "Bevölkerungsnormen mit Intervall"
+bereich: "Persönlichkeitsmerkmale"
+rechner: "pid5"
+description: "Maladaptive Persönlichkeitsmerkmale des Alternativen DSM-5-Modells für Persönlichkeitsstörungen; mit Kurzformen und bevölkerungsrepräsentativen Normen."
+---
+
+Der PID-5 (Krueger et al., 2012) erfasst die 25 maladaptiven Persönlichkeitsfacetten des Alternativen DSM-5-Modells für Persönlichkeitsstörungen. Die Facetten sind fünf Domänen zugeordnet: Negative Affektivität, Verschlossenheit, Antagonismus, Enthemmtheit und Psychotizismus. Der PID5BF+M ergänzt Anankasmus und bildet damit auch die Merkmalsdomänen der ICD-11 ab.
+
+[Normwert berechnen](../calculators/pid5.qmd){.btn .btn-primary .knopf-rechner}
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Deutsche Übersetzung (Zimmermann et al., 2014) des Originals der American Psychiatric Association</td></tr>
+<tr><th>Aufbau</th><td>vier Fassungen: PID-5 mit 220 Items, PID-5-SF mit 100, PID5BF+M mit 36 und PID-5-BF mit 25 Items (siehe Fassungen)</td></tr>
+<tr><th>Antwortformat</th><td>vierstufig, kodiert von 0 bis 3</td></tr>
+<tr><th>Normen</th><td>bevölkerungsrepräsentativ, nach Alter und Geschlecht, mit 95-%-Intervall (Zimmermann et al., 2026). <a href="../calculators/pid5.html">Normrechner</a></td></tr>
+<tr><th>Sprachen</th><td>Deutsch, Englisch (Original)</td></tr>
+<tr><th>Rechte</th><td>Itemtexte: American Psychiatric Association; Normtabellen: CC BY 4.0</td></tr>
+</table>
+
+## Fassungen
+
+| Fassung | Items | Ausgewertete Skalen |
+|---|---:|---|
+| PID-5 | 220 | 25 Facetten, 5 Domänen, Gesamtwert |
+| PID-5-SF | 100 | 25 Facetten, 5 Domänen, Gesamtwert |
+| PID5BF+M | 36 | 6 Domänen einschließlich Anankasmus, Gesamtwert |
+| PID-5-BF | 25 | 5 Domänen, Gesamtwert |
+
+## Bezugsquellen
+
+Die American Psychiatric Association stellt den PID-5 für Forschung und klinische Anwendung kostenfrei zur Verfügung. Die Itemtexte sind urheberrechtlich geschützt und werden deshalb hier nicht abgedruckt.
+
+- Deutsche Fassungen mit 220 und 25 Items: [Online-Material zum DSM-5-TR beim Hogrefe-Verlag](https://www.hogrefe.com/de/downloads/dsm-5-tr-online-material)
+- Englische Originale und weitere Kurzformen: [Assessment Measures der American Psychiatric Association](https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures)
+- Deutscher PID5BF+M: [Freie Universität Berlin](https://www.ewi-psy.fu-berlin.de/psychologie/arbeitsbereiche/klinische_psychotherapie/Frageboegen/Persoenlichkeitsinventar-fuer-DSM-5-und-ICD-11_PID5BF__PID5BF_MDE/PID5BF_-M-DE-.pdf)
+
+## Normen
+
+Die Normen beruhen auf einer probabilistischen Referenzstichprobe des GESIS Panels (*N* = 4.727) und drei Ergänzungsstichproben, die den vollständigen PID-5 ausgefüllt haben (*N* = 2.471). Sie liegen für die Gesamtbevölkerung, für Geschlecht und Altersgruppe sowie altersgenau vor. Zu jedem T-Wert gehört ein 95-%-Intervall für den wahren Wert, das die Messungenauigkeit des Instruments und die Unsicherheit der Normen zusammenfasst.
+
+Der [PID-5-Rechner](../calculators/pid5.qmd) wertet Summenwerte oder Itemantworten aller vier Fassungen aus. Die vollständigen Normtabellen, das Supplement und der Analysecode sind archiviert unter <https://doi.org/10.5281/zenodo.22280403> und <https://osf.io/hwxnj> (CC BY 4.0).
+
+**Gemeinsame Metrik.** Zimmermann et al. (2020) haben sechs Selbstberichtsmaße des Schweregrads von Persönlichkeitsstörungen auf eine [gemeinsame T-Skala](https://www.common-metrics.org/) gebracht, darunter den PID5BF+ mit 34 Items. Der hier ausgewertete PID5BF+M hat 36 Items; die Umrechnung lässt sich deshalb nicht ohne Weiteres übertragen und wird im Rechner nicht angeboten.
+
+## Literatur
+
+Bach, B., Kerber, A., Aluja, A., Bastiaens, T., Keeley, J. W., Claes, L., Fossati, A., Gutierrez, F., Oliveira, S. E. S., Pires, R., Riegel, K. D., Rolland, J.-P., Roskam, I., Sellbom, M., Somma, A., Spanemberg, L., Strus, W., Thimm, J. C., Wright, A. G. C., & Zimmermann, J. (2020). International assessment of DSM-5 and ICD-11 personality disorder traits: Toward a common nosology in DSM-5.1. *Psychopathology, 53*, 179–188. <https://doi.org/10.1159/000507589>
+
+Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. *Psychological Medicine, 42*(9), 1879–1890. <https://doi.org/10.1017/S0033291711002674>
+
+Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. *Psychopathology, 53*(3–4), 168–178. <https://doi.org/10.1159/000507377>
+
+Zimmermann, J., Altenstein, D., Krieger, T., Grosse Holtforth, M., Pretsch, J., Alexopoulos, J., Spitzer, C., Benecke, C., Krueger, R. F., Markon, K. E., & Leising, D. (2014). The structure and correlates of self-reported DSM-5 maladaptive personality traits: Findings from two German-speaking samples. *Journal of Personality Disorders, 28*(4), 518–540. <https://doi.org/10.1521/pedi_2014_28_130>
+
+Zimmermann, J., Kerber, A., Kemper, C. J., & Weweck, K. (2026). *Getting the Personality Inventory for DSM-5 ready for clinical practice: Population-representative norms that embrace uncertainty* (Version 2) \[Preprint\]. PsyArXiv. <https://doi.org/10.31234/osf.io/5hm43_v2>

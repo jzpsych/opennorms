@@ -1,6 +1,6 @@
 // normpipe.mjs – Übernahme von normpipe-Normtabellen:  node tests/normpipe.mjs
 // Wandelt die synthetischen Testdaten in tests/fixtures/normpipe/ mit
-// werkzeuge/normpipe_uebernehmen.py um und wertet sie mit dem Rechnerkern aus.
+// tools/import_normpipe.py um und wertet sie mit dem Rechnerkern aus.
 // Benötigt python3.
 
 import { readFileSync } from "node:fs";
@@ -8,11 +8,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { auswerten, intervallArt, punktwertArt, prozentrangZu } from "../js/normen-kern.js";
+import { auswerten, intervallArt, punktwertArt, prozentrangZu } from "../js/norms-core.js";
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fix = join(wurzel, "tests", "fixtures", "normpipe");
-const werkzeug = join(wurzel, "werkzeuge", "normpipe_uebernehmen.py");
+const werkzeug = join(wurzel, "tools", "import_normpipe.py");
 
 let n = 0;
 function pruefe(name, f) {

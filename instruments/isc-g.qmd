@@ -1,0 +1,57 @@
+---
+title: "Interpersonal Sensitivities Circumplex"
+subtitle: "ISC-G, deutsche Adaption"
+kuerzel: "ISC-G"
+art: "Adaption"
+sprachen: "Deutsch"
+normen: "keine hinterlegt"
+bereich: "Beziehungsmuster"
+description: "Selbstbericht über als aversiv erlebtes Verhalten anderer Menschen."
+---
+
+Der ISC-G erfasst, wie sehr es Menschen stört, wenn andere sich auf bestimmte Weise verhalten, etwa dominant, unterwürfig, abweisend oder übermäßig zugewandt. Er beruht auf dem Interpersonal Sensitivities Circumplex (ISC; Hopwood et al., 2011), der diese Empfindlichkeiten im interpersonalen Kreismodell mit den Achsen Dominanz (Agency) und Zugewandtheit (Communion) anordnet. Weil die direkt übersetzten Items des Originals in einer Pilotstudie nicht gut funktionierten, ist die deutsche Fassung eine Adaption mit überarbeiteten und neuen Items. An Entwicklung und Validierung nahmen insgesamt 1.519 Personen teil; eine der Stichproben enthielt auch Fremdurteile (Müller et al., 2024).
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Deutsche Adaption des ISC. Die Übersetzung wurde rückübersetzt und vom Erstautor des Originals freigegeben und danach überarbeitet</td></tr>
+<tr><th>Aufbau</th><td>40 Items in acht Oktantenskalen mit je fünf Items; 22 Items direkt übersetzt, 11 überarbeitet, 7 neu</td></tr>
+<tr><th>Antwortformat</th><td>achtstufig: „überhaupt nicht / nie“ (1), „sehr wenig / sehr selten“ (2), „wenig / manchmal“ (3), „etwas / ab und zu“ (4), „einigermaßen / öfter“ (5), „ziemlich / häufig“ (6), „sehr / meistens“ (7), „extrem / immer“ (8). Jedes Item ergänzt den Satzanfang „Es stört mich, wenn jemand …“</td></tr>
+<tr><th>Auswertung</th><td>Acht Oktantenskalen als Mittelwert von je fünf Items. Die Zuordnung folgt der Itemreihenfolge zyklisch: Item 1 gehört zu PA, Item 2 zu BC, … Item 8 zu NO, Item 9 wieder zu PA (Schlüssel unter Materialien). Auswertung im Kreismodell, im Artikel mit der Structural Summary Method</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt. Normwerte aus den Validierungsstichproben wären vorläufig, weil keine bevölkerungsrepräsentative Stichprobe vorliegt</td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren. Der Validierungsartikel ist Open Access unter CC BY-NC-ND 4.0.</td></tr>
+</table>
+
+## Materialien
+
+- Fragebogen mit Instruktion und 40 Items (PDF): [ISC-G_deutsch.pdf](../materials/isc-g/ISC-G_deutsch.pdf), als Word-Datei [ISC-G_deutsch.doc](../materials/isc-g/ISC-G_deutsch.doc)
+- Englische Fassung mit denselben 40 Items in derselben Reihenfolge (PDF): [ISC-G_englisch.pdf](../materials/isc-g/ISC-G_englisch.pdf), als Word-Datei [ISC-G_englisch.doc](../materials/isc-g/ISC-G_englisch.doc)
+- Vollständige Itemliste des ISC-G (Tabelle S1), Daten und weitere Supplemente: <https://osf.io/mf2c3/>
+
+Die Fragebögen tragen den Titel „ISC-S“; sie entsprechen der im Artikel veröffentlichten ISC-G.
+
+### Auswertungsschlüssel
+
+Die Zuordnung ist aus der Auswertungssyntax der Validierungsstudie abgeleitet: Item *i* gehört zum Oktanten ((*i* − 1) mod 8) + 1. Der Skalenwert ist der Mittelwert der fünf Items; die Oktantenbezeichnungen folgen Müller et al. (2024).
+
+| Oktant | Empfindlichkeit gegenüber … | Items |
+|:------:|------|------|
+| PA | Kontrolle (control) | 1, 9, 17, 25, 33 |
+| BC | Feindseligkeit (antagonism) | 2, 10, 18, 26, 34 |
+| DE | Distanziertheit (remoteness) | 3, 11, 19, 27, 35 |
+| FG | Schüchternheit (timidity) | 4, 12, 20, 28, 36 |
+| HI | Passivität (passivity) | 5, 13, 21, 29, 37 |
+| JK | Abhängigkeit (dependence) | 6, 14, 22, 30, 38 |
+| LM | Zuneigung (affection) | 7, 15, 23, 31, 39 |
+| NO | Aufmerksamkeitssuche (attention-seeking) | 8, 16, 24, 32, 40 |
+
+: Zuordnung der 40 Items des ISC-G zu den Oktanten. Die deutschen Bezeichnungen sind Übersetzungen der englischen Oktantennamen, keine offiziellen Skalennamen. {.table-sm}
+
+## Literatur
+
+Hopwood, C. J., Ansell, E. B., Pincus, A. L., Wright, A. G., Lukowitsky, M. R., & Roche, M. J. (2011). The circumplex structure of interpersonal sensitivities. *Journal of Personality, 79*(4), 707–740. <https://doi.org/10.1111/j.1467-6494.2011.00696.x>
+
+Müller, S., Wendt, L. P., Schicktanz, P., Hopwood, C. J., & Zimmermann, J. (2024). Development and validation of a German Interpersonal Sensitivities Circumplex (ISC-G): A self-report measure of perceived aversive behaviors of others. *European Journal of Psychological Assessment, 40*(2), 146–157. <https://doi.org/10.1027/1015-5759/a000737>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

@@ -22,8 +22,8 @@ Open Norms converts raw scores into norm values and discloses what each set of n
 :::
 
 ::: {.knopfzeile}
-[Calculate norm values](rechner/index.qmd){.btn .btn-primary .btn-lg}
-[Browse instruments](instrumente.qmd){.btn .btn-outline-primary .btn-lg}
+[Calculate norm values](calculators/index.qmd){.btn .btn-primary .btn-lg}
+[Browse instruments](instruments.qmd){.btn .btn-outline-primary .btn-lg}
 :::
 :::::
 
@@ -55,7 +55,7 @@ Open Norms converts raw scores into norm values and discloses what each set of n
 
 Seven calculators for questionnaires on personality and its disorders. You enter a total score or the item responses and choose the norms and the reference group; the result states both and can be printed as a report.
 
-{{< include _kacheln-rechner.qmd >}}
+{{< include _calculator-tiles.qmd >}}
 ::::
 
 :::: {.abschnitt}
