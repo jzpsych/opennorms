@@ -1,11 +1,11 @@
 {
   "normpipe_version": "1.0.0",
   "format_version": 1,
-  "created": "2026-12-01 14:24:19 UTC",
+  "created": "2026-12-01 16:57:44 UTC",
   "instrument": {
     "id": "ipo16",
     "file": "ipo16.yml",
-    "file_md5": "f5fc68afb35e8c4656ce3e9cd7ef0f37",
+    "file_md5": "bf9d8baaeabbeea0c69fa22b3be06501",
     "configuration_hash": "74a90f4d8d4f1d90e9c43fc6c6923220"
   },
   "r_version": "R version 4.5.3 (2026-03-11)",
