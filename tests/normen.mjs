@@ -154,6 +154,7 @@ pruefe("Punktwertart je Normgrundlage: kumulativ, modellbasiert, Prozentrangtabe
   assert.equal(art("lpfs-bf.json", "spitzer2021"), "kumulativ");
   assert.equal(art("ipo16.json", "zimmermann2015"), "kumulativ");
   assert.equal(art("ipo16.json", "gemeinsame_metrik"), "modell");
+  assert.equal(art("ipo16.json", "normpipe"), "mitte");
   assert.equal(art("pds-icd11.json", "zimmermann2023_grm"), "modell");
   assert.equal(art("rfq.json", "spitzer2021"), "prozentrang");
   assert.equal(punktwertArt({ kennwert: "T", grundlage: "verteilung", transformation: "linear" }), "linear");
@@ -287,6 +288,55 @@ pruefe("IPO-16: lückenhafte Männerzeilen (Männer unter 21: 3,38 -> T 72, 3,44
 pruefe("IPO-16: Mittelwert über 3,50 liegt oberhalb der Tabelle", () => {
   const e = ergebnis(ipo, "zimmermann2015", "mittelwert", 4.2, { art: "geschlecht_alter", geschlecht: "w", alter: 50 });
   assert.equal(e.ergebnis.status, "ueber");
+});
+
+// --- IPO-16: Normen mit normpipe (normierung/ipo16/ergebnis) ---------------
+
+pruefe("IPO-16 normpipe: Gesamtstichprobe, Mittelwert 2,00 -> T 53,0, Prozentrang 61,8, Intervall 47,0 bis 57,9", () => {
+  const e = ergebnis(ipo, "normpipe", "mittelwert", 2.0, { art: "gesamt" });
+  assert.equal(e.gruppe.id, "gesamt");
+  assert.equal(e.ergebnis.wert, 53);
+  assert.equal(e.ergebnis.prozentrang, 61.8);
+  assert.deepEqual(e.ergebnis.intervall, { unten: 47, oben: 57.9, niveau: 95, typ: "integriert" });
+});
+pruefe("IPO-16 normpipe: Altersgruppen wie publiziert (20 -> 14–20, 21 -> 21–30, 76 -> ab 76), Summe 58 extrapoliert", () => {
+  const q = ipo.quellen.find((x) => x.id === "normpipe");
+  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "w", alter: 20 }).gruppe.id, "w_14_20");
+  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "w", alter: 21 }).gruppe.id, "w_21_30");
+  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "m", alter: 76 }).gruppe.id, "m_76_x");
+  const e = ergebnis(ipo, "normpipe", "summe", 58, { art: "geschlecht_alter", geschlecht: "w", alter: 35 });
+  assert.equal(e.raster.roh, 3.625);
+  assert.equal(e.ergebnis.wert, 77.4);
+  assert.equal(e.ergebnis.extrapoliert, true);
+});
+pruefe("IPO-16 normpipe: Rechner stimmt mit norm_tables.csv und run_info.json des Laufs überein", () => {
+  const lauf = join(wurzel, "normierung", "ipo16", "ergebnis");
+  const q = ipo.quellen.find((x) => x.id === "normpipe");
+  const info = JSON.parse(readFileSync(join(lauf, "run_info.json"), "utf8"));
+  assert.ok(q.erzeugt_mit.includes(info.instrument.configuration_hash.slice(0, 12)), "Konfiguration des Laufs");
+  assert.equal(q.n, info.reference_n);
+  assert.equal(info.measurement_engine, "mirt");
+  const zeilen = readFileSync(join(lauf, "norm_tables.csv"), "utf8").trim().split("\n").map((z) => z.match(/("[^"]*"|[^,]*)(,|$)/g).map((f) => f.replace(/,$/, "").replace(/^"|"$/g, "")));
+  const kopf = zeilen.shift();
+  const spalte = (name) => kopf.indexOf(name);
+  const rund = (x) => Math.floor(Number(x) * 10 + 0.5 + 1e-9) / 10;
+  const zelle = (geschlecht, alter) => {
+    if (!geschlecht) return "gesamt";
+    const [von, bis] = alter.replace(/[[\]()]/g, "").split(",");
+    return `${geschlecht === "f" ? "w" : "m"}_${von}_${bis === "Inf" ? "x" : Number(bis) - 1}`;
+  };
+  let anzahl = 0;
+  for (const z of zeilen) {
+    if (z.length < kopf.length) continue;
+    const id = zelle(z[spalte("gender")], z[spalte("age_group")]);
+    const i = q.zeilen.findIndex((r) => Math.abs(r[0] - Number(z[spalte("raw")])) < 1e-6);
+    const j = q.spalten.indexOf(id);
+    assert.ok(i >= 0 && j >= 0, `${id}, ${z[spalte("raw")]}`);
+    assert.equal(q.zeilen[i][j + 1], rund(z[spalte("T")]), `T ${id} ${z[spalte("raw")]}`);
+    assert.deepEqual(q.intervall.werte[i][j], [rund(z[spalte("T_int_lo")]), rund(z[spalte("T_int_hi")])], `Intervall ${id} ${z[spalte("raw")]}`);
+    anzahl++;
+  }
+  assert.equal(anzahl, q.zeilen.length * q.spalten.length);
 });
 
 // --- RFQ-6 (Spitzer et al., 2021, Tab. 4) -----------------------------------

@@ -20,7 +20,7 @@ The Inventory of Personality Organization (IPO; Lenzenweger et al., 2001) assess
 <tr><th>Response format</th><td>Five-point: “trifft nie zu” [never true] (1), “trifft selten zu” [rarely true] (2), “trifft gelegentlich zu” [sometimes true] (3), “trifft oft zu” [often true] (4), “trifft immer zu” [always true] (5)</td></tr>
 <tr><th>Scoring</th><td>IPO-16: mean of the 16 items (1 to 5)</td></tr>
 <tr><th>Psychometric properties</th><td>IPO-16: Cronbach's α = .85 in three clinical samples with a total of 1,300 people; two-month retest reliability .85; critical difference for change 0.66</td></tr>
-<tr><th>Norms</th><td>IPO-16: population-representative (<em>N</em> = 2,502), separately by gender and six age groups; plus the common metric with interval. <a href="../rechner/ipo16.html">Norm calculator</a></td></tr>
+<tr><th>Norms</th><td>IPO-16: population-representative (<em>N</em> = 2,502), separately by gender and six age groups; the same sample reanalyzed with normpipe using the survey weight, with interval and norms for the total sample; plus the common metric with interval. <a href="../rechner/ipo16.html">Norm calculator</a></td></tr>
 <tr><th>Languages</th><td>German</td></tr>
 <tr><th>Rights</th><td>The rights to the original belong to the original authors.</td></tr>
 </table>
@@ -29,7 +29,9 @@ The Inventory of Personality Organization (IPO; Lenzenweger et al., 2001) assess
 
 The calculator looks up the IPO-16 mean score in the norm tables in the appendix of Zimmermann et al. (2015). The tables list mean scores from 1.00 to 3.50, separately by gender and age group; there are no norms for the total sample. As a second set of norms, the [common metric](https://www.common-metrics.org/) for the severity of personality disorder is available (Zimmermann et al., 2020, Table S4 in the online supplement). There, T 50 corresponds to a mean score of 1.69 and T 70 to a mean score of 3.56. For each possible score, the table gives a T score and a standard error; from these, the calculator reports an approximate 95% interval (T ± 1.96 standard errors). The authors recommend the conversion mainly for entire data sets; for individual cases, it involves considerable uncertainty.
 
-The [IPO-16 norm calculator](../rechner/ipo16.qmd) scores the mean score or the 16 item responses; there you choose between the two sets of norms.
+The third set of norms reanalyzes the norm sample of Zimmermann et al. (2015) with [normpipe](https://github.com/jzpsych/normpipe). It uses the survey weight, which compensates for the selection procedure and for nonresponse by household size, age, gender, and federal state, and gives T scores from midpoint percentile ranks for all possible mean scores from 1.00 to 5.00, by gender and age group and for the total sample, each with an integrated 95% interval. The published tables are unweighted and use cumulative percentile ranks; the T scores from normpipe are just under one point lower on average, and three to six points lower at the lowest mean score of 1.00. The page [Norm values and intervals](../normwerte.qmd) explains the difference.
+
+The [IPO-16 norm calculator](../rechner/ipo16.qmd) scores the mean score or the 16 item responses; there you choose between the three sets of norms.
 
 ## Materials
 

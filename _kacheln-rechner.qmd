@@ -14,10 +14,10 @@
 ### [IPO-16](/rechner/ipo16.qmd)
 [Persönlichkeitsorganisation, 16 Items]{.was}
 
-**Normen:** Zimmermann et al. (2015); gemeinsame Metrik\
+**Normen:** Zimmermann et al. (2015), publiziert und mit normpipe; gemeinsame Metrik\
 **Bezugsgruppen:** Geschlecht und Alter; gesamt
 
-[Intervall bei gemeinsamer Metrik]{.marke}
+[Intervall bei normpipe]{.marke} [Intervall bei gemeinsamer Metrik]{.marke}
 :::
 
 ::: {.kachel}

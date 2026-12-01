@@ -181,7 +181,9 @@ function gruppenText(q) {
     const gs = q.gruppen.filter(filter);
     if (!gs.length) continue;
     const ns = gs.map((g) => g.n ?? g.n_eff).filter(zahl);
-    const spanne = ns.length ? ` (${t("n = {von} bis {bis}", { von: fmt(Math.min(...ns)), bis: fmt(Math.max(...ns)) })})` : "";
+    const werte = { von: fmt(Math.min(...ns)), bis: fmt(Math.max(...ns)) };
+    const effektiv = gs.some((g) => !zahl(g.n) && zahl(g.n_eff));
+    const spanne = !ns.length ? "" : ` (${effektiv ? t("effektives n = {von} bis {bis}", werte) : t("n = {von} bis {bis}", werte)})`;
     teile.push(t("{anzahl} Gruppen {titel}", { anzahl: gs.length, titel }) + spanne);
   }
   return teile.join("; ");

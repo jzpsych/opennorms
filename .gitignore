@@ -6,3 +6,7 @@ __pycache__/
 
 **/*.quarto_ipynb
 /node_modules/
+
+# Rohdaten und Ausgaben der Normberechnung (Einzeldaten)
+normierung/*/daten/
+normierung/*/ausgabe/

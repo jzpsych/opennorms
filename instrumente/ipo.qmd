@@ -20,7 +20,7 @@ Das Inventar der Persönlichkeitsorganisation (IPO; Lenzenweger et al., 2001) er
 <tr><th>Antwortformat</th><td>fünfstufig: „trifft nie zu“ (1), „trifft selten zu“ (2), „trifft gelegentlich zu“ (3), „trifft oft zu“ (4), „trifft immer zu“ (5)</td></tr>
 <tr><th>Auswertung</th><td>IPO-16: Mittelwert über die 16 Items (1 bis 5)</td></tr>
 <tr><th>Kennwerte</th><td>IPO-16: Cronbachs α = .85 in drei klinischen Stichproben mit zusammen 1.300 Personen; Retest-Reliabilität über zwei Monate .85; kritische Differenz für Veränderungen 0,66</td></tr>
-<tr><th>Normen</th><td>IPO-16: bevölkerungsrepräsentativ (<em>N</em> = 2.502), getrennt nach Geschlecht und sechs Altersgruppen; dazu die gemeinsame Metrik mit Intervall. <a href="../rechner/ipo16.html">Normrechner</a></td></tr>
+<tr><th>Normen</th><td>IPO-16: bevölkerungsrepräsentativ (<em>N</em> = 2.502), getrennt nach Geschlecht und sechs Altersgruppen; dieselbe Stichprobe mit normpipe gewichtet neu ausgewertet, mit Intervall und Gesamtnorm; dazu die gemeinsame Metrik mit Intervall. <a href="../rechner/ipo16.html">Normrechner</a></td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
 <tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
 </table>
@@ -29,7 +29,9 @@ Das Inventar der Persönlichkeitsorganisation (IPO; Lenzenweger et al., 2001) er
 
 Der Rechner schlägt den IPO-16-Mittelwert in den Normtabellen im Anhang von Zimmermann et al. (2015) nach. Die Tabellen führen Mittelwerte von 1,00 bis 3,50, getrennt nach Geschlecht und Altersgruppe; eine Norm für die Gesamtstichprobe gibt es nicht. Als zweite Normgrundlage steht die [gemeinsame Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen zur Verfügung (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Mittelwert von 1,69 und T 70 einem Mittelwert von 3,56. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler). Die Autoren empfehlen die Umrechnung vor allem für ganze Datensätze; im Einzelfall ist sie mit erheblicher Unsicherheit verbunden.
 
-Der [Normrechner für das IPO-16](../rechner/ipo16.qmd) wertet den Mittelwert oder die 16 Itemantworten aus; dort wählen Sie zwischen beiden Normgrundlagen.
+Die dritte Normgrundlage wertet die Normstichprobe von Zimmermann et al. (2015) mit [normpipe](https://github.com/jzpsych/normpipe) neu aus. Sie verwendet das Gewicht der Umfrage, das Auswahlverfahren und Ausfälle nach Haushaltsgröße, Alter, Geschlecht und Bundesland ausgleicht, und nennt T-Werte aus der Prozentrangmitte für alle möglichen Mittelwerte von 1,00 bis 5,00, je Geschlecht und Altersgruppe und für die Gesamtstichprobe, jeweils mit integriertem 95-%-Intervall. Die publizierten Tabellen sind ungewichtet und verwenden den kumulativen Prozentrang; die T-Werte aus normpipe liegen im Mittel um knapp einen Punkt niedriger, beim niedrigsten Mittelwert 1,00 um drei bis sechs Punkte. Den Unterschied erklärt die Seite [Normwerte und Intervalle](../normwerte.qmd).
+
+Der [Normrechner für das IPO-16](../rechner/ipo16.qmd) wertet den Mittelwert oder die 16 Itemantworten aus; dort wählen Sie zwischen den drei Normgrundlagen.
 
 ## Materialien
 

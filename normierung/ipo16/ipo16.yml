@@ -1,0 +1,54 @@
+# IPO-16: Konfiguration für normpipe (https://github.com/jzpsych/normpipe)
+#
+# 16 Items, fünfstufig von 1 („trifft nie zu“) bis 5 („trifft immer zu“),
+# ein Gesamtwert als Mittelwert der Items (Zimmermann et al., 2013).
+# Normstichprobe: bevölkerungsrepräsentative Umfrage, N = 2.502
+# (Zimmermann et al., 2015). Das Skript normen_berechnen.R liest die
+# Rohdaten, bildet die Stichprobe und ruft normpipe mit dieser Datei auf.
+id: ipo16
+name: Inventar der Persönlichkeitsorganisation, 16-Item-Version (IPO-16)
+items:
+  n_items: 16
+  prefix: "ipo"
+  categories: [1, 2, 3, 4, 5]
+  values: [1, 2, 3, 4, 5]
+versions:
+  - id: ipo16
+    label: IPO-16
+    scales:
+      - id: gesamt
+        label: IPO-16-Mittelwert
+        level: total
+        items: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        metric: mean
+        model: grm
+        # Mittelwert der beantworteten Items bei höchstens zwei fehlenden
+        # Antworten (14 von 16), wie in der publizierten Normierung
+        min_answered: 0.875
+# Bezugsgruppen wie in den publizierten Tabellen: Geschlecht und sechs
+# Altersgruppen (unter 21, 21–30, 31–40, 41–65, 66–75, über 75 Jahre),
+# dazu die Gesamtnorm und altersgenaue Normen je Geschlecht.
+groups:
+  by:
+    gender: [f, m]
+    age: {breaks: [14, 21, 31, 41, 66, 76, Inf]}
+  overall: true
+  continuous:
+    variable: age
+    range: [14, 92]
+    kernel: {half_width0: 4, min_neff: 150, max_half_width: 12}
+missing:
+  method: prorate
+uncertainty:
+  prior_mass: 1
+  n_boot: 1000
+  n_param_draws: 50
+  pctl_convention: midpoint
+measurement:
+  engine: auto
+export:
+  language: de
+reference: >
+  Bevölkerungsrepräsentative Umfrage in Deutschland, 14 bis 92 Jahre;
+  2.502 Personen mit höchstens zwei fehlenden Antworten im IPO-16
+  (Zimmermann et al., 2015).

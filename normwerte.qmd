@@ -36,7 +36,7 @@ Der Prozentrang ist der Anteil der Normstichprobe mit gleichem oder niedrigerem 
 Personen mit gleichem Rohwert zählen zur Hälfte: PR = P(X < x) + ½ · P(X = x) (Lienert & Raatz, 1998). Der T-Wert folgt wie oben über die Normalverteilung. Der mittlere Prozentrang der Normstichprobe ist dann genau 50, und kein beobachteter Rohwert erhält den Prozentrang 0 oder 100. Gegenüber der kumulativen Variante liegen die Werte niedriger, am deutlichsten bei Rohwerten, die viele Personen haben.
 
 **Prozentrang:** aus der Normtabelle.\
-**Im Portal:** Voreinstellung von [normpipe](https://github.com/jzpsych/normpipe); Normgrundlagen aus normpipe übernehmen die Konvention ihrer Tabelle.
+**Im Portal:** IPO-16 (Normen mit normpipe). Die Prozentrangmitte ist die Voreinstellung von [normpipe](https://github.com/jzpsych/normpipe); Normgrundlagen aus normpipe übernehmen die Konvention ihrer Tabelle.
 :::
 
 ::: {.normart}
@@ -73,7 +73,7 @@ Bereich für den wahren Wert der Person. Es berücksichtigt die Messungenauigkei
 
 Wie das Konfidenzintervall, zusätzlich mit der Unsicherheit der Normwerte, die aus einer Stichprobe geschätzt sind. Bayesianisch berechnet ist es ein Kredibilitätsintervall: Der wahre Wert liegt mit 95 % Wahrscheinlichkeit darin. Es ist breiter als das Konfidenzintervall, vor allem in kleinen Bezugsgruppen und bei seltenen Rohwerten.
 
-**Im Portal:** PID-5 (alle vier Fassungen); Voreinstellung bei Normgrundlagen aus normpipe.
+**Im Portal:** PID-5 (alle vier Fassungen), IPO-16 (Normen mit normpipe); Voreinstellung bei Normgrundlagen aus normpipe.
 :::
 
 ::::
@@ -107,6 +107,7 @@ Bei modellbasierten Normwerten tritt das nicht auf, weil sich Punktwert und Inte
 [IPO-16](rechner/ipo16.qmd)
 :   Publizierte Normen, Zimmermann et al. (2015): kumulative Häufigkeitsverteilung, ohne Intervall
 :   Gemeinsame Metrik, Zimmermann et al. (2020): modellbasiert, Konfidenzintervall
+:   Normen mit normpipe, Daten von Zimmermann et al. (2015), gewichtet: Prozentrangmitte, bayesianisch geschätzt, integriertes Intervall
 
 [LPFS-BF 2.0](rechner/lpfs-bf.qmd)
 :   Publizierte Normen, Spitzer et al. (2021): kumulative Häufigkeitsverteilung, ohne Intervall

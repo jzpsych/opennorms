@@ -19,7 +19,7 @@ Für ein Instrument kann es mehrere Normgrundlagen geben: die Normtabellen aus d
 
 Was lineare, kumulative und modellbasierte T-Werte unterscheidet und welche Intervalle es gibt, erklärt die Seite [Normwerte und Intervalle](../normwerte.qmd).
 
-Das offene R-Paket [normpipe](https://github.com/jzpsych/normpipe) verallgemeinert das Verfahren der PID-5-Normen für weitere Instrumente; die Rechner übernehmen seine Normtabellen direkt.
+Das offene R-Paket [normpipe](https://github.com/jzpsych/normpipe) verallgemeinert das Verfahren der PID-5-Normen für weitere Instrumente; die Rechner übernehmen seine Normtabellen direkt. Beim IPO-16 stehen solche Normen neben den publizierten zur Wahl.
 ::::
 
 :::::

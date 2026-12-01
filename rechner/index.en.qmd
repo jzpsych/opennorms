@@ -19,7 +19,7 @@ An instrument can have several sets of norms: the norm tables from the validatio
 
 For how linear, cumulative, and model-based T scores differ and which intervals exist, see the page [Norm values and intervals](../normwerte.qmd).
 
-The open R package [normpipe](https://github.com/jzpsych/normpipe) generalizes the method behind the PID-5 norms to other instruments; the calculators adopt its norm tables directly.
+The open R package [normpipe](https://github.com/jzpsych/normpipe) generalizes the method behind the PID-5 norms to other instruments; the calculators adopt its norm tables directly. For the IPO-16, such norms can be selected alongside the published ones.
 ::::
 
 :::::
