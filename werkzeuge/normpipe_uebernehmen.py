@@ -297,6 +297,8 @@ def baue_quelle(args):
     quelle.update({"titel": titel, "titel_en": titel_en})
     if args.kurz:
         quelle["kurz"] = args.kurz
+        if args.kurz_en:
+            quelle["kurz_en"] = args.kurz_en
     else:
         quelle.update({"kurz": titel, "kurz_en": titel_en})
     quelle["zitation"] = args.zitation
@@ -348,6 +350,7 @@ def main(argv=None):
     p.add_argument("--zitation", required=True, help="vollständige Quellenangabe der Normen")
     p.add_argument("--titel", help=f"Titel der Normgrundlage (Standard: {TITEL[0]})")
     p.add_argument("--kurz", help="Kurzbeleg, etwa Autorin et al. (2027)")
+    p.add_argument("--kurz-en", help="englische Fassung von --kurz, wenn sie abweicht")
     p.add_argument("--fundstelle")
     p.add_argument("--stichprobe")
     p.add_argument("--hinweis")

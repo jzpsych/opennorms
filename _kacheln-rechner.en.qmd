@@ -14,10 +14,10 @@
 ### [IPO-16](/rechner/ipo16.qmd)
 [Personality organization, 16 items]{.was}
 
-**Norms:** Zimmermann et al. (2015); common metric\
+**Norms:** Zimmermann et al. (2015), published and with normpipe; common metric\
 **Reference groups:** gender and age; overall
 
-[interval with common metric]{.marke}
+[interval with normpipe]{.marke} [interval with common metric]{.marke}
 :::
 
 ::: {.kachel}

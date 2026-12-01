@@ -37,6 +37,7 @@ daten/pid5/skalen.json      PID-5: Auswertungsschlüssel (aus pid5_platform.R, o
 daten/pid5/texte_de.json    PID-5: Texte der Ergebnisdarstellung (texte_en.json auf Englisch)
 daten/pid5/normen/          PID-5: Normtabellen (CC BY 4.0) und manifest.json mit Prüfsummen
 materialien/<instrument>/   Fragebögen und Begleitmaterial zum Herunterladen
+normierung/<instrument>/    Normen mit normpipe aus Rohdaten berechnen: Konfiguration, Skript, Ergebnistabellen (ohne Rohdaten)
 werkzeuge/                  Website erzeugen (rendern.py), Normtabellen aufbereiten (nur Python-Standardbibliothek)
 tests/                      Prüfungen der Rechenkerne, Abgleich mit R, Klicktest der Website
 _vorlagen/instrument.qmd    Vorlage für neue Instrumentenseiten
@@ -212,9 +213,13 @@ müssen dabei übereinstimmen. Weitere Angaben (`--titel`, `--kurz`,
 `--fundstelle`, `--stichprobe`, `--methode`, `--hinweis`) beschreiben die
 Grundlage im Rechner. Jede dieser Angaben braucht ihre englische Fassung
 (`--titel-en`, `--stichprobe-en` usw.); fehlt eine, bricht das Werkzeug ab.
+Nur `--kurz-en` ist freiwillig, für Kurzbelege, die auf Englisch anders lauten.
 Titel und Methode haben in beiden Sprachen eine Voreinstellung. `--help` listet
 alle Optionen. Ohne `--einfuegen` schreibt das Werkzeug die Grundlage auf die
 Standardausgabe.
+
+Wie ein Lauf aus den Rohdaten einer Normstichprobe entsteht, zeigt der Ordner
+`normierung/` am Beispiel des IPO-16 (siehe `normierung/README.md`).
 
 ## Englische Fassung
 

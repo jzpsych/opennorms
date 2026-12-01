@@ -21,7 +21,7 @@ An instrument can have several sets of norms: distribution-based norm tables fro
 
 ## normpipe
 
-New norms are computed with [normpipe](https://github.com/jzpsych/normpipe), an open R package. It generalizes the method used to compute the PID-5 norms to other instruments: From the raw data of a norm sample, it estimates norm tables for freely selectable reference groups, each with intervals. The calculators adopt these tables directly, with percentile ranks and the integrated interval, which combines measurement error and the uncertainty of the norm values.
+New norms are computed with [normpipe](https://github.com/jzpsych/normpipe), an open R package. It generalizes the method used to compute the PID-5 norms to other instruments: From the raw data of a norm sample, it estimates norm tables for freely selectable reference groups, each with intervals. The calculators adopt these tables directly, with percentile ranks and the integrated interval, which combines measurement error and the uncertainty of the norm values. The configuration and script of such a norm computation are in the [repository of this site](https://github.com/jzpsych/opennorms/tree/main/normierung), currently for the IPO-16.
 
 ## Terms of use
 

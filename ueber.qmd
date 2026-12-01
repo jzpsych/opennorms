@@ -21,7 +21,7 @@ Für ein Instrument kann es mehrere Normgrundlagen geben: verteilungsbasierte No
 
 ## normpipe
 
-Neue Normen entstehen mit [normpipe](https://github.com/jzpsych/normpipe), einem offenen R-Paket. Es verallgemeinert das Verfahren, mit dem die PID-5-Normen berechnet wurden, auf weitere Instrumente: Aus den Rohdaten einer Normstichprobe schätzt es Normtabellen für frei wählbare Bezugsgruppen, jeweils mit Intervallen. Die Rechner übernehmen diese Tabellen direkt, mit Prozenträngen und dem integrierten Intervall, das Messungenauigkeit und Unsicherheit der Normwerte zusammenfasst.
+Neue Normen entstehen mit [normpipe](https://github.com/jzpsych/normpipe), einem offenen R-Paket. Es verallgemeinert das Verfahren, mit dem die PID-5-Normen berechnet wurden, auf weitere Instrumente: Aus den Rohdaten einer Normstichprobe schätzt es Normtabellen für frei wählbare Bezugsgruppen, jeweils mit Intervallen. Die Rechner übernehmen diese Tabellen direkt, mit Prozenträngen und dem integrierten Intervall, das Messungenauigkeit und Unsicherheit der Normwerte zusammenfasst. Konfiguration und Skript einer solchen Normberechnung stehen im [Repository des Portals](https://github.com/jzpsych/opennorms/tree/main/normierung), derzeit für das IPO-16.
 
 ## Nutzungsbedingungen
 

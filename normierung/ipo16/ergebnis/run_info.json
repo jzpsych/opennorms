@@ -1,0 +1,55 @@
+{
+  "normpipe_version": "1.0.0",
+  "format_version": 1,
+  "created": "2026-12-01 12:49:16 UTC",
+  "instrument": {
+    "id": "ipo16",
+    "file": "ipo16.yml",
+    "file_md5": "f5fc68afb35e8c4656ce3e9cd7ef0f37",
+    "configuration_hash": "9b2c619c2c1a0655edcd47d46506e321"
+  },
+  "r_version": "R version 4.3.3 (2024-02-29)",
+  "platform": "x86_64-pc-linux-gnu",
+  "packages": {
+    "normpipe": "1.0.0",
+    "survey": "4.2.1",
+    "statmod": "1.5.0",
+    "numDeriv": "2016.8.1.1",
+    "dplyr": "1.1.4",
+    "tidyr": "1.3.1",
+    "purrr": "1.0.2",
+    "rlang": "1.1.3",
+    "jsonlite": "1.8.8",
+    "lavaan": "0.6.17"
+  },
+  "measurement_engine": "internal",
+  "seed_rule": "per step, derived from the names of the step and the scale",
+  "uncertainty": {
+    "prior_mass": 1,
+    "n_boot": 1000,
+    "n_param_draws": 50,
+    "n_draws": 500,
+    "pctl_clamp": 0.0001,
+    "probs": [0.025, 0.975],
+    "pctl_convention": "midpoint",
+    "n_mc": 1500
+  },
+  "weighting": {
+    "raked": false,
+    "kish_neff_design": null,
+    "kish_neff_raked": null
+  },
+  "reference_n": 2502,
+  "scales": {
+    "direct": 1
+  },
+  "stages": [
+    "prepare",
+    "calibrate",
+    "norms",
+    "continuous_norms",
+    "intervals_conditional",
+    "intervals_integrated",
+    "export"
+  ]
+}

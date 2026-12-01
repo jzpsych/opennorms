@@ -36,7 +36,7 @@ The percentile rank is the proportion of the norm sample with the same or a lowe
 People with the same raw score count half: PR = P(X < x) + ½ · P(X = x) (Lienert & Raatz, 1998). As above, the T score follows via the normal distribution. The mean percentile rank of the norm sample is then exactly 50, and no observed raw score receives a percentile rank of 0 or 100. Compared with the cumulative variant, the values are lower, most clearly for raw scores that many people have.
 
 **Percentile rank:** from the norm table.\
-**On this site:** default of [normpipe](https://github.com/jzpsych/normpipe); sets of norms from normpipe adopt the convention of their table.
+**On this site:** IPO-16 (norms computed with normpipe). Midpoint percentile ranks are the default of [normpipe](https://github.com/jzpsych/normpipe); sets of norms from normpipe adopt the convention of their table.
 :::
 
 ::: {.normart}
@@ -73,7 +73,7 @@ Range for the person's true score. It accounts for the measurement error of the 
 
 Like the confidence interval, but it also includes the uncertainty of the norm values, which are estimated from a sample. Computed with Bayesian methods, it is a credible interval: The true score lies within it with 95% probability. It is wider than the confidence interval, especially in small reference groups and for rare raw scores.
 
-**On this site:** PID-5 (all four versions); default for sets of norms from normpipe.
+**On this site:** PID-5 (all four versions), IPO-16 (norms computed with normpipe); default for sets of norms from normpipe.
 :::
 
 ::::
@@ -107,6 +107,7 @@ For model-based norm values, this does not occur, because the point value and th
 [IPO-16](rechner/ipo16.qmd)
 :   Published norms, Zimmermann et al. (2015): cumulative frequency distribution, no interval
 :   Common metric, Zimmermann et al. (2020): model-based, confidence interval
+:   Norms computed with normpipe, data from Zimmermann et al. (2015): midpoint percentile ranks, Bayesian estimate, integrated interval
 
 [LPFS-BF 2.0](rechner/lpfs-bf.qmd)
 :   Published norms, Spitzer et al. (2021): cumulative frequency distribution, no interval
