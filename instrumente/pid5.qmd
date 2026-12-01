@@ -46,7 +46,7 @@ Die Normen beruhen auf einer probabilistischen Referenzstichprobe des GESIS Pane
 
 Der [PID-5-Rechner](../rechner/pid5.qmd) wertet Summenwerte oder Itemantworten aller vier Fassungen aus. Die vollständigen Normtabellen, das Supplement und der Analysecode sind archiviert unter <https://doi.org/10.5281/zenodo.22280403> und <https://osf.io/hwxnj> (CC BY 4.0).
 
-**Gemeinsame Metrik.** Zimmermann et al. (2020) haben sechs Selbstberichtsmaße des Schweregrads von Persönlichkeitsstörungen auf eine gemeinsame T-Skala gebracht, darunter den PID5BF+ mit 34 Items. Der hier ausgewertete PID5BF+M hat 36 Items; die Umrechnung lässt sich deshalb nicht ohne Weiteres übertragen und wird im Rechner nicht angeboten.
+**Gemeinsame Metrik.** Zimmermann et al. (2020) haben sechs Selbstberichtsmaße des Schweregrads von Persönlichkeitsstörungen auf eine [gemeinsame T-Skala](https://www.common-metrics.org/) gebracht, darunter den PID5BF+ mit 34 Items. Der hier ausgewertete PID5BF+M hat 36 Items; die Umrechnung lässt sich deshalb nicht ohne Weiteres übertragen und wird im Rechner nicht angeboten.
 
 ## Literatur
 

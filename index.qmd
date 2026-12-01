@@ -31,7 +31,7 @@ Open Norms rechnet Rohwerte in Normwerte um und legt offen, worauf jede Norm ber
 ```{=html}
 <svg viewBox="0 0 480 270" role="img" aria-labelledby="held-titel held-text" xmlns="http://www.w3.org/2000/svg">
   <title id="held-titel">Normalverteilung der T-Werte</title>
-  <desc id="held-text">Glockenkurve von T 20 bis 80 mit dem Durchschnitt bei T 50. Die Bereiche ab T 60, 65 und 70 sind als leicht, mäßig und stark erhöht eingefärbt. Ein Beispielwert T 63 ist mit seinem Intervall von 57 bis 69 markiert.</desc>
+  <desc id="held-text">Glockenkurve von T 20 bis 80 mit dem Median der Bezugsgruppe bei T 50. Die Bereiche ab T 60, 65 und 70 sind als leicht, mäßig und stark erhöht eingefärbt. Ein Beispielwert T 63 ist mit seinem Intervall von 57 bis 69 markiert.</desc>
   <style>.h-text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: currentColor; text-anchor: middle; } .h-leise { fill-opacity: 0.7; } .h-kurz { display: none; } @media (max-width: 560px) { .h-text { font-size: 17px; } .h-beispiel { display: none; } .h-kurz { display: inline; } }</style>
   <path d="M310.0 103.0 L317.0 112.6 L324.0 122.1 L331.0 131.3 L338.0 140.0 L345.0 148.1 L345.0 200 L310.0 200Z" fill="#fdf0d5"/>
   <path d="M345.0 148.1 L352.0 155.5 L359.0 162.3 L366.0 168.3 L373.0 173.7 L380.0 178.3 L380.0 200 L345.0 200Z" fill="#f8c9a0"/>
@@ -42,7 +42,7 @@ Open Norms rechnet Rohwerte in Normwerte um und legt offen, worauf jede Norm ber
   <g class="h-text"><text x="30" y="222">20</text><text x="100" y="222">30</text><text x="170" y="222">40</text><text x="240" y="222">50</text><text x="310" y="222">60</text><text x="380" y="222">70</text><text x="450" y="222">80</text></g>
   <line x1="289" x2="373" y1="246" y2="246" stroke="#1f4e79" stroke-width="8" stroke-linecap="round"/>
   <circle cx="331" cy="246" r="7.5" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
-  <text class="h-text h-leise" x="240" y="30">Durchschnitt</text>
+  <text class="h-text h-leise" x="240" y="30">Median</text>
   <text class="h-text h-leise h-beispiel" x="212" y="251" text-anchor="end" style="text-anchor: end">Beispiel: T 63 mit Intervall</text>
   <text class="h-text h-leise h-kurz" x="272" y="252" text-anchor="end" style="text-anchor: end">Beispiel: T 63</text>
 </svg>
@@ -65,7 +65,7 @@ Sieben Rechner für Fragebögen zur Persönlichkeit und ihren Störungen. Sie ge
 <figure class="t-skala">
 <svg viewBox="0 0 800 142" role="img" aria-labelledby="tskala-titel tskala-text" xmlns="http://www.w3.org/2000/svg">
   <title id="tskala-titel">T-Wert-Skala mit Beispielwert</title>
-  <desc id="tskala-text">Skala von 20 bis 80. Der Median der Bevölkerung liegt bei 50, ab 60 gilt ein Wert als leicht, ab 65 als mäßig und ab 70 als stark erhöht. Beispiel: T = 63 mit 95-Prozent-Intervall von 57 bis 69.</desc>
+  <desc id="tskala-text">Skala von 20 bis 80. Der Median der Bezugsgruppe liegt bei 50, ab 60 gilt ein Wert als leicht, ab 65 als mäßig und ab 70 als stark erhöht. Beispiel: T = 63 mit 95-Prozent-Intervall von 57 bis 69.</desc>
   <style>
     .tk-text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: currentColor; }
     .tk-mitte { text-anchor: middle; }
@@ -78,7 +78,7 @@ Sieben Rechner für Fragebögen zur Persönlichkeit und ihren Störungen. Sie ge
   <text class="tk-text tk-band tk-mitte" x="610" y="22">mäßig</text>
   <text class="tk-text tk-band tk-mitte" x="700" y="22">stark erhöht</text>
   <line x1="400" x2="400" y1="30" y2="90" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="5 4"/>
-  <text class="tk-text tk-band" x="392" y="22" text-anchor="end">Median der Bevölkerung</text>
+  <text class="tk-text tk-band" x="392" y="22" text-anchor="end">Median der Bezugsgruppe</text>
   <line x1="484" x2="628" y1="60" y2="60" style="stroke: var(--pr-intervall-farbe, #1f4e79)" stroke-width="10"/>
   <circle cx="556" cy="60" r="7.5" fill="currentColor" style="stroke: var(--bs-body-bg, #ffffff)" stroke-width="2"/>
   <line x1="40" x2="760" y1="90" y2="90" stroke="currentColor" stroke-width="1.3"/>
@@ -93,7 +93,7 @@ Sieben Rechner für Fragebögen zur Persönlichkeit und ihren Störungen. Sie ge
   </g>
   <text class="tk-text" x="40" y="138" fill-opacity="0.75">T-Wert</text>
 </svg>
-<figcaption>Der Punkt ist der T-Wert, der Balken das 95-%-Intervall. T&nbsp;50 entspricht dem Durchschnitt der Bezugsgruppe, zehn T-Punkte einer Standardabweichung; ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht. Wo eine Normgrundlage kein Intervall liefert, ist der Wert trotzdem nur eine Schätzung; bei Kurzformen sind die Intervalle breit.</figcaption>
+<figcaption>Der Punkt ist der T-Wert, der Balken das 95-%-Intervall. T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung; ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht. Wo eine Normgrundlage kein Intervall liefert, ist der Wert trotzdem nur eine Schätzung; bei Kurzformen sind die Intervalle breit.</figcaption>
 </figure>
 ```
 ::::

@@ -7,7 +7,7 @@ css: ../assets/rechner.css
 ---
 
 ::: {.pr-nicht-drucken}
-Der Rechner setzt den Mittelwert der SEFP-S oder die 80 Itemantworten in Beziehung zur gemeinsamen Metrik für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020); publizierte Normtabellen gibt es für die SEFP-S nicht. Bei der Itemeingabe polt der Rechner die zwölf Items zu adaptiven Aspekten um und berechnet die Mittelwerte der vier Bereiche. Sie erhalten einen T-Wert mit Prozentrang und 95-%-Intervall und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
+Der Rechner setzt den Mittelwert der SEFP-S oder die 80 Itemantworten in Beziehung zur [gemeinsamen Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020); publizierte Normtabellen gibt es für die SEFP-S nicht. Bei der Itemeingabe polt der Rechner die zwölf Items zu adaptiven Aspekten um und berechnet die Mittelwerte der vier Bereiche. Sie erhalten einen T-Wert mit Prozentrang und 95-%-Intervall und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
 
 {{< include _hinweise.qmd >}}
 

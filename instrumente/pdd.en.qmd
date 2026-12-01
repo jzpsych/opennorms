@@ -18,7 +18,7 @@ The Personality Dynamics Diary is a diary method. Every evening, the person rate
 <tr><th>Response format</th><td>In the development study, four-point, from 0 (“very false”) to 3 (“very true”), referring to the last 24 hours. The German paper form uses “trifft überhaupt nicht zu” [not at all true] (0), “trifft eher nicht zu” [rather not true] (1), “trifft eher zu” [rather true] (2), “trifft genau zu” [exactly true] (3). In the smartphone version, sliders from 0 to 100</td></tr>
 <tr><th>Administration</th><td>Daily in the evening, on paper or by smartphone; in the outpatient study, at least 14 days were recommended</td></tr>
 <tr><th>Scoring</th><td>Person means of the scales and within-person associations across days, for example between situations and behavior</td></tr>
-<tr><th>Norms</th><td>None</td></tr>
+<tr><th>Norms</th><td>None available</td></tr>
 <tr><th>Languages</th><td>German, English</td></tr>
 <tr><th>Rights</th><td>The rights belong to the group of authors; the diary form bears the note “(c) Zimmermann &amp; Wright, 2014”.</td></tr>
 </table>

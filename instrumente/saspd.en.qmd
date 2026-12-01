@@ -27,7 +27,7 @@ The SASPD (Olajide et al., 2018) is a nine-item screening instrument for the sev
 
 ## Norm values
 
-There are no published norm tables for the German SASPD. The calculator uses the common metric for the severity of personality disorder (Zimmermann et al., 2020, Table S4 in the online supplement). There, T 50 corresponds to a sum score of 4 and T 70 to a sum score of 15. For each possible score, the table gives a T score and a standard error; from these, the calculator reports an approximate 95% interval (T ± 1.96 standard errors). The measurement precision of the SASPD total score was consistently below .70 in this study; the intervals are correspondingly wide (about ±8 to ±10 T points).
+There are no published norm tables for the German SASPD. The calculator uses the [common metric](https://www.common-metrics.org/) for the severity of personality disorder (Zimmermann et al., 2020, Table S4 in the online supplement). There, T 50 corresponds to a sum score of 4 and T 70 to a sum score of 15. For each possible score, the table gives a T score and a standard error; from these, the calculator reports an approximate 95% interval (T ± 1.96 standard errors). The measurement precision of the SASPD total score was consistently below .70 in this study; the intervals are correspondingly wide (about ±8 to ±10 T points).
 
 The [SASPD norm calculator](../rechner/saspd.qmd) scores the sum score or the nine item responses.
 

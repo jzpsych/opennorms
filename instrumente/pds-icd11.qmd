@@ -27,7 +27,7 @@ Die PDS-ICD-11 (Bach et al., 2021) erfasst den Schweregrad einer Persönlichkeit
 
 ## Normwerte
 
-Zimmermann et al. (2023) berichten in Tabelle S6 des Online-Supplements zwei Arten von Normwerten für den Gesamtwert. Die deskriptiven T-Werte beruhen auf der kumulativen Prozentrangverteilung, für die Gesamtstichprobe und für fünf Altersgruppen von 18 bis 74 Jahren; nach Geschlecht getrennte Werte gibt es nicht. Die modellbasierten T-Werte sind EAP-Schätzungen aus dem Graded-Response-Modell und reichen über alle Gesamtwerte von 0 bis 32; zu jedem nennt die Tabelle ein 95-%-Konfidenzintervall, das der Rechner mit ausgibt.
+Zimmermann et al. (2023) berichten in Tabelle S6 des Online-Supplements zwei Arten von Normwerten für den Gesamtwert. Die deskriptiven T-Werte beruhen auf der kumulativen Häufigkeitsverteilung, für die Gesamtstichprobe und für fünf Altersgruppen von 18 bis 74 Jahren; nach Geschlecht getrennte Werte gibt es nicht. Die modellbasierten T-Werte sind EAP-Schätzungen aus dem Graded-Response-Modell und reichen über alle Gesamtwerte von 0 bis 32; zu jedem nennt die Tabelle ein 95-%-Konfidenzintervall, das der Rechner mit ausgibt.
 
 Beide Normen gelten als vorläufig: Die Stichprobe stammt aus einem Online-Panel, Menschen mit geringer Bildung waren unterrepräsentiert, und die Erhebung fiel in die COVID-19-Pandemie. Die PDS-ICD-11 gehört nicht zu den Verfahren der gemeinsamen Metrik.
 

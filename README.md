@@ -1,6 +1,6 @@
 # Open Norms
 
-Quarto-Website für [opennorms.org](https://opennorms.org): Seiten zu vierzehn
+Quarto-Website für [opennorms.org](https://opennorms.org): Seiten zu fünfzehn
 Verfahren der Persönlichkeitsdiagnostik, eine filterbare Instrumentenliste und
 Normrechner für PID-5 (mit PID-5-SF, PID5BF+M und PID-5-BF), IPO-16,
 LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11 und RFQ-6, auf Deutsch und unter `/en/`

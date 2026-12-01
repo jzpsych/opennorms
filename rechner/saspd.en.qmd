@@ -7,7 +7,7 @@ css: ../assets/rechner.css
 ---
 
 ::: {.pr-nicht-drucken}
-The calculator relates the SASPD sum score or the nine item responses to the common metric for the severity of personality disorder (Zimmermann et al., 2020); there are no published norm tables for the SASPD. You get a T score with its percentile rank and 95% interval, and a report to print or save as PDF.
+The calculator relates the SASPD sum score or the nine item responses to the [common metric](https://www.common-metrics.org/) for the severity of personality disorder (Zimmermann et al., 2020); there are no published norm tables for the SASPD. You get a T score with its percentile rank and 95% interval, and a report to print or save as PDF.
 
 {{< include _hinweise.qmd >}}
 

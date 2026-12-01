@@ -17,7 +17,7 @@ The point value assigns a norm value to a raw score: in the calculators, a T sco
 
 T = 50 + 10 · (x − M) / SD, with the mean M and the standard deviation SD of the norm sample. The shape of the raw score distribution is preserved. If it is skewed, the same T score does not correspond to the same rarity on different scales.
 
-**Percentile rank:** can be derived from the T score only if the raw scores are normally distributed; the calculator then reports none.\
+**Percentile rank:** can be derived from the T score only if the raw scores are normally distributed; the calculator therefore reports none.\
 **On this site:** currently no set of norms.
 :::
 
@@ -45,7 +45,7 @@ People with the same raw score count half: PR = P(X < x) + ½ · P(X = x) (Liene
 An item response theory measurement model estimates the trait level from the responses, usually as the expected value of the posterior distribution (EAP). The T score refers to the distribution of the trait in the reference group, not to that of the raw scores. The estimate pulls extreme values toward the mean, the more so the less precisely the questionnaire measures.
 
 **Percentile rank:** follows from the T score via the normal distribution that the model assumes for the trait.\
-**On this site:** common metric for the IPO-16, LPFS-BF 2.0, SASPD, and SEFP-S; PDS-ICD-11 (model-based).
+**On this site:** [common metric](https://www.common-metrics.org/) for the IPO-16, LPFS-BF 2.0, SASPD, and SEFP-S; PDS-ICD-11 (model-based).
 :::
 
 ::::
@@ -53,8 +53,6 @@ An item response theory measurement model estimates the trait level from the res
 Instead of T scores, some tables list the raw scores that correspond to fixed percentile ranks, for the RFQ-6 in steps of five. The calculator then reports the percentile rank range in which the raw score lies.
 
 **Example of the difference between cumulative and midpoint percentile ranks.** On the PID-5-BF, about one in nine people in the general population has the lowest raw score of 0 on the Detachment scale (11.1%). With cumulative percentile ranks, this score receives a percentile rank of 11 and T&nbsp;37.8; with midpoint percentile ranks, a percentile rank of about 6 and T&nbsp;34.1.
-
-The supplement to Zimmermann et al. (2026) describes these distinctions in more detail.
 
 ## Intervals {#intervalle}
 
@@ -84,6 +82,8 @@ Two further intervals are not reported by the calculators:
 
 - **Norm band:** It shows only how precisely the norm value itself is estimated, not where the person's true score lies. normpipe outputs it as well; the integrated interval includes this uncertainty.
 - **Interval around the observed score:** observed score ± z · standard error of measurement, with the observed score taken as the estimate of the true score; common in many test manuals. It accounts for the measurement error but not for the fact that extreme observed scores partly reflect measurement error.
+
+The supplement to Zimmermann et al. (2026) describes these distinctions in more detail.
 
 ## Why a T score can fall outside its interval {#ausserhalb}
 

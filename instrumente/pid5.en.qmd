@@ -46,7 +46,7 @@ The norms are based on a probability-based reference sample from the GESIS Panel
 
 The [PID-5 calculator](../rechner/pid5.qmd) scores sum scores or item responses of all four versions. The complete norm tables, the supplement, and the analysis code are archived at <https://doi.org/10.5281/zenodo.22280403> and <https://osf.io/hwxnj> (CC BY 4.0).
 
-**Common metric.** Zimmermann et al. (2020) placed six self-report measures of personality disorder severity on a common T scale, including the PID5BF+ with 34 items. The PID5BF+M scored here has 36 items; the conversion therefore cannot simply be transferred and is not offered in the calculator.
+**Common metric.** Zimmermann et al. (2020) placed six self-report measures of personality disorder severity on a [common T scale](https://www.common-metrics.org/), including the PID5BF+ with 34 items. The PID5BF+M scored here has 36 items; the conversion therefore cannot simply be transferred and is not offered in the calculator.
 
 ## References
 

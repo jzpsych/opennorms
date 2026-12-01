@@ -25,7 +25,7 @@ The OPD Conflict Questionnaire assesses by self-report how people cope with unco
 <tr><th>Response format</th><td>Five-point, from “trifft gar nicht zu” [not true at all] to “trifft völlig zu” [completely true]</td></tr>
 <tr><th>Scoring</th><td>Scale means</td></tr>
 <tr><th>Psychometric properties</th><td>Some scales with rather low internal consistency; five interpretable factors across the 13 scales; incremental validity over structural deficits in predicting distress and life satisfaction</td></tr>
-<tr><th>Norms</th><td>None</td></tr>
+<tr><th>Norms</th><td>None available</td></tr>
 <tr><th>Languages</th><td>German</td></tr>
 <tr><th>Rights</th><td>The rights belong to the group of authors.</td></tr>
 </table>

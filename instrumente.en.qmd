@@ -1,7 +1,7 @@
 ---
 title: "Instruments"
 subtitle: "Original developments, translations, and adaptations"
-description: "Fourteen instruments for personality assessment, each with a profile, materials, norms, and terms of use."
+description: "Fifteen instruments for personality assessment, each with a profile, materials, norms, and terms of use."
 toc: false
 page-layout: full
 listing:
