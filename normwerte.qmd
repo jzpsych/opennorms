@@ -107,7 +107,7 @@ Bei modellbasierten Normwerten tritt das nicht auf, weil sich Punktwert und Inte
 [IPO-16](rechner/ipo16.qmd)
 :   Publizierte Normen, Zimmermann et al. (2015): kumulative Häufigkeitsverteilung, ohne Intervall
 :   Gemeinsame Metrik, Zimmermann et al. (2020): modellbasiert, Konfidenzintervall
-:   Normen mit normpipe, Daten von Zimmermann et al. (2015): Prozentrangmitte, bayesianisch geschätzt, integriertes Intervall
+:   Normen mit normpipe, Daten von Zimmermann et al. (2015), gewichtet: Prozentrangmitte, bayesianisch geschätzt, integriertes Intervall
 
 [LPFS-BF 2.0](rechner/lpfs-bf.qmd)
 :   Publizierte Normen, Spitzer et al. (2021): kumulative Häufigkeitsverteilung, ohne Intervall

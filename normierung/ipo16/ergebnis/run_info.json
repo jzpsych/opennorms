@@ -1,28 +1,29 @@
 {
   "normpipe_version": "1.0.0",
   "format_version": 1,
-  "created": "2026-12-01 12:49:16 UTC",
+  "created": "2026-12-01 14:24:19 UTC",
   "instrument": {
     "id": "ipo16",
     "file": "ipo16.yml",
     "file_md5": "f5fc68afb35e8c4656ce3e9cd7ef0f37",
-    "configuration_hash": "9b2c619c2c1a0655edcd47d46506e321"
+    "configuration_hash": "74a90f4d8d4f1d90e9c43fc6c6923220"
   },
-  "r_version": "R version 4.3.3 (2024-02-29)",
-  "platform": "x86_64-pc-linux-gnu",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "platform": "x86_64-conda-linux-gnu",
   "packages": {
     "normpipe": "1.0.0",
-    "survey": "4.2.1",
-    "statmod": "1.5.0",
+    "mirt": "1.47",
+    "survey": "4.5",
+    "statmod": "1.5.2",
     "numDeriv": "2016.8.1.1",
-    "dplyr": "1.1.4",
-    "tidyr": "1.3.1",
-    "purrr": "1.0.2",
-    "rlang": "1.1.3",
-    "jsonlite": "1.8.8",
-    "lavaan": "0.6.17"
+    "dplyr": "1.2.1",
+    "tidyr": "1.3.2",
+    "purrr": "1.2.2",
+    "rlang": "1.3.0",
+    "jsonlite": "2.0.0",
+    "lavaan": "0.7.2"
   },
-  "measurement_engine": "internal",
+  "measurement_engine": "mirt",
   "seed_rule": "per step, derived from the names of the step and the scale",
   "uncertainty": {
     "prior_mass": 1,

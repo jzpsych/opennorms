@@ -107,7 +107,7 @@ For model-based norm values, this does not occur, because the point value and th
 [IPO-16](rechner/ipo16.qmd)
 :   Published norms, Zimmermann et al. (2015): cumulative frequency distribution, no interval
 :   Common metric, Zimmermann et al. (2020): model-based, confidence interval
-:   Norms computed with normpipe, data from Zimmermann et al. (2015): midpoint percentile ranks, Bayesian estimate, integrated interval
+:   Norms computed with normpipe, data from Zimmermann et al. (2015), weighted: midpoint percentile ranks, Bayesian estimate, integrated interval
 
 [LPFS-BF 2.0](rechner/lpfs-bf.qmd)
 :   Published norms, Spitzer et al. (2021): cumulative frequency distribution, no interval

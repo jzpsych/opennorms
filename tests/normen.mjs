@@ -292,12 +292,12 @@ pruefe("IPO-16: Mittelwert über 3,50 liegt oberhalb der Tabelle", () => {
 
 // --- IPO-16: Normen mit normpipe (normierung/ipo16/ergebnis) ---------------
 
-pruefe("IPO-16 normpipe: Gesamtstichprobe, Mittelwert 2,00 -> T 53,2, Prozentrang 62,7, Intervall 47,1 bis 58,0", () => {
+pruefe("IPO-16 normpipe: Gesamtstichprobe, Mittelwert 2,00 -> T 53,0, Prozentrang 61,8, Intervall 47,0 bis 57,9", () => {
   const e = ergebnis(ipo, "normpipe", "mittelwert", 2.0, { art: "gesamt" });
   assert.equal(e.gruppe.id, "gesamt");
-  assert.equal(e.ergebnis.wert, 53.2);
-  assert.equal(e.ergebnis.prozentrang, 62.7);
-  assert.deepEqual(e.ergebnis.intervall, { unten: 47.1, oben: 58, niveau: 95, typ: "integriert" });
+  assert.equal(e.ergebnis.wert, 53);
+  assert.equal(e.ergebnis.prozentrang, 61.8);
+  assert.deepEqual(e.ergebnis.intervall, { unten: 47, oben: 57.9, niveau: 95, typ: "integriert" });
 });
 pruefe("IPO-16 normpipe: Altersgruppen wie publiziert (20 -> 14–20, 21 -> 21–30, 76 -> ab 76), Summe 58 extrapoliert", () => {
   const q = ipo.quellen.find((x) => x.id === "normpipe");
@@ -306,7 +306,7 @@ pruefe("IPO-16 normpipe: Altersgruppen wie publiziert (20 -> 14–20, 21 -> 21�
   assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "m", alter: 76 }).gruppe.id, "m_76_x");
   const e = ergebnis(ipo, "normpipe", "summe", 58, { art: "geschlecht_alter", geschlecht: "w", alter: 35 });
   assert.equal(e.raster.roh, 3.625);
-  assert.equal(e.ergebnis.wert, 76.8);
+  assert.equal(e.ergebnis.wert, 77.4);
   assert.equal(e.ergebnis.extrapoliert, true);
 });
 pruefe("IPO-16 normpipe: Rechner stimmt mit norm_tables.csv und run_info.json des Laufs überein", () => {
@@ -315,6 +315,7 @@ pruefe("IPO-16 normpipe: Rechner stimmt mit norm_tables.csv und run_info.json de
   const info = JSON.parse(readFileSync(join(lauf, "run_info.json"), "utf8"));
   assert.ok(q.erzeugt_mit.includes(info.instrument.configuration_hash.slice(0, 12)), "Konfiguration des Laufs");
   assert.equal(q.n, info.reference_n);
+  assert.equal(info.measurement_engine, "mirt");
   const zeilen = readFileSync(join(lauf, "norm_tables.csv"), "utf8").trim().split("\n").map((z) => z.match(/("[^"]*"|[^,]*)(,|$)/g).map((f) => f.replace(/,$/, "").replace(/^"|"$/g, "")));
   const kopf = zeilen.shift();
   const spalte = (name) => kopf.indexOf(name);

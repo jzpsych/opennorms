@@ -130,6 +130,7 @@ export default {
   "{anzahl} Gruppen {titel}": "{anzahl} groups {titel}",
   "n = {von} bis {bis}": "n = {von} to {bis}",
   "effektives n = {n}": "effective n = {n}",
+  "effektives n = {von} bis {bis}": "effective n = {von} to {bis}",
   "effektives n&nbsp;=&nbsp;{n}": "effective n&nbsp;=&nbsp;{n}",
   "Gemeinsame Metrik": "Common metric",
   "Mehr dazu:": "More on this:",

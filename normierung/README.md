@@ -8,6 +8,7 @@ zu berechnen und als Normgrundlage in den Normrechner zu übernehmen:
 |---|---|
 | `<instrument>/<instrument>.yml` | Konfiguration für normpipe: Items, Skala, Bezugsgruppen, Einstellungen |
 | `<instrument>/normen_berechnen.R` | liest die Rohdaten, bildet die Normstichprobe, prüft sie und ruft normpipe auf |
+| `<instrument>/datengrundlage.md` | Erhebung, Stichprobe, Ausschöpfung, Gewichtung und Variablen |
 | `<instrument>/ergebnis/` | Tabellen des Laufs, aus dem die Normgrundlage im Rechner stammt: `norm_tables.csv`, `reliability.csv`, `run_info.json` |
 
 Rohdaten und Ausgabeordner gehören nicht ins Repository. Rohdaten sind
@@ -18,22 +19,27 @@ Dateien; sie enthalten Werte je Bezugsgruppe, keine Einzeldaten.
 
 ## Voraussetzungen
 
-R ab Version 4.2 und normpipe ab Version 1.0.0:
+R ab Version 4.2, normpipe ab Version 1.0.0 und für SPSS-Dateien `haven`:
 
 ```r
 remotes::install_github("jzpsych/normpipe")
 ```
 
-Mit dem Paket `mirt` kalibriert normpipe das Messmodell schneller; ohne `mirt`
+Mit dem Paket `mirt` kalibriert normpipe das Messmodell damit; ohne `mirt`
 verwendet es seinen eingebauten Schätzer. Welcher Schätzer lief, steht in
-`run_info.json` unter `measurement_engine`. `jsonlite` wird für den Vergleich mit
+`run_info.json` unter `measurement_engine`. Die Ergebnisse unter `ergebnis/`
+sind mit `mirt` gerechnet. `jsonlite` wird für den Vergleich mit
 den publizierten Tabellen und für die JSON-Ausgabe gebraucht.
 
 ## IPO-16
 
 ```
-Rscript normierung/ipo16/normen_berechnen.R <Pfad>/R21_BENECKE.csv
+Rscript normierung/ipo16/normen_berechnen.R
 ```
+
+Ohne Angabe liest das Skript `normierung/ipo16/daten/R21_BENECKE.SAV`; ein
+erstes Argument nennt eine andere SPSS- oder CSV-Datei. Was die Erhebung und
+ihre Gewichte ausmacht, beschreibt [`ipo16/datengrundlage.md`](ipo16/datengrundlage.md).
 
 Das Skript
 
@@ -47,12 +53,15 @@ Das Skript
    Alter, für die Gesamtstichprobe und altersgenau je Geschlecht.
 
 Der IPO-16-Mittelwert wird wie in der Publikation aus den beantworteten Items
-gebildet, wenn höchstens zwei fehlen. Voreingestellt sind die Prozentrangmitte,
-1.000 Bootstrap-Ziehungen und die ungewichtete Stichprobe.
+gebildet, wenn höchstens zwei fehlen. Voreingestellt sind das Umfragegewicht,
+die Prozentrangmitte und 1.000 Bootstrap-Ziehungen. Die publizierten Tabellen
+sind ungewichtet berechnet; mit dem Gewicht beziehen sich die Normen auf die
+Bevölkerung ab 14 Jahren, wie sie der Mikrozensus nach Haushaltsgröße, Alter,
+Geschlecht und Bundesland beschreibt.
 
 | Option | Wirkung |
 |---|---|
-| `--gewichtet` | verwendet das Umfragegewicht (Spalte `gewicht`) |
+| `--ungewichtet` | rechnet ohne das Umfragegewicht (Variable `gewicht`) |
 | `--kumulativ` | Prozentrang als P(X ≤ x) wie in den publizierten Tabellen |
 | `--schnell` | 100 Bootstrap-Ziehungen, zum Ausprobieren |
 | `--nur-pruefen` | nur Schritt 1 und 2 |
