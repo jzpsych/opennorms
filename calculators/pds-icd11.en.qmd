@@ -6,7 +6,7 @@ toc: false
 css: ../assets/calculator.css
 ---
 
-::: {.pr-nicht-drucken}
+::: {.calc-no-print}
 The calculator relates the PDS-ICD-11 total score or the 14 item responses to the preliminary norms of Zimmermann et al. (2023): descriptive, from the distribution of total scores, overall or by age, or model-based, from the graded response model with a 95% interval. With item entry, the calculator scores the bipolar items according to the scoring key. You get a T score with its percentile rank and a report to print or save as PDF.
 
 {{< include _notes.qmd >}}
@@ -15,7 +15,7 @@ The questionnaire, scoring, and literature are on the [PDS-ICD-11 page](../instr
 :::
 
 ```{=html}
-<div class="normrechner rechner" data-instrument="pds-icd11">
+<div class="norm-calculator calculator" data-instrument="pds-icd11">
   <p>The calculator is loading …</p>
   <noscript><p>The calculator requires JavaScript. All calculations take place in your browser.</p></noscript>
 </div>

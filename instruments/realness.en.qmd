@@ -1,17 +1,17 @@
 ---
 title: "Realness Scale"
 subtitle: "RS, German translation"
-kuerzel: "RS"
-art: "Translation"
-sprachen: "German"
-normen: "None available"
-bereich: "Self-experience"
+abbreviation: "RS"
+origin: "Translation"
+languages: "German"
+norms: "None available"
+area: "Self-experience"
 description: "Self-report measure of realness as a core feature of authenticity."
 ---
 
 The Realness Scale assesses how much people openly show their thoughts, feelings, and desires to others, even when this may come at a cost. Hopwood et al. (2021) regard this “being real” as a core feature of authenticity and developed and tested the scale in a series of nine studies. In the ninth study, it was translated into German and examined in 204 people from the general population.
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German translation: translated by two bilingual researchers, merged into a consensus version, and back-translated by a third person</td></tr>
 <tr><th>Structure</th><td>12 items, 6 of them reverse-keyed (based on the wording of the German items: 1, 2, 3, 4, 7, and 9); one total score</td></tr>
 <tr><th>Response format</th><td>Four-point: “Trifft nicht zu” (1), “Trifft etwas zu” (2), “Trifft weitgehend zu” (3), “Trifft vollkommen zu” (4); in the original, “False,” “Slightly True,” “Mainly True,” and “Very True”</td></tr>

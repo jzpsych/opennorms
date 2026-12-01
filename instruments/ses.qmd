@@ -1,17 +1,17 @@
 ---
 title: "Subjective Emptiness Scale"
 subtitle: "SES, deutsche Übersetzung"
-kuerzel: "SES"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "Bevölkerungsnormen"
-bereich: "Selbsterleben"
+abbreviation: "SES"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "Bevölkerungsnormen"
+area: "Selbsterleben"
 description: "Selbstbericht zum Erleben subjektiver Leere."
 ---
 
 Die SES (Price et al., 2020) erfasst mit fünf Items, wie stark Menschen in den vergangenen zwei Wochen ein Gefühl innerer Leere erlebt haben. Die autorisierte deutsche Fassung wurde zuerst in einer diagnostisch gemischten Stichprobe stationärer Psychotherapiepatientinnen und -patienten eingesetzt (Konjusha et al., 2021) und anschließend in einer für Deutschland repräsentativen Stichprobe (*N* = 2.508) geprüft und normiert (Seifert et al., 2026). In beiden Studien erwies sich die Skala als eindimensional.
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung mit unabhängiger Vorwärts- und Rückübersetzung. Laut Konjusha et al. (2021) übersetzten A. Konjusha und J. Zimmermann unabhängig voneinander; die Rückübersetzung gab C. J. Hopwood als einer der Originalautoren frei</td></tr>
 <tr><th>Aufbau</th><td>5 Items, ein Gesamtwert; Bezugszeitraum: die vergangenen zwei Wochen</td></tr>
 <tr><th>Antwortformat</th><td>vierstufig, von 1 („stimmt überhaupt nicht“) bis 4 („stimmt voll und ganz“). Konjusha et al. (2021) kodierten die Antworten von 0 bis 3 (laut Preprint); die Normwerte von Seifert et al. (2026) gelten für die Kodierung 1 bis 4</td></tr>

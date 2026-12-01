@@ -1,20 +1,20 @@
 ---
 title: "Personality Inventory for DSM-5"
 subtitle: "PID-5, German translation, with the short forms PID-5-SF, PID5BF+M, and PID-5-BF"
-kuerzel: "PID-5"
-art: "Translation"
-sprachen: "German, English"
-normen: "Population norms with interval"
-bereich: "Personality traits"
-rechner: "pid5"
+abbreviation: "PID-5"
+origin: "Translation"
+languages: "German, English"
+norms: "Population norms with interval"
+area: "Personality traits"
+calculator: "pid5"
 description: "Maladaptive personality traits of the Alternative DSM-5 Model for Personality Disorders; with short forms and population-representative norms."
 ---
 
 The PID-5 (Krueger et al., 2012) assesses the 25 maladaptive personality facets of the Alternative DSM-5 Model for Personality Disorders. The facets are assigned to five domains: Negative Affectivity, Detachment, Antagonism, Disinhibition, and Psychoticism. The PID5BF+M adds Anankastia and thus also covers the trait domains of ICD-11.
 
-[Calculate norm values](../calculators/pid5.qmd){.btn .btn-primary .knopf-rechner}
+[Calculate norm values](../calculators/pid5.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German translation (Zimmermann et al., 2014) of the original by the American Psychiatric Association</td></tr>
 <tr><th>Structure</th><td>Four versions: PID-5 with 220 items, PID-5-SF with 100, PID5BF+M with 36, and PID-5-BF with 25 items (see Versions)</td></tr>
 <tr><th>Response format</th><td>Four-point, coded from 0 to 3</td></tr>

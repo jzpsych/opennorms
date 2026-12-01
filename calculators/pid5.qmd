@@ -5,7 +5,7 @@ toc: false
 css: ../assets/calculator.css
 ---
 
-::: {.pr-nicht-drucken}
+::: {.calc-no-print}
 Der Rechner setzt Summenwerte oder Itemantworten in Beziehung zu den Normen der deutschen Allgemeinbevölkerung (Zimmermann, Kerber, Kemper & Weweck, 2026). Sie erhalten T-Werte und Prozentränge für alle Skalen des gewählten Fragebogens, zu jedem T-Wert ein 95-%-Intervall für den wahren Wert und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
 
 ::: {.callout-tip appearance="simple"}
@@ -20,7 +20,7 @@ Die Fragebögen selbst erhalten Sie bei den Rechteinhabern; Bezugsquellen und Li
 :::
 
 ```{=html}
-<div id="pid5-rechner" class="pid5-rechner rechner">
+<div id="pid5-calculator" class="pid5-calculator calculator">
   <p>Der Rechner wird geladen …</p>
   <noscript><p>Der Rechner benötigt JavaScript. Alle Berechnungen finden in Ihrem Browser statt.</p></noscript>
 </div>

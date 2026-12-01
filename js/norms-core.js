@@ -1,408 +1,411 @@
 // norms-core.js
-// Normwerte aus Normtabellen nachschlagen: Rohwert bilden (aus dem Gesamtwert
-// oder aus Itemantworten), Bezugsgruppe bestimmen, Tabellenwert und Intervall
-// suchen. Reine Funktionen ohne Seitenbezug; laufen im Browser und in Node.
+// Looks up norm values in norm tables: forms the raw score (from the total
+// score or from item responses), determines the reference group, and finds
+// the table value and interval. Pure functions without page dependencies;
+// they run in the browser and in Node.
 //
-// Datenquelle: data/norms/<instrument>.json. Jede Datei beschreibt den
-// Rohwert des Instruments, auf Wunsch die Itemeingabe, und eine oder mehrere
-// Normgrundlagen ("quellen"): etwa die im Validierungsartikel publizierte
-// Tabelle, modellbasierte Normen, die gemeinsame Metrik oder mit normpipe
-// berechnete Normen. Publizierte Tabellen sind unverändert aus den Artikeln
-// übernommen; der Rechner interpoliert nicht, sondern nennt bei Lücken die
-// benachbarten Zeilen. Jede Normgrundlage legt fest, wie ihr Punktwert
-// entsteht (punktwertArt) und welches Intervall sie nennt (höchstens eines).
+// Data: data/norms/<instrument>.json. Each file describes the raw score of the
+// instrument, optionally the item entry, and one or more sets of norms
+// ("sources"): for example the table published in the validation article,
+// model-based norms, the common metric, or norms computed with normpipe.
+// Published tables are taken over unchanged from the articles; the calculator
+// does not interpolate but names the neighboring rows where there are gaps.
+// Each set of norms determines how its point value arises (pointValueType)
+// and which interval it gives (at most one).
 
-import { t, feld } from "./i18n.js";
+import { t, field } from "./i18n.js";
 
-export const KERN_VERSION = "1.1.0";
+export const CORE_VERSION = "1.1.0";
 
 const EPS = 1e-9;
-const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
+const isNumber = (x) => typeof x === "number" && Number.isFinite(x);
 
-// Kaufmännisch auf `stellen` Nachkommastellen runden. Die Tabellen führen
-// Mittelwerte gerundet (z. B. 37/16 = 2,3125 -> 2,31; 38/16 = 2,375 -> 2,38).
-export function runde(x, stellen) {
-  const f = 10 ** stellen;
+// Round half up to `digits` decimals. The tables give means rounded
+// (e.g. 37/16 = 2.3125 -> 2.31; 38/16 = 2.375 -> 2.38).
+export function round(x, digits) {
+  const f = 10 ** digits;
   return Math.round(x * f + EPS) / f;
 }
 
-// "2,31" oder "2.31" -> 2.31; leere Eingabe -> null; sonst NaN
-export function leseZahl(text) {
-  const t = String(text ?? "").trim().replace(",", ".");
-  if (t === "") return null;
-  return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+// "2,31" or "2.31" -> 2.31; empty input -> null; otherwise NaN
+export function parseNumber(text) {
+  const s = String(text ?? "").trim().replace(",", ".");
+  if (s === "") return null;
+  return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
 }
 
 // ---------------------------------------------------------------------------
-// Rohwert
+// Raw score
 // ---------------------------------------------------------------------------
 
-// Kleinster und größter Summenwert. Bei Items mit unterschiedlichem
-// Wertebereich (PDS-ICD-11) steht der Bereich ausdrücklich in der Datei.
-export function summenbereich(r) {
+// Smallest and largest sum score. For items with different ranges
+// (PDS-ICD-11) the file states the range explicitly.
+export function sumRange(r) {
   return {
-    summeMin: r.summe_min ?? r.items * r.item_min,
-    summeMax: r.summe_max ?? r.items * r.item_max,
+    sumMin: r.sum_min ?? r.items * r.item_min,
+    sumMax: r.sum_max ?? r.items * r.item_max,
   };
 }
 
-// eingabe = { modus: "summe" | "mittelwert", wert: Zahl }
-// Rückgabe: { roh } oder { fehler }. Bei Mittelwerten ist `roh` auf die
-// Nachkommastellen der Tabelle gerundet, `exakt` der ungerundete Wert.
-export function bildeRohwert(def, eingabe) {
-  const r = def.rohwert;
-  const { modus, wert } = eingabe;
-  if (wert === null || wert === undefined) return { fehler: "leer" };
-  if (!istZahl(wert)) return { fehler: t("Bitte eine Zahl eingeben.") };
-  const { summeMin, summeMax } = summenbereich(r);
+// input = { mode: "sum" | "mean", value: number }
+// Returns { raw } or { error }. For means, `raw` is rounded to the decimals
+// of the table, and `exact` is the unrounded value.
+export function rawScore(def, input) {
+  const r = def.raw_score;
+  const { mode, value } = input;
+  if (value === null || value === undefined) return { error: "empty" };
+  if (!isNumber(value)) return { error: t("Bitte eine Zahl eingeben.") };
+  const { sumMin, sumMax } = sumRange(r);
 
-  if (modus === "summe") {
-    if (!Number.isInteger(wert)) return { fehler: t("Der Summenwert ist eine ganze Zahl.") };
-    if (wert < summeMin || wert > summeMax) {
-      return { fehler: t("Der Summenwert liegt zwischen {min} und {max}.", { min: summeMin, max: summeMax }) };
+  if (mode === "sum") {
+    if (!Number.isInteger(value)) return { error: t("Der Summenwert ist eine ganze Zahl.") };
+    if (value < sumMin || value > sumMax) {
+      return { error: t("Der Summenwert liegt zwischen {min} und {max}.", { min: sumMin, max: sumMax }) };
     }
-    if (r.art === "summe") return { roh: wert, exakt: wert };
-    const exakt = wert / r.items;
-    return { roh: runde(exakt, r.dezimalen), exakt };
+    if (r.type === "sum") return { raw: value, exact: value };
+    const exact = value / r.items;
+    return { raw: round(exact, r.decimals), exact };
   }
-  if (modus === "mittelwert" && r.art === "mittelwert") {
-    if (wert < r.item_min - EPS || wert > r.item_max + EPS) {
-      return { fehler: t("Der Mittelwert liegt zwischen {min} und {max}.", { min: r.item_min, max: r.item_max }) };
+  if (mode === "mean" && r.type === "mean") {
+    if (value < r.item_min - EPS || value > r.item_max + EPS) {
+      return { error: t("Der Mittelwert liegt zwischen {min} und {max}.", { min: r.item_min, max: r.item_max }) };
     }
-    return { roh: runde(wert, r.dezimalen), exakt: wert };
+    return { raw: round(value, r.decimals), exact: value };
   }
-  return { fehler: t("Diese Eingabeart passt nicht zum Instrument.") };
+  return { error: t("Diese Eingabeart passt nicht zum Instrument.") };
 }
 
 // ---------------------------------------------------------------------------
-// Itemeingabe
+// Item entry
 // ---------------------------------------------------------------------------
 
-// Der Auswertungsschlüssel steht in rohwert.itemeingabe:
-//   bloecke   [{ items: [Nummern im Bogen], werte: [min, max], punkte?: [...] }]
-//             `werte` ist der Bereich der Eingabe. `punkte` ordnet jeder
-//             Eingabe (min, min + 1, …) ihre Punktzahl zu, etwa 2-1-0-1-2 bei
-//             den bipolaren Items der PDS-ICD-11; ohne `punkte` zählt die
-//             Eingabe selbst.
-//   umgepolt  Nummern der Items, deren Eingabe umgepolt wird (min + max − x)
-//   subskalen [{ id, name, items, art: "summe" | "mittelwert", dezimalen? }]
+// The scoring key is in raw_score.item_entry:
+//   blocks     [{ items: [numbers in the questionnaire], values: [min, max], points?: [...] }]
+//              `values` is the range of the entry. `points` assigns a score to
+//              every entry (min, min + 1, …), for example 2-1-0-1-2 for the
+//              bipolar items of the PDS-ICD-11; without `points` the entry
+//              itself counts.
+//   reversed   numbers of the items whose entry is reversed (min + max − x)
+//   subscales  [{ id, name, items, type: "sum" | "mean", decimals? }]
 export function itemPlan(def) {
-  const ie = def.rohwert.itemeingabe;
-  if (!ie) return null;
-  const umgepolt = new Set(ie.umgepolt ?? []);
+  const entry = def.raw_score.item_entry;
+  if (!entry) return null;
+  const reversed = new Set(entry.reversed ?? []);
   const items = [];
-  ie.bloecke.forEach((b, block) => {
-    for (const nr of b.items) {
-      items.push({ nr, block, min: b.werte[0], max: b.werte[1], punkte: b.punkte ?? null, umgepolt: umgepolt.has(nr) });
+  entry.blocks.forEach((b, block) => {
+    for (const number of b.items) {
+      items.push({ number, block, min: b.values[0], max: b.values[1], points: b.points ?? null, reversed: reversed.has(number) });
     }
   });
-  return { items, bloecke: ie.bloecke, subskalen: ie.subskalen ?? [] };
+  return { items, blocks: entry.blocks, subscales: entry.subscales ?? [] };
 }
 
-// Punktzahl einer gültigen Eingabe nach dem Auswertungsschlüssel
-export function punktzahl(item, x) {
-  if (item.punkte) return item.punkte[x - item.min];
-  return item.umgepolt ? item.min + item.max - x : x;
+// Score of a valid entry according to the scoring key
+export function itemScore(item, x) {
+  if (item.points) return item.points[x - item.min];
+  return item.reversed ? item.min + item.max - x : x;
 }
 
-const liste = (nummern) => nummern.join(", ");
+const list = (numbers) => numbers.join(", ");
 
-// antworten = { Itemnummer: "Eingabe" }. Rückgabe:
-//   { punkte, fehlend, ungueltig, beantwortet, n, summe, subskalen, fehler? }
-// `summe` und die Subskalen gibt es nur, wenn alle beteiligten Items gültig
-// beantwortet sind: Die Normtabellen beruhen auf vollständigen Bögen.
-export function werteItemsAus(def, antworten) {
+// responses = { item number: "entry" }. Returns
+//   { points, missing, invalid, answered, n, sum, subscales, error? }
+// `sum` and the subscales exist only when all items involved are validly
+// answered: the norm tables are based on complete questionnaires.
+export function scoreItems(def, responses) {
   const plan = itemPlan(def);
-  if (!plan) return { fehler: t("Für dieses Instrument ist keine Itemeingabe hinterlegt.") };
-  const punkte = {};
-  const fehlend = [];
-  const ungueltig = [];
+  if (!plan) return { error: t("Für dieses Instrument ist keine Itemeingabe hinterlegt.") };
+  const points = {};
+  const missing = [];
+  const invalid = [];
   for (const it of plan.items) {
-    const t = String(antworten?.[it.nr] ?? "").trim();
-    if (t === "") { fehlend.push(it.nr); continue; }
-    const x = leseZahl(t);
-    if (!Number.isInteger(x) || x < it.min || x > it.max) { ungueltig.push(it.nr); continue; }
-    punkte[it.nr] = punktzahl(it, x);
+    const s = String(responses?.[it.number] ?? "").trim();
+    if (s === "") { missing.push(it.number); continue; }
+    const x = parseNumber(s);
+    if (!Number.isInteger(x) || x < it.min || x > it.max) { invalid.push(it.number); continue; }
+    points[it.number] = itemScore(it, x);
   }
   const n = plan.items.length;
-  const beantwortet = n - fehlend.length - ungueltig.length;
-  const summeAus = (nummern) => nummern.reduce((s, nr) => s + punkte[nr], 0);
-  const vollstaendig = (nummern) => nummern.every((nr) => punkte[nr] !== undefined);
+  const answered = n - missing.length - invalid.length;
+  const sumOf = (numbers) => numbers.reduce((s, number) => s + points[number], 0);
+  const complete = (numbers) => numbers.every((number) => points[number] !== undefined);
 
-  const subskalen = plan.subskalen.map((s) => {
-    const items = plan.items.filter((it) => s.items.includes(it.nr));
-    const pMin = (it) => (it.punkte ? Math.min(...it.punkte) : it.min);
-    const pMax = (it) => (it.punkte ? Math.max(...it.punkte) : it.max);
+  const subscales = plan.subscales.map((s) => {
+    const items = plan.items.filter((it) => s.items.includes(it.number));
+    const pMin = (it) => (it.points ? Math.min(...it.points) : it.min);
+    const pMax = (it) => (it.points ? Math.max(...it.points) : it.max);
     const min = items.reduce((a, it) => a + pMin(it), 0);
     const max = items.reduce((a, it) => a + pMax(it), 0);
-    const dez = s.art === "mittelwert" ? (s.dezimalen ?? 2) : 0;
-    const teiler = s.art === "mittelwert" ? s.items.length : 1;
-    const roh = vollstaendig(s.items) ? runde(summeAus(s.items) / teiler, dez) : null;
-    return { id: s.id, name: feld(s, "name"), art: s.art, items: s.items, dezimalen: dez, roh, min: min / teiler, max: max / teiler };
+    const decimals = s.type === "mean" ? (s.decimals ?? 2) : 0;
+    const divisor = s.type === "mean" ? s.items.length : 1;
+    const raw = complete(s.items) ? round(sumOf(s.items) / divisor, decimals) : null;
+    return { id: s.id, name: field(s, "name"), type: s.type, items: s.items, decimals, raw, min: min / divisor, max: max / divisor };
   });
 
-  const ergebnis = { punkte, fehlend, ungueltig, beantwortet, n, summe: null, subskalen };
-  if (ungueltig.length) {
-    const bereiche = [...new Set(plan.items.filter((it) => ungueltig.includes(it.nr)).map((it) => t("{von} bis {bis}", { von: it.min, bis: it.max })))];
-    ergebnis.fehler = t("Ungültige Eingabe bei Item {items} (erlaubt: {bereiche}).", { items: liste(ungueltig), bereiche: bereiche.join(t(" bzw. ")) });
-  } else if (fehlend.length === n) {
-    ergebnis.fehler = "leer";
-  } else if (fehlend.length) {
-    ergebnis.fehler = t("Es fehlen Antworten bei Item {items}. Die Normen beruhen auf vollständig beantworteten Bögen; bitte alle Items eintragen.", { items: liste(fehlend) });
+  const result = { points, missing, invalid, answered, n, sum: null, subscales };
+  if (invalid.length) {
+    const ranges = [...new Set(plan.items.filter((it) => invalid.includes(it.number)).map((it) => t("{from} bis {to}", { from: it.min, to: it.max })))];
+    result.error = t("Ungültige Eingabe bei Item {items} (erlaubt: {ranges}).", { items: list(invalid), ranges: ranges.join(t(" bzw. ")) });
+  } else if (missing.length === n) {
+    result.error = "empty";
+  } else if (missing.length) {
+    result.error = t("Es fehlen Antworten bei Item {items}. Die Normen beruhen auf vollständig beantworteten Bögen; bitte alle Items eintragen.", { items: list(missing) });
   } else {
-    ergebnis.summe = summeAus(plan.items.map((it) => it.nr));
+    result.sum = sumOf(plan.items.map((it) => it.number));
   }
-  return ergebnis;
+  return result;
 }
 
 // ---------------------------------------------------------------------------
-// Bezugsgruppe
+// Reference group
 // ---------------------------------------------------------------------------
 
-const imAlter = (g, alter) => {
-  const [von, bis] = g.alter;
-  return (von === null || alter >= von) && (bis === null || alter <= bis);
+const inAgeRange = (g, age) => {
+  const [from, to] = g.age;
+  return (from === null || age >= from) && (to === null || age <= to);
 };
 
-// wahl = { art: "gesamt" | "geschlecht" | "alter" | "geschlecht_alter", geschlecht: "w" | "m", alter: Zahl }
-// Rückgabe: { gruppe } oder { fehler }
-export function bestimmeGruppe(quelle, wahl) {
-  const { art, geschlecht, alter } = wahl;
-  if (!quelle.bezugsgruppen.includes(art)) return { fehler: t("Für diese Normgrundlage gibt es diese Bezugsgruppe nicht.") };
-  const gruppen = quelle.gruppen;
-  if (art === "gesamt") {
-    const g = gruppen.find((x) => x.id === "gesamt");
-    return g ? { gruppe: g } : { fehler: t("Keine Gesamtnorm vorhanden.") };
+// choice = { type: "total" | "gender" | "age" | "gender_age", gender: "f" | "m", age: number }
+// Returns { group } or { error }
+export function findGroup(source, choice) {
+  const { type, gender, age } = choice;
+  if (!source.reference_groups.includes(type)) return { error: t("Für diese Normgrundlage gibt es diese Bezugsgruppe nicht.") };
+  const groups = source.groups;
+  if (type === "total") {
+    const g = groups.find((x) => x.id === "total");
+    return g ? { group: g } : { error: t("Keine Gesamtnorm vorhanden.") };
   }
-  const mitGeschlecht = art !== "alter";
-  if (mitGeschlecht && geschlecht !== "w" && geschlecht !== "m") return { fehler: "geschlecht" };
-  if (art === "geschlecht") {
-    const g = gruppen.find((x) => x.geschlecht === geschlecht && !x.alter);
-    return g ? { gruppe: g } : { fehler: t("Keine Norm für dieses Geschlecht vorhanden.") };
+  const byGender = type !== "age";
+  if (byGender && gender !== "f" && gender !== "m") return { error: "gender" };
+  if (type === "gender") {
+    const g = groups.find((x) => x.gender === gender && !x.age);
+    return g ? { group: g } : { error: t("Keine Norm für dieses Geschlecht vorhanden.") };
   }
-  if (alter === null || alter === undefined) return { fehler: "alter" };
-  if (!istZahl(alter) || !Number.isInteger(alter)) return { fehler: t("Bitte das Alter in ganzen Jahren eingeben.") };
-  const kandidaten = gruppen.filter((x) => x.alter && (mitGeschlecht ? x.geschlecht === geschlecht : !x.geschlecht));
-  const g = kandidaten.find((x) => imAlter(x, alter));
-  if (g) return { gruppe: g };
-  const unten = Math.min(...kandidaten.map((x) => x.alter[0] ?? -Infinity));
-  const oben = Math.max(...kandidaten.map((x) => x.alter[1] ?? Infinity));
-  const spanne = t("{von} bis {bis}", { von: Number.isFinite(unten) ? unten : "…", bis: Number.isFinite(oben) ? oben : "…" });
-  return { fehler: t("Für {alter} Jahre gibt es keine Normgruppe (Tabelle: {spanne} Jahre).", { alter, spanne }) };
+  if (age === null || age === undefined) return { error: "age" };
+  if (!isNumber(age) || !Number.isInteger(age)) return { error: t("Bitte das Alter in ganzen Jahren eingeben.") };
+  const candidates = groups.filter((x) => x.age && (byGender ? x.gender === gender : !x.gender));
+  const g = candidates.find((x) => inAgeRange(x, age));
+  if (g) return { group: g };
+  const lowest = Math.min(...candidates.map((x) => x.age[0] ?? -Infinity));
+  const highest = Math.max(...candidates.map((x) => x.age[1] ?? Infinity));
+  const span = t("{from} bis {to}", { from: Number.isFinite(lowest) ? lowest : "…", to: Number.isFinite(highest) ? highest : "…" });
+  return { error: t("Für {age} Jahre gibt es keine Normgruppe (Tabelle: {span} Jahre).", { age, span }) };
 }
 
 // ---------------------------------------------------------------------------
-// Intervalle
+// Intervals
 // ---------------------------------------------------------------------------
 
-// Intervall einer Quelle, höchstens eines, mit `typ`:
-//   individuell  Konfidenzintervall um den geschätzten wahren Wert: Messfehler
-//                der Person bei feststehenden Normwerten
-//   integriert   zusätzlich die Unsicherheit der Normwerte selbst
-// Ein Intervall nur für die Unsicherheit des Normwerts (in normpipe-Tabellen
-// das Normband) ist keine Angabe über die Person und wird nicht übernommen.
-// `je_spalte: true` heißt: `werte[zeile]` enthält einen Eintrag je Spalte
-// (Bezugsgruppe); sonst gilt der Wert für die einzige Spalte der Tabelle.
-export const INTERVALLTYPEN = ["individuell", "integriert"];
+// Interval of a source, at most one, with `type`:
+//   individual   confidence interval around the estimated true score: the
+//                person's measurement error with fixed norm values
+//   integrated   also the uncertainty of the norm values themselves
+// An interval only for the uncertainty of the norm value (the norm band in
+// normpipe tables) says nothing about the person and is not imported.
+// `per_column: true` means that `values[row]` has one entry per column
+// (reference group); otherwise the value applies to the only column.
+export const INTERVAL_TYPES = ["individual", "integrated"];
 
-export function intervallArt(quelle) {
-  return quelle.intervall ? { typ: "individuell", ...quelle.intervall } : null;
+export function intervalSpec(source) {
+  return source.interval ? { type: "individual", ...source.interval } : null;
 }
 
-// Intervall zu einer Tabellenzeile, falls die Quelle eines nennt:
-//   art "grenzen":        Unter- und Obergrenze stehen in der Tabelle
-//   art "standardfehler": Tabellenwert ± z × faktor × Standardfehler
-//                         (faktor rechnet den Standardfehler in T-Punkte um)
-// optionen = { spalte: Index der Gruppe ab 0 }
-export function intervall(quelle, zeile, wert, optionen = {}) {
-  const iv = intervallArt(quelle);
+// Interval for a table row, if the source gives one:
+//   format "bounds":         lower and upper bound are in the table
+//   format "standard_error": table value ± z × factor × standard error
+//                            (factor converts the standard error to T points)
+// options = { column: index of the group from 0 }
+export function interval(source, row, value, options = {}) {
+  const iv = intervalSpec(source);
   if (!iv) return null;
-  let w = iv.werte[zeile];
-  if (iv.je_spalte) w = w?.[optionen.spalte ?? 0];
+  let w = iv.values[row];
+  if (iv.per_column) w = w?.[options.column ?? 0];
   if (w === null || w === undefined) return null;
-  if (iv.art === "grenzen") {
-    if (!istZahl(w[0]) || !istZahl(w[1])) return null;
-    return { unten: w[0], oben: w[1], niveau: iv.niveau, typ: iv.typ };
+  if (iv.format === "bounds") {
+    if (!isNumber(w[0]) || !isNumber(w[1])) return null;
+    return { lower: w[0], upper: w[1], level: iv.level, type: iv.type };
   }
-  if (iv.art === "standardfehler") {
-    const se = w * (iv.faktor ?? 1);
-    return { unten: wert - iv.z * se, oben: wert + iv.z * se, niveau: iv.niveau, se, typ: iv.typ };
+  if (iv.format === "standard_error") {
+    const se = w * (iv.factor ?? 1);
+    return { lower: value - iv.z * se, upper: value + iv.z * se, level: iv.level, se, type: iv.type };
   }
-  throw new Error(`Unbekannte Intervallart ${iv.art}`);
+  throw new Error(`Unknown interval format ${iv.format}`);
 }
 
 // ---------------------------------------------------------------------------
-// Punktwert und Prozentrang
+// Point value and percentile rank
 // ---------------------------------------------------------------------------
 
-// Wie der Punktwert einer Normgrundlage entsteht:
-//   kumulativ    T-Wert aus dem Prozentrang P(X ≤ x), über die Normalverteilung
-//   mitte        T-Wert aus dem Prozentrang P(X < x) + ½·P(X = x)
-//   linear       T = 50 + 10 · (x − M) / SD der Normstichprobe
-//   modell       Schätzung des wahren Werts in einem Messmodell (IRT)
-//   prozentrang  die Tabelle nennt Prozentränge statt T-Werten
-export function punktwertArt(quelle) {
-  if (quelle.kennwert === "PR") return "prozentrang";
-  if (quelle.grundlage === "modell" || quelle.grundlage === "gemeinsame_metrik") return "modell";
-  if (quelle.transformation === "linear") return "linear";
-  return quelle.prozentrang === "mitte" ? "mitte" : "kumulativ";
+// How the point value of a set of norms arises:
+//   cumulative       T score from the percentile rank P(X ≤ x), via the normal distribution
+//   midpoint         T score from the percentile rank P(X < x) + ½·P(X = x)
+//   linear           T = 50 + 10 · (x − M) / SD of the norm sample
+//   model            estimate of the true score in a measurement model (IRT)
+//   percentile_rank  the table gives percentile ranks instead of T scores
+export function pointValueType(source) {
+  if (source.score === "PR") return "percentile_rank";
+  if (source.basis === "model" || source.basis === "common_metric") return "model";
+  if (source.transformation === "linear") return "linear";
+  return source.percentile_rank === "midpoint" ? "midpoint" : "cumulative";
 }
 
-// Verteilungsfunktion der Standardnormalverteilung (Abramowitz & Stegun 26.2.17,
-// Fehler unter 7,5 · 10⁻⁸)
+// Distribution function of the standard normal distribution (Abramowitz &
+// Stegun 26.2.17, error below 7.5 · 10⁻⁸)
 export function phi(z) {
-  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const k = 1 / (1 + 0.2316419 * Math.abs(z));
   const d = 0.3989422804014327 * Math.exp(-z * z / 2);
-  const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  const p = d * k * (0.31938153 + k * (-0.356563782 + k * (1.781477937 + k * (-1.821255978 + k * 1.330274429))));
   return z >= 0 ? 1 - p : p;
 }
 
-// Prozentrang (0 bis 100) eines T-Werts auf einer normalverteilten Skala
-export const prozentrangAusT = (t) => 100 * phi((t - 50) / 10);
+// Percentile rank (0 to 100) of a T score on a normally distributed scale
+export const percentileFromT = (tScore) => 100 * phi((tScore - 50) / 10);
 
-// Prozentrang zu einem Ergebnis von schlageNach. `herkunft` ist "tabelle", wenn
-// die Normtabelle den Prozentrang nennt (normpipe), sonst "umgerechnet": aus
-// dem T-Wert über die Normalverteilung, was bei T-Werten aus einer
-// Flächentransformation und bei Modellschätzungen auf der T-Skala gilt.
-// Lineare T-Werte und Prozentrangtabellen liefern null.
-//   { status: "genau", wert } | { status: "zwischen", von, bis } | { status: "ueber" | "unter", grenze }
-export function prozentrangZu(quelle, e) {
-  const art = punktwertArt(quelle);
-  if (art === "linear" || art === "prozentrang") return null;
-  if (e.status === "genau") {
-    return istZahl(e.prozentrang)
-      ? { status: "genau", wert: e.prozentrang, herkunft: "tabelle" }
-      : { status: "genau", wert: prozentrangAusT(e.wert), herkunft: "umgerechnet" };
+// Percentile rank for a result of lookUp. `origin` is "table" when the norm
+// table gives the percentile rank (normpipe), otherwise "converted": from the
+// T score via the normal distribution, which holds for T scores from an area
+// transformation and for model estimates on the T scale. Linear T scores and
+// percentile rank tables give null.
+//   { status: "exact", value } | { status: "between", from, to } | { status: "above" | "below", limit }
+export function percentileFor(source, e) {
+  const type = pointValueType(source);
+  if (type === "linear" || type === "percentile_rank") return null;
+  if (e.status === "exact") {
+    return isNumber(e.percentile)
+      ? { status: "exact", value: e.percentile, origin: "table" }
+      : { status: "exact", value: percentileFromT(e.value), origin: "converted" };
   }
-  if (e.status === "zwischen") {
-    return { status: "zwischen", von: prozentrangAusT(e.unten.wert), bis: prozentrangAusT(e.oben.wert), herkunft: "umgerechnet" };
+  if (e.status === "between") {
+    return { status: "between", from: percentileFromT(e.lower.value), to: percentileFromT(e.upper.value), origin: "converted" };
   }
-  if (e.status === "ueber" || e.status === "unter") {
-    return { status: e.status, grenze: prozentrangAusT(e.grenze.wert), herkunft: "umgerechnet" };
+  if (e.status === "above" || e.status === "below") {
+    return { status: e.status, limit: percentileFromT(e.limit.value), origin: "converted" };
   }
   return null;
 }
 
 // ---------------------------------------------------------------------------
-// Nachschlagen
+// Lookup
 // ---------------------------------------------------------------------------
 
-// Rohwert -> Kennwert (T). Rückgabe mit `status`:
-//   genau    { wert, roh }
-//   zwischen { unten: {roh, wert}, oben: {roh, wert} }   Rohwert fehlt in der Tabelle
-//   unter    { grenze: {roh, wert} }                       unterhalb der ersten Zeile
-//   ueber    { grenze: {roh, wert} }                       oberhalb der letzten Zeile
-function rohZuKennwert(zeilen, spalte, roh) {
-  const z = zeilen.filter((r) => istZahl(r[spalte])).map((r) => ({ roh: r[0], wert: r[spalte] }));
-  if (z.length === 0) return { status: "leer" };
-  const treffer = z.find((r) => Math.abs(r.roh - roh) < EPS);
-  if (treffer) return { status: "genau", ...treffer };
-  if (roh < z[0].roh) return { status: "unter", grenze: z[0] };
-  if (roh > z[z.length - 1].roh) return { status: "ueber", grenze: z[z.length - 1] };
-  const i = z.findIndex((r) => r.roh > roh);
-  return { status: "zwischen", unten: z[i - 1], oben: z[i] };
+// Raw score -> score (T). Returns `status`:
+//   exact    { value, raw }
+//   between  { lower: {raw, value}, upper: {raw, value} }   raw score missing in the table
+//   below    { limit: {raw, value} }                        below the first row
+//   above    { limit: {raw, value} }                        above the last row
+function rawToScore(rows, column, raw) {
+  const z = rows.filter((r) => isNumber(r[column])).map((r) => ({ raw: r[0], value: r[column] }));
+  if (z.length === 0) return { status: "empty" };
+  const hit = z.find((r) => Math.abs(r.raw - raw) < EPS);
+  if (hit) return { status: "exact", ...hit };
+  if (raw < z[0].raw) return { status: "below", limit: z[0] };
+  if (raw > z[z.length - 1].raw) return { status: "above", limit: z[z.length - 1] };
+  const i = z.findIndex((r) => r.raw > raw);
+  return { status: "between", lower: z[i - 1], upper: z[i] };
 }
 
-// Kennwert -> Rohwert (Prozentrangtabelle wie beim RFQ-6). Die Tabelle nennt zu
-// jedem Prozentrang den Skalenwert; gesucht ist der Prozentrangbereich eines Werts.
-//   genau    { von, bis }   der Wert steht in der Tabelle (bei Bindungen ein Bereich)
-//   zwischen { von, bis }   der Wert liegt zwischen zwei Tabellenzeilen
-//   unter    { grenze }     unterhalb des kleinsten tabellierten Prozentrangs
-//   ueber    { grenze }     oberhalb des größten tabellierten Prozentrangs
-function kennwertZuRoh(zeilen, spalte, roh) {
-  const z = zeilen.filter((r) => istZahl(r[spalte])).map((r) => ({ kennwert: r[0], roh: r[spalte] }));
-  if (z.length === 0) return { status: "leer" };
-  const gleich = z.filter((r) => Math.abs(r.roh - roh) < EPS);
-  if (gleich.length) return { status: "genau", von: gleich[0].kennwert, bis: gleich[gleich.length - 1].kennwert };
-  const unten = z.filter((r) => r.roh < roh).pop();
-  const oben = z.find((r) => r.roh > roh);
-  if (!unten) return { status: "unter", grenze: oben.kennwert };
-  if (!oben) return { status: "ueber", grenze: unten.kennwert };
-  return { status: "zwischen", von: unten.kennwert, bis: oben.kennwert };
+// Score -> raw score (percentile rank table as for the RFQ-6). The table gives
+// the scale value for each percentile rank; wanted is the percentile range of
+// a value.
+//   exact    { from, to }   the value is in the table (a range for ties)
+//   between  { from, to }   the value lies between two table rows
+//   below    { limit }      below the smallest tabulated percentile rank
+//   above    { limit }      above the largest tabulated percentile rank
+function scoreToRaw(rows, column, raw) {
+  const z = rows.filter((r) => isNumber(r[column])).map((r) => ({ score: r[0], raw: r[column] }));
+  if (z.length === 0) return { status: "empty" };
+  const equal = z.filter((r) => Math.abs(r.raw - raw) < EPS);
+  if (equal.length) return { status: "exact", from: equal[0].score, to: equal[equal.length - 1].score };
+  const lower = z.filter((r) => r.raw < raw).pop();
+  const upper = z.find((r) => r.raw > raw);
+  if (!lower) return { status: "below", limit: upper.score };
+  if (!upper) return { status: "above", limit: lower.score };
+  return { status: "between", from: lower.score, to: upper.score };
 }
 
-export function schlageNach(quelle, gruppenId, roh) {
-  const spalte = quelle.spalten.indexOf(gruppenId) + 1;
-  if (spalte === 0) throw new Error(`Unbekannte Gruppe ${gruppenId}`);
-  if (quelle.richtung === "kennwert_zu_rohwert") return kennwertZuRoh(quelle.zeilen, spalte, roh);
-  const e = rohZuKennwert(quelle.zeilen, spalte, roh);
-  if (e.status === "genau") {
-    const zeile = quelle.zeilen.findIndex((r) => Math.abs(r[0] - e.roh) < EPS);
-    const iv = intervall(quelle, zeile, e.wert, { spalte: spalte - 1 });
-    if (iv) e.intervall = iv;
-    // Zusätze aus normpipe: Prozentrang (0 bis 100) und Extrapolationsmarke je Gruppe
-    const pr = quelle.prozentraenge?.[zeile]?.[spalte - 1];
-    if (istZahl(pr)) e.prozentrang = pr;
-    if (quelle.extrapoliert?.[zeile]?.[spalte - 1]) e.extrapoliert = true;
+export function lookUp(source, groupId, raw) {
+  const column = source.columns.indexOf(groupId) + 1;
+  if (column === 0) throw new Error(`Unknown group ${groupId}`);
+  if (source.direction === "score_to_raw") return scoreToRaw(source.rows, column, raw);
+  const e = rawToScore(source.rows, column, raw);
+  if (e.status === "exact") {
+    const row = source.rows.findIndex((r) => Math.abs(r[0] - e.raw) < EPS);
+    const iv = interval(source, row, e.value, { column: column - 1 });
+    if (iv) e.interval = iv;
+    // Additions from normpipe: percentile rank (0 to 100) and extrapolation flag per group
+    const pr = source.percentile_ranks?.[row]?.[column - 1];
+    if (isNumber(pr)) e.percentile = pr;
+    if (source.extrapolated?.[row]?.[column - 1]) e.extrapolated = true;
   }
   return e;
 }
 
-// Rasterabgleich für Umrechnungstabellen, die jeden möglichen Rohwert
-// enthalten (Tabelle S4 der gemeinsamen Metrik). Die Tabelle rundet Mittelwerte
-// anders als die übrigen Normtabellen (3,625 steht dort als 3,62). Deshalb wird
-// der ungerundete Wert auf den nächsten möglichen Rohwert (Summe ÷ Itemzahl)
-// gesetzt und die nächstgelegene Tabellenzeile gesucht.
-export function rasterRohwert(def, quelle, exakt) {
-  const r = def.rohwert;
-  const schritt = r.art === "mittelwert" ? 1 / r.items : 1;
-  const summe = Math.round(exakt / schritt + EPS);
-  const moeglich = summe * schritt;
+// Grid matching for conversion tables that contain every possible raw score
+// (Table S4 of the common metric). The table rounds means differently from
+// the other norm tables (3.625 appears there as 3.62). The unrounded value is
+// therefore set to the nearest possible raw score (sum ÷ number of items), and
+// the nearest table row is used.
+export function gridRawScore(def, source, exact) {
+  const r = def.raw_score;
+  const step = r.type === "mean" ? 1 / r.items : 1;
+  const sum = Math.round(exact / step + EPS);
+  const possible = sum * step;
   let best = null;
-  for (const z of quelle.zeilen) {
-    const abstand = Math.abs(z[0] - moeglich);
-    if (!best || abstand < best.abstand) best = { roh: z[0], abstand };
+  for (const z of source.rows) {
+    const distance = Math.abs(z[0] - possible);
+    if (!best || distance < best.distance) best = { raw: z[0], distance };
   }
-  const toleranz = r.art === "mittelwert" ? 0.5 * 10 ** -r.dezimalen + EPS : EPS;
-  return best && best.abstand <= toleranz
-    ? { roh: best.roh, moeglich, summe: r.art === "mittelwert" ? summe : moeglich }
+  const tolerance = r.type === "mean" ? 0.5 * 10 ** -r.decimals + EPS : EPS;
+  return best && best.distance <= tolerance
+    ? { raw: best.raw, possible, sum: r.type === "mean" ? sum : possible }
     : null;
 }
 
-// T-Wert-Bereiche wie im PID-5-Rechner: ab 60 leicht, ab 65 mäßig, ab 70 stark erhöht
-export function bereich(t) {
-  if (!istZahl(t)) return null;
-  if (t >= 70) return "stark";
-  if (t >= 65) return "maessig";
-  if (t >= 60) return "leicht";
+// T score bands as in the PID-5 calculator: from 60 mildly, from 65
+// moderately, from 70 severely elevated
+export function band(tScore) {
+  if (!isNumber(tScore)) return null;
+  if (tScore >= 70) return "severe";
+  if (tScore >= 65) return "moderate";
+  if (tScore >= 60) return "mild";
   return null;
 }
 
 // ---------------------------------------------------------------------------
-// Gesamtablauf
+// Whole procedure
 // ---------------------------------------------------------------------------
 
-// eingabe = { quelle: id, modus: "summe" | "mittelwert" | "items", wert, antworten,
-//             wahl: { art, geschlecht, alter } }
-export function auswerten(def, eingabe) {
-  const quelle = def.quellen.find((q) => q.id === eingabe.quelle);
-  if (!quelle) return { fehler: { quelle: t("Unbekannte Normgrundlage.") } };
-  if (quelle.verfuegbar === false) return { fehler: { quelle: feld(quelle, "grund") } };
-  const fehler = {};
+// input = { source: id, mode: "sum" | "mean" | "items", value, responses,
+//           choice: { type, gender, age } }
+export function evaluate(def, input) {
+  const source = def.sources.find((q) => q.id === input.source);
+  if (!source) return { error: { source: t("Unbekannte Normgrundlage.") } };
+  if (source.available === false) return { error: { source: field(source, "reason") } };
+  const error = {};
   let items = null;
-  let roh;
-  if (eingabe.modus === "items") {
-    items = werteItemsAus(def, eingabe.antworten);
-    if (items.fehler) {
-      fehler.items = items.fehler;
-      roh = { fehler: "items" };
+  let raw;
+  if (input.mode === "items") {
+    items = scoreItems(def, input.responses);
+    if (items.error) {
+      error.items = items.error;
+      raw = { error: "items" };
     } else {
-      roh = bildeRohwert(def, { modus: "summe", wert: items.summe });
+      raw = rawScore(def, { mode: "sum", value: items.sum });
     }
   } else {
-    roh = bildeRohwert(def, eingabe);
+    raw = rawScore(def, input);
   }
-  if (roh.fehler && roh.fehler !== "items") fehler.wert = roh.fehler;
-  const g = bestimmeGruppe(quelle, eingabe.wahl);
-  if (g.fehler) fehler.gruppe = g.fehler;
-  if (Object.keys(fehler).length) return { fehler, quelle, items };
-  if (quelle.abgleich === "raster") {
-    const ras = rasterRohwert(def, quelle, roh.exakt);
-    if (ras) {
-      const ergebnis = schlageNach(quelle, g.gruppe.id, ras.roh);
-      return { quelle, gruppe: g.gruppe, roh: roh.roh, exakt: roh.exakt, raster: ras, ergebnis, items };
+  if (raw.error && raw.error !== "items") error.value = raw.error;
+  const g = findGroup(source, input.choice);
+  if (g.error) error.group = g.error;
+  if (Object.keys(error).length) return { error, source, items };
+  if (source.matching === "grid") {
+    const grid = gridRawScore(def, source, raw.exact);
+    if (grid) {
+      const result = lookUp(source, g.group.id, grid.raw);
+      return { source, group: g.group, raw: raw.raw, exact: raw.exact, grid, result, items };
     }
   }
-  const ergebnis = schlageNach(quelle, g.gruppe.id, roh.roh);
-  return { quelle, gruppe: g.gruppe, roh: roh.roh, exakt: roh.exakt, ergebnis, items };
+  const result = lookUp(source, g.group.id, raw.raw);
+  return { source, group: g.group, raw: raw.raw, exact: raw.exact, result, items };
 }

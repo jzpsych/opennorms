@@ -10,14 +10,14 @@ listing:
     - "instruments/*.qmd"
     - "!instruments/*.en.qmd"
   template: _listing-instruments.ejs
-  sort: "kuerzel"
-  fields: [title, kuerzel, bereich, art, sprachen, normen, rechner]
+  sort: "abbreviation"
+  fields: [title, abbreviation, area, origin, languages, norms, calculator]
   page-size: 100
 ---
 
-::: {.seite-breit}
+::: {.page-wide}
 Each instrument page describes the structure, scoring, and norms of an instrument and lists materials, citation, and rights. Use the filters to find instruments by area or with a norm calculator.
 
-::: {#instrumentenliste}
+::: {#instrument-list}
 :::
 :::

@@ -6,7 +6,7 @@ toc: false
 css: ../assets/calculator.css
 ---
 
-::: {.pr-nicht-drucken}
+::: {.calc-no-print}
 The calculator relates the RFQ-6 mean score or the six item responses to the percentile rank norms of the German general population (Spitzer et al., 2021), overall or by gender. The norm table lists percentile ranks in steps of five; the calculator therefore reports a range. You also get a report to print or save as PDF.
 
 {{< include _notes.qmd >}}
@@ -15,7 +15,7 @@ The questionnaire, scoring, and literature are on the [RFQ page](../instruments/
 :::
 
 ```{=html}
-<div class="normrechner rechner" data-instrument="rfq">
+<div class="norm-calculator calculator" data-instrument="rfq">
   <p>The calculator is loading …</p>
   <noscript><p>The calculator requires JavaScript. All calculations take place in your browser.</p></noscript>
 </div>

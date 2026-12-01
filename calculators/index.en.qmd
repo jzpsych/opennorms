@@ -6,13 +6,13 @@ page-layout: full
 toc: false
 ---
 
-::::: {.seite-breit}
+::::: {.page-wide}
 
 Each calculator has its own page. You enter a total score or the item responses from the questionnaire, choose the norms and the reference group, and get a report to print or save as PDF. The calculation runs entirely in your browser; entries are not transmitted.
 
 {{< include ../_calculator-tiles.qmd >}}
 
-:::: {.abschnitt}
+:::: {.page-section}
 ## Norms
 
 An instrument can have several sets of norms: the norm tables from the validation articles, model-based norms, the [common metric](https://www.common-metrics.org/) for the severity of personality disorder (Zimmermann et al., 2020), and Bayesian norms as for the PID-5. Each set of norms determines how its point value is derived and which interval it reports, if any. The calculator describes each set with its sample, method, and reference groups and names it in the result. Published tables are adopted unchanged: The calculator looks up the raw score and does not interpolate; if a raw score is missing from the table, it reports the adjacent rows.

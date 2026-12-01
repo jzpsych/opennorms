@@ -1,422 +1,423 @@
-// norms.mjs – Prüfungen der publizierten Normtabellen:  node tests/norms.mjs
-// Erwartete Werte sind direkt aus den Artikeln abgelesen (Tabelle angegeben).
+// norms.mjs – checks of the published norm tables:  node tests/norms.mjs
+// Expected values are read directly from the articles (table given).
 
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
-import { auswerten, bildeRohwert, bestimmeGruppe, schlageNach, runde, leseZahl, bereich, itemPlan, werteItemsAus, intervallArt, INTERVALLTYPEN, punktwertArt, prozentrangAusT, prozentrangZu } from "../js/norms-core.js";
+import { evaluate, rawScore, findGroup, lookUp, round, parseNumber, band, itemPlan, scoreItems, intervalSpec, INTERVAL_TYPES, pointValueType, percentileFromT, percentileFor } from "../js/norms-core.js";
 
-const wurzel = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ordner = join(wurzel, "data", "norms");
-const lade = (name) => JSON.parse(readFileSync(join(ordner, name), "utf8"));
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const folder = join(root, "data", "norms");
+const load = (name) => JSON.parse(readFileSync(join(folder, name), "utf8"));
 
 let n = 0;
-function pruefe(name, f) {
+function check(name, f) {
   f();
   n++;
   console.log("ok  " + name);
 }
 
-const ergebnis = (def, quelle, modus, wert, wahl) => auswerten(def, { quelle, modus, wert, wahl });
+const result = (def, source, mode, value, choice) => evaluate(def, { source, mode, value, choice });
 
-// --- Aufbau aller Dateien -------------------------------------------------
+// --- Structure of all files ---------------------------------------------------
 
-for (const datei of readdirSync(ordner).filter((d) => d.endsWith(".json"))) {
-  pruefe(`${datei}: Aufbau und monotone Spalten`, () => {
-    const def = lade(datei);
-    assert.ok(def.instrument && def.rohwert && def.quellen.length > 0);
-    for (const q of def.quellen) {
-      assert.ok(q.id && q.titel && q.zitation, `${q.id}: Pflichtfelder`);
-      if (q.verfuegbar === false) {
-        assert.ok(q.grund && Array.isArray(q.anker));
+for (const file of readdirSync(folder).filter((d) => d.endsWith(".json"))) {
+  check(`${file}: structure and monotonic columns`, () => {
+    const def = load(file);
+    assert.equal(def.format_version, 3);
+    assert.ok(def.instrument && def.raw_score && def.sources.length > 0);
+    for (const q of def.sources) {
+      assert.ok(q.id && q.title && q.citation, `${q.id}: required fields`);
+      if (q.available === false) {
+        assert.ok(q.reason, `${q.id}: reason why the norms are not available`);
         continue;
       }
-      assert.equal(new Set(q.spalten).size, q.spalten.length);
-      for (const s of q.spalten) assert.ok(q.gruppen.some((g) => g.id === s), `Gruppe ${s} beschrieben`);
-      for (const z of q.zeilen) assert.equal(z.length, q.spalten.length + 1, `Zeile ${z[0]}`);
-      // höchstens ein Intervall je Normgrundlage, mit bekanntem Typ
-      assert.equal(q.intervalle, undefined, `${q.id}: keine Liste von Intervallen`);
-      if (q.intervall) {
-        assert.ok(INTERVALLTYPEN.includes(intervallArt(q).typ), `${q.id}: Intervalltyp ${q.intervall.typ}`);
-        assert.equal(q.intervall.werte.length, q.zeilen.length, "ein Intervallwert je Zeile");
-        if (q.intervall.je_spalte) for (const w of q.intervall.werte) assert.equal(w.length, q.spalten.length, `${q.id}: Intervall je Gruppe`);
-        else assert.equal(q.spalten.length, 1, "Intervalle ohne je_spalte nur bei einspaltigen Tabellen");
-        if (q.intervall.art === "grenzen" && !q.intervall.je_spalte) {
-          q.zeilen.forEach((z, i) => {
-            const [u, o] = q.intervall.werte[i];
-            assert.ok(u <= z[1] && z[1] <= o, `Intervall umschließt Zeile ${z[0]}`);
+      assert.equal(new Set(q.columns).size, q.columns.length);
+      for (const c of q.columns) assert.ok(q.groups.some((g) => g.id === c), `group ${c} described`);
+      for (const row of q.rows) assert.equal(row.length, q.columns.length + 1, `row ${row[0]}`);
+      // at most one interval per set of norms, of a known type
+      assert.equal(q.intervals, undefined, `${q.id}: no list of intervals`);
+      if (q.interval) {
+        assert.ok(INTERVAL_TYPES.includes(intervalSpec(q).type), `${q.id}: interval type ${q.interval.type}`);
+        assert.equal(q.interval.values.length, q.rows.length, "one interval value per row");
+        if (q.interval.per_column) for (const w of q.interval.values) assert.equal(w.length, q.columns.length, `${q.id}: interval per group`);
+        else assert.equal(q.columns.length, 1, "intervals without per_column only for single-column tables");
+        if (q.interval.format === "bounds" && !q.interval.per_column) {
+          q.rows.forEach((row, i) => {
+            const [lower, upper] = q.interval.values[i];
+            assert.ok(lower <= row[1] && row[1] <= upper, `interval encloses row ${row[0]}`);
           });
         }
       }
-      assert.ok(["verteilung", "modell", "gemeinsame_metrik", "bayes"].includes(q.grundlage), `${q.id}: Grundlage`);
-      // Bei T-Werten aus einer Verteilung steht fest, wie der Punktwert entsteht
-      if (q.kennwert === "T" && (q.grundlage === "verteilung" || q.grundlage === "bayes")) {
-        assert.ok(["kumulativ", "mitte"].includes(q.prozentrang) || q.transformation === "linear", `${q.id}: Prozentrangkonvention oder lineare Transformation angegeben`);
+      assert.ok(["distribution", "model", "common_metric", "bayes"].includes(q.basis), `${q.id}: basis`);
+      // For T scores from a distribution, it is stated how the point value arises
+      if (q.score === "T" && (q.basis === "distribution" || q.basis === "bayes")) {
+        assert.ok(["cumulative", "midpoint"].includes(q.percentile_rank) || q.transformation === "linear", `${q.id}: percentile-rank convention or linear transformation given`);
       }
-      const ersteSpalte = q.zeilen.map((z) => z[0]);
-      assert.deepEqual(ersteSpalte, [...ersteSpalte].sort((a, b) => a - b), "erste Spalte aufsteigend");
-      // innerhalb jeder Gruppe: höherer Rohwert -> kein niedrigerer Normwert
-      q.spalten.forEach((_, i) => {
-        const w = q.zeilen.map((z) => z[i + 1]).filter((x) => x !== null);
-        for (let k = 1; k < w.length; k++) assert.ok(w[k] >= w[k - 1], `${q.spalten[i]} monoton bei Zeile ${k}`);
+      const firstColumn = q.rows.map((row) => row[0]);
+      assert.deepEqual(firstColumn, [...firstColumn].sort((a, b) => a - b), "first column ascending");
+      // within each group: higher raw score -> no lower norm value
+      q.columns.forEach((_, i) => {
+        const w = q.rows.map((row) => row[i + 1]).filter((x) => x !== null);
+        for (let k = 1; k < w.length; k++) assert.ok(w[k] >= w[k - 1], `${q.columns[i]} monotonic at row ${k}`);
       });
     }
   });
 }
 
-// --- Itemeingabe: Aufbau und Beispielwerte ---------------------------------
+// --- Item entry: structure and example values ---------------------------------
 
-for (const datei of readdirSync(ordner).filter((d) => d.endsWith(".json"))) {
-  pruefe(`${datei}: Itemeingabe vollständig, Beispielwerte gültig und auswertbar`, () => {
-    const def = lade(datei);
-    const ie = def.rohwert.itemeingabe;
-    assert.ok(ie, "Itemeingabe hinterlegt");
+for (const file of readdirSync(folder).filter((d) => d.endsWith(".json"))) {
+  check(`${file}: item entry complete, example values valid and scorable`, () => {
+    const def = load(file);
+    const entry = def.raw_score.item_entry;
+    assert.ok(entry, "item entry given");
     const plan = itemPlan(def);
-    const nummern = plan.items.map((it) => it.nr);
-    assert.equal(nummern.length, def.rohwert.items, "so viele Items wie im Rohwert");
-    assert.equal(new Set(nummern).size, nummern.length, "jede Itemnummer einmal");
-    for (const nr of ie.umgepolt ?? []) assert.ok(nummern.includes(nr), `umgepoltes Item ${nr} vorhanden`);
-    for (const sub of ie.subskalen ?? []) for (const nr of sub.items) assert.ok(nummern.includes(nr), `${sub.id}: Item ${nr}`);
-    for (const b of ie.bloecke) if (b.punkte) assert.equal(b.punkte.length, b.werte[1] - b.werte[0] + 1, "eine Punktzahl je Eingabe");
-    assert.deepEqual(Object.keys(ie.beispiel).map(Number).sort((a, b) => a - b), [...nummern].sort((a, b) => a - b), "Beispiel für jedes Item");
-    const w = werteItemsAus(def, ie.beispiel);
-    assert.equal(w.fehler, undefined, w.fehler);
-    const q = def.quellen.find((x) => x.bezugsgruppen?.includes("gesamt"));
-    const e = auswerten(def, { quelle: q.id, modus: "items", antworten: ie.beispiel, wahl: { art: "gesamt" } });
-    assert.equal(e.fehler, undefined, JSON.stringify(e.fehler));
-    assert.ok(["genau", "zwischen"].includes(e.ergebnis.status), `Beispiel liegt in der Tabelle (${e.ergebnis.status})`);
+    const numbers = plan.items.map((it) => it.number);
+    assert.equal(numbers.length, def.raw_score.items, "as many items as in the raw score");
+    assert.equal(new Set(numbers).size, numbers.length, "each item number once");
+    for (const number of entry.reversed ?? []) assert.ok(numbers.includes(number), `reversed item ${number} exists`);
+    for (const sub of entry.subscales ?? []) for (const number of sub.items) assert.ok(numbers.includes(number), `${sub.id}: item ${number}`);
+    for (const b of entry.blocks) if (b.points) assert.equal(b.points.length, b.values[1] - b.values[0] + 1, "one score per entry");
+    assert.deepEqual(Object.keys(entry.example).map(Number).sort((a, b) => a - b), [...numbers].sort((a, b) => a - b), "example for every item");
+    const w = scoreItems(def, entry.example);
+    assert.equal(w.error, undefined, w.error);
+    const q = def.sources.find((x) => x.reference_groups?.includes("total"));
+    const e = evaluate(def, { source: q.id, mode: "items", responses: entry.example, choice: { type: "total" } });
+    assert.equal(e.error, undefined, JSON.stringify(e.error));
+    assert.ok(["exact", "between"].includes(e.result.status), `example lies in the table (${e.result.status})`);
   });
 }
 
-const alle = (nummern, wert) => Object.fromEntries(nummern.map((nr) => [nr, String(wert)]));
-const bis = (n) => Array.from({ length: n }, (_, i) => i + 1);
+const all = (numbers, value) => Object.fromEntries(numbers.map((number) => [number, String(value)]));
+const upTo = (n) => Array.from({ length: n }, (_, i) => i + 1);
 
-pruefe("Itemeingabe LPFS-BF 2.0: Summe und Subskalen Selbst (1–6) und Interpersonal (7–12)", () => {
-  const def = lade("lpfs-bf.json");
-  const w = werteItemsAus(def, def.rohwert.itemeingabe.beispiel);
-  assert.equal(w.summe, 29);
-  assert.deepEqual(w.subskalen.map((s) => [s.id, s.roh, s.min, s.max]), [["selbst", 15, 6, 24], ["interpersonal", 14, 6, 24]]);
-  assert.equal(werteItemsAus(def, alle(bis(12), 4)).summe, 48);
+check("Item entry LPFS-BF 2.0: sum and subscales self (1–6) and interpersonal (7–12)", () => {
+  const def = load("lpfs-bf.json");
+  const w = scoreItems(def, def.raw_score.item_entry.example);
+  assert.equal(w.sum, 29);
+  assert.deepEqual(w.subscales.map((s) => [s.id, s.raw, s.min, s.max]), [["self", 15, 6, 24], ["interpersonal", 14, 6, 24]]);
+  assert.equal(scoreItems(def, all(upTo(12), 4)).sum, 48);
 });
-pruefe("Itemeingabe: ungültige, fehlende und leere Antworten", () => {
-  const def = lade("lpfs-bf.json");
-  assert.equal(werteItemsAus(def, { ...alle(bis(12), 2), 1: "5" }).fehler, "Ungültige Eingabe bei Item 1 (erlaubt: 1 bis 4).");
-  assert.match(werteItemsAus(def, { ...alle(bis(12), 2), 3: "2,5" }).fehler, /^Ungültige Eingabe bei Item 3 /);
-  const teil = werteItemsAus(def, alle(bis(10), 2));
-  assert.match(teil.fehler, /^Es fehlen Antworten bei Item 11, 12\./);
-  assert.equal(teil.summe, null);
-  assert.equal(werteItemsAus(def, {}).fehler, "leer");
-  const e = auswerten(def, { quelle: "spitzer2021", modus: "items", antworten: alle(bis(10), 2), wahl: { art: "gesamt" } });
-  assert.match(e.fehler.items, /Item 11, 12/);
+check("Item entry: invalid, missing, and empty responses", () => {
+  const def = load("lpfs-bf.json");
+  assert.equal(scoreItems(def, { ...all(upTo(12), 2), 1: "5" }).error, "Ungültige Eingabe bei Item 1 (erlaubt: 1 bis 4).");
+  assert.match(scoreItems(def, { ...all(upTo(12), 2), 3: "2,5" }).error, /^Ungültige Eingabe bei Item 3 /);
+  const part = scoreItems(def, all(upTo(10), 2));
+  assert.match(part.error, /^Es fehlen Antworten bei Item 11, 12\./);
+  assert.equal(part.sum, null);
+  assert.equal(scoreItems(def, {}).error, "empty");
+  const e = evaluate(def, { source: "spitzer2021", mode: "items", responses: all(upTo(10), 2), choice: { type: "total" } });
+  assert.match(e.error.items, /Item 11, 12/);
 });
-pruefe("Itemeingabe SEFP-S: 12 adaptive Items umgepolt, Bereichsmittelwerte", () => {
-  const def = lade("sefp-s.json");
-  const w = werteItemsAus(def, alle(bis(80), 1));
-  assert.equal(w.summe, 68 * 1 + 12 * 4);
-  assert.deepEqual(w.subskalen.map((s) => [s.name, s.roh]),
+check("Item entry SEFP-S: 12 adaptive items reversed, domain means", () => {
+  const def = load("sefp-s.json");
+  const w = scoreItems(def, all(upTo(80), 1));
+  assert.equal(w.sum, 68 * 1 + 12 * 4);
+  assert.deepEqual(w.subscales.map((s) => [s.name, s.raw]),
     [["Identität", 1.39], ["Selbststeuerung", 1.43], ["Empathie", 1.56], ["Nähe", 1.45]]);
-  assert.equal(werteItemsAus(def, alle(bis(80), 4)).summe, 68 * 4 + 12 * 1);
-  const e = auswerten(def, { quelle: "gemeinsame_metrik", modus: "items", antworten: alle(bis(80), 1), wahl: { art: "gesamt" } });
-  assert.equal(e.roh, 1.45);
+  assert.equal(scoreItems(def, all(upTo(80), 4)).sum, 68 * 4 + 12 * 1);
+  const e = evaluate(def, { source: "common_metric", mode: "items", responses: all(upTo(80), 1), choice: { type: "total" } });
+  assert.equal(e.raw, 1.45);
 });
-pruefe("Itemeingabe SASPD: Position der angekreuzten Aussage 1 bis 4 -> 0 bis 3 Punkte", () => {
-  const def = lade("saspd.json");
-  assert.equal(werteItemsAus(def, alle(bis(9), 1)).summe, 0);
-  assert.equal(werteItemsAus(def, alle(bis(9), 4)).summe, 27);
-  assert.equal(werteItemsAus(def, def.rohwert.itemeingabe.beispiel).summe, 9);
+check("Item entry SASPD: position of the marked statement 1 to 4 -> 0 to 3 points", () => {
+  const def = load("saspd.json");
+  assert.equal(scoreItems(def, all(upTo(9), 1)).sum, 0);
+  assert.equal(scoreItems(def, all(upTo(9), 4)).sum, 27);
+  assert.equal(scoreItems(def, def.raw_score.item_entry.example).sum, 9);
 });
-pruefe("Itemeingabe PDS-ICD-11: bipolare Items 2-1-0-1-2, unipolare 0-1-2-3, Summe 0 bis 32", () => {
-  const def = lade("pds-icd11.json");
-  assert.equal(werteItemsAus(def, alle(bis(14), 1)).summe, 20);
-  assert.equal(werteItemsAus(def, alle(bis(14), 3)).summe, 8);
-  assert.equal(werteItemsAus(def, { ...alle(bis(10), 5), ...alle([11, 12, 13, 14], 4) }).summe, 32);
-  assert.equal(werteItemsAus(def, { ...alle(bis(14), 2), 11: "5" }).fehler, "Ungültige Eingabe bei Item 11 (erlaubt: 1 bis 4).");
-  const e = auswerten(def, { quelle: "zimmermann2023_grm", modus: "items", antworten: { ...alle(bis(10), 5), ...alle([11, 12, 13, 14], 4) }, wahl: { art: "gesamt" } });
-  assert.equal(e.ergebnis.wert, 90);
+check("Item entry PDS-ICD-11: bipolar items 2-1-0-1-2, unipolar 0-1-2-3, sum 0 to 32", () => {
+  const def = load("pds-icd11.json");
+  assert.equal(scoreItems(def, all(upTo(14), 1)).sum, 20);
+  assert.equal(scoreItems(def, all(upTo(14), 3)).sum, 8);
+  assert.equal(scoreItems(def, { ...all(upTo(10), 5), ...all([11, 12, 13, 14], 4) }).sum, 32);
+  assert.equal(scoreItems(def, { ...all(upTo(14), 2), 11: "5" }).error, "Ungültige Eingabe bei Item 11 (erlaubt: 1 bis 4).");
+  const e = evaluate(def, { source: "zimmermann2023_grm", mode: "items", responses: { ...all(upTo(10), 5), ...all([11, 12, 13, 14], 4) }, choice: { type: "total" } });
+  assert.equal(e.result.value, 90);
 });
-pruefe("Itemeingabe RFQ-6 (Items 1, 2, 3, 5, 6, 8) und IPO-16: Mittelwert aus der Summe", () => {
-  const rfq = lade("rfq.json");
-  assert.deepEqual(itemPlan(rfq).items.map((it) => it.nr), [1, 2, 3, 5, 6, 8]);
-  assert.equal(auswerten(rfq, { quelle: "spitzer2021", modus: "items", antworten: alle([1, 2, 3, 5, 6, 8], 7), wahl: { art: "gesamt" } }).roh, 7);
-  const ipo = lade("ipo16.json");
-  assert.equal(auswerten(ipo, { quelle: "gemeinsame_metrik", modus: "items", antworten: alle(bis(16), 3), wahl: { art: "gesamt" } }).roh, 3);
+check("Item entry RFQ-6 (items 1, 2, 3, 5, 6, 8) and IPO-16: mean from the sum", () => {
+  const rfq = load("rfq.json");
+  assert.deepEqual(itemPlan(rfq).items.map((it) => it.number), [1, 2, 3, 5, 6, 8]);
+  assert.equal(evaluate(rfq, { source: "spitzer2021", mode: "items", responses: all([1, 2, 3, 5, 6, 8], 7), choice: { type: "total" } }).raw, 7);
+  const ipo = load("ipo16.json");
+  assert.equal(evaluate(ipo, { source: "common_metric", mode: "items", responses: all(upTo(16), 3), choice: { type: "total" } }).raw, 3);
 });
-pruefe("Intervall: Angabe ohne Typ gilt als „individuell“, Tabellen ohne Intervall haben keines", () => {
-  const saspd = lade("saspd.json");
-  assert.equal(intervallArt(saspd.quellen[0]).typ, "individuell");
-  assert.equal(intervallArt({ intervall: { art: "grenzen", niveau: 95, werte: [] } }).typ, "individuell");
-  assert.equal(intervallArt(lade("lpfs-bf.json").quellen[0]), null);
-});
-
-pruefe("Punktwertart je Normgrundlage: kumulativ, modellbasiert, Prozentrangtabelle", () => {
-  const art = (datei, id) => punktwertArt(lade(datei).quellen.find((q) => q.id === id));
-  assert.equal(art("lpfs-bf.json", "spitzer2021"), "kumulativ");
-  assert.equal(art("ipo16.json", "zimmermann2015"), "kumulativ");
-  assert.equal(art("ipo16.json", "gemeinsame_metrik"), "modell");
-  assert.equal(art("ipo16.json", "normpipe"), "mitte");
-  assert.equal(art("pds-icd11.json", "zimmermann2023_grm"), "modell");
-  assert.equal(art("rfq.json", "spitzer2021"), "prozentrang");
-  assert.equal(punktwertArt({ kennwert: "T", grundlage: "verteilung", transformation: "linear" }), "linear");
-  assert.equal(punktwertArt({ kennwert: "T", grundlage: "bayes", prozentrang: "mitte" }), "mitte");
+check("Interval: one without a type counts as individual, tables without an interval have none", () => {
+  const saspd = load("saspd.json");
+  assert.equal(intervalSpec(saspd.sources[0]).type, "individual");
+  assert.equal(intervalSpec({ interval: { format: "bounds", level: 95, values: [] } }).type, "individual");
+  assert.equal(intervalSpec(load("lpfs-bf.json").sources[0]), null);
 });
 
-pruefe("Prozentrang aus dem T-Wert über die Normalverteilung", () => {
-  const nahe = (a, b) => assert.ok(Math.abs(a - b) < 0.01, `${a} statt ${b}`);
-  nahe(prozentrangAusT(50), 50);
-  nahe(prozentrangAusT(60), 84.13);
-  nahe(prozentrangAusT(70), 97.72);
-  nahe(prozentrangAusT(30), 2.28);
-  nahe(prozentrangAusT(65), 93.32);
+check("Type of point value per set of norms: cumulative, model-based, percentile rank table", () => {
+  const type = (file, id) => pointValueType(load(file).sources.find((q) => q.id === id));
+  assert.equal(type("lpfs-bf.json", "spitzer2021"), "cumulative");
+  assert.equal(type("ipo16.json", "zimmermann2015"), "cumulative");
+  assert.equal(type("ipo16.json", "common_metric"), "model");
+  assert.equal(type("ipo16.json", "normpipe"), "midpoint");
+  assert.equal(type("pds-icd11.json", "zimmermann2023_grm"), "model");
+  assert.equal(type("rfq.json", "spitzer2021"), "percentile_rank");
+  assert.equal(pointValueType({ score: "T", basis: "distribution", transformation: "linear" }), "linear");
+  assert.equal(pointValueType({ score: "T", basis: "bayes", percentile_rank: "midpoint" }), "midpoint");
 });
 
-pruefe("Prozentrang zum Ergebnis: umgerechnet bei T-Tabellen, aus der Tabelle bei normpipe, keiner bei linearen T-Werten", () => {
-  const lpfs = lade("lpfs-bf.json");
-  const q = lpfs.quellen.find((x) => x.id === "spitzer2021");
-  const e = schlageNach(q, "gesamt", q.zeilen[10][0]);
-  const pr = prozentrangZu(q, e);
-  assert.equal(pr.status, "genau");
-  assert.equal(pr.herkunft, "umgerechnet");
-  assert.ok(Math.abs(pr.wert - prozentrangAusT(e.wert)) < 1e-12);
-  assert.deepEqual(prozentrangZu({ kennwert: "T", grundlage: "bayes", prozentrang: "mitte" }, { status: "genau", wert: 50, prozentrang: 48.2 }),
-    { status: "genau", wert: 48.2, herkunft: "tabelle" });
-  assert.equal(prozentrangZu({ kennwert: "T", grundlage: "verteilung", transformation: "linear" }, { status: "genau", wert: 60 }), null);
-  assert.equal(prozentrangZu(lade("rfq.json").quellen[0], { status: "genau", von: 50, bis: 50 }), null);
-  const z = prozentrangZu(q, { status: "zwischen", unten: { roh: 1, wert: 50 }, oben: { roh: 2, wert: 60 } });
-  assert.equal(z.status, "zwischen");
-  assert.ok(Math.abs(z.von - 50) < 0.01 && Math.abs(z.bis - 84.13) < 0.01);
-  const u = prozentrangZu(q, { status: "ueber", grenze: { roh: 9, wert: 80 } });
-  assert.equal(u.status, "ueber");
-  assert.ok(u.grenze > 99.8);
+check("Percentile rank from the T score through the normal distribution", () => {
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 0.01, `${a} instead of ${b}`);
+  near(percentileFromT(50), 50);
+  near(percentileFromT(60), 84.13);
+  near(percentileFromT(70), 97.72);
+  near(percentileFromT(30), 2.28);
+  near(percentileFromT(65), 93.32);
 });
 
-// --- Hilfsfunktionen ------------------------------------------------------
-
-pruefe("Runden und Zahlen lesen", () => {
-  assert.equal(runde(37 / 16, 2), 2.31);
-  assert.equal(runde(38 / 16, 2), 2.38);
-  assert.equal(runde(18 / 16, 2), 1.13);
-  assert.equal(runde(13 / 6, 2), 2.17);
-  assert.equal(leseZahl("2,31"), 2.31);
-  assert.equal(leseZahl(" 17 "), 17);
-  assert.equal(leseZahl(""), null);
-  assert.ok(Number.isNaN(leseZahl("2,3,1")));
-  assert.deepEqual([bereich(59), bereich(60), bereich(65), bereich(70)], [null, "leicht", "maessig", "stark"]);
+check("Percentile rank for a result: converted for T tables, from the table for normpipe, none for linear T scores", () => {
+  const lpfs = load("lpfs-bf.json");
+  const q = lpfs.sources.find((x) => x.id === "spitzer2021");
+  const e = lookUp(q, "total", q.rows[10][0]);
+  const pr = percentileFor(q, e);
+  assert.equal(pr.status, "exact");
+  assert.equal(pr.origin, "converted");
+  assert.ok(Math.abs(pr.value - percentileFromT(e.value)) < 1e-12);
+  assert.deepEqual(percentileFor({ score: "T", basis: "bayes", percentile_rank: "midpoint" }, { status: "exact", value: 50, percentile: 48.2 }),
+    { status: "exact", value: 48.2, origin: "table" });
+  assert.equal(percentileFor({ score: "T", basis: "distribution", transformation: "linear" }, { status: "exact", value: 60 }), null);
+  assert.equal(percentileFor(load("rfq.json").sources[0], { status: "exact", from: 50, to: 50 }), null);
+  const b = percentileFor(q, { status: "between", lower: { raw: 1, value: 50 }, upper: { raw: 2, value: 60 } });
+  assert.equal(b.status, "between");
+  assert.ok(Math.abs(b.from - 50) < 0.01 && Math.abs(b.to - 84.13) < 0.01);
+  const a = percentileFor(q, { status: "above", limit: { raw: 9, value: 80 } });
+  assert.equal(a.status, "above");
+  assert.ok(a.limit > 99.8);
 });
 
-// --- LPFS-BF 2.0 (Spitzer et al., 2021, Tab. 5) ----------------------------
+// --- Helper functions ---------------------------------------------------------
 
-const lpfs = lade("lpfs-bf.json");
-pruefe("LPFS-BF: Gesamtwert 15 -> T 50, 33 -> T 70 (Tab. 5; Text nennt T50 = 15, T70 = 33)", () => {
-  const g = { art: "gesamt" };
-  assert.equal(ergebnis(lpfs, "spitzer2021", "summe", 15, g).ergebnis.wert, 50);
-  assert.equal(ergebnis(lpfs, "spitzer2021", "summe", 33, g).ergebnis.wert, 70);
-});
-pruefe("LPFS-BF: Männer 41 -> T 82, Frauen 41 -> T 76 (Tab. 5)", () => {
-  assert.equal(ergebnis(lpfs, "spitzer2021", "summe", 41, { art: "geschlecht", geschlecht: "m" }).ergebnis.wert, 82);
-  assert.equal(ergebnis(lpfs, "spitzer2021", "summe", 41, { art: "geschlecht", geschlecht: "w" }).ergebnis.wert, 76);
-});
-pruefe("LPFS-BF: 39 fehlt in der Tabelle -> zwischen 38 (T 76) und 40 (T 78)", () => {
-  const e = ergebnis(lpfs, "spitzer2021", "summe", 39, { art: "gesamt" }).ergebnis;
-  assert.deepEqual(e, { status: "zwischen", unten: { roh: 38, wert: 76 }, oben: { roh: 40, wert: 78 } });
-});
-pruefe("LPFS-BF: 48 -> oberhalb der letzten Zeile (46, T 82)", () => {
-  const e = ergebnis(lpfs, "spitzer2021", "summe", 48, { art: "gesamt" }).ergebnis;
-  assert.deepEqual(e, { status: "ueber", grenze: { roh: 46, wert: 82 } });
-});
-pruefe("LPFS-BF: ungültige Eingaben", () => {
-  assert.match(bildeRohwert(lpfs, { modus: "summe", wert: 11 }).fehler, /zwischen 12 und 48/);
-  assert.match(bildeRohwert(lpfs, { modus: "summe", wert: 20.5 }).fehler, /ganze Zahl/);
-  assert.equal(bildeRohwert(lpfs, { modus: "summe", wert: null }).fehler, "leer");
-  assert.ok(ergebnis(lpfs, "spitzer2021", "summe", 20, { art: "geschlecht" }).fehler.gruppe);
-});
-pruefe("LPFS-BF nach Alter und Geschlecht: Frauen 41–50, 30 -> T 66 (Tab. 6); Männer unter 21, 12 -> T 40 (Tab. 7)", () => {
-  const w = ergebnis(lpfs, "spitzer2021", "summe", 30, { art: "geschlecht_alter", geschlecht: "w", alter: 45 });
-  assert.equal(w.gruppe.id, "w_41_50");
-  assert.equal(w.gruppe.n, 218);
-  assert.equal(w.ergebnis.wert, 66);
-  const m = ergebnis(lpfs, "spitzer2021", "summe", 12, { art: "geschlecht_alter", geschlecht: "m", alter: 19 });
-  assert.equal(m.gruppe.id, "m_u21");
-  assert.equal(m.ergebnis.wert, 40);
-});
-pruefe("LPFS-BF Tab. 6/7: Spalten enden beim höchsten Wert der Gruppe (Frauen 41–50: 41 -> T 76; Männer 61–70: 46 -> T 76)", () => {
-  const q = lpfs.quellen[0];
-  assert.deepEqual(schlageNach(q, "w_41_50", 44), { status: "ueber", grenze: { roh: 41, wert: 76 } });
-  assert.equal(schlageNach(q, "m_61_70", 46).wert, 76);
-  assert.equal(schlageNach(q, "w_31_40", 46).wert, 75);
-  assert.equal(schlageNach(q, "w_ue70", 35).wert, 75);
-  assert.equal(schlageNach(q, "m_ue70", 31).wert, 75);
-  const summe = (gs) => q.gruppen.filter((g) => g.geschlecht === gs && g.alter).reduce((a, g) => a + g.n, 0);
-  assert.equal(summe("w"), 1237);
-  assert.equal(summe("m"), 1233);
-});
-pruefe("LPFS-BF gemeinsame Metrik: 40 -> T 69,98 mit Intervall aus SE 0,28 (Tab. S4)", () => {
-  const e = ergebnis(lpfs, "gemeinsame_metrik", "summe", 40, { art: "gesamt" }).ergebnis;
-  assert.equal(e.wert, 69.98);
-  const q = lpfs.quellen.find((x) => x.id === "gemeinsame_metrik");
-  const breite = 1.96 * q.intervall.faktor * 0.28;
-  assert.ok(Math.abs(e.intervall.unten - (69.98 - breite)) < 1e-9);
-  assert.ok(Math.abs(e.intervall.oben - (69.98 + breite)) < 1e-9);
+check("Rounding and reading numbers", () => {
+  assert.equal(round(37 / 16, 2), 2.31);
+  assert.equal(round(38 / 16, 2), 2.38);
+  assert.equal(round(18 / 16, 2), 1.13);
+  assert.equal(round(13 / 6, 2), 2.17);
+  assert.equal(parseNumber("2,31"), 2.31);
+  assert.equal(parseNumber(" 17 "), 17);
+  assert.equal(parseNumber(""), null);
+  assert.ok(Number.isNaN(parseNumber("2,3,1")));
+  assert.deepEqual([band(59), band(60), band(65), band(70)], [null, "mild", "moderate", "severe"]);
 });
 
-// --- IPO-16 (Zimmermann et al., 2015, Anhang) -------------------------------
+// --- LPFS-BF 2.0 (Spitzer et al., 2021, Table 5) --------------------------------
 
-const ipo = lade("ipo16.json");
-pruefe("IPO-16: Frauen 31–40, Mittelwert 3,00 -> T 65 (Anhang, Tabelle 1)", () => {
-  const e = ergebnis(ipo, "zimmermann2015", "mittelwert", 3.0, { art: "geschlecht_alter", geschlecht: "w", alter: 35 });
-  assert.equal(e.gruppe.id, "w_31_40");
-  assert.equal(e.ergebnis.wert, 65);
+const lpfs = load("lpfs-bf.json");
+check("LPFS-BF: total score 15 -> T 50, 33 -> T 70 (Table 5; the text gives T50 = 15, T70 = 33)", () => {
+  const g = { type: "total" };
+  assert.equal(result(lpfs, "spitzer2021", "sum", 15, g).result.value, 50);
+  assert.equal(result(lpfs, "spitzer2021", "sum", 33, g).result.value, 70);
 });
-pruefe("IPO-16: Summenwert 37 = Mittelwert 2,31; Männer 41–65 -> T 59 (Tabelle 2)", () => {
-  const e = ergebnis(ipo, "zimmermann2015", "summe", 37, { art: "geschlecht_alter", geschlecht: "m", alter: 50 });
-  assert.equal(e.roh, 2.31);
-  assert.equal(e.ergebnis.wert, 59);
+check("LPFS-BF: men 41 -> T 82, women 41 -> T 76 (Table 5)", () => {
+  assert.equal(result(lpfs, "spitzer2021", "sum", 41, { type: "gender", gender: "m" }).result.value, 82);
+  assert.equal(result(lpfs, "spitzer2021", "sum", 41, { type: "gender", gender: "f" }).result.value, 76);
 });
-pruefe("IPO-16: Altersgrenzen der Gruppen (20 -> unter 21, 76 -> über 75)", () => {
-  const q = ipo.quellen[0];
-  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "w", alter: 20 }).gruppe.id, "w_u21");
-  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "w", alter: 21 }).gruppe.id, "w_21_30");
-  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "m", alter: 76 }).gruppe.id, "m_ue75");
-  assert.ok(bestimmeGruppe(q, { art: "gesamt" }).fehler, "keine Gesamtnorm");
+check("LPFS-BF: 39 is missing from the table -> between 38 (T 76) and 40 (T 78)", () => {
+  const e = result(lpfs, "spitzer2021", "sum", 39, { type: "total" }).result;
+  assert.deepEqual(e, { status: "between", lower: { raw: 38, value: 76 }, upper: { raw: 40, value: 78 } });
 });
-pruefe("IPO-16: lückenhafte Männerzeilen (Männer unter 21: 3,38 -> T 72, 3,44 -> darüber)", () => {
-  const q = ipo.quellen[0];
-  assert.equal(schlageNach(q, "m_u21", 3.38).wert, 72);
-  assert.deepEqual(schlageNach(q, "m_u21", 3.44), { status: "ueber", grenze: { roh: 3.38, wert: 72 } });
-  assert.equal(schlageNach(q, "m_41_65", 3.5).wert, 79);
+check("LPFS-BF: 48 -> above the last row (46, T 82)", () => {
+  const e = result(lpfs, "spitzer2021", "sum", 48, { type: "total" }).result;
+  assert.deepEqual(e, { status: "above", limit: { raw: 46, value: 82 } });
 });
-pruefe("IPO-16: Mittelwert über 3,50 liegt oberhalb der Tabelle", () => {
-  const e = ergebnis(ipo, "zimmermann2015", "mittelwert", 4.2, { art: "geschlecht_alter", geschlecht: "w", alter: 50 });
-  assert.equal(e.ergebnis.status, "ueber");
+check("LPFS-BF: invalid entries", () => {
+  assert.match(rawScore(lpfs, { mode: "sum", value: 11 }).error, /zwischen 12 und 48/);
+  assert.match(rawScore(lpfs, { mode: "sum", value: 20.5 }).error, /ganze Zahl/);
+  assert.equal(rawScore(lpfs, { mode: "sum", value: null }).error, "empty");
+  assert.ok(result(lpfs, "spitzer2021", "sum", 20, { type: "gender" }).error.group);
+});
+check("LPFS-BF by age and gender: women 41–50, 30 -> T 66 (Table 6); men under 21, 12 -> T 40 (Table 7)", () => {
+  const f = result(lpfs, "spitzer2021", "sum", 30, { type: "gender_age", gender: "f", age: 45 });
+  assert.equal(f.group.id, "f_41_50");
+  assert.equal(f.group.n, 218);
+  assert.equal(f.result.value, 66);
+  const m = result(lpfs, "spitzer2021", "sum", 12, { type: "gender_age", gender: "m", age: 19 });
+  assert.equal(m.group.id, "m_under21");
+  assert.equal(m.result.value, 40);
+});
+check("LPFS-BF Tables 6/7: columns end at the highest value of the group (women 41–50: 41 -> T 76; men 61–70: 46 -> T 76)", () => {
+  const q = lpfs.sources[0];
+  assert.deepEqual(lookUp(q, "f_41_50", 44), { status: "above", limit: { raw: 41, value: 76 } });
+  assert.equal(lookUp(q, "m_61_70", 46).value, 76);
+  assert.equal(lookUp(q, "f_31_40", 46).value, 75);
+  assert.equal(lookUp(q, "f_over70", 35).value, 75);
+  assert.equal(lookUp(q, "m_over70", 31).value, 75);
+  const sum = (gender) => q.groups.filter((g) => g.gender === gender && g.age).reduce((a, g) => a + g.n, 0);
+  assert.equal(sum("f"), 1237);
+  assert.equal(sum("m"), 1233);
+});
+check("LPFS-BF common metric: 40 -> T 69.98 with an interval from SE 0.28 (Table S4)", () => {
+  const e = result(lpfs, "common_metric", "sum", 40, { type: "total" }).result;
+  assert.equal(e.value, 69.98);
+  const q = lpfs.sources.find((x) => x.id === "common_metric");
+  const width = 1.96 * q.interval.factor * 0.28;
+  assert.ok(Math.abs(e.interval.lower - (69.98 - width)) < 1e-9);
+  assert.ok(Math.abs(e.interval.upper - (69.98 + width)) < 1e-9);
 });
 
-// --- IPO-16: Normen mit normpipe (norming/ipo16/results) ---------------
+// --- IPO-16 (Zimmermann et al., 2015, appendix) ---------------------------------
 
-pruefe("IPO-16 normpipe: Gesamtstichprobe, Mittelwert 2,00 -> T 53,0, Prozentrang 61,8, Intervall 47,0 bis 57,9", () => {
-  const e = ergebnis(ipo, "normpipe", "mittelwert", 2.0, { art: "gesamt" });
-  assert.equal(e.gruppe.id, "gesamt");
-  assert.equal(e.ergebnis.wert, 53);
-  assert.equal(e.ergebnis.prozentrang, 61.8);
-  assert.deepEqual(e.ergebnis.intervall, { unten: 47, oben: 57.9, niveau: 95, typ: "integriert" });
+const ipo = load("ipo16.json");
+check("IPO-16: women 31–40, mean 3.00 -> T 65 (appendix, Table 1)", () => {
+  const e = result(ipo, "zimmermann2015", "mean", 3.0, { type: "gender_age", gender: "f", age: 35 });
+  assert.equal(e.group.id, "f_31_40");
+  assert.equal(e.result.value, 65);
 });
-pruefe("IPO-16 normpipe: Altersgruppen wie publiziert (20 -> 14–20, 21 -> 21–30, 76 -> ab 76), Summe 58 extrapoliert", () => {
-  const q = ipo.quellen.find((x) => x.id === "normpipe");
-  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "w", alter: 20 }).gruppe.id, "w_14_20");
-  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "w", alter: 21 }).gruppe.id, "w_21_30");
-  assert.equal(bestimmeGruppe(q, { art: "geschlecht_alter", geschlecht: "m", alter: 76 }).gruppe.id, "m_76_x");
-  const e = ergebnis(ipo, "normpipe", "summe", 58, { art: "geschlecht_alter", geschlecht: "w", alter: 35 });
-  assert.equal(e.raster.roh, 3.625);
-  assert.equal(e.ergebnis.wert, 77.4);
-  assert.equal(e.ergebnis.extrapoliert, true);
+check("IPO-16: sum score 37 = mean 2.31; men 41–65 -> T 59 (Table 2)", () => {
+  const e = result(ipo, "zimmermann2015", "sum", 37, { type: "gender_age", gender: "m", age: 50 });
+  assert.equal(e.raw, 2.31);
+  assert.equal(e.result.value, 59);
 });
-pruefe("IPO-16 normpipe: Rechner stimmt mit norm_tables.csv und run_info.json des Laufs überein", () => {
-  const lauf = join(wurzel, "norming", "ipo16", "results");
-  const q = ipo.quellen.find((x) => x.id === "normpipe");
-  const info = JSON.parse(readFileSync(join(lauf, "run_info.json"), "utf8"));
-  assert.ok(q.erzeugt_mit.includes(info.instrument.configuration_hash.slice(0, 12)), "Konfiguration des Laufs");
+check("IPO-16: age limits of the groups (20 -> under 21, 76 -> over 75)", () => {
+  const q = ipo.sources[0];
+  assert.equal(findGroup(q, { type: "gender_age", gender: "f", age: 20 }).group.id, "f_under21");
+  assert.equal(findGroup(q, { type: "gender_age", gender: "f", age: 21 }).group.id, "f_21_30");
+  assert.equal(findGroup(q, { type: "gender_age", gender: "m", age: 76 }).group.id, "m_over75");
+  assert.ok(findGroup(q, { type: "total" }).error, "no total norms");
+});
+check("IPO-16: rows with gaps for men (men under 21: 3.38 -> T 72, 3.44 -> above)", () => {
+  const q = ipo.sources[0];
+  assert.equal(lookUp(q, "m_under21", 3.38).value, 72);
+  assert.deepEqual(lookUp(q, "m_under21", 3.44), { status: "above", limit: { raw: 3.38, value: 72 } });
+  assert.equal(lookUp(q, "m_41_65", 3.5).value, 79);
+});
+check("IPO-16: a mean above 3.50 lies above the table", () => {
+  const e = result(ipo, "zimmermann2015", "mean", 4.2, { type: "gender_age", gender: "f", age: 50 });
+  assert.equal(e.result.status, "above");
+});
+
+// --- IPO-16: norms from normpipe (norming/ipo16/results) -------------------------
+
+check("IPO-16 normpipe: total sample, mean 2.00 -> T 53.0, percentile rank 61.8, interval 47.0 to 57.9", () => {
+  const e = result(ipo, "normpipe", "mean", 2.0, { type: "total" });
+  assert.equal(e.group.id, "total");
+  assert.equal(e.result.value, 53);
+  assert.equal(e.result.percentile, 61.8);
+  assert.deepEqual(e.result.interval, { lower: 47, upper: 57.9, level: 95, type: "integrated" });
+});
+check("IPO-16 normpipe: age groups as published (20 -> 14–20, 21 -> 21–30, 76 -> from 76), sum 58 extrapolated", () => {
+  const q = ipo.sources.find((x) => x.id === "normpipe");
+  assert.equal(findGroup(q, { type: "gender_age", gender: "f", age: 20 }).group.id, "f_14_20");
+  assert.equal(findGroup(q, { type: "gender_age", gender: "f", age: 21 }).group.id, "f_21_30");
+  assert.equal(findGroup(q, { type: "gender_age", gender: "m", age: 76 }).group.id, "m_76_x");
+  const e = result(ipo, "normpipe", "sum", 58, { type: "gender_age", gender: "f", age: 35 });
+  assert.equal(e.grid.raw, 3.625);
+  assert.equal(e.result.value, 77.4);
+  assert.equal(e.result.extrapolated, true);
+});
+check("IPO-16 normpipe: the calculator matches norm_tables.csv and run_info.json of the run", () => {
+  const run = join(root, "norming", "ipo16", "results");
+  const q = ipo.sources.find((x) => x.id === "normpipe");
+  const info = JSON.parse(readFileSync(join(run, "run_info.json"), "utf8"));
+  assert.ok(q.created_with.includes(info.instrument.configuration_hash.slice(0, 12)), "configuration of the run");
   assert.equal(q.n, info.reference_n);
   assert.equal(info.measurement_engine, "mirt");
-  const zeilen = readFileSync(join(lauf, "norm_tables.csv"), "utf8").trim().split("\n").map((z) => z.match(/("[^"]*"|[^,]*)(,|$)/g).map((f) => f.replace(/,$/, "").replace(/^"|"$/g, "")));
-  const kopf = zeilen.shift();
-  const spalte = (name) => kopf.indexOf(name);
-  const rund = (x) => Math.floor(Number(x) * 10 + 0.5 + 1e-9) / 10;
-  const zelle = (geschlecht, alter) => {
-    if (!geschlecht) return "gesamt";
-    const [von, bis] = alter.replace(/[[\]()]/g, "").split(",");
-    return `${geschlecht === "f" ? "w" : "m"}_${von}_${bis === "Inf" ? "x" : Number(bis) - 1}`;
+  const rows = readFileSync(join(run, "norm_tables.csv"), "utf8").trim().split("\n").map((z) => z.match(/("[^"]*"|[^,]*)(,|$)/g).map((f) => f.replace(/,$/, "").replace(/^"|"$/g, "")));
+  const header = rows.shift();
+  const column = (name) => header.indexOf(name);
+  const round1 = (x) => Math.floor(Number(x) * 10 + 0.5 + 1e-9) / 10;
+  const cell = (gender, age) => {
+    if (!gender) return "total";
+    const [from, to] = age.replace(/[[\]()]/g, "").split(",");
+    return `${gender}_${from}_${to === "Inf" ? "x" : Number(to) - 1}`;
   };
-  let anzahl = 0;
-  for (const z of zeilen) {
-    if (z.length < kopf.length) continue;
-    const id = zelle(z[spalte("gender")], z[spalte("age_group")]);
-    const i = q.zeilen.findIndex((r) => Math.abs(r[0] - Number(z[spalte("raw")])) < 1e-6);
-    const j = q.spalten.indexOf(id);
-    assert.ok(i >= 0 && j >= 0, `${id}, ${z[spalte("raw")]}`);
-    assert.equal(q.zeilen[i][j + 1], rund(z[spalte("T")]), `T ${id} ${z[spalte("raw")]}`);
-    assert.deepEqual(q.intervall.werte[i][j], [rund(z[spalte("T_int_lo")]), rund(z[spalte("T_int_hi")])], `Intervall ${id} ${z[spalte("raw")]}`);
-    anzahl++;
+  let count = 0;
+  for (const row of rows) {
+    if (row.length < header.length) continue;
+    const id = cell(row[column("gender")], row[column("age_group")]);
+    const i = q.rows.findIndex((r) => Math.abs(r[0] - Number(row[column("raw")])) < 1e-6);
+    const j = q.columns.indexOf(id);
+    assert.ok(i >= 0 && j >= 0, `${id}, ${row[column("raw")]}`);
+    assert.equal(q.rows[i][j + 1], round1(row[column("T")]), `T ${id} ${row[column("raw")]}`);
+    assert.deepEqual(q.interval.values[i][j], [round1(row[column("T_int_lo")]), round1(row[column("T_int_hi")])], `interval ${id} ${row[column("raw")]}`);
+    count++;
   }
-  assert.equal(anzahl, q.zeilen.length * q.spalten.length);
+  assert.equal(count, q.rows.length * q.columns.length);
 });
 
-// --- RFQ-6 (Spitzer et al., 2021, Tab. 4) -----------------------------------
+// --- RFQ-6 (Spitzer et al., 2021, Table 4) ----------------------------------------
 
-const rfq = lade("rfq.json");
-pruefe("RFQ-6: Gesamt 2,17 -> Prozentrang 50 (Tab. 4)", () => {
-  assert.deepEqual(ergebnis(rfq, "spitzer2021", "mittelwert", 2.17, { art: "gesamt" }).ergebnis, { status: "genau", von: 50, bis: 50 });
+const rfq = load("rfq.json");
+check("RFQ-6: total 2.17 -> percentile rank 50 (Table 4)", () => {
+  assert.deepEqual(result(rfq, "spitzer2021", "mean", 2.17, { type: "total" }).result, { status: "exact", from: 50, to: 50 });
 });
-pruefe("RFQ-6: Summe 13 (= 2,17) wie Mittelwert 2,17", () => {
-  const e = ergebnis(rfq, "spitzer2021", "summe", 13, { art: "gesamt" });
-  assert.equal(e.roh, 2.17);
-  assert.equal(e.ergebnis.von, 50);
+check("RFQ-6: sum 13 (= 2.17) as mean 2.17", () => {
+  const e = result(rfq, "spitzer2021", "sum", 13, { type: "total" });
+  assert.equal(e.raw, 2.17);
+  assert.equal(e.result.from, 50);
 });
-pruefe("RFQ-6: 1,00 -> Prozentrang 5 bis 15 (Bindung)", () => {
-  assert.deepEqual(ergebnis(rfq, "spitzer2021", "mittelwert", 1, { art: "gesamt" }).ergebnis, { status: "genau", von: 5, bis: 15 });
+check("RFQ-6: 1.00 -> percentile rank 5 to 15 (tie)", () => {
+  assert.deepEqual(result(rfq, "spitzer2021", "mean", 1, { type: "total" }).result, { status: "exact", from: 5, to: 15 });
 });
-pruefe("RFQ-6: Männer 2,50 -> zwischen PR 60 und 65; 5,00 -> über PR 95", () => {
-  const m = { art: "geschlecht", geschlecht: "m" };
-  assert.deepEqual(ergebnis(rfq, "spitzer2021", "mittelwert", 2.5, m).ergebnis, { status: "zwischen", von: 60, bis: 65 });
-  assert.deepEqual(ergebnis(rfq, "spitzer2021", "mittelwert", 5, m).ergebnis, { status: "ueber", grenze: 95 });
+check("RFQ-6: men 2.50 -> between PR 60 and 65; 5.00 -> above PR 95", () => {
+  const m = { type: "gender", gender: "m" };
+  assert.deepEqual(result(rfq, "spitzer2021", "mean", 2.5, m).result, { status: "between", from: 60, to: 65 });
+  assert.deepEqual(result(rfq, "spitzer2021", "mean", 5, m).result, { status: "above", limit: 95 });
 });
 
-// --- Gemeinsame Metrik (Zimmermann et al., 2020, Tabelle S4) ----------------
+// --- Common metric (Zimmermann et al., 2020, Table S4) ----------------------------
 
-const sefp = lade("sefp-s.json");
-const saspd = lade("saspd.json");
-const gesamt = { art: "gesamt" };
-pruefe("Gemeinsame Metrik: Zeilenzahl je Instrument wie in Tabelle S4", () => {
-  const zeilen = (d) => d.quellen.find((q) => q.id === "gemeinsame_metrik").zeilen.length;
-  assert.deepEqual([zeilen(ipo), zeilen(lpfs), zeilen(sefp), zeilen(saspd)], [65, 37, 241, 28]);
+const sefp = load("sefp-s.json");
+const saspd = load("saspd.json");
+const total = { type: "total" };
+check("Common metric: number of rows per instrument as in Table S4", () => {
+  const rows = (d) => d.sources.find((q) => q.id === "common_metric").rows.length;
+  assert.deepEqual([rows(ipo), rows(lpfs), rows(sefp), rows(saspd)], [65, 37, 241, 28]);
 });
-pruefe("Gemeinsame Metrik: Ankerwerte aus dem Artikeltext liegen bei T 50 und T 70 (IPO 1,69/3,56; LPFS-BF 17/40; SEFP-S 1,66/2,90; SASPD 4/15)", () => {
-  const nah = (def, modus, wert, t) => {
-    const w = ergebnis(def, "gemeinsame_metrik", modus, wert, gesamt).ergebnis.wert;
-    assert.ok(Math.abs(w - t) < 1.5, `${def.instrument} ${wert}: ${w}`);
+check("Common metric: anchor values from the article text lie at T 50 and T 70 (IPO 1.69/3.56; LPFS-BF 17/40; SEFP-S 1.66/2.90; SASPD 4/15)", () => {
+  const near = (def, mode, value, tScore) => {
+    const w = result(def, "common_metric", mode, value, total).result.value;
+    assert.ok(Math.abs(w - tScore) < 1.5, `${def.instrument} ${value}: ${w}`);
   };
-  nah(ipo, "mittelwert", 1.69, 50); nah(ipo, "mittelwert", 3.56, 70);
-  nah(lpfs, "summe", 17, 50); nah(lpfs, "summe", 40, 70);
-  nah(sefp, "mittelwert", 1.66, 50); nah(sefp, "mittelwert", 2.9, 70);
-  nah(saspd, "summe", 4, 50); nah(saspd, "summe", 15, 70);
+  near(ipo, "mean", 1.69, 50); near(ipo, "mean", 3.56, 70);
+  near(lpfs, "sum", 17, 50); near(lpfs, "sum", 40, 70);
+  near(sefp, "mean", 1.66, 50); near(sefp, "mean", 2.9, 70);
+  near(saspd, "sum", 4, 50); near(saspd, "sum", 15, 70);
 });
-pruefe("Gemeinsame Metrik: IPO-16 3,56 -> T 69,67; SASPD 15 -> T 69,60 (Tab. S4)", () => {
-  assert.equal(ergebnis(ipo, "gemeinsame_metrik", "mittelwert", 3.56, gesamt).ergebnis.wert, 69.67);
-  assert.equal(ergebnis(saspd, "gemeinsame_metrik", "summe", 15, gesamt).ergebnis.wert, 69.6);
+check("Common metric: IPO-16 3.56 -> T 69.67; SASPD 15 -> T 69.60 (Table S4)", () => {
+  assert.equal(result(ipo, "common_metric", "mean", 3.56, total).result.value, 69.67);
+  assert.equal(result(saspd, "common_metric", "sum", 15, total).result.value, 69.6);
 });
-pruefe("Gemeinsame Metrik: Rasterabgleich (IPO-16 Summe 58 = 3,625, in S4 als 3,62; SEFP-S 1,03 = Summe 82 -> Zeile 1,02)", () => {
-  const a = ergebnis(ipo, "gemeinsame_metrik", "summe", 58, gesamt);
-  assert.equal(a.raster.roh, 3.62);
-  assert.equal(a.ergebnis.wert, 70.3);
-  const b = ergebnis(ipo, "gemeinsame_metrik", "mittelwert", 3.63, gesamt);
-  assert.equal(b.ergebnis.wert, 70.3);
-  const c = ergebnis(sefp, "gemeinsame_metrik", "mittelwert", 1.03, gesamt);
-  assert.equal(c.raster.summe, 82);
-  assert.equal(c.ergebnis.wert, 23.07);
-  // Die publizierte IPO-Normtabelle rundet dagegen kaufmännisch (2,375 -> 2,38)
-  assert.equal(ergebnis(ipo, "zimmermann2015", "summe", 38, { art: "geschlecht_alter", geschlecht: "w", alter: 50 }).roh, 2.38);
-});
-
-// --- PDS-ICD-11 (Zimmermann et al., 2023, Tabelle S6) -----------------------
-
-const pds = lade("pds-icd11.json");
-pruefe("PDS-ICD-11 deskriptiv: gesamt 10 -> T 61; 61–74 Jahre, 13 -> T 70 (Tdes)", () => {
-  assert.equal(ergebnis(pds, "zimmermann2023_deskriptiv", "summe", 10, gesamt).ergebnis.wert, 61);
-  const e = ergebnis(pds, "zimmermann2023_deskriptiv", "summe", 13, { art: "alter", alter: 70 });
-  assert.equal(e.gruppe.id, "a_61_74");
-  assert.equal(e.ergebnis.wert, 70);
-});
-pruefe("PDS-ICD-11 deskriptiv: 31–40 Jahre enden bei 19 (T 76); ohne Alter oder über 74 keine Gruppe", () => {
-  assert.deepEqual(ergebnis(pds, "zimmermann2023_deskriptiv", "summe", 20, { art: "alter", alter: 35 }).ergebnis,
-    { status: "ueber", grenze: { roh: 19, wert: 76 } });
-  assert.equal(ergebnis(pds, "zimmermann2023_deskriptiv", "summe", 20, { art: "alter" }).fehler.gruppe, "alter");
-  assert.match(ergebnis(pds, "zimmermann2023_deskriptiv", "summe", 20, { art: "alter", alter: 80 }).fehler.gruppe, /18 bis 74/);
-  assert.equal(ergebnis(pds, "zimmermann2023_deskriptiv", "summe", 20, { art: "alter", alter: 40, geschlecht: "" }).gruppe.id, "a_31_40");
-});
-pruefe("PDS-ICD-11 modellbasiert: 0 -> T 36 [24, 49], 18 -> T 70 [63, 76], 32 -> T 90 [81, 100] (TGRM)", () => {
-  const t = (w) => ergebnis(pds, "zimmermann2023_grm", "summe", w, gesamt).ergebnis;
-  assert.deepEqual(t(0), { status: "genau", roh: 0, wert: 36, intervall: { unten: 24, oben: 49, niveau: 95, typ: "individuell" } });
-  assert.deepEqual(t(18).intervall, { unten: 63, oben: 76, niveau: 95, typ: "individuell" });
-  assert.equal(t(32).wert, 90);
-  assert.match(ergebnis(pds, "zimmermann2023_grm", "summe", 33, gesamt).fehler.wert, /zwischen 0 und 32/);
+check("Common metric: grid matching (IPO-16 sum 58 = 3.625, in S4 as 3.62; SEFP-S 1.03 = sum 82 -> row 1.02)", () => {
+  const a = result(ipo, "common_metric", "sum", 58, total);
+  assert.equal(a.grid.raw, 3.62);
+  assert.equal(a.result.value, 70.3);
+  const b = result(ipo, "common_metric", "mean", 3.63, total);
+  assert.equal(b.result.value, 70.3);
+  const c = result(sefp, "common_metric", "mean", 1.03, total);
+  assert.equal(c.grid.sum, 82);
+  assert.equal(c.result.value, 23.07);
+  // The published IPO norm table, by contrast, rounds half up (2.375 -> 2.38)
+  assert.equal(result(ipo, "zimmermann2015", "sum", 38, { type: "gender_age", gender: "f", age: 50 }).raw, 2.38);
 });
 
-console.log(`\n${n} Prüfungen bestanden.`);
+// --- PDS-ICD-11 (Zimmermann et al., 2023, Table S6) -------------------------------
+
+const pds = load("pds-icd11.json");
+check("PDS-ICD-11 descriptive: total 10 -> T 61; 61–74 years, 13 -> T 70 (Tdes)", () => {
+  assert.equal(result(pds, "zimmermann2023_descriptive", "sum", 10, total).result.value, 61);
+  const e = result(pds, "zimmermann2023_descriptive", "sum", 13, { type: "age", age: 70 });
+  assert.equal(e.group.id, "a_61_74");
+  assert.equal(e.result.value, 70);
+});
+check("PDS-ICD-11 descriptive: 31–40 years end at 19 (T 76); without an age or above 74 no group", () => {
+  assert.deepEqual(result(pds, "zimmermann2023_descriptive", "sum", 20, { type: "age", age: 35 }).result,
+    { status: "above", limit: { raw: 19, value: 76 } });
+  assert.equal(result(pds, "zimmermann2023_descriptive", "sum", 20, { type: "age" }).error.group, "age");
+  assert.match(result(pds, "zimmermann2023_descriptive", "sum", 20, { type: "age", age: 80 }).error.group, /18 bis 74/);
+  assert.equal(result(pds, "zimmermann2023_descriptive", "sum", 20, { type: "age", age: 40, gender: "" }).group.id, "a_31_40");
+});
+check("PDS-ICD-11 model-based: 0 -> T 36 [24, 49], 18 -> T 70 [63, 76], 32 -> T 90 [81, 100] (TGRM)", () => {
+  const at = (w) => result(pds, "zimmermann2023_grm", "sum", w, total).result;
+  assert.deepEqual(at(0), { status: "exact", raw: 0, value: 36, interval: { lower: 24, upper: 49, level: 95, type: "individual" } });
+  assert.deepEqual(at(18).interval, { lower: 63, upper: 76, level: 95, type: "individual" });
+  assert.equal(at(32).value, 90);
+  assert.match(result(pds, "zimmermann2023_grm", "sum", 33, total).error.value, /zwischen 0 und 32/);
+});
+
+console.log(`\n${n} checks passed.`);

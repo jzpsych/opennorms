@@ -1,20 +1,20 @@
 ---
 title: "Level of Personality Functioning Scale – Brief Form 2.0"
 subtitle: "LPFS-BF 2.0, deutsche Übersetzung"
-kuerzel: "LPFS-BF 2.0"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "Bevölkerungsnormen, gemeinsame Metrik"
-bereich: "Persönlichkeitsfunktionsniveau"
-rechner: "lpfs-bf"
+abbreviation: "LPFS-BF 2.0"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "Bevölkerungsnormen, gemeinsame Metrik"
+area: "Persönlichkeitsfunktionsniveau"
+calculator: "lpfs-bf"
 description: "Kurzskala zum Funktionsniveau der Persönlichkeit nach dem Alternativen DSM-5-Modell."
 ---
 
 Die LPFS-BF 2.0 (Weekers et al., 2019) erfasst mit 12 Items das Funktionsniveau der Persönlichkeit nach Kriterium A des Alternativen DSM-5-Modells für Persönlichkeitsstörungen, getrennt nach Problemen mit dem Selbst und Problemen in Beziehungen. Die deutsche Fassung wurde in einer repräsentativen Bevölkerungsstichprobe (*n* = 2.470) und einer zweiten nichtklinischen Stichprobe (*n* = 849) geprüft und normiert; die Zwei-Faktoren-Struktur des Originals ließ sich in beiden Stichproben bestätigen (Spitzer et al., 2021).
 
-[Normwert berechnen](../calculators/lpfs-bf.qmd){.btn .btn-primary .knopf-rechner}
+[Normwert berechnen](../calculators/lpfs-bf.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung, rückübersetzt und vom Autor des Originals (J. Hutsebaut) freigegeben</td></tr>
 <tr><th>Aufbau</th><td>12 Items; Subskalen Selbst (6 Items) und Interpersonal (6 Items)</td></tr>
 <tr><th>Antwortformat</th><td>vierstufig: „trifft überhaupt nicht zu“ (1), „trifft eher nicht zu“ (2), „trifft eher zu“ (3), „trifft genau zu“ (4)</td></tr>

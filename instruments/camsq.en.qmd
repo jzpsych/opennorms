@@ -1,17 +1,17 @@
 ---
 title: "Certainty About Mental States Questionnaire"
 subtitle: "CAMSQ, German and English versions"
-kuerzel: "CAMSQ"
-art: "Original development"
-sprachen: "German, English"
-normen: "None available"
-bereich: "Mentalizing"
+abbreviation: "CAMSQ"
+origin: "Original development"
+languages: "German, English"
+norms: "None available"
+area: "Mentalizing"
 description: "Self-report measure of certainty about one's own mental states and those of other people."
 ---
 
 The CAMSQ assesses by self-report how certain people are in recognizing their own mental states and those of other people. The German and English versions were developed in parallel and back-translated (Müller, Wendt, & Zimmermann, 2023).
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>Original development of the research group</td></tr>
 <tr><th>Structure</th><td>20 items, 10 each for the Self-Certainty and Other-Certainty scales</td></tr>
 <tr><th>Response format</th><td>Seven-point frequency scale, from 1 (“never”) to 7 (“always”)</td></tr>

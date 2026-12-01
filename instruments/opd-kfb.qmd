@@ -1,11 +1,11 @@
 ---
 title: "OPD-Konfliktfragebogen"
 subtitle: "OPD-KFB, deutschsprachige Version (im Artikel: OPD-KF)"
-kuerzel: "OPD-KFB"
-art: "Eigenentwicklung"
-sprachen: "Deutsch"
-normen: "keine hinterlegt"
-bereich: "Konflikte"
+abbreviation: "OPD-KFB"
+origin: "Eigenentwicklung"
+languages: "Deutsch"
+norms: "keine hinterlegt"
+area: "Konflikte"
 description: "Selbstbericht zu psychodynamischen Konflikten nach der Operationalisierten Psychodynamischen Diagnostik."
 ---
 
@@ -19,7 +19,7 @@ Der OPD-Konfliktfragebogen erfasst im Selbstbericht, wie Menschen unbewusste Kon
 **Kurzform.** Inzwischen gibt es eine Kurzform des OPD-Konfliktfragebogens. Diese Seite beschreibt die ursprüngliche Fassung mit 66 Items.
 :::
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Entwicklung der Autorengruppe auf Grundlage der OPD</td></tr>
 <tr><th>Aufbau</th><td>66 Items in 13 Skalen: aktiver und passiver Modus für die Konflikte Abhängigkeit vs. Individuation, Unterwerfung vs. Kontrolle, Versorgung vs. Autarkie, Selbstwert, Schuld und ödipaler Konflikt sowie die abgewehrte Konflikt- und Gefühlswahrnehmung. Für den Identitätskonflikt fanden sich nicht genug geeignete Items</td></tr>
 <tr><th>Antwortformat</th><td>fünfstufig, von „trifft gar nicht zu“ bis „trifft völlig zu“</td></tr>

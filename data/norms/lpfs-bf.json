@@ -1,19 +1,19 @@
 {
- "formatversion": 2,
+ "format_version": 3,
  "instrument": "LPFS-BF 2.0",
  "name": "Level of Personality Functioning Scale – Brief Form 2.0",
- "rohwert": {
-  "bezeichnung": "LPFS-BF-Gesamtwert",
-  "bezeichnung_en": "LPFS-BF total score",
-  "art": "summe",
+ "raw_score": {
+  "label": "LPFS-BF-Gesamtwert",
+  "label_en": "LPFS-BF total score",
+  "type": "sum",
   "items": 12,
   "item_min": 1,
   "item_max": 4,
-  "dezimalen": 0,
-  "erklaerung": "Summe der 12 Items (Antworten 1 bis 4)",
-  "erklaerung_en": "Sum of the 12 items (responses 1 to 4)",
-  "itemeingabe": {
-   "bloecke": [
+  "decimals": 0,
+  "explanation": "Summe der 12 Items (Antworten 1 bis 4)",
+  "explanation_en": "Sum of the 12 items (responses 1 to 4)",
+  "item_entry": {
+   "blocks": [
     {
      "items": [
       1,
@@ -29,17 +29,17 @@
       11,
       12
      ],
-     "werte": [
+     "values": [
       1,
       4
      ]
     }
    ],
-   "hinweis": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („trifft überhaupt nicht zu“) bis 4 („trifft genau zu“).",
-   "hinweis_en": "Enter the responses as they were marked: 1 (“trifft überhaupt nicht zu” [not at all true]) to 4 (“trifft genau zu” [exactly true]).",
-   "subskalen": [
+   "note": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („trifft überhaupt nicht zu“) bis 4 („trifft genau zu“).",
+   "note_en": "Enter the responses as they were marked: 1 (“trifft überhaupt nicht zu” [not at all true]) to 4 (“trifft genau zu” [exactly true]).",
+   "subscales": [
     {
-     "id": "selbst",
+     "id": "self",
      "name": "Selbst",
      "name_en": "Self",
      "items": [
@@ -50,7 +50,7 @@
       5,
       6
      ],
-     "art": "summe"
+     "type": "sum"
     },
     {
      "id": "interpersonal",
@@ -64,10 +64,10 @@
       11,
       12
      ],
-     "art": "summe"
+     "type": "sum"
     }
    ],
-   "beispiel": {
+   "example": {
     "1": 3,
     "2": 2,
     "3": 3,
@@ -83,34 +83,34 @@
    }
   }
  },
- "quellen": [
+ "sources": [
   {
    "id": "spitzer2021",
-   "art": "publiziert",
-   "grundlage": "verteilung",
-   "prozentrang": "kumulativ",
+   "type": "published",
+   "basis": "distribution",
+   "percentile_rank": "cumulative",
    "n": 2470,
-   "titel": "Publizierte Normen",
-   "titel_en": "Published norms",
-   "kurz": "Spitzer et al. (2021)",
-   "zitation": "Spitzer, C., Müller, S., Kerber, A., Hutsebaut, J., Brähler, E., & Zimmermann, J. (2021). Die deutsche Version der Level of Personality Functioning Scale-Brief Form 2.0 (LPFS-BF): Faktorenstruktur, konvergente Validität und Normwerte in der Allgemeinbevölkerung. Psychotherapie, Psychosomatik, Medizinische Psychologie, 71(7), 284–293. https://doi.org/10.1055/a-1343-2396",
-   "fundstelle": "Tab. 5",
-   "fundstelle_en": "Table 5",
-   "stichprobe": "bevölkerungsrepräsentative Stichprobe, n = 2.470 (1.233 Männer, 1.237 Frauen)",
-   "stichprobe_en": "Population-representative sample, n = 2,470 (1,233 men, 1,237 women)",
-   "kennwert": "T",
-   "methode": "T-Werte aus der relativen kumulativen Häufigkeitsverteilung",
-   "methode_en": "T scores from the relative cumulative frequency distribution",
-   "hinweis": "Die Tabellen enthalten nur beobachtete Gesamtwerte; für 39, 42, 45, 47 und 48 gibt es keine Werte. In den Tabellen nach Alter und Geschlecht enden die Spalten beim höchsten Wert, der in der jeweiligen Gruppe vorkam; einige Gruppen sind klein (Frauen unter 21 Jahren: n = 34).",
-   "hinweis_en": "The tables contain only observed total scores; there are no values for 39, 42, 45, 47, and 48. In the tables by age and gender, the columns end at the highest score observed in each group; some groups are small (women under 21 years: n = 34).",
-   "bezugsgruppen": [
-    "gesamt",
-    "geschlecht",
-    "geschlecht_alter"
+   "title": "Publizierte Normen",
+   "title_en": "Published norms",
+   "short": "Spitzer et al. (2021)",
+   "citation": "Spitzer, C., Müller, S., Kerber, A., Hutsebaut, J., Brähler, E., & Zimmermann, J. (2021). Die deutsche Version der Level of Personality Functioning Scale-Brief Form 2.0 (LPFS-BF): Faktorenstruktur, konvergente Validität und Normwerte in der Allgemeinbevölkerung. Psychotherapie, Psychosomatik, Medizinische Psychologie, 71(7), 284–293. https://doi.org/10.1055/a-1343-2396",
+   "location": "Tab. 5",
+   "location_en": "Table 5",
+   "sample": "bevölkerungsrepräsentative Stichprobe, n = 2.470 (1.233 Männer, 1.237 Frauen)",
+   "sample_en": "Population-representative sample, n = 2,470 (1,233 men, 1,237 women)",
+   "score": "T",
+   "method": "T-Werte aus der relativen kumulativen Häufigkeitsverteilung",
+   "method_en": "T scores from the relative cumulative frequency distribution",
+   "note": "Die Tabellen enthalten nur beobachtete Gesamtwerte; für 39, 42, 45, 47 und 48 gibt es keine Werte. In den Tabellen nach Alter und Geschlecht enden die Spalten beim höchsten Wert, der in der jeweiligen Gruppe vorkam; einige Gruppen sind klein (Frauen unter 21 Jahren: n = 34).",
+   "note_en": "The tables contain only observed total scores; there are no values for 39, 42, 45, 47, and 48. In the tables by age and gender, the columns end at the highest score observed in each group; some groups are small (women under 21 years: n = 34).",
+   "reference_groups": [
+    "total",
+    "gender",
+    "gender_age"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "gesamt",
+     "id": "total",
      "name": "Gesamtstichprobe",
      "name_en": "Total sample",
      "n": 2470
@@ -119,219 +119,219 @@
      "id": "m",
      "name": "Männer",
      "name_en": "Men",
-     "geschlecht": "m",
+     "gender": "m",
      "n": 1233
     },
     {
-     "id": "w",
+     "id": "f",
      "name": "Frauen",
      "name_en": "Women",
-     "geschlecht": "w",
+     "gender": "f",
      "n": 1237
     },
     {
-     "id": "w_u21",
+     "id": "f_under21",
      "name": "Frauen, unter 21 Jahre",
      "name_en": "Women, under 21 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       null,
       20
      ],
      "n": 34,
-     "fundstelle": "Online-Anhang, Tab. 6",
-     "fundstelle_en": "Online appendix, Table 6"
+     "location": "Online-Anhang, Tab. 6",
+     "location_en": "Online appendix, Table 6"
     },
     {
-     "id": "w_21_30",
+     "id": "f_21_30",
      "name": "Frauen, 21–30 Jahre",
      "name_en": "Women, 21–30 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       21,
       30
      ],
      "n": 163,
-     "fundstelle": "Online-Anhang, Tab. 6",
-     "fundstelle_en": "Online appendix, Table 6"
+     "location": "Online-Anhang, Tab. 6",
+     "location_en": "Online appendix, Table 6"
     },
     {
-     "id": "w_31_40",
+     "id": "f_31_40",
      "name": "Frauen, 31–40 Jahre",
      "name_en": "Women, 31–40 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       31,
       40
      ],
      "n": 184,
-     "fundstelle": "Online-Anhang, Tab. 6",
-     "fundstelle_en": "Online appendix, Table 6"
+     "location": "Online-Anhang, Tab. 6",
+     "location_en": "Online appendix, Table 6"
     },
     {
-     "id": "w_41_50",
+     "id": "f_41_50",
      "name": "Frauen, 41–50 Jahre",
      "name_en": "Women, 41–50 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       41,
       50
      ],
      "n": 218,
-     "fundstelle": "Online-Anhang, Tab. 6",
-     "fundstelle_en": "Online appendix, Table 6"
+     "location": "Online-Anhang, Tab. 6",
+     "location_en": "Online appendix, Table 6"
     },
     {
-     "id": "w_51_60",
+     "id": "f_51_60",
      "name": "Frauen, 51–60 Jahre",
      "name_en": "Women, 51–60 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       51,
       60
      ],
      "n": 278,
-     "fundstelle": "Online-Anhang, Tab. 6",
-     "fundstelle_en": "Online appendix, Table 6"
+     "location": "Online-Anhang, Tab. 6",
+     "location_en": "Online appendix, Table 6"
     },
     {
-     "id": "w_61_70",
+     "id": "f_61_70",
      "name": "Frauen, 61–70 Jahre",
      "name_en": "Women, 61–70 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       61,
       70
      ],
      "n": 178,
-     "fundstelle": "Online-Anhang, Tab. 6",
-     "fundstelle_en": "Online appendix, Table 6"
+     "location": "Online-Anhang, Tab. 6",
+     "location_en": "Online appendix, Table 6"
     },
     {
-     "id": "w_ue70",
+     "id": "f_over70",
      "name": "Frauen, über 70 Jahre",
      "name_en": "Women, over 70 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       71,
       null
      ],
      "n": 182,
-     "fundstelle": "Online-Anhang, Tab. 6",
-     "fundstelle_en": "Online appendix, Table 6"
+     "location": "Online-Anhang, Tab. 6",
+     "location_en": "Online appendix, Table 6"
     },
     {
-     "id": "m_u21",
+     "id": "m_under21",
      "name": "Männer, unter 21 Jahre",
      "name_en": "Men, under 21 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       null,
       20
      ],
      "n": 44,
-     "fundstelle": "Online-Anhang, Tab. 7",
-     "fundstelle_en": "Online appendix, Table 7"
+     "location": "Online-Anhang, Tab. 7",
+     "location_en": "Online appendix, Table 7"
     },
     {
      "id": "m_21_30",
      "name": "Männer, 21–30 Jahre",
      "name_en": "Men, 21–30 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       21,
       30
      ],
      "n": 174,
-     "fundstelle": "Online-Anhang, Tab. 7",
-     "fundstelle_en": "Online appendix, Table 7"
+     "location": "Online-Anhang, Tab. 7",
+     "location_en": "Online appendix, Table 7"
     },
     {
      "id": "m_31_40",
      "name": "Männer, 31–40 Jahre",
      "name_en": "Men, 31–40 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       31,
       40
      ],
      "n": 191,
-     "fundstelle": "Online-Anhang, Tab. 7",
-     "fundstelle_en": "Online appendix, Table 7"
+     "location": "Online-Anhang, Tab. 7",
+     "location_en": "Online appendix, Table 7"
     },
     {
      "id": "m_41_50",
      "name": "Männer, 41–50 Jahre",
      "name_en": "Men, 41–50 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       41,
       50
      ],
      "n": 199,
-     "fundstelle": "Online-Anhang, Tab. 7",
-     "fundstelle_en": "Online appendix, Table 7"
+     "location": "Online-Anhang, Tab. 7",
+     "location_en": "Online appendix, Table 7"
     },
     {
      "id": "m_51_60",
      "name": "Männer, 51–60 Jahre",
      "name_en": "Men, 51–60 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       51,
       60
      ],
      "n": 254,
-     "fundstelle": "Online-Anhang, Tab. 7",
-     "fundstelle_en": "Online appendix, Table 7"
+     "location": "Online-Anhang, Tab. 7",
+     "location_en": "Online appendix, Table 7"
     },
     {
      "id": "m_61_70",
      "name": "Männer, 61–70 Jahre",
      "name_en": "Men, 61–70 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       61,
       70
      ],
      "n": 216,
-     "fundstelle": "Online-Anhang, Tab. 7",
-     "fundstelle_en": "Online appendix, Table 7"
+     "location": "Online-Anhang, Tab. 7",
+     "location_en": "Online appendix, Table 7"
     },
     {
-     "id": "m_ue70",
+     "id": "m_over70",
      "name": "Männer, über 70 Jahre",
      "name_en": "Men, over 70 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       71,
       null
      ],
      "n": 155,
-     "fundstelle": "Online-Anhang, Tab. 7",
-     "fundstelle_en": "Online appendix, Table 7"
+     "location": "Online-Anhang, Tab. 7",
+     "location_en": "Online appendix, Table 7"
     }
    ],
-   "spalten": [
-    "gesamt",
+   "columns": [
+    "total",
     "m",
-    "w",
-    "w_u21",
-    "w_21_30",
-    "w_31_40",
-    "w_41_50",
-    "w_51_60",
-    "w_61_70",
-    "w_ue70",
-    "m_u21",
+    "f",
+    "f_under21",
+    "f_21_30",
+    "f_31_40",
+    "f_41_50",
+    "f_51_60",
+    "f_61_70",
+    "f_over70",
+    "m_under21",
     "m_21_30",
     "m_31_40",
     "m_41_50",
     "m_51_60",
     "m_61_70",
-    "m_ue70"
+    "m_over70"
    ],
-   "zeilen": [
+   "rows": [
     [
      12,
      45,
@@ -975,39 +975,39 @@
    ]
   },
   {
-   "id": "gemeinsame_metrik",
-   "art": "gemeinsame_metrik",
-   "grundlage": "gemeinsame_metrik",
-   "titel": "Gemeinsame Metrik",
-   "titel_en": "Common metric",
-   "kurz": "Zimmermann et al. (2020)",
-   "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
-   "fundstelle": "Online-Supplement, Tabelle S4",
-   "fundstelle_en": "Online supplement, Table S4",
-   "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
-   "stichprobe_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
-   "kennwert": "T",
-   "dezimalen_kennwert": 1,
-   "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
-   "methode_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
-   "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
-   "hinweis_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
-   "rohwert_hinweis": "LPFS-BF-Gesamtwert",
-   "abgleich": "raster",
-   "bezugsgruppen": [
-    "gesamt"
+   "id": "common_metric",
+   "type": "common_metric",
+   "basis": "common_metric",
+   "title": "Gemeinsame Metrik",
+   "title_en": "Common metric",
+   "short": "Zimmermann et al. (2020)",
+   "citation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
+   "location": "Online-Supplement, Tabelle S4",
+   "location_en": "Online supplement, Table S4",
+   "sample": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "sample_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
+   "score": "T",
+   "score_decimals": 1,
+   "method": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "method_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
+   "note": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "note_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
+   "raw_score_note": "LPFS-BF-Gesamtwert",
+   "matching": "grid",
+   "reference_groups": [
+    "total"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "gesamt",
+     "id": "total",
      "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)",
      "name_en": "General population (referenced via the IPO-16 norm sample)"
     }
    ],
-   "spalten": [
-    "gesamt"
+   "columns": [
+    "total"
    ],
-   "zeilen": [
+   "rows": [
     [
      12,
      41.04
@@ -1157,13 +1157,13 @@
      81.21
     ]
    ],
-   "intervall": {
-    "typ": "individuell",
-    "art": "standardfehler",
-    "niveau": 95,
+   "interval": {
+    "type": "individual",
+    "format": "standard_error",
+    "level": 95,
     "z": 1.96,
-    "faktor": 7.766,
-    "werte": [
+    "factor": 7.766,
+    "values": [
      0.54,
      0.44,
      0.39,
@@ -1202,8 +1202,8 @@
      0.42,
      0.47
     ],
-    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
-    "erklaerung_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
+    "explanation": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
+    "explanation_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
    }
   }
  ]

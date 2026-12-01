@@ -1,8 +1,8 @@
 project:
   type: website
   output-dir: _site
-  # nur die Seiten rendern, nicht README.md, LICENSE.md oder docs/; die englischen
-  # Schwesterdateien (*.en.qmd) rendert tools/render.py in einem eigenen Lauf
+  # render only the pages, not README.md, LICENSE.md, or docs/; tools/render.py
+  # renders the English sister files (*.en.qmd) in a run of their own
   render:
     - "*.qmd"
     - "instruments/*.qmd"
@@ -10,18 +10,18 @@ project:
     - "!*.en.qmd"
     - "!instruments/*.en.qmd"
     - "!calculators/*.en.qmd"
-  # Dateien, die die Rechner zur Laufzeit laden, unverändert mitkopieren. Der
-  # Schrägstrich am Anfang bindet das Muster an den Projektordner; ohne ihn
-  # träfe "data/**" auch die Rohdaten unter norming/<instrument>/data/
+  # copy the files that the calculators load at run time unchanged. The leading
+  # slash anchors the pattern to the project folder; without it, "data/**"
+  # would also match the raw data under norming/<instrument>/data/
   resources:
     - "/js/**"
     - "/data/**"
     - "/materials/**"
     - "/assets/og-image.png"
-  # Quarto-Modul ohne Browserspeicher, siehe Skript
+  # Quarto module without browser storage, see the script
   post-render: tools/post_render.py
 
-# Sprachfassungen: _quarto-de.yml (Voreinstellung) und _quarto-en.yml
+# language versions: _quarto-de.yml (default) and _quarto-en.yml
 profile:
   default: de
   group:
@@ -50,5 +50,5 @@ format:
     toc: true
     smooth-scroll: true
     anchor-sections: false
-    # keine externen Schriften, Skripte oder Formelsätze laden
+    # load no external fonts, scripts, or math typesetting
     html-math-method: plain

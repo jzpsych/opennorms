@@ -1,17 +1,17 @@
 ---
 title: "Subjective Emptiness Scale"
 subtitle: "SES, German translation"
-kuerzel: "SES"
-art: "Translation"
-sprachen: "German"
-normen: "Population norms"
-bereich: "Self-experience"
+abbreviation: "SES"
+origin: "Translation"
+languages: "German"
+norms: "Population norms"
+area: "Self-experience"
 description: "Self-report measure of subjective emptiness."
 ---
 
 The SES (Price et al., 2020) uses five items to assess how strongly people have experienced a feeling of inner emptiness during the past two weeks. The authorized German version was first used in a diagnostically mixed sample of psychotherapy inpatients (Konjusha et al., 2021) and then tested and normed in a sample representative of Germany (*N* = 2,508; Seifert et al., 2026). In both studies, the scale proved to be unidimensional.
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German translation with independent forward and back translation. According to Konjusha et al. (2021), A. Konjusha and J. Zimmermann translated the items independently of each other; C. J. Hopwood, one of the original authors, approved the back translation</td></tr>
 <tr><th>Structure</th><td>5 items, one total score; reference period: the past two weeks</td></tr>
 <tr><th>Response format</th><td>Four-point, from 1 (“stimmt überhaupt nicht” [not at all true]) to 4 (“stimmt voll und ganz” [completely true]). Konjusha et al. (2021) coded the responses from 0 to 3 (according to the preprint); the norm values of Seifert et al. (2026) apply to the coding from 1 to 4</td></tr>

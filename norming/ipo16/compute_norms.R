@@ -1,210 +1,210 @@
 #!/usr/bin/env Rscript
-# IPO-16: Normen mit normpipe aus den Rohdaten der Normstichprobe
+# IPO-16: norms with normpipe from the raw data of the norm sample
 #
-# Aufruf, aus dem Hauptordner des Repositorys:
+# Run from the main folder of the repository:
 #
-#   Rscript norming/ipo16/compute_norms.R [Rohdaten] [Ausgabeordner] [Optionen]
+#   Rscript norming/ipo16/compute_norms.R [raw data] [output folder] [options]
 #
-#   [Rohdaten]       Datensatz der Bevölkerungsumfrage als SPSS-Datei (.sav) oder
-#                    CSV-Datei. Voreinstellung: norming/ipo16/data/R21_BENECKE.SAV.
-#                    Die Datei enthält Einzeldaten und gehört nicht ins Repository.
-#   [Ausgabeordner]  Voreinstellung: norming/ipo16/output
+#   [raw data]       data set of the population survey as an SPSS file (.sav) or
+#                    CSV file. Default: norming/ipo16/data/R21_BENECKE.SAV.
+#                    The file contains individual data and does not belong in
+#                    the repository.
+#   [output folder]  default: norming/ipo16/output
 #
-# Optionen:
-#   --ungewichtet    ohne Umfragegewicht rechnen. Voreinstellung ist die
-#                    gewichtete Stichprobe.
-#   --kumulativ      Prozentrang als P(X <= x) wie in den publizierten Normen
-#                    statt als Prozentrangmitte (Voreinstellung von normpipe)
-#   --schnell        100 statt 1.000 Bootstrap-Ziehungen, zum Ausprobieren
-#   --nur-pruefen    nur Stichprobe bilden und mit der Publikation vergleichen
+# Options:
+#   --unweighted     compute without the survey weight. The default is the
+#                    weighted sample.
+#   --cumulative     percentile rank as P(X <= x) as in the published norms
+#                    instead of the midpoint percentile rank (normpipe default)
+#   --quick          100 instead of 1,000 bootstrap draws, for trying out
+#   --check-only     only build the sample and compare it with the publication
 #
-# Datengrundlage: Repräsentativbefragung der deutschsprachigen Wohnbevölkerung
-# ab 14 Jahren (USUMA GmbH im Auftrag der Universität Leipzig, Projekt 130101).
-# 2.508 Interviews vom 20.04. bis 19.06.2013; mehrstufige Zufallsstichprobe im
-# ADM-Stichprobensystem F2F (258 Flächen, Random Route, Zielperson per
-# Schwedenschlüssel); Ausschöpfung 57,5 %. Die Fragebögen wurden nach den
-# Angaben zur Person selbst ausgefüllt.
+# Data: representative survey of the German-speaking resident population aged
+# 14 and older (USUMA GmbH on behalf of Leipzig University, project 130101).
+# 2,508 interviews from 20 April to 19 June 2013; multistage random sample in
+# the ADM sampling system F2F (258 areas, random route, target person by Kish
+# grid); response rate 57.5%. The questionnaires were filled in by the
+# respondents themselves after the personal interview.
 #
-# Gewicht (Variable gewicht, Mittel 1): Anpassung der Haushaltsgrößen an den
-# Mikrozensus, Designgewicht proportional zur Zahl der Personen ab 14 Jahren im
-# Haushalt, danach iterative Anpassung an die Verteilung von Alter x Geschlecht
-# (14 Zellen) und Bundesland im Mikrozensus.
+# Weight (variable gewicht, mean 1): adjustment of household sizes to the
+# Mikrozensus, design weight proportional to the number of persons aged 14 and
+# older in the household, then iterative adjustment to the distribution of
+# age x gender (14 cells) and federal state in the Mikrozensus.
 #
-# Das Skript
-#   1. bildet die Normstichprobe wie Zimmermann et al. (2015): Personen mit
-#      höchstens zwei fehlenden Antworten im IPO-16 (N = 2.502),
-#   2. prüft, dass diese Stichprobe die publizierten Normtabellen ergibt
-#      (T-Werte aus der ungewichteten kumulativen Häufigkeitsverteilung je
-#      Geschlecht und Altersgruppe, verglichen mit data/norms/ipo16.json),
-#   3. berechnet mit normpipe und der Konfiguration ipo16.yml Normwerte je
-#      Geschlecht und Altersgruppe, für die Gesamtstichprobe und altersgenau,
-#      jeweils mit Normband, Intervall bei festen Normwerten und integriertem
-#      Intervall,
-#   4. schreibt die Tabellen in den Ausgabeordner und nennt den Aufruf, mit
-#      dem tools/import_normpipe.py daraus eine Normgrundlage für
-#      den Normrechner macht.
+# The script
+#   1. builds the norm sample as in Zimmermann et al. (2015): persons with at
+#      most two missing responses on the IPO-16 (N = 2,502),
+#   2. checks that this sample reproduces the published norm tables (T scores
+#      from the unweighted cumulative frequency distribution per gender and age
+#      group, compared with data/norms/ipo16.json),
+#   3. computes norm values with normpipe and the configuration ipo16.yml per
+#      gender and age group, for the total sample, and per year of age, each
+#      with norm band, interval for fixed norm values, and integrated interval,
+#   4. writes the tables to the output folder and prints the call with which
+#      tools/import_normpipe.py turns them into a set of norms for the norm
+#      calculator.
 #
-# Braucht R (>= 4.2), normpipe (>= 1.0.0) und für SPSS-Dateien haven:
+# Requires R (>= 4.2), normpipe (>= 1.0.0), and for SPSS files haven:
 #   remotes::install_github("jzpsych/normpipe")
-# Mit dem Paket mirt kalibriert normpipe das Messmodell damit; ohne mirt
-# verwendet es seinen eingebauten Schätzer. Für die Prüfung in Schritt 2
-# wird jsonlite gebraucht.
+# With the package mirt, normpipe calibrates the measurement model with it;
+# without mirt it uses its built-in estimator. The check in step 2 needs
+# jsonlite.
 
 args <- commandArgs(trailingOnly = TRUE)
-optionen <- args[startsWith(args, "--")]
-pfade <- args[!startsWith(args, "--")]
-bekannt <- c("--ungewichtet", "--kumulativ", "--schnell", "--nur-pruefen")
-if (length(setdiff(optionen, bekannt)) > 0)
-  stop("Unbekannte Option: ", paste(setdiff(optionen, bekannt), collapse = ", "))
+options_given <- args[startsWith(args, "--")]
+paths <- args[!startsWith(args, "--")]
+known <- c("--unweighted", "--cumulative", "--quick", "--check-only")
+if (length(setdiff(options_given, known)) > 0)
+  stop("Unknown option: ", paste(setdiff(options_given, known), collapse = ", "))
 
-# Ordner dieses Skripts (für ipo16.yml) und Hauptordner des Repositorys
-skript <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
-ordner <- if (length(skript) == 1) dirname(normalizePath(skript)) else file.path("norming", "ipo16")
-hauptordner <- normalizePath(file.path(ordner, "..", ".."))
+# folder of this script (for ipo16.yml) and main folder of the repository
+script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
+folder <- if (length(script) == 1) dirname(normalizePath(script)) else file.path("norming", "ipo16")
+repo_root <- normalizePath(file.path(folder, "..", ".."))
 
-rohdaten <- if (length(pfade) >= 1) pfade[1] else file.path(ordner, "data", "R21_BENECKE.SAV")
-if (!file.exists(rohdaten))
-  stop("Rohdaten nicht gefunden: ", rohdaten,
-       "\nAufruf: Rscript norming/ipo16/compute_norms.R [Rohdaten] [Ausgabeordner] [Optionen]")
-ausgabe <- if (length(pfade) >= 2) pfade[2] else file.path(ordner, "output")
-gewichtet <- !("--ungewichtet" %in% optionen)
-kumulativ <- "--kumulativ" %in% optionen
-schnell <- "--schnell" %in% optionen
+raw_data <- if (length(paths) >= 1) paths[1] else file.path(folder, "data", "R21_BENECKE.SAV")
+if (!file.exists(raw_data))
+  stop("Raw data not found: ", raw_data,
+       "\nUsage: Rscript norming/ipo16/compute_norms.R [raw data] [output folder] [options]")
+output <- if (length(paths) >= 2) paths[2] else file.path(folder, "output")
+weighted <- !("--unweighted" %in% options_given)
+cumulative <- "--cumulative" %in% options_given
+quick <- "--quick" %in% options_given
 
-meldung <- function(...) cat(sprintf(...), "\n", sep = "")
-zahl <- function(x) format(x, big.mark = ".", decimal.mark = ",")
+say <- function(...) cat(sprintf(...), "\n", sep = "")
+number <- function(x) format(x, big.mark = ",")
 
 # ---------------------------------------------------------------------------
-# 1. Normstichprobe
+# 1. Norm sample
 # ---------------------------------------------------------------------------
-# Variablen des Datensatzes: lfd (laufende Nummer), gewicht (Umfragegewicht),
-# s2 (Geschlecht: 1 = männlich, 2 = weiblich), alter (in Jahren),
-# q81_01 bis q81_16 (IPO-16, Antworten 1 bis 5; -1 = keine Angabe, -2 = Filter).
+# Variables of the data set: lfd (serial number), gewicht (survey weight),
+# s2 (gender: 1 = male, 2 = female), alter (in years),
+# q81_01 to q81_16 (IPO-16, responses 1 to 5; -1 = no answer, -2 = filter).
 
-if (grepl("\\.sav$", rohdaten, ignore.case = TRUE)) {
-  if (!requireNamespace("haven", quietly = TRUE)) stop('Für SPSS-Dateien wird das Paket haven gebraucht.')
-  daten <- as.data.frame(haven::zap_labels(haven::read_sav(rohdaten, user_na = TRUE)))
+if (grepl("\\.sav$", raw_data, ignore.case = TRUE)) {
+  if (!requireNamespace("haven", quietly = TRUE)) stop("SPSS files require the package haven.")
+  data <- as.data.frame(haven::zap_labels(haven::read_sav(raw_data, user_na = TRUE)))
 } else {
-  daten <- read.csv(rohdaten, fileEncoding = "UTF-8-BOM")
+  data <- read.csv(raw_data, fileEncoding = "UTF-8-BOM")
 }
-names(daten) <- tolower(names(daten))
-itemspalten <- sprintf("q81_%02d", 1:16)
-noetig <- c("lfd", "gewicht", "s2", "alter", itemspalten)
-if (length(setdiff(noetig, names(daten))) > 0)
-  stop("Im Datensatz fehlen die Spalten: ", paste(setdiff(noetig, names(daten)), collapse = ", "))
+names(data) <- tolower(names(data))
+item_columns <- sprintf("q81_%02d", 1:16)
+required <- c("lfd", "gewicht", "s2", "alter", item_columns)
+if (length(setdiff(required, names(data))) > 0)
+  stop("Columns missing in the data set: ", paste(setdiff(required, names(data)), collapse = ", "))
 
-items <- daten[, itemspalten]
+items <- data[, item_columns]
 items[] <- lapply(items, as.numeric)
 items[!is.na(items) & (items == -1 | items == -2)] <- NA
-unerwartet <- setdiff(unique(unlist(items)), c(1:5, NA))
-if (length(unerwartet) > 0)
-  stop("Unerwartete Antwortwerte im IPO-16: ", paste(unerwartet, collapse = ", "))
+unexpected <- setdiff(unique(unlist(items)), c(1:5, NA))
+if (length(unexpected) > 0)
+  stop("Unexpected response values in the IPO-16: ", paste(unexpected, collapse = ", "))
 
-max_fehlend <- 2
-fehlend <- rowSums(is.na(items))
-dabei <- fehlend <= max_fehlend
-daten <- daten[dabei, ]
-items <- items[dabei, ]
+max_missing <- 2
+missing <- rowSums(is.na(items))
+included <- missing <= max_missing
+data <- data[included, ]
+items <- items[included, ]
 names(items) <- paste0("ipo", 1:16)
 
-mittelwert <- rowMeans(items, na.rm = TRUE)
-geschlecht <- ifelse(daten$s2 == 1, "m", ifelse(daten$s2 == 2, "f", NA))
-altersgrenzen <- c(14, 21, 31, 41, 66, 76, Inf)
-altersnamen <- c("u21", "21_30", "31_40", "41_65", "66_75", "ue75")
-altersgruppe <- cut(daten$alter, altersgrenzen, labels = altersnamen, right = FALSE)
+mean_score <- rowMeans(items, na.rm = TRUE)
+gender <- ifelse(data$s2 == 1, "m", ifelse(data$s2 == 2, "f", NA))
+age_breaks <- c(14, 21, 31, 41, 66, 76, Inf)
+age_labels <- c("under21", "21_30", "31_40", "41_65", "66_75", "over75")
+age_group <- cut(data$alter, age_breaks, labels = age_labels, right = FALSE)
 
-meldung("Normstichprobe: N = %s (%s Frauen, %s Männer), Alter %d bis %d Jahre",
-        zahl(nrow(daten)), zahl(sum(geschlecht == "f")), zahl(sum(geschlecht == "m")),
-        min(daten$alter), max(daten$alter))
-meldung("IPO-16-Mittelwert: M = %.2f, SD = %.2f; %d Personen mit ein oder zwei fehlenden Antworten",
-        mean(mittelwert), sd(mittelwert), sum(fehlend[dabei] > 0))
-meldung("Ausgeschlossen: %d Personen mit mehr als %d fehlenden Antworten", sum(!dabei), max_fehlend)
+say("Norm sample: N = %s (%s women, %s men), age %d to %d years",
+    number(nrow(data)), number(sum(gender == "f")), number(sum(gender == "m")),
+    min(data$alter), max(data$alter))
+say("IPO-16 mean score: M = %.2f, SD = %.2f; %d persons with one or two missing responses",
+    mean(mean_score), sd(mean_score), sum(missing[included] > 0))
+say("Excluded: %d persons with more than %d missing responses", sum(!included), max_missing)
 
-# Die Angaben der Publikation; eine Abweichung heißt, dass der Datensatz ein
-# anderer ist als der der Normierung.
+# The figures of the publication; a deviation means that the data set is a
+# different one from that of the norming.
 stopifnot(
-  "Die Stichprobe hat nicht N = 2.502" = nrow(daten) == 2502,
-  "Die Stichprobe hat nicht 1.330 Frauen und 1.172 Männer" =
-    sum(geschlecht == "f") == 1330 && sum(geschlecht == "m") == 1172,
-  "Alter außerhalb der Altersgruppen" = !anyNA(altersgruppe),
-  "Laufende Nummern sind nicht eindeutig" = !anyDuplicated(daten$lfd),
-  "Gewichte fehlen oder sind nicht positiv" = !anyNA(daten$gewicht) && all(daten$gewicht > 0)
+  "The sample does not have N = 2,502" = nrow(data) == 2502,
+  "The sample does not have 1,330 women and 1,172 men" =
+    sum(gender == "f") == 1330 && sum(gender == "m") == 1172,
+  "Age outside the age groups" = !anyNA(age_group),
+  "Serial numbers are not unique" = !anyDuplicated(data$lfd),
+  "Weights are missing or not positive" = !anyNA(data$gewicht) && all(data$gewicht > 0)
 )
 
-gewicht <- as.numeric(daten$gewicht)
-meldung("Umfragegewicht: %.2f bis %.2f, Mittel %.2f; effektive Stichprobengröße nach Kish %s",
-        min(gewicht), max(gewicht), mean(gewicht), zahl(round(sum(gewicht)^2 / sum(gewicht^2))))
-meldung("IPO-16-Mittelwert gewichtet: M = %.2f", weighted.mean(mittelwert, gewicht))
+weight <- as.numeric(data$gewicht)
+say("Survey weight: %.2f to %.2f, mean %.2f; Kish effective sample size %s",
+    min(weight), max(weight), mean(weight), number(round(sum(weight)^2 / sum(weight^2))))
+say("IPO-16 mean score weighted: M = %.2f", weighted.mean(mean_score, weight))
 
 # ---------------------------------------------------------------------------
-# 2. Vergleich mit den publizierten Normtabellen
+# 2. Comparison with the published norm tables
 # ---------------------------------------------------------------------------
-# Zimmermann et al. (2015), Anhang: T-Werte aus der relativen kumulativen
-# Häufigkeit des Mittelwerts je Geschlecht und Altersgruppe, ungewichtet,
-# auf ganze T-Werte gerundet.
+# Zimmermann et al. (2015), appendix: T scores from the relative cumulative
+# frequency of the mean score per gender and age group, unweighted, rounded to
+# whole T scores.
 
-publiziert_pruefen <- function() {
-  datei <- file.path(hauptordner, "data", "norms", "ipo16.json")
-  if (!file.exists(datei) || !requireNamespace("jsonlite", quietly = TRUE)) {
-    meldung("Vergleich mit der Publikation übersprungen (data/norms/ipo16.json oder jsonlite fehlt).")
+check_published <- function() {
+  file <- file.path(repo_root, "data", "norms", "ipo16.json")
+  if (!file.exists(file) || !requireNamespace("jsonlite", quietly = TRUE)) {
+    say("Comparison with the publication skipped (data/norms/ipo16.json or jsonlite missing).")
     return(invisible(NA))
   }
-  quellen <- jsonlite::fromJSON(datei, simplifyVector = FALSE)$quellen
-  quelle <- Filter(function(q) q$id == "zimmermann2015", quellen)[[1]]
-  gruppen <- vapply(quelle$gruppen, function(g) g$id, "")
-  verglichen <- 0; abweichend <- 0
-  for (zeile in quelle$zeilen) {
-    # Die Tabelle nennt den Mittelwert mit zwei Nachkommastellen; möglich sind Sechzehntel
-    x <- round(zeile[[1]] * 16) / 16
-    for (j in seq_along(gruppen)) {
-      t_pub <- zeile[[j + 1]]
-      if (is.null(t_pub)) next
-      teile <- strsplit(gruppen[j], "_", fixed = TRUE)[[1]]
-      g <- if (teile[1] == "w") "f" else "m"
-      a <- paste(teile[-1], collapse = "_")
-      werte <- mittelwert[geschlecht == g & altersgruppe == a]
-      t_neu <- round(50 + 10 * qnorm(mean(werte <= x + 1e-9)))
-      verglichen <- verglichen + 1
-      if (!isTRUE(t_neu == t_pub)) abweichend <- abweichend + 1
+  sources <- jsonlite::fromJSON(file, simplifyVector = FALSE)$sources
+  source <- Filter(function(s) s$id == "zimmermann2015", sources)[[1]]
+  columns <- unlist(source$columns)
+  compared <- 0; deviating <- 0
+  for (row in source$rows) {
+    # the table gives the mean score with two decimals; possible are sixteenths
+    x <- round(row[[1]] * 16) / 16
+    for (j in seq_along(columns)) {
+      t_published <- row[[j + 1]]
+      if (is.null(t_published)) next
+      parts <- strsplit(columns[j], "_", fixed = TRUE)[[1]]
+      g <- parts[1]
+      a <- paste(parts[-1], collapse = "_")
+      values <- mean_score[gender == g & age_group == a]
+      t_new <- round(50 + 10 * qnorm(mean(values <= x + 1e-9)))
+      compared <- compared + 1
+      if (!isTRUE(t_new == t_published)) deviating <- deviating + 1
     }
   }
-  meldung("Vergleich mit Zimmermann et al. (2015): %d von %d publizierten T-Werten reproduziert",
-          verglichen - abweichend, verglichen)
-  if (abweichend > 0) stop("Die publizierten Normtabellen werden nicht reproduziert.")
+  say("Comparison with Zimmermann et al. (2015): %d of %d published T scores reproduced",
+      compared - deviating, compared)
+  if (deviating > 0) stop("The published norm tables are not reproduced.")
   invisible(TRUE)
 }
-publiziert_pruefen()
+check_published()
 
-if ("--nur-pruefen" %in% optionen) quit(save = "no")
+if ("--check-only" %in% options_given) quit(save = "no")
 
 # ---------------------------------------------------------------------------
-# 3. Normen mit normpipe
+# 3. Norms with normpipe
 # ---------------------------------------------------------------------------
 
 if (!requireNamespace("normpipe", quietly = TRUE))
-  stop('normpipe fehlt: remotes::install_github("jzpsych/normpipe")')
+  stop('normpipe is missing: remotes::install_github("jzpsych/normpipe")')
 library(normpipe)
 if (!requireNamespace("mirt", quietly = TRUE))
-  meldung("Hinweis: mirt ist nicht installiert; normpipe verwendet seinen eingebauten Schätzer.")
+  say("Note: mirt is not installed; normpipe uses its built-in estimator.")
 
-inst <- read_instrument(file.path(ordner, "ipo16.yml"))
-if (kumulativ) inst$uncertainty$pctl_convention <- "cumulative"
-if (schnell) inst$uncertainty$n_boot <- 100
+inst <- read_instrument(file.path(folder, "ipo16.yml"))
+if (cumulative) inst$uncertainty$pctl_convention <- "cumulative"
+if (quick) inst$uncertainty$n_boot <- 100
 
-meta <- data.frame(id = as.integer(daten$lfd), gender = geschlecht, age = as.numeric(daten$alter))
-if (gewichtet) meta$weight <- gewicht
+meta <- data.frame(id = as.integer(data$lfd), gender = gender, age = as.numeric(data$alter))
+if (weighted) meta$weight <- weight
 
-# Der Mittelwert, den normpipe bildet, muss der der Publikation sein
-stopifnot(isTRUE(all.equal(score_scales(items, inst)$ipo16_gesamt, unname(mittelwert))))
+# The mean score that normpipe computes must be the one of the publication
+stopifnot(isTRUE(all.equal(score_scales(items, inst)$ipo16_gesamt, unname(mean_score))))
 
-meldung("normpipe %s: %s, %s, %d Bootstrap-Ziehungen",
-        as.character(packageVersion("normpipe")),
-        if (gewichtet) "gewichtet" else "ungewichtet",
-        if (kumulativ) "kumulativer Prozentrang" else "Prozentrangmitte",
-        inst$uncertainty$n_boot)
+say("normpipe %s: %s, %s, %d bootstrap draws",
+    as.character(packageVersion("normpipe")),
+    if (weighted) "weighted" else "unweighted",
+    if (cumulative) "cumulative percentile rank" else "midpoint percentile rank",
+    inst$uncertainty$n_boot)
 
-# Quellenangabe der Normgrundlage: die Normstichprobe und normpipe
-zitation <- paste0(
+# reference of the set of norms: the norm sample and normpipe
+citation <- paste0(
   "Zimmermann, J., Benecke, C., Hörz-Sagstetter, S., & Dammann, G. (2015). ",
   "Normierung der deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). ",
   "Zeitschrift für Psychosomatische Medizin und Psychotherapie, 61(1), 5–18. ",
@@ -212,55 +212,56 @@ zitation <- paste0(
   "Zimmermann, J. (2026). normpipe: Population-referenced norms with two layers of uncertainty for any questionnaire ",
   "(R package version ", as.character(packageVersion("normpipe")), "). https://github.com/jzpsych/normpipe")
 
-run_norming(inst, ref = list(meta = meta, items = items), out_dir = ausgabe,
+run_norming(inst, ref = list(meta = meta, items = items), out_dir = output,
             stages = c("calibrate", "norms", "continuous_norms", "intervals", "export"),
-            citation = zitation)
+            citation = citation)
 
 # ---------------------------------------------------------------------------
-# 4. Ergebnis
+# 4. Result
 # ---------------------------------------------------------------------------
 
-tabelle <- read.csv(file.path(ausgabe, "norm_tables.csv"))
-rel <- read.csv(file.path(ausgabe, "reliability.csv"))
-meldung("\nAusgabe in %s:", ausgabe)
-meldung("  norm_tables.csv             %s Zeilen: %d Bezugsgruppen x %d Mittelwerte",
-        zahl(nrow(tabelle)), length(unique(tabelle$cell)), length(unique(tabelle$raw)))
-meldung("  norm_tables_continuous.csv  altersgenaue Normen je Geschlecht")
-meldung("  compact/, json/             kompakte Tabellen und JSON-Normdatei")
-meldung("  reliability.csv             marginale Reliabilität des Messmodells")
-meldung("  run_info.json               Versionen und Einstellungen des Laufs")
+table <- read.csv(file.path(output, "norm_tables.csv"))
+rel <- read.csv(file.path(output, "reliability.csv"))
+say("\nOutput in %s:", output)
+say("  norm_tables.csv             %s rows: %d reference groups x %d mean scores",
+    number(nrow(table)), length(unique(table$cell)), length(unique(table$raw)))
+say("  norm_tables_continuous.csv  norms per year of age, per gender")
+say("  compact/, json/             compact tables and JSON norm file")
+say("  reliability.csv             marginal reliability of the measurement model")
+say("  run_info.json               versions and settings of the run")
 print(rel, row.names = FALSE)
 
-gesamt <- tabelle[tabelle$cell == "overall", ]
-auswahl <- gesamt[gesamt$raw %in% c(1, 1.5, 2, 2.5, 3, 3.5, 4), ]
-spalten <- intersect(c("raw", "pctl_med", "T", "T_lo", "T_hi", "T_cond_lo", "T_cond_hi", "T_int_lo", "T_int_hi"),
-                     names(auswahl))
-auswahl$pctl_med <- 100 * auswahl$pctl_med
-meldung("\nGesamtnorm, Auswahl: Prozentrang, T-Wert mit Normband (T_lo, T_hi), Intervall bei festen")
-meldung("Normwerten (T_cond) und integriertes Intervall (T_int):")
-print(round(auswahl[, spalten], 1), row.names = FALSE)
+overall <- table[table$cell == "overall", ]
+selection <- overall[overall$raw %in% c(1, 1.5, 2, 2.5, 3, 3.5, 4), ]
+columns <- intersect(c("raw", "pctl_med", "T", "T_lo", "T_hi", "T_cond_lo", "T_cond_hi", "T_int_lo", "T_int_hi"),
+                     names(selection))
+selection$pctl_med <- 100 * selection$pctl_med
+say("\nTotal norms, selection: percentile rank, T score with norm band (T_lo, T_hi), interval for fixed")
+say("norm values (T_cond), and integrated interval (T_int):")
+print(round(selection[, columns], 1), row.names = FALSE)
 
-art <- if (gewichtet) c("gewichtet nach Haushaltsgröße, Alter, Geschlecht und Bundesland",
-                        "weighted by household size, age, gender, and federal state") else
+# texts of the set of norms, in German and English
+sample_type <- if (weighted) c("gewichtet nach Haushaltsgröße, Alter, Geschlecht und Bundesland",
+                               "weighted by household size, age, gender, and federal state") else
   c("ungewichtet", "unweighted")
-wie <- if (gewichtet) c("mit Umfragegewicht, ", "with the survey weight, ") else c("", "")
-rang <- if (kumulativ) c("kumulativer Prozentrang", "cumulative percentile rank") else
+how <- if (weighted) c("mit Umfragegewicht, ", "with the survey weight, ") else c("", "")
+rank <- if (cumulative) c("kumulativer Prozentrang", "cumulative percentile rank") else
   c("Prozentrangmitte statt kumulativem Prozentrang", "midpoint instead of cumulative percentile rank")
-hinweis <- c(
-  paste0("Dieselbe Stichprobe wie die publizierten Normen, neu ausgewertet: ", wie[1], rang[1],
+note <- c(
+  paste0("Dieselbe Stichprobe wie die publizierten Normen, neu ausgewertet: ", how[1], rank[1],
          ", alle möglichen Mittelwerte von 1,00 bis 5,00 und zusätzlich die Gesamtstichprobe als Bezugsgruppe. ",
          "Die T-Werte weichen deshalb von den publizierten Tabellen ab."),
-  paste0("The same sample as the published norms, reanalyzed: ", wie[2], rang[2],
+  paste0("The same sample as the published norms, reanalyzed: ", how[2], rank[2],
          ", all possible mean scores from 1.00 to 5.00, and the total sample as an additional reference group. ",
          "The T scores therefore differ from the published tables."))
-cat("\nAls Normgrundlage in den Normrechner übernehmen (Texte bei Bedarf anpassen):\n\n",
-    "python3 tools/import_normpipe.py ", file.path(ausgabe, "norm_tables.csv"), " ",
-    file.path(ausgabe, "run_info.json"), " \\\n",
-    "    --instrument data/norms/ipo16.json --version ipo16 --skala gesamt --id normpipe \\\n",
-    "    --kurz \"Daten: Zimmermann et al. (2015)\" --kurz-en \"Data: Zimmermann et al. (2015)\" \\\n",
-    "    --zitation \"", zitation, "\" \\\n",
-    "    --stichprobe \"bevölkerungsrepräsentative Umfrage von 2013, N = 2.502 (1.330 Frauen, 1.172 Männer), ", art[1], "\" \\\n",
-    "    --stichprobe-en \"Population-representative survey from 2013, N = 2,502 (1,330 women, 1,172 men), ", art[2], "\" \\\n",
-    "    --hinweis \"", hinweis[1], "\" \\\n",
-    "    --hinweis-en \"", hinweis[2], "\" \\\n",
-    "    --einfuegen\n", sep = "")
+cat("\nTo use as a set of norms in the norm calculator (adapt the texts if needed):\n\n",
+    "python3 tools/import_normpipe.py ", file.path(output, "norm_tables.csv"), " ",
+    file.path(output, "run_info.json"), " \\\n",
+    "    --instrument data/norms/ipo16.json --version ipo16 --scale gesamt --id normpipe \\\n",
+    "    --short \"Daten: Zimmermann et al. (2015)\" --short-en \"Data: Zimmermann et al. (2015)\" \\\n",
+    "    --citation \"", citation, "\" \\\n",
+    "    --sample \"bevölkerungsrepräsentative Umfrage von 2013, N = 2.502 (1.330 Frauen, 1.172 Männer), ", sample_type[1], "\" \\\n",
+    "    --sample-en \"Population-representative survey from 2013, N = 2,502 (1,330 women, 1,172 men), ", sample_type[2], "\" \\\n",
+    "    --note \"", note[1], "\" \\\n",
+    "    --note-en \"", note[2], "\" \\\n",
+    "    --insert\n", sep = "")

@@ -1,5 +1,5 @@
 {
- "hinweis": "Texte der Ergebnisdarstellung. Grundlage ist texts_de.json der formr-Plattform (pid5-norms-platform); Begriffe wie in den übrigen Normrechnern (Prozentrang, 95-%-Intervall).",
+ "note": "Texts of the result display in German. Based on texts_de.json of the formr platform (pid5-norms-platform); terms as in the other norm calculators (Prozentrang, 95-%-Intervall).",
  "results": {
   "heading": "Ergebnis",
   "instrument_line": "Instrument: <b>{instrument}</b>. Eingabe: {mode}.",
@@ -90,11 +90,11 @@
   "3": "Trifft eher zu",
   "4": "Trifft genau zu"
  },
- "normgrundlage": {
-  "titel": "Bevölkerungsnormen",
-  "kurz": "Zimmermann et al. (2026), Preprint Version 2",
-  "kurzinfo": "kumulative Häufigkeitsverteilung, bayesianisch geschätzt · N = 4.727 (GESIS Panel) und 2.471 (Ergänzungsstichproben) · Bezugsgruppen: gesamt, nach Geschlecht und Altersgruppe, nach Geschlecht und Alter in Jahren · integriertes 95-%-Intervall",
-  "doku": [
+ "norms": {
+  "title": "Bevölkerungsnormen",
+  "short": "Zimmermann et al. (2026), Preprint Version 2",
+  "summary": "kumulative Häufigkeitsverteilung, bayesianisch geschätzt · N = 4.727 (GESIS Panel) und 2.471 (Ergänzungsstichproben) · Bezugsgruppen: gesamt, nach Geschlecht und Altersgruppe, nach Geschlecht und Alter in Jahren · integriertes 95-%-Intervall",
+  "doc": [
    [
     "Art",
     "<b>Bayesianische Normen.</b> Die Verteilung der Rohwerte in jeder Bezugsgruppe ist bayesianisch geschätzt; Punktwerte und Intervalle sind Zusammenfassungen dieser Schätzung."

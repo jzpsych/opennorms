@@ -1,73 +1,73 @@
-:::: {.kacheln}
+:::: {.tiles}
 
-::: {.kachel}
+::: {.tile}
 ### [PID-5](/calculators/pid5.qmd)
-[Personality traits according to DSM-5 and ICD-11: PID-5, PID-5-SF, PID5BF+M, PID-5-BF]{.was}
+[Personality traits according to DSM-5 and ICD-11: PID-5, PID-5-SF, PID5BF+M, PID-5-BF]{.measures}
 
 **Norms:** Bayesian population norms, Zimmermann et al. (2026)\
 **Reference groups:** overall, gender and age, continuous age
 
-[with interval]{.marke}
+[with interval]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [IPO-16](/calculators/ipo16.qmd)
-[Personality organization, 16 items]{.was}
+[Personality organization, 16 items]{.measures}
 
 **Norms:** Zimmermann et al. (2015), published and with normpipe; common metric\
 **Reference groups:** gender and age; overall
 
-[interval with normpipe]{.marke} [interval with common metric]{.marke}
+[interval with normpipe]{.tag} [interval with common metric]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [LPFS-BF 2.0](/calculators/lpfs-bf.qmd)
-[Level of personality functioning, 12 items]{.was}
+[Level of personality functioning, 12 items]{.measures}
 
 **Norms:** Spitzer et al. (2021); common metric\
 **Reference groups:** overall, gender, gender and age
 
-[interval with common metric]{.marke}
+[interval with common metric]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [SEFP-S](/calculators/sefp-s.qmd)
-[Level of personality functioning, 80 items]{.was}
+[Level of personality functioning, 80 items]{.measures}
 
 **Norms:** common metric, Zimmermann et al. (2020)\
 **Reference groups:** overall
 
-[with interval]{.marke}
+[with interval]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [SASPD](/calculators/saspd.qmd)
-[Severity of personality disorder, 9 items]{.was}
+[Severity of personality disorder, 9 items]{.measures}
 
 **Norms:** common metric, Zimmermann et al. (2020)\
 **Reference groups:** overall
 
-[with interval]{.marke}
+[with interval]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [PDS-ICD-11](/calculators/pds-icd11.qmd)
-[Severity of personality disorder according to ICD-11, 14 items]{.was}
+[Severity of personality disorder according to ICD-11, 14 items]{.measures}
 
 **Norms:** Zimmermann et al. (2023), descriptive and model-based, preliminary\
 **Reference groups:** overall, age
 
-[interval with model-based norms]{.marke}
+[interval with model-based norms]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [RFQ-6](/calculators/rfq.qmd)
-[Mentalizing, 6 items]{.was}
+[Mentalizing, 6 items]{.measures}
 
 **Norms:** Spitzer et al. (2021), percentile ranks\
 **Reference groups:** overall, gender
 
-[no interval]{.marke .marke-aus}
+[no interval]{.tag .tag-off}
 :::
 
 ::::

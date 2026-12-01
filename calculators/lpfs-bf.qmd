@@ -6,7 +6,7 @@ toc: false
 css: ../assets/calculator.css
 ---
 
-::: {.pr-nicht-drucken}
+::: {.calc-no-print}
 Der Rechner setzt den Gesamtwert der LPFS-BF 2.0 oder die 12 Itemantworten in Beziehung zu den Normen der deutschen Allgemeinbevölkerung (Spitzer et al., 2021) oder zur [gemeinsamen Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020). Bei der Itemeingabe berechnet er auch die Subskalen Selbst und Interpersonal. Sie erhalten einen T-Wert mit Prozentrang, bei der gemeinsamen Metrik mit 95-%-Intervall, und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
 
 {{< include _notes.qmd >}}
@@ -15,7 +15,7 @@ Fragebogen, Auswertung und Literatur stehen auf der [Seite zur LPFS-BF 2.0](../i
 :::
 
 ```{=html}
-<div class="normrechner rechner" data-instrument="lpfs-bf">
+<div class="norm-calculator calculator" data-instrument="lpfs-bf">
   <p>Der Rechner wird geladen …</p>
   <noscript><p>Der Rechner benötigt JavaScript. Alle Berechnungen finden in Ihrem Browser statt.</p></noscript>
 </div>

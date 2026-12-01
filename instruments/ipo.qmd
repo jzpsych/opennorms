@@ -1,20 +1,20 @@
 ---
 title: "Inventar der Persönlichkeitsorganisation"
 subtitle: "IPO, deutsche Übersetzung, mit den Kurzformen IPO-16 und IPO-30"
-kuerzel: "IPO"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "Bevölkerungsnormen (IPO-16), gemeinsame Metrik"
-bereich: "Persönlichkeitsorganisation"
-rechner: "ipo16"
+abbreviation: "IPO"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "Bevölkerungsnormen (IPO-16), gemeinsame Metrik"
+area: "Persönlichkeitsorganisation"
+calculator: "ipo16"
 description: "Persönlichkeitsorganisation nach Kernberg; deutsche Fassung mit Kurzformen IPO-16 und IPO-30."
 ---
 
 Das Inventar der Persönlichkeitsorganisation (IPO; Lenzenweger et al., 2001) erfasst im Selbstbericht strukturelle Beeinträchtigungen im Sinne von Kernbergs Modell, mit den Hauptskalen Identitätsdiffusion, primitive Abwehr und mangelnde Realitätsprüfung. Die Kurzform IPO-16 besteht aus 16 Items, die den deutschsprachigen IPO-Versionen gemeinsam sind, und misst den Schweregrad der strukturellen Beeinträchtigung mit einem Gesamtwert (Zimmermann et al., 2013). Für sie liegen bevölkerungsrepräsentative Normen vor (Zimmermann et al., 2015). Die Kurzform IPO-30 setzt ein Bifaktormodell um: einen allgemeinen Faktor des Persönlichkeitsfunktionsniveaus und drei spezifische Faktoren (Hörz-Sagstetter et al., 2021).
 
-[Normwert berechnen](../calculators/ipo16.qmd){.btn .btn-primary .knopf-rechner}
+[Normwert berechnen](../calculators/ipo16.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung mit zwei Kurzformen</td></tr>
 <tr><th>Aufbau</th><td>IPO-16: 16 Items, ein Gesamtwert. IPO-30: 30 Items, allgemeiner Faktor und die spezifischen Faktoren Aggression, Realitätsprüfung und moralische Werte; aus der deutschen 83-Item-Fassung konstruiert</td></tr>
 <tr><th>Antwortformat</th><td>fünfstufig: „trifft nie zu“ (1), „trifft selten zu“ (2), „trifft gelegentlich zu“ (3), „trifft oft zu“ (4), „trifft immer zu“ (5)</td></tr>

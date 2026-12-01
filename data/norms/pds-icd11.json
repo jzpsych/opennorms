@@ -1,21 +1,21 @@
 {
- "formatversion": 2,
+ "format_version": 3,
  "instrument": "PDS-ICD-11",
  "name": "Personality Disorder Severity ICD-11",
- "rohwert": {
-  "bezeichnung": "PDS-ICD-11-Gesamtwert",
-  "bezeichnung_en": "PDS-ICD-11 total score",
-  "art": "summe",
+ "raw_score": {
+  "label": "PDS-ICD-11-Gesamtwert",
+  "label_en": "PDS-ICD-11 total score",
+  "type": "sum",
   "items": 14,
   "item_min": 0,
   "item_max": 3,
-  "summe_min": 0,
-  "summe_max": 32,
-  "dezimalen": 0,
-  "erklaerung": "Summe der 14 Items nach dem Auswertungsschema (Items 1–10: 2-1-0-1-2, Items 11–14: 0-1-2-3)",
-  "erklaerung_en": "Sum of the 14 items according to the scoring key (items 1–10: 2-1-0-1-2, items 11–14: 0-1-2-3)",
-  "itemeingabe": {
-   "bloecke": [
+  "sum_min": 0,
+  "sum_max": 32,
+  "decimals": 0,
+  "explanation": "Summe der 14 Items nach dem Auswertungsschema (Items 1–10: 2-1-0-1-2, Items 11–14: 0-1-2-3)",
+  "explanation_en": "Sum of the 14 items according to the scoring key (items 1–10: 2-1-0-1-2, items 11–14: 0-1-2-3)",
+  "item_entry": {
+   "blocks": [
     {
      "items": [
       1,
@@ -29,11 +29,11 @@
       9,
       10
      ],
-     "werte": [
+     "values": [
       1,
       5
      ],
-     "punkte": [
+     "points": [
       2,
       1,
       0,
@@ -48,11 +48,11 @@
       13,
       14
      ],
-     "werte": [
+     "values": [
       1,
       4
      ],
-     "punkte": [
+     "points": [
       0,
       1,
       2,
@@ -60,9 +60,9 @@
      ]
     }
    ],
-   "hinweis": "Je Item eintragen, die wievielte Beschreibung angekreuzt wurde, in der Reihenfolge auf dem Bogen: bei den Items 1 bis 10 eine von fünf (1 bis 5), bei den Items 11 bis 14 eine von vier (1 bis 4). Der Rechner wertet nach dem Auswertungsschema: Bei den Items 1 bis 10 zählt die mittlere Beschreibung 0, die beiden benachbarten zählen 1 und die beiden äußeren 2 Punkte; bei den Items 11 bis 14 zählen die Beschreibungen 0 bis 3 Punkte. Bei mehreren Kreuzen in einem Item gilt laut Auswertungsanweisung die Beschreibung mit der höchsten Punktzahl.",
-   "hinweis_en": "For each item, enter which description was marked, counted in the order on the form: one of five for items 1 to 10 (1 to 5), one of four for items 11 to 14 (1 to 4). The calculator applies the scoring key: for items 1 to 10, the middle description scores 0 points, the two adjacent ones 1 point, and the two outer ones 2 points; for items 11 to 14, the descriptions score 0 to 3 points. If several descriptions are marked in one item, the scoring instructions say to use the one with the highest score.",
-   "beispiel": {
+   "note": "Je Item eintragen, die wievielte Beschreibung angekreuzt wurde, in der Reihenfolge auf dem Bogen: bei den Items 1 bis 10 eine von fünf (1 bis 5), bei den Items 11 bis 14 eine von vier (1 bis 4). Der Rechner wertet nach dem Auswertungsschema: Bei den Items 1 bis 10 zählt die mittlere Beschreibung 0, die beiden benachbarten zählen 1 und die beiden äußeren 2 Punkte; bei den Items 11 bis 14 zählen die Beschreibungen 0 bis 3 Punkte. Bei mehreren Kreuzen in einem Item gilt laut Auswertungsanweisung die Beschreibung mit der höchsten Punktzahl.",
+   "note_en": "For each item, enter which description was marked, counted in the order on the form: one of five for items 1 to 10 (1 to 5), one of four for items 11 to 14 (1 to 4). The calculator applies the scoring key: for items 1 to 10, the middle description scores 0 points, the two adjacent ones 1 point, and the two outer ones 2 points; for items 11 to 14, the descriptions score 0 to 3 points. If several descriptions are marked in one item, the scoring instructions say to use the one with the highest score.",
+   "example": {
     "1": 2,
     "2": 3,
     "3": 4,
@@ -80,33 +80,33 @@
    }
   }
  },
- "quellen": [
+ "sources": [
   {
-   "id": "zimmermann2023_deskriptiv",
-   "art": "publiziert",
-   "grundlage": "verteilung",
-   "prozentrang": "kumulativ",
+   "id": "zimmermann2023_descriptive",
+   "type": "published",
+   "basis": "distribution",
+   "percentile_rank": "cumulative",
    "n": 1228,
-   "titel": "Publizierte Normen, deskriptiv",
-   "titel_en": "Published norms, descriptive",
-   "kurz": "Zimmermann et al. (2023)",
-   "zitation": "Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. Psychological Assessment, 35(3), 257–268. https://doi.org/10.1037/pas0001199",
-   "fundstelle": "Online-Supplement, Tabelle S6 (Tdes)",
-   "fundstelle_en": "Online supplement, Table S6 (Tdes)",
-   "stichprobe": "Online-Panel, N = 1.228, 18 bis 74 Jahre",
-   "stichprobe_en": "Online panel, N = 1,228, ages 18 to 74",
-   "kennwert": "T",
-   "methode": "T-Werte aus der kumulativen Häufigkeitsverteilung der Gesamtwerte, gesamt oder je Altersgruppe",
-   "methode_en": "T scores from the cumulative frequency distribution of the total scores, overall or by age group",
-   "hinweis": "Die Autoren bezeichnen die Normen als vorläufig: Die Stichprobe stammt aus einem Online-Panel, Menschen mit geringer Bildung waren unterrepräsentiert, und die Erhebung fiel in die COVID-19-Pandemie. Für die höchsten Gesamtwerte nennt die Tabelle keine deskriptiven T-Werte.",
-   "hinweis_en": "The authors describe the norms as preliminary: The sample comes from an online panel, people with little formal education were underrepresented, and data were collected during the COVID-19 pandemic. For the highest total scores, the table gives no descriptive T scores.",
-   "bezugsgruppen": [
-    "gesamt",
-    "alter"
+   "title": "Publizierte Normen, deskriptiv",
+   "title_en": "Published norms, descriptive",
+   "short": "Zimmermann et al. (2023)",
+   "citation": "Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. Psychological Assessment, 35(3), 257–268. https://doi.org/10.1037/pas0001199",
+   "location": "Online-Supplement, Tabelle S6 (Tdes)",
+   "location_en": "Online supplement, Table S6 (Tdes)",
+   "sample": "Online-Panel, N = 1.228, 18 bis 74 Jahre",
+   "sample_en": "Online panel, N = 1,228, ages 18 to 74",
+   "score": "T",
+   "method": "T-Werte aus der kumulativen Häufigkeitsverteilung der Gesamtwerte, gesamt oder je Altersgruppe",
+   "method_en": "T scores from the cumulative frequency distribution of the total scores, overall or by age group",
+   "note": "Die Autoren bezeichnen die Normen als vorläufig: Die Stichprobe stammt aus einem Online-Panel, Menschen mit geringer Bildung waren unterrepräsentiert, und die Erhebung fiel in die COVID-19-Pandemie. Für die höchsten Gesamtwerte nennt die Tabelle keine deskriptiven T-Werte.",
+   "note_en": "The authors describe the norms as preliminary: The sample comes from an online panel, people with little formal education were underrepresented, and data were collected during the COVID-19 pandemic. For the highest total scores, the table gives no descriptive T scores.",
+   "reference_groups": [
+    "total",
+    "age"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "gesamt",
+     "id": "total",
      "name": "Gesamtstichprobe, 18–74 Jahre",
      "name_en": "Total sample, 18–74 years",
      "n": 1228
@@ -115,7 +115,7 @@
      "id": "a_18_30",
      "name": "18–30 Jahre",
      "name_en": "18–30 years",
-     "alter": [
+     "age": [
       18,
       30
      ],
@@ -125,7 +125,7 @@
      "id": "a_31_40",
      "name": "31–40 Jahre",
      "name_en": "31–40 years",
-     "alter": [
+     "age": [
       31,
       40
      ],
@@ -135,7 +135,7 @@
      "id": "a_41_50",
      "name": "41–50 Jahre",
      "name_en": "41–50 years",
-     "alter": [
+     "age": [
       41,
       50
      ],
@@ -145,7 +145,7 @@
      "id": "a_51_60",
      "name": "51–60 Jahre",
      "name_en": "51–60 years",
-     "alter": [
+     "age": [
       51,
       60
      ],
@@ -155,22 +155,22 @@
      "id": "a_61_74",
      "name": "61–74 Jahre",
      "name_en": "61–74 years",
-     "alter": [
+     "age": [
       61,
       74
      ],
      "n": 343
     }
    ],
-   "spalten": [
-    "gesamt",
+   "columns": [
+    "total",
     "a_18_30",
     "a_31_40",
     "a_41_50",
     "a_51_60",
     "a_61_74"
    ],
-   "zeilen": [
+   "rows": [
     [
      0,
      38,
@@ -418,37 +418,37 @@
   },
   {
    "id": "zimmermann2023_grm",
-   "art": "publiziert",
-   "grundlage": "modell",
+   "type": "published",
+   "basis": "model",
    "n": 1228,
-   "titel": "Publizierte Normen, modellbasiert",
-   "titel_en": "Published norms, model-based",
-   "kurz": "Zimmermann et al. (2023)",
-   "zitation": "Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. Psychological Assessment, 35(3), 257–268. https://doi.org/10.1037/pas0001199",
-   "fundstelle": "Online-Supplement, Tabelle S6 (TGRM)",
-   "fundstelle_en": "Online supplement, Table S6 (TGRM)",
-   "stichprobe": "Online-Panel, N = 1.228, 18 bis 74 Jahre",
-   "stichprobe_en": "Online panel, N = 1,228, ages 18 to 74",
-   "kennwert": "T",
-   "methode": "EAP-Schätzungen im Graded-Response-Modell (nach Umkodierung der Antworten), in T-Werte transformiert",
-   "methode_en": "EAP estimates in the graded response model (after recoding the responses), transformed into T scores",
-   "hinweis": "Die Autoren bezeichnen die Normen als vorläufig: Die Stichprobe stammt aus einem Online-Panel, Menschen mit geringer Bildung waren unterrepräsentiert, und die Erhebung fiel in die COVID-19-Pandemie.",
-   "hinweis_en": "The authors describe the norms as preliminary: The sample comes from an online panel, people with little formal education were underrepresented, and data were collected during the COVID-19 pandemic.",
-   "bezugsgruppen": [
-    "gesamt"
+   "title": "Publizierte Normen, modellbasiert",
+   "title_en": "Published norms, model-based",
+   "short": "Zimmermann et al. (2023)",
+   "citation": "Zimmermann, J., Falk, C. F., Wendt, L. P., Spitzer, C., Fischer, F., Bach, B., Sellbom, M., & Müller, S. (2023). Validating the German version of the Personality Disorder Severity-ICD-11 Scale using nominal response models. Psychological Assessment, 35(3), 257–268. https://doi.org/10.1037/pas0001199",
+   "location": "Online-Supplement, Tabelle S6 (TGRM)",
+   "location_en": "Online supplement, Table S6 (TGRM)",
+   "sample": "Online-Panel, N = 1.228, 18 bis 74 Jahre",
+   "sample_en": "Online panel, N = 1,228, ages 18 to 74",
+   "score": "T",
+   "method": "EAP-Schätzungen im Graded-Response-Modell (nach Umkodierung der Antworten), in T-Werte transformiert",
+   "method_en": "EAP estimates in the graded response model (after recoding the responses), transformed into T scores",
+   "note": "Die Autoren bezeichnen die Normen als vorläufig: Die Stichprobe stammt aus einem Online-Panel, Menschen mit geringer Bildung waren unterrepräsentiert, und die Erhebung fiel in die COVID-19-Pandemie.",
+   "note_en": "The authors describe the norms as preliminary: The sample comes from an online panel, people with little formal education were underrepresented, and data were collected during the COVID-19 pandemic.",
+   "reference_groups": [
+    "total"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "gesamt",
+     "id": "total",
      "name": "Gesamtstichprobe, 18–74 Jahre",
      "name_en": "Total sample, 18–74 years",
      "n": 1228
     }
    ],
-   "spalten": [
-    "gesamt"
+   "columns": [
+    "total"
    ],
-   "zeilen": [
+   "rows": [
     [
      0,
      36
@@ -582,11 +582,11 @@
      90
     ]
    ],
-   "intervall": {
-    "typ": "individuell",
-    "art": "grenzen",
-    "niveau": 95,
-    "werte": [
+   "interval": {
+    "type": "individual",
+    "format": "bounds",
+    "level": 95,
+    "values": [
      [
       24,
       49
@@ -720,8 +720,8 @@
       100
      ]
     ],
-    "erklaerung": "Die Grenzen stehen in Tabelle S6.",
-    "erklaerung_en": "The limits are given in Table S6."
+    "explanation": "Die Grenzen stehen in Tabelle S6.",
+    "explanation_en": "The limits are given in Table S6."
    }
   }
  ]

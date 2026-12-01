@@ -1,17 +1,17 @@
 ---
 title: "Meaning in Life Measure"
 subtitle: "MILM, deutsche Übersetzung"
-kuerzel: "MILM"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "keine hinterlegt"
-bereich: "Selbsterleben"
+abbreviation: "MILM"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "keine hinterlegt"
+area: "Selbsterleben"
 description: "Kurzer Selbstbericht zum Erleben von Sinn im Leben und zum Nachdenken darüber."
 ---
 
 Die MILM (Hill et al., 2019) erfasst mit acht Items zwei Seiten von Sinn im Leben: wie sehr Menschen ihr Leben als sinnvoll erleben (MILM-E, Experience) und wie sehr sie über den Sinn ihres Lebens nachdenken (MILM-R, Reflectivity). Die deutsche Übersetzung wurde in zwei Studien geprüft (Anoschin et al., 2025). In einer Online-Stichprobe (*N* = 1.189) bildeten die Items zwei positiv korrelierte Faktoren, wie im englischen Original. Eine Nacherhebung neun Monate später (*N* = 300) bestätigte diese Struktur und prüfte die Zusammenhänge mit anderen Maßen für Sinn im Leben, mit Wohlbefinden, Lebenszufriedenheit, Selbstwirksamkeit, Grübeln, Intuition und Religiosität.
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung durch Johannes Zimmermann und Carina Remmers. Die Rückübersetzung entstand mit einem maschinellen Übersetzungsdienst und wurde von Clara E. Hill, der Autorin des Originals, geprüft und freigegeben</td></tr>
 <tr><th>Aufbau</th><td>8 Items in zwei Subskalen mit je vier Items. MILM-E (Items 1 bis 4): allgemeines Sinnerleben (felt sense), Bedeutsamkeit (mattering), Lebensziel (purpose) und Kohärenz (coherence). MILM-R (Items 5 bis 8): Nachdenken über Sinn im Leben</td></tr>
 <tr><th>Antwortformat</th><td>neunstufig, von 1 bis 9; verbal verankert sind die Enden und die Mitte (im Artikel: 1 = „strongly disagree“, 5 = „neutral“, 9 = „strongly agree“). Den deutschen Wortlaut enthält der Fragebogen (siehe Materialien)</td></tr>

@@ -1,13 +1,13 @@
-"""Minimaler Leser für R-Dateien im RDS-Format (XDR, Serialisierung Version 2 und 3).
+"""Minimal reader for R files in RDS format (XDR, serialization versions 2 and 3).
 
-Nur Python-Standardbibliothek. Unterstützt, was die Datenrahmen der
-PID-5-Normpipeline enthalten: logische, ganzzahlige, reelle und Zeichenvektoren,
-Listen, Attribute, Faktoren sowie die üblichen ALTREP-Klassen (kompakte
-Sequenzen, Wrapper, verzögerte Zeichenketten).
+Python standard library only. Supports what the data frames of the PID-5 norm
+pipeline contain: logical, integer, double, and character vectors, lists,
+attributes, factors, and the usual ALTREP classes (compact sequences, wrappers,
+deferred strings).
 
-Verwendung:
-    from read_rds import lies_datenrahmen
-    spalten = lies_datenrahmen("norms_full_age.rds")   # dict: Spaltenname -> Liste
+Usage:
+    from read_rds import read_data_frame
+    columns = read_data_frame("norms_full_age.rds")   # dict: column name -> list
 """
 import bz2
 import gzip
@@ -17,22 +17,22 @@ import struct
 _NA_INT = -2147483648
 
 
-class RVektor:
-    def __init__(self, typ, werte, attribute=None):
-        self.typ = typ
-        self.werte = werte
-        self.attribute = attribute or {}
+class RVector:
+    def __init__(self, type, values, attributes=None):
+        self.type = type
+        self.values = values
+        self.attributes = attributes or {}
 
 
-class RListe:
-    def __init__(self, elemente, attribute=None):
-        self.elemente = elemente
-        self.attribute = attribute or {}
+class RList:
+    def __init__(self, elements, attributes=None):
+        self.elements = elements
+        self.attributes = attributes or {}
 
 
-class _Leser:
-    def __init__(self, daten):
-        self.b = daten
+class _Reader:
+    def __init__(self, data):
+        self.b = data
         self.i = 0
         self.refs = []
 
@@ -41,140 +41,140 @@ class _Leser:
         self.i += 4
         return v
 
-    def roh(self, n):
+    def raw(self, n):
         v = self.b[self.i:self.i + n]
         self.i += n
         return v
 
-    def kopf(self):
-        if self.roh(2) != b"X\n":
-            raise ValueError("Nur das binäre XDR-Format wird unterstützt (saveRDS-Standard).")
+    def header(self):
+        if self.raw(2) != b"X\n":
+            raise ValueError("Only the binary XDR format is supported (the saveRDS default).")
         version = self.int()
-        self.int()  # R-Version beim Schreiben
-        self.int()  # minimale Leseversion
+        self.int()  # R version that wrote the file
+        self.int()  # minimal R version to read it
         if version == 3:
-            self.roh(self.int())  # native Kodierung
+            self.raw(self.int())  # native encoding
         elif version != 2:
-            raise ValueError("Serialisierungsversion %d wird nicht unterstützt." % version)
+            raise ValueError("Serialization version %d is not supported." % version)
 
     @staticmethod
-    def _attribute(paarliste):
-        return {name: wert for name, wert in (paarliste or [])}
+    def _attributes(pairlist):
+        return {name: value for name, value in (pairlist or [])}
 
     def element(self):
         flags = self.int()
-        typ = flags & 0xFF
-        hat_attr = bool(flags & (1 << 9))
-        hat_tag = bool(flags & (1 << 10))
+        type = flags & 0xFF
+        has_attr = bool(flags & (1 << 9))
+        has_tag = bool(flags & (1 << 10))
 
-        if typ in (254, 253, 242, 241, 247, 251, 252):  # NULL, Umgebungen, Marker
+        if type in (254, 253, 242, 241, 247, 251, 252):  # NULL, environments, markers
             return None
-        if typ == 255:  # Referenz
+        if type == 255:  # reference
             idx = flags >> 8 or self.int()
             return self.refs[idx - 1]
-        if typ == 1:  # Symbol
+        if type == 1:  # symbol
             sym = ("SYM", self.element())
             self.refs.append(sym)
             return sym
-        if typ == 9:  # Zeichenkette (CHARSXP)
+        if type == 9:  # string (CHARSXP)
             n = self.int()
-            return None if n == -1 else self.roh(n).decode("utf-8")
-        if typ == 2:  # Paarliste -> Liste von (Name, Wert)
-            aus = []
+            return None if n == -1 else self.raw(n).decode("utf-8")
+        if type == 2:  # pairlist -> list of (name, value)
+            out = []
             while True:
-                if hat_attr:
+                if has_attr:
                     self.element()
-                tag = self.element() if hat_tag else None
-                wert = self.element()
+                tag = self.element() if has_tag else None
+                value = self.element()
                 name = tag[1] if isinstance(tag, tuple) else None
-                aus.append((name, wert))
-                naechstes = self.int()
-                if naechstes & 0xFF == 254:
+                out.append((name, value))
+                following = self.int()
+                if following & 0xFF == 254:
                     break
-                if naechstes & 0xFF != 2:
+                if following & 0xFF != 2:
                     self.i -= 4
-                    aus.append((None, self.element()))
+                    out.append((None, self.element()))
                     break
-                hat_attr = bool(naechstes & (1 << 9))
-                hat_tag = bool(naechstes & (1 << 10))
-            return aus
-        if typ in (10, 13):  # logisch, ganzzahlig
+                has_attr = bool(following & (1 << 9))
+                has_tag = bool(following & (1 << 10))
+            return out
+        if type in (10, 13):  # logical, integer
             n = self.int()
-            werte = list(struct.unpack_from(">%di" % n, self.b, self.i))
+            values = list(struct.unpack_from(">%di" % n, self.b, self.i))
             self.i += 4 * n
-            werte = [None if v == _NA_INT else v for v in werte]
-            if typ == 10:
-                werte = [None if v is None else bool(v) for v in werte]
-            attr = self._attribute(self.element()) if hat_attr else {}
-            return RVektor("logical" if typ == 10 else "integer", werte, attr)
-        if typ == 14:  # reell
+            values = [None if v == _NA_INT else v for v in values]
+            if type == 10:
+                values = [None if v is None else bool(v) for v in values]
+            attr = self._attributes(self.element()) if has_attr else {}
+            return RVector("logical" if type == 10 else "integer", values, attr)
+        if type == 14:  # double
             n = self.int()
-            werte = list(struct.unpack_from(">%dd" % n, self.b, self.i))
+            values = list(struct.unpack_from(">%dd" % n, self.b, self.i))
             self.i += 8 * n
-            attr = self._attribute(self.element()) if hat_attr else {}
-            return RVektor("double", werte, attr)
-        if typ == 16:  # Zeichenvektor
+            attr = self._attributes(self.element()) if has_attr else {}
+            return RVector("double", values, attr)
+        if type == 16:  # character vector
             n = self.int()
-            werte = [self.element() for _ in range(n)]
-            attr = self._attribute(self.element()) if hat_attr else {}
-            return RVektor("character", werte, attr)
-        if typ == 19:  # Liste
+            values = [self.element() for _ in range(n)]
+            attr = self._attributes(self.element()) if has_attr else {}
+            return RVector("character", values, attr)
+        if type == 19:  # list
             n = self.int()
-            elemente = [self.element() for _ in range(n)]
-            attr = self._attribute(self.element()) if hat_attr else {}
-            return RListe(elemente, attr)
-        if typ == 238:  # ALTREP
+            elements = [self.element() for _ in range(n)]
+            attr = self._attributes(self.element()) if has_attr else {}
+            return RList(elements, attr)
+        if type == 238:  # ALTREP
             info = self.element()
-            zustand = self.element()
+            state = self.element()
             attr = self.element()
-            klasse = info[0][1][1] if isinstance(info, list) and isinstance(info[0][1], tuple) else None
-            vek = self._altrep(klasse, zustand)
+            cls = info[0][1][1] if isinstance(info, list) and isinstance(info[0][1], tuple) else None
+            vec = self._altrep(cls, state)
             if isinstance(attr, list):
-                vek.attribute = self._attribute(attr)
-            return vek
-        raise ValueError("Nicht unterstützter R-Objekttyp %d (Byte %d)." % (typ, self.i))
+                vec.attributes = self._attributes(attr)
+            return vec
+        raise ValueError("Unsupported R object type %d (byte %d)." % (type, self.i))
 
     @staticmethod
-    def _altrep(klasse, zustand):
-        if klasse == "compact_intseq":
-            n, start, schritt = zustand.werte
-            return RVektor("integer", [int(start + k * schritt) for k in range(int(n))])
-        if klasse == "compact_realseq":
-            n, start, schritt = zustand.werte
-            return RVektor("double", [start + k * schritt for k in range(int(n))])
-        if klasse in ("wrap_integer", "wrap_real", "wrap_string", "wrap_logical"):
-            x = zustand.elemente[0]
-            return RVektor(x.typ, x.werte)
-        if klasse == "deferred_string":
-            arg = zustand[0][1] if isinstance(zustand, list) else zustand
-            return RVektor("character", [None if v is None else
-                                         (str(int(v)) if float(v).is_integer() else repr(v)) for v in arg.werte])
-        raise ValueError("Nicht unterstützte ALTREP-Klasse %r." % klasse)
+    def _altrep(cls, state):
+        if cls == "compact_intseq":
+            n, start, step = state.values
+            return RVector("integer", [int(start + k * step) for k in range(int(n))])
+        if cls == "compact_realseq":
+            n, start, step = state.values
+            return RVector("double", [start + k * step for k in range(int(n))])
+        if cls in ("wrap_integer", "wrap_real", "wrap_string", "wrap_logical"):
+            x = state.elements[0]
+            return RVector(x.type, x.values)
+        if cls == "deferred_string":
+            arg = state[0][1] if isinstance(state, list) else state
+            return RVector("character", [None if v is None else
+                                         (str(int(v)) if float(v).is_integer() else repr(v)) for v in arg.values])
+        raise ValueError("Unsupported ALTREP class %r." % cls)
 
 
-def lies_rds(pfad):
-    daten = open(pfad, "rb").read()
-    for entpacken in (lzma.decompress, gzip.decompress, bz2.decompress):
+def read_rds(path):
+    data = open(path, "rb").read()
+    for decompress in (lzma.decompress, gzip.decompress, bz2.decompress):
         try:
-            daten = entpacken(daten)
+            data = decompress(data)
             break
         except Exception:
             continue
-    leser = _Leser(daten)
-    leser.kopf()
-    return leser.element()
+    reader = _Reader(data)
+    reader.header()
+    return reader.element()
 
 
-def lies_datenrahmen(pfad):
-    """RDS-Datei mit einem data.frame -> dict Spaltenname -> Liste von Werten."""
-    obj = lies_rds(pfad)
-    if not isinstance(obj, RListe) or "names" not in obj.attribute:
-        raise ValueError("%s enthält keinen Datenrahmen." % pfad)
-    spalten = {}
-    for name, spalte in zip(obj.attribute["names"].werte, obj.elemente):
-        werte = spalte.werte
-        stufen = spalte.attribute.get("levels")
-        if stufen is not None and spalte.typ == "integer":
-            werte = [None if v is None else stufen.werte[v - 1] for v in werte]
-        spalten[name] = werte
-    return spalten
+def read_data_frame(path):
+    """RDS file with a data.frame -> dict column name -> list of values."""
+    obj = read_rds(path)
+    if not isinstance(obj, RList) or "names" not in obj.attributes:
+        raise ValueError("%s does not contain a data frame." % path)
+    columns = {}
+    for name, column in zip(obj.attributes["names"].values, obj.elements):
+        values = column.values
+        levels = column.attributes.get("levels")
+        if levels is not None and column.type == "integer":
+            values = [None if v is None else levels.values[v - 1] for v in values]
+        columns[name] = values
+    return columns

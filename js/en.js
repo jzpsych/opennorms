@@ -1,14 +1,13 @@
-// en.js – englische Texte der Rechner für i18n.js.
+// en.js – English texts of the calculators for i18n.js.
 //
-// Schlüssel ist der deutsche Text, wie er im Quelltext in t("…") steht; Wert
-// ist die englische Fassung (amerikanische Schreibweise). Platzhalter in
-// geschweiften Klammern bleiben unverändert. tests/i18n.mjs prüft, dass zu
-// jedem t("…") ein Eintrag existiert, kein Eintrag verwaist ist und die
-// Platzhalter übereinstimmen.
+// The key is the German text as it appears in the source code in t("…"); the
+// value is the English version (American spelling). Placeholders in curly
+// braces stay unchanged. tests/i18n.mjs checks that every t("…") has an entry,
+// that no entry is orphaned, and that the placeholders match.
 
 export default {
   // ------------------------------------------------------------------------
-  // Aufbau des Rechners
+  // Layout of the calculator
   // ------------------------------------------------------------------------
   "Einstellungen": "Settings",
   "Eingabe": "Input",
@@ -41,19 +40,19 @@ export default {
   "Summenwert": "Sum score",
   "Summe": "Sum",
   "Summe der Itemantworten": "Sum of item responses",
-  "{bezeichnung} (Mittelwert)": "{bezeichnung} (mean)",
-  "{erklaerung}; möglich sind {bereich}.": "{erklaerung}; possible values are {bereich}.",
-  "{von} bis {bis}": "{von} to {bis}",
+  "{label} (Mittelwert)": "{label} (mean)",
+  "{explanation}; möglich sind {range}.": "{explanation}; possible values are {range}.",
+  "{from} bis {to}": "{from} to {to}",
   " bzw. ": " or ",
   "{n} Items": "{n} items",
   "Items": "Items",
-  "Item {nr}": "Item {nr}",
-  "Item {nr}, wird umgepolt": "Item {nr}, reverse-scored",
+  "Item {number}": "Item {number}",
+  "Item {number}, wird umgepolt": "Item {number}, reverse-scored",
   "<sup>u</sup>": "<sup>r</sup>",
   "<sup>u</sup> markiert Items, die der Rechner umpolt.": "<sup>r</sup> marks items that the calculator reverse-scores.",
-  "Items {von} bis {bis}: Eingabe {min} bis {max}": "Items {von} to {bis}: enter {min} to {max}",
-  "(Punkte {punkte})": "(scored {punkte})",
-  "{anzahl} von {n} Items beantwortet": "{anzahl} of {n} items answered",
+  "Items {from} bis {to}: Eingabe {min} bis {max}": "Items {from} to {to}: enter {min} to {max}",
+  "(Punkte {points})": "(scored {points})",
+  "{count} von {n} Items beantwortet": "{count} of {n} items answered",
   "Nach jeder Ziffer springt die Eingabe zum nächsten Item; mit den Pfeiltasten wechseln Sie zwischen den Feldern.":
     "After each digit, the cursor moves to the next item; use the arrow keys to move between fields.",
   "Schnelleingabe: alle Antworten als Ziffernfolge einfügen": "Quick entry: paste all responses as a string of digits",
@@ -71,7 +70,7 @@ export default {
     "Printing, saving as PDF, and CSV export are turned off in this preview; on opennorms.org they appear here.",
 
   // ------------------------------------------------------------------------
-  // Meldungen
+  // Messages
   // ------------------------------------------------------------------------
   "Bitte die markierten Angaben prüfen.": "Please check the highlighted entries.",
   "Eingaben geändert: bitte erneut auswerten.": "Input changed: please calculate again.",
@@ -87,28 +86,28 @@ export default {
     "The mean entered is not possible with {items} fully answered items. The nearest possible value is used.",
   "Diese Eingabeart passt nicht zum Instrument.": "This type of input does not fit the instrument.",
   "Für dieses Instrument ist keine Itemeingabe hinterlegt.": "Item entry is not available for this instrument.",
-  "Ungültige Eingabe bei Item {items} (erlaubt: {bereiche}).": "Invalid entry for item {items} (allowed: {bereiche}).",
+  "Ungültige Eingabe bei Item {items} (erlaubt: {ranges}).": "Invalid entry for item {items} (allowed: {ranges}).",
   "Es fehlen Antworten bei Item {items}. Die Normen beruhen auf vollständig beantworteten Bögen; bitte alle Items eintragen.":
     "Responses are missing for item {items}. The norms are based on fully completed questionnaires; please enter all items.",
   "Für diese Normgrundlage gibt es diese Bezugsgruppe nicht.": "This reference group is not available for these norms.",
   "Keine Gesamtnorm vorhanden.": "No norms for the total sample are available.",
   "Keine Norm für dieses Geschlecht vorhanden.": "No norms are available for this gender.",
-  "Für {alter} Jahre gibt es keine Normgruppe (Tabelle: {spanne} Jahre).":
-    "There is no norm group for age {alter} (the table covers ages {spanne}).",
+  "Für {age} Jahre gibt es keine Normgruppe (Tabelle: {span} Jahre).":
+    "There is no norm group for age {age} (the table covers ages {span}).",
   "Unbekannte Normgrundlage.": "Unknown set of norms.",
   "Für dieses Instrument ist noch keine Normgrundlage verfügbar.": "No norms are available for this instrument yet.",
   "Noch nicht verfügbar.": "Not yet available.",
   "Normdaten konnten nicht geladen werden ({status})": "Norm data could not be loaded ({status})",
-  "Der Rechner konnte nicht geladen werden ({meldung}). Bitte die Seite über einen Webserver öffnen, nicht als Datei.":
-    "The calculator could not be loaded ({meldung}). Please open the page through a web server, not as a local file.",
-  "Der Rechner konnte nicht geladen werden ({meldung}).": "The calculator could not be loaded ({meldung}).",
-  "{pfad} konnte nicht geladen werden ({status}).": "{pfad} could not be loaded ({status}).",
+  "Der Rechner konnte nicht geladen werden ({message}). Bitte die Seite über einen Webserver öffnen, nicht als Datei.":
+    "The calculator could not be loaded ({message}). Please open the page through a web server, not as a local file.",
+  "Der Rechner konnte nicht geladen werden ({message}).": "The calculator could not be loaded ({message}).",
+  "{path} konnte nicht geladen werden ({status}).": "{path} could not be loaded ({status}).",
   "Normtabellen werden geladen …": "Loading norm tables …",
   "Unbekannte Version: {version}": "Unknown version: {version}",
   "Unbekanntes Format der altersgenauen Normen": "Unknown format of the age-specific norms",
 
   // ------------------------------------------------------------------------
-  // Beschreibung der Normgrundlage
+  // Description of the norms
   // ------------------------------------------------------------------------
   "Quelle": "Source",
   "Überblick": "Overview",
@@ -117,7 +116,7 @@ export default {
   "Verfahren": "Method",
   "Stichprobe": "Sample",
   "Bezugsgruppen": "Reference groups",
-  "Bezugsgruppen: {liste}": "Reference groups: {liste}",
+  "Bezugsgruppen: {list}": "Reference groups: {list}",
   "Intervall": "Interval",
   "Fundstelle": "Reference",
   "Hinweis": "Note",
@@ -127,16 +126,16 @@ export default {
   "nach Geschlecht und Alter": "by gender and age",
   "gesamt": "overall",
   "Gesamtstichprobe": "Total sample",
-  "{anzahl} Gruppen {titel}": "{anzahl} groups {titel}",
-  "n = {von} bis {bis}": "n = {von} to {bis}",
+  "{count} Gruppen {title}": "{count} groups {title}",
+  "n = {from} bis {to}": "n = {from} to {to}",
   "effektives n = {n}": "effective n = {n}",
-  "effektives n = {von} bis {bis}": "effective n = {von} to {bis}",
+  "effektives n = {from} bis {to}": "effective n = {from} to {to}",
   "effektives n&nbsp;=&nbsp;{n}": "effective n&nbsp;=&nbsp;{n}",
   "Gemeinsame Metrik": "Common metric",
   "Mehr dazu:": "More on this:",
-  "gemeinsame Metrik, {pw}": "common metric, {pw}",
+  "gemeinsame Metrik, {pointValue}": "common metric, {pointValue}",
   "Bayesianische Normen (normpipe)": "Bayesian norms (normpipe)",
-  "{pw}, bayesianisch geschätzt": "{pw}, Bayesian estimate",
+  "{pointValue}, bayesianisch geschätzt": "{pointValue}, Bayesian estimate",
   "Mehrere Fragebögen zum selben Merkmal sind über ein gemeinsames IRT-Modell auf eine T-Skala gebracht, die auf die Allgemeinbevölkerung bezogen ist. So lassen sich Werte verschiedener Fragebögen vergleichen.":
     "Several questionnaires measuring the same trait are linked through a common IRT model to a T scale referenced to the general population. This makes scores from different questionnaires comparable.",
   "Die Normen sind mit normpipe berechnet. Das Verfahren schätzt die Verteilung der Rohwerte in jeder Bezugsgruppe bayesianisch und gibt an, wie genau die Normwerte sind.":
@@ -167,9 +166,9 @@ export default {
   "Integriertes Intervall": "Integrated interval",
   "Bereich für den wahren Wert der Person. Es berücksichtigt die Messungenauigkeit des Fragebogens und zusätzlich die Unsicherheit der Normwerte, die aus einer Stichprobe geschätzt sind.":
     "Range for the person's true score. It accounts for the measurement error of the questionnaire and, in addition, for the uncertainty of the norm values, which are estimated from a sample.",
-  "{niveau}-%-Konfidenzintervall": "{niveau}% confidence interval",
-  "integriertes {niveau}-%-Intervall": "integrated {niveau}% interval",
-  "{niveau}-%-Intervall": "{niveau}% interval",
+  "{level}-%-Konfidenzintervall": "{level}% confidence interval",
+  "integriertes {level}-%-Intervall": "integrated {level}% interval",
+  "{level}-%-Intervall": "{level}% interval",
   "ohne Intervall": "no interval",
   "Keines. Die Tabelle nennt Punktwerte; die Messungenauigkeit des Fragebogens ist darin nicht abgebildet.":
     "None. The table gives point values; the measurement error of the questionnaire is not reflected in them.",
@@ -180,9 +179,9 @@ export default {
     "Proportion of the norm sample with a lower raw score plus half the proportion with the same raw score",
   "Anteil der Bezugsgruppe mit niedrigerer Merkmalsausprägung als der für die Person geschätzte Wert, aus dem T-Wert über die Normalverteilung berechnet.":
     "Proportion of the reference group with a lower trait level than the one estimated for the person, computed from the T score via the normal distribution.",
-  "{konvention}, aus der Normtabelle.": "{konvention}, from the norm table.",
-  "{konvention}. Die Tabelle nennt T-Werte; der Rechner rechnet sie über die Normalverteilung in Prozentränge zurück.":
-    "{konvention}. The table gives T scores; the calculator converts them back into percentile ranks via the normal distribution.",
+  "{convention}, aus der Normtabelle.": "{convention}, from the norm table.",
+  "{convention}. Die Tabelle nennt T-Werte; der Rechner rechnet sie über die Normalverteilung in Prozentränge zurück.":
+    "{convention}. The table gives T scores; the calculator converts them back into percentile ranks via the normal distribution.",
   "Der Prozentrang ist aus dem T-Wert der Tabelle über die Normalverteilung zurückgerechnet und bei ganzzahligen T-Werten auf etwa zwei Punkte genau.":
     "The percentile rank is converted back from the table's T score via the normal distribution; with whole-number T scores, it is accurate to about two points.",
   "Der Prozentrang ist aus dem T-Wert der Tabelle über die Normalverteilung zurückgerechnet.":
@@ -193,19 +192,19 @@ export default {
     "The percentile rank follows from the T score via the normal distribution that the measurement model assumes for the trait.",
   "Nicht angegeben: Lineare T-Werte lassen sich nur bei normalverteilten Rohwerten in Prozentränge umrechnen.":
     "Not given: linear T scores can be converted into percentile ranks only if the raw scores are normally distributed.",
-  "{quelle} Normtabellen: {link} ({lizenz}).": "{quelle} Norm tables: {link} ({lizenz}).",
+  "{source} Normtabellen: {link} ({license}).": "{source} Norm tables: {link} ({license}).",
 
   // ------------------------------------------------------------------------
-  // Ergebnis
+  // Result
   // ------------------------------------------------------------------------
   "Ergebnis: {instrument}": "Result: {instrument}",
-  "Eingabe: {eingabe}": "Input: {eingabe}",
-  "Eingabe: {eingabe}, Kodierung {kodierung}": "Input: {eingabe}, coding {kodierung}",
-  "Itemantworten ({beantwortet} von {n} Items)": "Item responses ({beantwortet} of {n} items)",
-  "{modus} ({beantwortet} von {n} Items)": "{modus} ({beantwortet} of {n} items)",
+  "Eingabe: {input}": "Input: {input}",
+  "Eingabe: {input}, Kodierung {coding}": "Input: {input}, coding {coding}",
+  "Itemantworten ({answered} von {n} Items)": "Item responses ({answered} of {n} items)",
+  "{mode} ({answered} von {n} Items)": "{mode} ({answered} of {n} items)",
   "Normgrundlage: {norm}": "Norms: {norm}",
-  "Bezugsgruppe: {gruppe}": "Reference group: {gruppe}",
-  "Ausgewertet am {datum}.": "Scored on {datum}.",
+  "Bezugsgruppe: {group}": "Reference group: {group}",
+  "Ausgewertet am {date}.": "Scored on {date}.",
   "Werte": "Scores",
   "Ergebnistabelle": "Results table",
   "Skala": "Scale",
@@ -214,27 +213,27 @@ export default {
   "Prozentrang": "Percentile rank",
   "Einordnung": "Classification",
   "keine Normen": "no norms",
-  "{n} Items, {art} {bereich}": "{n} items, {art} {bereich}",
-  "Summe {summe} ÷ {items} = {mittel}": "Sum {summe} ÷ {items} = {mittel}",
-  "in der Umrechnungstabelle als {roh} geführt": "listed in the conversion table as {roh}",
+  "{n} Items, {type} {range}": "{n} items, {type} {range}",
+  "Summe {sum} ÷ {items} = {mean}": "Sum {sum} ÷ {items} = {mean}",
+  "in der Umrechnungstabelle als {raw} geführt": "listed in the conversion table as {raw}",
   "Prozentrang {pr}": "Percentile rank {pr}",
-  "Prozentrang {von} bis {bis}": "Percentile rank {von} to {bis}",
-  "Prozentrang zwischen {von} und {bis}": "Percentile rank between {von} and {bis}",
-  "Prozentrang über {grenze}": "Percentile rank above {grenze}",
-  "Prozentrang unter {grenze}": "Percentile rank below {grenze}",
+  "Prozentrang {from} bis {to}": "Percentile rank {from} to {to}",
+  "Prozentrang zwischen {from} und {to}": "Percentile rank between {from} and {to}",
+  "Prozentrang über {limit}": "Percentile rank above {limit}",
+  "Prozentrang unter {limit}": "Percentile rank below {limit}",
   "zwischen {a} und {b}": "between {a} and {b}",
-  "mindestens {g}": "at least {g}",
-  "höchstens {g}": "at most {g}",
+  "mindestens {limit}": "at least {limit}",
+  "höchstens {limit}": "at most {limit}",
   "Mehrere Prozentränge der Tabelle haben denselben Skalenwert.": "Several percentile ranks in the table have the same scale value.",
   "Der Wert liegt zwischen zwei Zeilen der Tabelle, die in Schritten von fünf Prozenträngen geführt ist.":
     "The score lies between two rows of the table, which proceeds in steps of five percentile ranks.",
-  "T&nbsp;{von} bis {bis}": "T&nbsp;{von} to {bis}",
-  "T&nbsp;zwischen {von} und {bis}": "T&nbsp;between {von} and {bis}",
-  "T-Wert {wert}": "T score {wert}",
-  "T-Wert {wert}, Intervall {von} bis {bis}": "T score {wert}, interval {von} to {bis}",
-  "Bereich von T {von} bis {bis}": "Range from T {von} to {bis}",
-  "Lage auf der T-Skala von 20 bis 80: {beschreibung}": "Position on the T scale from 20 to 80: {beschreibung}",
-  // Beschriftung der Bereiche in der Grafik zur T-Skala, kurz genug für die Bänder
+  "T&nbsp;{from} bis {to}": "T&nbsp;{from} to {to}",
+  "T&nbsp;zwischen {from} und {to}": "T&nbsp;between {from} and {to}",
+  "T-Wert {value}": "T score {value}",
+  "T-Wert {value}, Intervall {from} bis {to}": "T score {value}, interval {from} to {to}",
+  "Bereich von T {from} bis {to}": "Range from T {from} to {to}",
+  "Lage auf der T-Skala von 20 bis 80: {description}": "Position on the T scale from 20 to 80: {description}",
+  // Labels of the ranges in the T-scale chart, short enough for the bands
   "Skala|leicht": "mild",
   "Skala|mäßig": "moderate",
   "Skala|stark erhöht": "severe",
@@ -243,11 +242,11 @@ export default {
   "stark erhöht": "severely elevated",
   "Einordnung nach den üblichen Orientierungswerten: ab T 60 leicht, ab T 65 mäßig, ab T 70 stark erhöht.":
     "Classification by the usual guidelines: mildly elevated from T 60, moderately from T 65, severely from T 70.",
-  "Der Rohwert {roh} kommt in der Tabelle nicht vor. Die benachbarten Zeilen sind {unten} (T&nbsp;{tUnten}) und {oben} (T&nbsp;{tOben}).":
-    "The raw score {roh} does not appear in the table. The adjacent rows are {unten} (T&nbsp;{tUnten}) and {oben} (T&nbsp;{tOben}).",
-  "Der Rohwert liegt unter dem niedrigsten Wert der Tabelle ({roh}).": "The raw score is below the lowest value in the table ({roh}).",
-  "Der Rohwert liegt über dem höchsten Wert, den die Tabelle für diese Gruppe nennt ({roh}).":
-    "The raw score is above the highest value the table lists for this group ({roh}).",
+  "Der Rohwert {raw} kommt in der Tabelle nicht vor. Die benachbarten Zeilen sind {lower} (T&nbsp;{tLower}) und {upper} (T&nbsp;{tUpper}).":
+    "The raw score {raw} does not appear in the table. The adjacent rows are {lower} (T&nbsp;{tLower}) and {upper} (T&nbsp;{tUpper}).",
+  "Der Rohwert liegt unter dem niedrigsten Wert der Tabelle ({raw}).": "The raw score is below the lowest value in the table ({raw}).",
+  "Der Rohwert liegt über dem höchsten Wert, den die Tabelle für diese Gruppe nennt ({raw}).":
+    "The raw score is above the highest value the table lists for this group ({raw}).",
   "Der Rohwert liegt in einem sehr seltenen Bereich, in dem die Normen über die beobachteten Werte hinaus fortgeschrieben sind. Der Normwert ist dort besonders unsicher.":
     "The raw score lies in a very rare range in which the norms are extrapolated beyond the observed values. The norm value is particularly uncertain there.",
   "Für diese Gruppe enthält die Tabelle keine Werte.": "The table contains no values for this group.",
@@ -258,7 +257,7 @@ export default {
   "So lesen Sie das Ergebnis": "How to read the result",
   "Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht.":
     "The <b>T score</b> describes where the raw score lies relative to the reference group: T&nbsp;50 corresponds to the median of the reference group, and ten T points to one standard deviation. A score from T&nbsp;60 is usually considered mildly elevated, from T&nbsp;65 moderately, and from T&nbsp;70 severely elevated.",
-  "Der <b>Prozentrang</b> gibt an, {bedeutung}.": "The <b>percentile rank</b> indicates {bedeutung}.",
+  "Der <b>Prozentrang</b> gibt an, {meaning}.": "The <b>percentile rank</b> indicates {meaning}.",
   "welcher Anteil der Bezugsgruppe einen niedrigeren oder gleichen Rohwert hat":
     "what proportion of the reference group has a lower or equal raw score",
   "welcher Anteil der Bezugsgruppe einen niedrigeren Rohwert hat, zuzüglich der Hälfte des Anteils mit gleichem Rohwert":
@@ -276,21 +275,21 @@ export default {
     "Open Norms, {instrument} norm calculator, version {version} (opennorms.org). Computed in the browser; the entries were neither transmitted nor stored.",
 
   // ------------------------------------------------------------------------
-  // PID-5-Rechner
+  // PID-5 calculator
   // ------------------------------------------------------------------------
   "(Standard des PID-5)": "(PID-5 standard)",
   "Kodierung der Antworten": "Response coding",
   "Summenwerte der Skalen": "Scale sum scores",
   "Summenwerte der Domänen eintragen.": "Enter the domain sum scores.",
   "Summenwerte der Facetten eintragen.": "Enter the facet sum scores.",
-  "{skala}: Summenwert": "{skala}: sum score",
-  "{skala}: nicht beantwortete Items": "{skala}: unanswered items",
+  "{scale}: Summenwert": "{scale}: sum score",
+  "{scale}: nicht beantwortete Items": "{scale}: unanswered items",
   "Wurden alle Items des Fragebogens beantwortet?": "Were all items of the questionnaire answered?",
   "Ja": "Yes",
   "Nein, einzelne Items fehlen": "No, some items are missing",
   "nicht beantwortet": "unanswered",
-  "Antworten in der Reihenfolge des Papierbogens eintragen ({erlaubt}). Nicht beantwortete Items bleiben leer.":
-    "Enter the responses in the order of the paper form ({erlaubt}). Leave unanswered items blank.",
+  "Antworten in der Reihenfolge des Papierbogens eintragen ({allowed}). Nicht beantwortete Items bleiben leer.":
+    "Enter the responses in the order of the paper form ({allowed}). Leave unanswered items blank.",
   "Nach jeder Ziffer springt die Eingabe zum nächsten Item. Umgepolte Items so eintragen, wie sie angekreuzt wurden; die Umpolung übernimmt der Rechner.":
     "After each digit, the cursor moves to the next item. Enter reverse-keyed items as they were marked; the calculator reverse-scores them.",
   "Bitte ein ganzzahliges Alter zwischen {min} und {max} Jahren eingeben.": "Please enter a whole-number age between {min} and {max} years.",
@@ -298,17 +297,17 @@ export default {
   "Bitte eine ganze Zahl ab 0 eintragen.": "Please enter a whole number of 0 or more.",
   "Bei der Kodierung 1 bis 4 ist der Summenwert mindestens so groß wie die Zahl der beantworteten Items.":
     "With coding 1 to 4, the sum score is at least as large as the number of answered items.",
-  "{anzahl} Eingabe(n) außerhalb des Bereichs {von} bis {bis} (rot markiert).":
-    "Entries outside the range {von} to {bis}: {anzahl} (marked in red).",
+  "{count} Eingabe(n) außerhalb des Bereichs {from} bis {to} (rot markiert).":
+    "Entries outside the range {from} to {to}: {count} (marked in red).",
   "Bitte mindestens eine Antwort eintragen.": "Please enter at least one response.",
   "Die Itemtexte stehen im Fragebogen.": "The item texts are in the questionnaire.",
   "Nr. im Bogen": "No. on form",
-  "{quelle} Normtabellen: {link} ({lizenz}), Stand der Normdateien {datum}.":
-    "{quelle} Norm tables: {link} ({lizenz}); norm files dated {datum}.",
+  "{source} Normtabellen: {link} ({license}), Stand der Normdateien {date}.":
+    "{source} Norm tables: {link} ({license}); norm files dated {date}.",
   "Die Ergebnisse ersetzen keine klinische Beurteilung.": "The results do not replace a clinical assessment.",
-  "{version} (entspricht {referenz})": "{version} (matches {referenz})",
+  "{version} (entspricht {reference})": "{version} (matches {reference})",
 
-  // CSV-Export
+  // CSV export
   "Ebene": "Level",
   "Domäne": "Domain",
   "Facette": "Facet",
@@ -321,6 +320,6 @@ export default {
   "extrapoliert": "extrapolated",
   "ja": "yes",
   "nein": "no",
-  "{instrument}; Bezugsgruppe: {gruppe}; Kodierung {kodierung}": "{instrument}; reference group: {gruppe}; coding {kodierung}",
-  "Normen: {quelle} ({lizenz}); Rechner {version}": "Norms: {quelle} ({lizenz}); calculator {version}",
+  "{instrument}; Bezugsgruppe: {group}; Kodierung {coding}": "{instrument}; reference group: {group}; coding {coding}",
+  "Normen: {source} ({license}); Rechner {version}": "Norms: {source} ({license}); calculator {version}",
 };

@@ -1,17 +1,17 @@
 ---
 title: "Realness Scale"
 subtitle: "RS, deutsche Übersetzung"
-kuerzel: "RS"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "keine hinterlegt"
-bereich: "Selbsterleben"
+abbreviation: "RS"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "keine hinterlegt"
+area: "Selbsterleben"
 description: "Selbstbericht zum Erleben von Echtheit als Kernmerkmal von Authentizität."
 ---
 
 Die Realness Scale erfasst, wie sehr Menschen ihre Gedanken, Gefühle und Wünsche anderen gegenüber offen zeigen, auch wenn das Kosten haben kann. Hopwood et al. (2021) verstehen dieses „Echtsein“ als Kernmerkmal von Authentizität und haben die Skala in einer Reihe von neun Studien entwickelt und geprüft. In der neunten Studie wurde sie ins Deutsche übersetzt und an 204 Personen aus der Allgemeinbevölkerung untersucht.
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung: von zwei zweisprachigen Forschenden übersetzt, auf eine Konsensfassung geeinigt und von einer dritten Person rückübersetzt</td></tr>
 <tr><th>Aufbau</th><td>12 Items, davon 6 umgepolt (nach dem Wortlaut der deutschen Items: 1, 2, 3, 4, 7 und 9); ein Gesamtwert</td></tr>
 <tr><th>Antwortformat</th><td>vierstufig: „Trifft nicht zu“ (1), „Trifft etwas zu“ (2), „Trifft weitgehend zu“ (3), „Trifft vollkommen zu“ (4); im Original „False“, „Slightly True“, „Mainly True“, „Very True“</td></tr>

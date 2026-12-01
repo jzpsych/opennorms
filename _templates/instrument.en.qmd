@@ -1,25 +1,25 @@
 ---
-# Englische Fassung der Vorlage: nach instruments/<kuerzel>.en.qmd kopieren.
-# Felder wie in instrument.qmd, Werte auf Englisch; bereich muss der englischen
-# Bezeichnung desselben Bereichs entsprechen (Filter „Area“ der Liste).
+# English version of the template: copy to instruments/<abbreviation>.en.qmd.
+# Fields as in instrument.qmd, values in English; area must be the English
+# name of the same area (filter "Area" of the list).
 title: "Full name of the instrument"
 subtitle: "ABBREVIATION, version"
-kuerzel: "ABBREVIATION"
-art: "Original development"      # Original development | Translation | Adaptation
-sprachen: "German"
-normen: "None available"         # z. B. "Population norms, common metric"
-bereich: "Level of personality functioning"   # einer der Bereiche der Instrumentenliste
-# rechner: "kuerzel"             # nur mit Rechner: Name von data/norms/<kuerzel>.json
+abbreviation: "ABBREVIATION"
+origin: "Original development"      # Original development | Translation | Adaptation
+languages: "German"
+norms: "None available"         # e.g., "Population norms, common metric"
+area: "Level of personality functioning"   # one of the areas of the instrument list
+# calculator: "abbreviation"        # only with a calculator: name of data/norms/<abbreviation>.json
 description: "One sentence on what the instrument measures."
 ---
 
 Two to three sentences: what the instrument measures, whom it is intended for, what it is based on.
 
-<!-- nur mit Rechner:
-[Calculate norm values](../calculators/<kuerzel>.qmd){.btn .btn-primary .knopf-rechner}
+<!-- only with a calculator:
+[Calculate norm values](../calculators/<abbreviation>.qmd){.btn .btn-primary .calculator-button}
 -->
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>…</td></tr>
 <tr><th>Structure</th><td>Number of items, scales</td></tr>
 <tr><th>Response format</th><td>…</td></tr>
@@ -36,7 +36,7 @@ Only with norms: basis, sample, reference groups, source; with a calculator, one
 
 ## Materials
 
-- Questionnaire (PDF): [KÜRZEL_deutsch.pdf](../materials/<kuerzel>/KÜRZEL_deutsch.pdf)
+- Questionnaire (PDF): [ABBREVIATION_deutsch.pdf](../materials/<abbreviation>/ABBREVIATION_deutsch.pdf)
 
 ## References
 

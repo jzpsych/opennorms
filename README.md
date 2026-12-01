@@ -55,7 +55,7 @@ js/
   pid5-load.js             PID-5: loads scoring key, texts, and norm tables
   pid5-chart.js            PID-5: profile charts as SVG
   pid5-calculator.js       PID-5: interface
-  i18n.js                  page language; t() and feld() pick German or English texts
+  i18n.js                  page language; t() and field() pick German or English texts
   en.js                    dictionary of the calculators: German text → English text
 data/
   norms/<instrument>.json  raw score, item entry, and sets of norms per instrument

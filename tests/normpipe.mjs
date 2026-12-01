@@ -1,131 +1,131 @@
-// normpipe.mjs – Übernahme von normpipe-Normtabellen:  node tests/normpipe.mjs
-// Wandelt die synthetischen Testdaten in tests/fixtures/normpipe/ mit
-// tools/import_normpipe.py um und wertet sie mit dem Rechnerkern aus.
-// Benötigt python3.
+// normpipe.mjs – import of normpipe norm tables:  node tests/normpipe.mjs
+// Converts the synthetic test data in tests/fixtures/normpipe/ with
+// tools/import_normpipe.py and evaluates them with the calculator core.
+// Requires python3.
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { auswerten, intervallArt, punktwertArt, prozentrangZu } from "../js/norms-core.js";
+import { evaluate, intervalSpec, pointValueType, percentileFor } from "../js/norms-core.js";
 
-const wurzel = join(dirname(fileURLToPath(import.meta.url)), "..");
-const fix = join(wurzel, "tests", "fixtures", "normpipe");
-const werkzeug = join(wurzel, "tools", "import_normpipe.py");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const fixtures = join(root, "tests", "fixtures", "normpipe");
+const tool = join(root, "tools", "import_normpipe.py");
 
 let n = 0;
-function pruefe(name, f) {
+function check(name, f) {
   f();
   n++;
   console.log("ok  " + name);
 }
 
-function umwandeln(...zusatz) {
-  const args = [werkzeug, join(fix, "norm_tables.csv"), join(fix, "run_info.json"),
-    "--instrument", join(fix, "instrument.json"), "--id", "normpipe", "--zitation", "Testdaten",
-    "--version", "kurz", ...zusatz];
+function convert(...extra) {
+  const args = [tool, join(fixtures, "norm_tables.csv"), join(fixtures, "run_info.json"),
+    "--instrument", join(fixtures, "instrument.json"), "--id", "normpipe", "--citation", "Test data",
+    "--version", "short", ...extra];
   return spawnSync("python3", args, { encoding: "utf8" });
 }
 
-const lauf = umwandeln("--skala", "gesamt");
-assert.equal(lauf.status, 0, lauf.stderr);
-const quelle = JSON.parse(lauf.stdout);
-const def = { ...JSON.parse(readFileSync(join(fix, "instrument.json"), "utf8")), quellen: [quelle] };
-const werte = (wert, wahl, d = def) => auswerten(d, { quelle: "normpipe", modus: "summe", wert, wahl });
-const mitIntervall = (art) => {
-  const l = umwandeln("--skala", "gesamt", "--intervall", art);
-  assert.equal(l.status, 0, l.stderr);
-  return { ...def, quellen: [JSON.parse(l.stdout)] };
+const run = convert("--scale", "total");
+assert.equal(run.status, 0, run.stderr);
+const source = JSON.parse(run.stdout);
+const def = { ...JSON.parse(readFileSync(join(fixtures, "instrument.json"), "utf8")), sources: [source] };
+const evaluateSum = (value, choice, d = def) => evaluate(d, { source: "normpipe", mode: "sum", value, choice });
+const withInterval = (type) => {
+  const r = convert("--scale", "total", "--interval", type);
+  assert.equal(r.status, 0, r.stderr);
+  return { ...def, sources: [JSON.parse(r.stdout)] };
 };
-const frau25 = { art: "geschlecht_alter", geschlecht: "w", alter: 25 };
+const woman25 = { type: "gender_age", gender: "f", age: 25 };
 
-pruefe("Gruppen: Gesamtnorm zuerst, Geschlecht × Alter mit ganzen Jahren, effektives n", () => {
-  assert.deepEqual(quelle.bezugsgruppen, ["gesamt", "geschlecht_alter"]);
-  assert.deepEqual(quelle.spalten, ["gesamt", "w_18_39", "w_40_x", "m_18_39", "m_40_x"]);
-  assert.deepEqual(quelle.gruppen[1], { id: "w_18_39", name: "Frauen, 18–39 Jahre", name_en: "Women, 18–39 years", geschlecht: "w", alter: [18, 39], n_eff: 210 });
-  assert.deepEqual(quelle.gruppen[2].alter, [40, null]);
-  assert.equal(quelle.gruppen[2].name, "Frauen, ab 40 Jahre");
-  assert.equal(quelle.gruppen[2].name_en, "Women, 40 years and older");
-  assert.equal(quelle.gruppen[0].name_en, "Total sample");
+check("Groups: total norms first, gender × age in whole years, effective n", () => {
+  assert.deepEqual(source.reference_groups, ["total", "gender_age"]);
+  assert.deepEqual(source.columns, ["total", "f_18_39", "f_40_x", "m_18_39", "m_40_x"]);
+  assert.deepEqual(source.groups[1], { id: "f_18_39", name: "Frauen, 18–39 Jahre", name_en: "Women, 18–39 years", gender: "f", age: [18, 39], n_eff: 210 });
+  assert.deepEqual(source.groups[2].age, [40, null]);
+  assert.equal(source.groups[2].name, "Frauen, ab 40 Jahre");
+  assert.equal(source.groups[2].name_en, "Women, 40 years and older");
+  assert.equal(source.groups[0].name_en, "Total sample");
 });
 
-pruefe("Rohwerte auf die Kodierung des Instruments verschoben (normpipe 0 bis 9 -> 3 bis 12)", () => {
-  assert.deepEqual(quelle.zeilen.map((z) => z[0]), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-  assert.equal(quelle.normpipe.verschiebung, 3);
+check("Raw scores shifted to the coding of the instrument (normpipe 0 to 9 -> 3 to 12)", () => {
+  assert.deepEqual(source.rows.map((row) => row[0]), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.equal(source.normpipe.shift, 3);
 });
 
-pruefe("Kopfdaten: bayesianische Grundlage, Prozentrang nach Mittenkonvention, N und Herkunft", () => {
-  assert.equal(quelle.grundlage, "bayes");
-  assert.equal(quelle.prozentrang, "mitte");
-  assert.equal(quelle.n, 800);
-  assert.equal(quelle.stichprobe, "Normstichprobe, N = 800");
-  assert.match(quelle.erzeugt_mit, /^normpipe 1\.0\.0 \(https:\/\/github\.com\/jzpsych\/normpipe\), Ausgabeformat 1, Konfiguration 0123456789ab/);
-  assert.equal(punktwertArt(quelle), "mitte");
+check("Header data: Bayesian basis, midpoint percentile rank, N, and origin", () => {
+  assert.equal(source.basis, "bayes");
+  assert.equal(source.percentile_rank, "midpoint");
+  assert.equal(source.n, 800);
+  assert.equal(source.sample, "Normstichprobe, N = 800");
+  assert.match(source.created_with, /^normpipe 1\.0\.0 \(https:\/\/github\.com\/jzpsych\/normpipe\), Ausgabeformat 1, Konfiguration 0123456789ab/);
+  assert.equal(pointValueType(source), "midpoint");
 });
 
-pruefe("Englische Fassung: jeder angezeigte Text auch als Feld_en, eigene Texte nur paarweise", () => {
-  assert.equal(quelle.titel_en, "Norms computed with normpipe");
-  assert.equal(quelle.stichprobe_en, "Norm sample, N = 800");
-  assert.match(quelle.methode_en, /^Bayesian norms computed with normpipe/);
-  assert.match(quelle.erzeugt_mit_en, /, output format 1, configuration 0123456789ab/);
-  assert.match(quelle.intervall.erklaerung_en, /^normpipe mixes the posterior distributions/);
-  const halb = umwandeln("--skala", "gesamt", "--stichprobe", "Online-Panel, N = 800");
-  assert.equal(halb.status, 1);
-  assert.match(halb.stderr, /--stichprobe und --stichprobe-en gehören zusammen/);
-  const paar = umwandeln("--skala", "gesamt", "--stichprobe", "Online-Panel, N = 800", "--stichprobe-en", "Online panel, N = 800");
-  assert.equal(paar.status, 0, paar.stderr);
-  assert.equal(JSON.parse(paar.stdout).stichprobe_en, "Online panel, N = 800");
+check("English version: every displayed text also as field_en, texts of your own only in pairs", () => {
+  assert.equal(source.title_en, "Norms computed with normpipe");
+  assert.equal(source.sample_en, "Norm sample, N = 800");
+  assert.match(source.method_en, /^Bayesian norms computed with normpipe/);
+  assert.match(source.created_with_en, /, output format 1, configuration 0123456789ab/);
+  assert.match(source.interval.explanation_en, /^normpipe mixes the posterior distributions/);
+  const half = convert("--scale", "total", "--sample", "Online-Panel, N = 800");
+  assert.equal(half.status, 1);
+  assert.match(half.stderr, /--sample and --sample-en belong together/);
+  const pair = convert("--scale", "total", "--sample", "Online-Panel, N = 800", "--sample-en", "Online panel, N = 800");
+  assert.equal(pair.status, 0, pair.stderr);
+  assert.equal(JSON.parse(pair.stdout).sample_en, "Online panel, N = 800");
 });
 
-pruefe("Ein Intervall je Normgrundlage: integriert als Standard, kein Normband, keine Liste von Intervallarten", () => {
-  assert.equal(intervallArt(quelle).typ, "integriert");
-  assert.equal(quelle.intervall.je_spalte, true);
-  assert.equal(quelle.intervalle, undefined);
-  assert.equal(quelle.intervall_standard, undefined);
+check("One interval per set of norms: integrated by default, no norm band, no list of interval types", () => {
+  assert.equal(intervalSpec(source).type, "integrated");
+  assert.equal(source.interval.per_column, true);
+  assert.equal(source.intervals, undefined);
+  assert.equal(source.interval_default, undefined);
 });
 
-pruefe("Frau, 25 Jahre, Summe 7: T 50 mit integriertem Intervall [42,6; 57,9] und Prozentrang 50 aus der Tabelle", () => {
-  const e = werte(7, frau25);
-  assert.equal(e.gruppe.id, "w_18_39");
-  assert.equal(e.ergebnis.status, "genau");
-  assert.equal(e.ergebnis.wert, 50);
-  assert.deepEqual(e.ergebnis.intervall, { unten: 42.6, oben: 57.9, niveau: 95, typ: "integriert" });
-  assert.equal(e.ergebnis.prozentrang, 50);
-  assert.deepEqual(prozentrangZu(quelle, e.ergebnis), { status: "genau", wert: 50, herkunft: "tabelle" });
-  assert.equal(e.ergebnis.extrapoliert, undefined);
+check("Woman, 25 years, sum 7: T 50 with integrated interval [42.6, 57.9] and percentile rank 50 from the table", () => {
+  const e = evaluateSum(7, woman25);
+  assert.equal(e.group.id, "f_18_39");
+  assert.equal(e.result.status, "exact");
+  assert.equal(e.result.value, 50);
+  assert.deepEqual(e.result.interval, { lower: 42.6, upper: 57.9, level: 95, type: "integrated" });
+  assert.equal(e.result.percentile, 50);
+  assert.deepEqual(percentileFor(source, e.result), { status: "exact", value: 50, origin: "table" });
+  assert.equal(e.result.extrapolated, undefined);
 });
 
-pruefe("--intervall individuell übernimmt T_cond [43; 57,5], --intervall keines nur Punktwerte", () => {
-  assert.deepEqual(werte(7, frau25, mitIntervall("individuell")).ergebnis.intervall, { unten: 43, oben: 57.5, niveau: 95, typ: "individuell" });
-  const ohne = mitIntervall("keines");
-  assert.equal(ohne.quellen[0].intervall, undefined);
-  const e = werte(7, frau25, ohne).ergebnis;
-  assert.equal(e.wert, 50);
-  assert.equal(e.intervall, undefined);
+check("--interval individual takes over T_cond [43, 57.5], --interval none only point values", () => {
+  assert.deepEqual(evaluateSum(7, woman25, withInterval("individual")).result.interval, { lower: 43, upper: 57.5, level: 95, type: "individual" });
+  const without = withInterval("none");
+  assert.equal(without.sources[0].interval, undefined);
+  const e = evaluateSum(7, woman25, without).result;
+  assert.equal(e.value, 50);
+  assert.equal(e.interval, undefined);
 });
 
-pruefe("Intervalle je Bezugsgruppe: Mann, 70 Jahre, Summe 7 -> T 55 [47,6; 62,9]; Gesamtnorm -> T 52,5", () => {
-  const m = werte(7, { art: "geschlecht_alter", geschlecht: "m", alter: 70 });
-  assert.equal(m.gruppe.id, "m_40_x");
-  assert.equal(m.ergebnis.wert, 55);
-  assert.deepEqual(m.ergebnis.intervall, { unten: 47.6, oben: 62.9, niveau: 95, typ: "integriert" });
-  assert.equal(werte(7, { art: "gesamt" }).ergebnis.wert, 52.5);
+check("Intervals per reference group: man, 70 years, sum 7 -> T 55 [47.6, 62.9]; total norms -> T 52.5", () => {
+  const m = evaluateSum(7, { type: "gender_age", gender: "m", age: 70 });
+  assert.equal(m.group.id, "m_40_x");
+  assert.equal(m.result.value, 55);
+  assert.deepEqual(m.result.interval, { lower: 47.6, upper: 62.9, level: 95, type: "integrated" });
+  assert.equal(evaluateSum(7, { type: "total" }).result.value, 52.5);
 });
 
-pruefe("Extrapolationsmarke aus normpipe an den Rändern; unter 18 Jahren keine Gruppe", () => {
-  assert.equal(werte(3, frau25).ergebnis.extrapoliert, true);
-  assert.equal(werte(12, frau25).ergebnis.extrapoliert, true);
-  assert.match(werte(7, { art: "geschlecht_alter", geschlecht: "w", alter: 17 }).fehler.gruppe, /keine Normgruppe/);
+check("Extrapolation flag from normpipe at the ends; no group below 18 years", () => {
+  assert.equal(evaluateSum(3, woman25).result.extrapolated, true);
+  assert.equal(evaluateSum(12, woman25).result.extrapolated, true);
+  assert.match(evaluateSum(7, { type: "gender_age", gender: "f", age: 17 }).error.group, /keine Normgruppe/);
 });
 
-pruefe("Fehler: unbekannte Skala, unpassender Rohwertbereich", () => {
-  const a = umwandeln("--skala", "gibtsnicht");
+check("Errors: unknown scale, raw score range that does not match", () => {
+  const a = convert("--scale", "doesnotexist");
   assert.equal(a.status, 1);
-  assert.match(a.stderr, /Vorhanden: kurz\/andere, kurz\/gesamt/);
-  const b = umwandeln("--skala", "andere");
+  assert.match(a.stderr, /Available: short\/other, short\/total/);
+  const b = convert("--scale", "other");
   assert.equal(b.status, 1);
-  assert.match(b.stderr, /Rohwertbereich passt nicht: normpipe 0 bis 3, Instrument 3 bis 12/);
+  assert.match(b.stderr, /Raw score range does not match: normpipe 0 to 3, instrument 3 to 12/);
 });
 
-console.log(`\n${n} Prüfungen bestanden.`);
+console.log(`\n${n} checks passed.`);

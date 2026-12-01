@@ -1,20 +1,20 @@
 ---
 title: "Level of Personality Functioning Scale – Self-Report"
 subtitle: "SEFP-S (Skala zur Erfassung des Funktionsniveaus der Persönlichkeit), German translation of the LPFS-SR"
-kuerzel: "SEFP-S"
-art: "Translation"
-sprachen: "German"
-normen: "Common metric"
-bereich: "Level of personality functioning"
-rechner: "sefp-s"
+abbreviation: "SEFP-S"
+origin: "Translation"
+languages: "German"
+norms: "Common metric"
+area: "Level of personality functioning"
+calculator: "sefp-s"
 description: "Self-report measure of the level of personality functioning according to the Alternative DSM-5 Model."
 ---
 
 The SEFP-S is the German version of the Level of Personality Functioning Scale – Self-Report (LPFS-SR; Morey, 2017). For each of the domains identity, self-direction, empathy, and intimacy, it describes five levels of impairment, as specified in Criterion A of the Alternative DSM-5 Model for Personality Disorders. With 80 items, it is the longest of the six severity measures that Zimmermann et al. (2020) placed on a common metric; in that study, it achieved the highest measurement precision, together with the PID5BF+.
 
-[Calculate norm values](../calculators/sefp-s.qmd){.btn .btn-primary .knopf-rechner}
+[Calculate norm values](../calculators/sefp-s.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German translation of the LPFS-SR (Morey, 2017) by Steffen Müller and Johannes Zimmermann. So far, it has been used only in the study on the common metric (Zimmermann et al., 2020) and should be cited accordingly</td></tr>
 <tr><th>Structure</th><td>80 items on identity (23 items), self-direction (21), empathy (16), and intimacy (20); 12 items describe adaptive aspects</td></tr>
 <tr><th>Response format</th><td>Four-point (1 to 4): “stimmt überhaupt nicht” [not at all true], “stimmt ein wenig” [a little true], “stimmt weitgehend” [largely true], “stimmt voll und ganz” [completely true]; in the original, from “totally false, not at all true” to “very true”</td></tr>

@@ -1,12 +1,12 @@
 ---
 title: "Reflective Functioning Questionnaire"
 subtitle: "RFQ, German version, with the short scale RFQ-6"
-kuerzel: "RFQ"
-art: "Translation"
-sprachen: "German"
-normen: "Population norms (RFQ-6)"
-bereich: "Mentalizing"
-rechner: "rfq"
+abbreviation: "RFQ"
+origin: "Translation"
+languages: "German"
+norms: "Population norms (RFQ-6)"
+area: "Mentalizing"
+calculator: "rfq"
 description: "Brief questionnaire on mentalizing; German version with the unidimensional short scale RFQ-6 and percentile ranks."
 ---
 
@@ -16,9 +16,9 @@ The RFQ (Fonagy et al., 2016) is intended to assess two forms of impaired mental
 **On use.** Because of its psychometric shortcomings, the authors of the German study are very critical of using the RFQ-8 in clinical practice and research, especially for assessing hypermentalizing. The RFQ-6 measures uncertainty about mental states. A more detailed evaluation of validity is provided by Müller et al. (2022). Another instrument from the research group, which assesses certainty about one's own and others' mental states separately, is the [CAMSQ](camsq.qmd).
 :::
 
-[Calculate norm values](../calculators/rfq.qmd){.btn .btn-primary .knopf-rechner}
+[Calculate norm values](../calculators/rfq.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German version of the RFQ-8 (Fonagy et al., 2016)</td></tr>
 <tr><th>Structure</th><td>RFQ-8: 8 items. RFQ-6: items 1, 2, 3, 5, 6, and 8; item 7 hardly loaded on the common factor, and item 4 overlaps with item 3 in content and statistically</td></tr>
 <tr><th>Response format</th><td>Seven-point, from 1 (“stimme gar nicht zu” [strongly disagree]) to 7 (“stimme völlig zu” [strongly agree])</td></tr>
