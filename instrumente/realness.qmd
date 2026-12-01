@@ -16,7 +16,7 @@ Die Realness Scale erfasst, wie sehr Menschen ihre Gedanken, Gefühle und Wünsc
 <tr><th>Aufbau</th><td>12 Items, davon 6 umgepolt (nach dem Wortlaut der deutschen Items: 1, 2, 3, 4, 7 und 9); ein Gesamtwert</td></tr>
 <tr><th>Antwortformat</th><td>vierstufig: „Trifft nicht zu“ (1), „Trifft etwas zu“ (2), „Trifft weitgehend zu“ (3), „Trifft vollkommen zu“ (4); im Original „False“, „Slightly True“, „Mainly True“, „Very True“</td></tr>
 <tr><th>Kennwerte</th><td>Deutsche Fassung: ein inhaltlicher Faktor plus Methodenfaktor für die umgepolten Items mit angemessener Passung; Cronbachs α = .85. Positive Zusammenhänge mit Extraversion und interpersonaler Kompetenz, negative mit Neurotizismus und Angst vor negativer Bewertung</td></tr>
-<tr><th>Normen</th><td>keine</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt</td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
 <tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
 </table>

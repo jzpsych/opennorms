@@ -132,6 +132,7 @@ export default {
   "effektives n = {n}": "effective n = {n}",
   "effektives n&nbsp;=&nbsp;{n}": "effective n&nbsp;=&nbsp;{n}",
   "Gemeinsame Metrik": "Common metric",
+  "Mehr dazu:": "More on this:",
   "gemeinsame Metrik, {pw}": "common metric, {pw}",
   "Bayesianische Normen (normpipe)": "Bayesian norms (normpipe)",
   "{pw}, bayesianisch geschätzt": "{pw}, Bayesian estimate",
@@ -143,7 +144,7 @@ export default {
   "kumulative Häufigkeitsverteilung": "cumulative frequency distribution",
   "Der Prozentrang ist der Anteil der Normstichprobe mit gleichem oder niedrigerem Rohwert, der T-Wert der Wert der Normalverteilung mit diesem Prozentrang (Flächentransformation).":
     "The percentile rank is the proportion of the norm sample with the same or a lower raw score; the T score is the value of the normal distribution at this percentile rank (area transformation).",
-  "T-Werte aus der Mitte des Prozentrangs": "T scores from midpoint percentile ranks",
+  "T-Werte aus der Prozentrangmitte": "T scores from midpoint percentile ranks",
   "Prozentrangmitte": "midpoint percentile rank",
   "Der Prozentrang ist der Anteil der Normstichprobe mit niedrigerem Rohwert plus die Hälfte des Anteils mit gleichem Rohwert, der T-Wert der Wert der Normalverteilung mit diesem Prozentrang (Flächentransformation).":
     "The percentile rank is the proportion of the norm sample with a lower raw score plus half the proportion with the same raw score; the T score is the value of the normal distribution at this percentile rank (area transformation).",
@@ -254,8 +255,8 @@ export default {
     "The norm table distinguishes only women and men. For persons who identify with neither, choose the total sample as the reference group.",
   "Für die Subskalen gibt es keine Normen; angegeben sind ihre Rohwerte.": "There are no norms for the subscales; their raw scores are shown.",
   "So lesen Sie das Ergebnis": "How to read the result",
-  "Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Durchschnitt, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht.":
-    "The <b>T score</b> describes where the raw score lies relative to the reference group: T&nbsp;50 corresponds to the average, and ten T points to one standard deviation. A score from T&nbsp;60 is usually considered mildly elevated, from T&nbsp;65 moderately, and from T&nbsp;70 severely elevated.",
+  "Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht.":
+    "The <b>T score</b> describes where the raw score lies relative to the reference group: T&nbsp;50 corresponds to the median of the reference group, and ten T points to one standard deviation. A score from T&nbsp;60 is usually considered mildly elevated, from T&nbsp;65 moderately, and from T&nbsp;70 severely elevated.",
   "Der <b>Prozentrang</b> gibt an, {bedeutung}.": "The <b>percentile rank</b> indicates {bedeutung}.",
   "welcher Anteil der Bezugsgruppe einen niedrigeren oder gleichen Rohwert hat":
     "what proportion of the reference group has a lower or equal raw score",

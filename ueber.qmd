@@ -5,7 +5,7 @@ description: "Zweck, Herkunft und Technik von Open Norms, dazu Normgrundlagen, n
 
 ## Zweck
 
-Open Norms rechnet Rohwerte psychologischer Fragebögen in Normwerte um und legt offen, worauf jede Norm beruht: Stichprobe, Verfahren, Bezugsgruppe und Genauigkeit. Dazu beschreibt es vierzehn Verfahren mit Literatur und, soweit die Rechte es erlauben, mit den Materialien selbst.
+Open Norms rechnet Rohwerte psychologischer Fragebögen in Normwerte um und legt offen, worauf jede Norm beruht: Stichprobe, Verfahren, Bezugsgruppe und Genauigkeit. Dazu beschreibt es fünfzehn Verfahren mit Literatur und, soweit die Rechte es erlauben, mit den Materialien selbst.
 
 ## Herkunft
 
@@ -17,7 +17,7 @@ Die Rechner setzen publizierte Normtabellen und Normmodelle digital um. Sie dien
 
 ## Normgrundlagen
 
-Für ein Instrument kann es mehrere Normgrundlagen geben: verteilungsbasierte Normtabellen aus den Validierungsartikeln, modellbasierte Normen, die gemeinsame Metrik für den Schweregrad von Persönlichkeitsstörungen und bayesianische Normen. Der Rechner lässt Sie wählen, beschreibt jede Grundlage mit Stichprobe, Verfahren, Bezugsgruppen und Fundstelle und nennt sie im Ergebnis. Welche Arten von Punktwerten und Intervallen es gibt und welche Grundlage welche verwendet, erklärt die Seite [Normwerte und Intervalle](normwerte.qmd).
+Für ein Instrument kann es mehrere Normgrundlagen geben: verteilungsbasierte Normtabellen aus den Validierungsartikeln, modellbasierte Normen, die [gemeinsame Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen und bayesianische Normen. Der Rechner lässt Sie wählen, beschreibt jede Grundlage mit Stichprobe, Verfahren, Bezugsgruppen und Fundstelle und nennt sie im Ergebnis. Welche Arten von Punktwerten und Intervallen es gibt und welche Grundlage welche verwendet, erklärt die Seite [Normwerte und Intervalle](normwerte.qmd).
 
 ## normpipe
 

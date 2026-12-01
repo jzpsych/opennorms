@@ -25,7 +25,7 @@ Der OPD-Konfliktfragebogen erfasst im Selbstbericht, wie Menschen unbewusste Kon
 <tr><th>Antwortformat</th><td>fünfstufig, von „trifft gar nicht zu“ bis „trifft völlig zu“</td></tr>
 <tr><th>Auswertung</th><td>Skalenmittelwerte</td></tr>
 <tr><th>Kennwerte</th><td>Einige Skalen mit eher niedriger interner Konsistenz; fünf inhaltlich interpretierbare Faktoren über die 13 Skalen; inkrementelle Validität gegenüber strukturellen Defiziten bei der Vorhersage von Belastung und Lebenszufriedenheit</td></tr>
-<tr><th>Normen</th><td>keine</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt</td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
 <tr><th>Rechte</th><td>Die Rechte liegen bei der Autorengruppe.</td></tr>
 </table>

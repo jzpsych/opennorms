@@ -1,0 +1,41 @@
+---
+title: "Meaning in Life Measure"
+subtitle: "MILM, deutsche Übersetzung"
+kuerzel: "MILM"
+art: "Übersetzung"
+sprachen: "Deutsch"
+normen: "keine hinterlegt"
+bereich: "Selbsterleben"
+description: "Kurzer Selbstbericht zum Erleben von Sinn im Leben und zum Nachdenken darüber."
+---
+
+Die MILM (Hill et al., 2019) erfasst mit acht Items zwei Seiten von Sinn im Leben: wie sehr Menschen ihr Leben als sinnvoll erleben (MILM-E, Experience) und wie sehr sie über den Sinn ihres Lebens nachdenken (MILM-R, Reflectivity). Die deutsche Übersetzung wurde in zwei Studien geprüft (Anoschin et al., 2025). In einer Online-Stichprobe (*N* = 1.189) bildeten die Items zwei positiv korrelierte Faktoren, wie im englischen Original. Eine Nacherhebung neun Monate später (*N* = 300) bestätigte diese Struktur und prüfte die Zusammenhänge mit anderen Maßen für Sinn im Leben, mit Wohlbefinden, Lebenszufriedenheit, Selbstwirksamkeit, Grübeln, Intuition und Religiosität.
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Deutsche Übersetzung durch Johannes Zimmermann und Carina Remmers. Die Rückübersetzung entstand mit einem maschinellen Übersetzungsdienst und wurde von Clara E. Hill, der Autorin des Originals, geprüft und freigegeben</td></tr>
+<tr><th>Aufbau</th><td>8 Items in zwei Subskalen mit je vier Items. MILM-E (Items 1 bis 4): allgemeines Sinnerleben (felt sense), Bedeutsamkeit (mattering), Lebensziel (purpose) und Kohärenz (coherence). MILM-R (Items 5 bis 8): Nachdenken über Sinn im Leben</td></tr>
+<tr><th>Antwortformat</th><td>neunstufig, von 1 bis 9; verbal verankert sind die Enden und die Mitte (im Artikel: 1 = „strongly disagree“, 5 = „neutral“, 9 = „strongly agree“). Den deutschen Wortlaut enthält der Fragebogen (siehe Materialien)</td></tr>
+<tr><th>Auswertung</th><td>Der Artikel berichtet die Subskalen als Mittelwerte auf der Antwortskala von 1 bis 9. Höhere Werte bedeuten mehr erlebten Sinn (MILM-E) oder mehr Nachdenken über Sinn (MILM-R)</td></tr>
+<tr><th>Kennwerte</th><td>McDonalds ω = .75 und .76 (MILM-E) sowie .85 und .89 (MILM-R) in den beiden Studien; die Faktoren korrelieren zu .13 und .30. MILM-E korreliert hoch mit anderen Maßen für erlebten Sinn (<em>r</em> = .69 und .74) und positiv mit Wohlbefinden, Lebenszufriedenheit und Selbstwirksamkeit; MILM-R korreliert mit der Suche nach Sinn (<em>r</em> = .63) und mit Grübeln (<em>r</em> = .28). Korrelation der Subskalenwerte über rund neun Monate: .65 (MILM-E) und .62 (MILM-R)</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt. Die Stichproben waren Gelegenheitsstichproben aus einem Online-Panel und weichen von der Bevölkerung ab; der Artikel berichtet deshalb keine Normen</td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren. Die deutsche Fassung ist laut Artikel frei verfügbar; der Artikel ist Open Access unter einer Creative-Commons-Lizenz (CC BY).</td></tr>
+</table>
+
+Die Autorinnen und Autoren empfehlen, die MILM-E nur als Gesamtmaß für erlebten Sinn zu verwenden und die einzelnen Items nicht als Maße der Facetten Bedeutsamkeit, Lebensziel und Kohärenz zu deuten. Die Reliabilität reicht für Forschung auf Gruppenebene. Für Einzelfallaussagen fehlen bisher Normen und Befunde zur Veränderungssensitivität.
+
+## Materialien
+
+- Deutsche Fassung der MILM mit vollständigem Wortlaut der Items: <https://osf.io/a24zg/>
+- Daten der Validierungsstudie: <https://doi.org/10.17605/OSF.IO/43926>
+- Präregistrierung: <https://osf.io/5b6rp>
+
+## Literatur
+
+Anoschin, A., Zimmermann, J., & Remmers, C. (2025). Validation of the German version of the Meaning in Life Measure. *PLOS ONE, 20*(11), Article e0335263. <https://doi.org/10.1371/journal.pone.0335263>
+
+Hill, C. E., Kline, K. V., Miller, M., Marks, E., Pinto-Coelho, K., & Zetzer, H. (2019). Development of the Meaning in Life Measure. *Counselling Psychology Quarterly, 32*(2), 205–226.
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

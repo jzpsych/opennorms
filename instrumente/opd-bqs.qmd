@@ -17,7 +17,7 @@ Der Beziehungsmuster-Q-Sort ist ein Kartensortierverfahren. Die Person schätzt 
 <tr><th>Durchführung</th><td>Die Karten werden frei auf neun Stapel von „am typischsten“ bis „am untypischsten“ verteilt und dann innerhalb der Stapel in eine vollständige Rangfolge gebracht. Standardisiert, mit Anleitung durch eine Versuchsleitung</td></tr>
 <tr><th>Auswertung</th><td>Ausmaß der Probleme: Zahl der Items in den drei eher typischen Stapeln. Nähe und Macht: je 10 Items, die Rangplätze werden normalverteilt skaliert, sodass die Enden der Rangfolge stärker zählen</td></tr>
 <tr><th>Kennwerte</th><td>Akzeptable interne Konsistenzen und Retest-Reliabilitäten; gute konvergente und diskriminante Validität; die Skalen sagen künftiges interpersonales Stresserleben vorher</td></tr>
-<tr><th>Normen</th><td>keine</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt</td></tr>
 <tr><th>Sprachen</th><td>Deutsch</td></tr>
 <tr><th>Rechte</th><td>Die Rechte liegen bei der Autorengruppe. Anfragen zur Verwendung richten Sie bitte an die Kontaktadresse unten.</td></tr>
 </table>

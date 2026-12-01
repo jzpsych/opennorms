@@ -16,7 +16,7 @@ The Realness Scale assesses how much people openly show their thoughts, feelings
 <tr><th>Structure</th><td>12 items, 6 of them reverse-keyed (based on the wording of the German items: 1, 2, 3, 4, 7, and 9); one total score</td></tr>
 <tr><th>Response format</th><td>Four-point: “Trifft nicht zu” (1), “Trifft etwas zu” (2), “Trifft weitgehend zu” (3), “Trifft vollkommen zu” (4); in the original, “False,” “Slightly True,” “Mainly True,” and “Very True”</td></tr>
 <tr><th>Psychometric properties</th><td>German version: one substantive factor plus a method factor for the reverse-keyed items, with adequate fit; Cronbach's α = .85. Positive associations with extraversion and interpersonal competence, negative associations with neuroticism and fear of negative evaluation</td></tr>
-<tr><th>Norms</th><td>None</td></tr>
+<tr><th>Norms</th><td>None available</td></tr>
 <tr><th>Languages</th><td>German</td></tr>
 <tr><th>Rights</th><td>The rights to the original belong to the original authors.</td></tr>
 </table>

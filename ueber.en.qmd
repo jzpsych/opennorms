@@ -5,7 +5,7 @@ description: "Purpose, background, and technology of Open Norms, plus norms, nor
 
 ## Purpose
 
-Open Norms converts raw scores of psychological questionnaires into norm values and discloses what each set of norms is based on: sample, method, reference group, and precision. In addition, it describes fourteen instruments with their literature and, where the rights allow, with the materials themselves.
+Open Norms converts raw scores of psychological questionnaires into norm values and discloses what each set of norms is based on: sample, method, reference group, and precision. In addition, it describes fifteen instruments with their literature and, where the rights allow, with the materials themselves.
 
 ## Background
 
@@ -17,7 +17,7 @@ The calculators implement published norm tables and norm models digitally. They 
 
 ## Norms
 
-An instrument can have several sets of norms: distribution-based norm tables from the validation articles, model-based norms, the common metric for the severity of personality disorder, and Bayesian norms. The calculator lets you choose, describes each set with its sample, method, reference groups, and source, and names it in the result. Which types of point values and intervals exist and which set of norms uses which is explained on the page [Norm values and intervals](normwerte.qmd).
+An instrument can have several sets of norms: distribution-based norm tables from the validation articles, model-based norms, the [common metric](https://www.common-metrics.org/) for the severity of personality disorder, and Bayesian norms. The calculator lets you choose, describes each set with its sample, method, reference groups, and source, and names it in the result. Which types of point values and intervals exist and which set of norms uses which is explained on the page [Norm values and intervals](normwerte.qmd).
 
 ## normpipe
 

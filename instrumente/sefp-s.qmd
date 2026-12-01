@@ -26,7 +26,7 @@ Die SEFP-S ist die deutsche Fassung der Level of Personality Functioning Scale �
 
 ## Normwerte
 
-Für die SEFP-S gibt es keine publizierten Normtabellen. Der Rechner verwendet die gemeinsame Metrik für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Mittelwert von 1,66 und T 70 einem Mittelwert von 2,90. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler). Grundlage ist der ungewichtete Mittelwert mit umgepolten adaptiven Items, nicht der gewichtete Summenwert des Originals.
+Für die SEFP-S gibt es keine publizierten Normtabellen. Der Rechner verwendet die [gemeinsame Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Mittelwert von 1,66 und T 70 einem Mittelwert von 2,90. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler). Grundlage ist der ungewichtete Mittelwert mit umgepolten adaptiven Items, nicht der gewichtete Summenwert des Originals.
 
 Der [Normrechner für die SEFP-S](../rechner/sefp-s.qmd) wertet den Mittelwert oder die 80 Itemantworten aus. Bei Itemantworten polt er die adaptiven Items um und nennt zusätzlich die Mittelwerte der vier Bereiche, für die es keine Normen gibt.
 

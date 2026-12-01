@@ -15,7 +15,7 @@ Jeder Rechner hat eine eigene Seite. Sie geben einen Gesamtwert oder die Itemant
 :::: {.abschnitt}
 ## Normgrundlagen
 
-Für ein Instrument kann es mehrere Normgrundlagen geben: die Normtabellen aus den Validierungsartikeln, modellbasierte Normen, die gemeinsame Metrik für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020) und bayesianische Normen wie beim PID-5. Jede Grundlage legt fest, wie ihr Punktwert entsteht und welches Intervall sie nennt, höchstens eines. Der Rechner beschreibt sie mit Stichprobe, Verfahren und Bezugsgruppen und nennt sie im Ergebnis. Publizierte Tabellen sind unverändert übernommen: Der Rechner schlägt den Rohwert nach und interpoliert nicht; fehlt ein Rohwert in der Tabelle, nennt er die benachbarten Zeilen.
+Für ein Instrument kann es mehrere Normgrundlagen geben: die Normtabellen aus den Validierungsartikeln, modellbasierte Normen, die [gemeinsame Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020) und bayesianische Normen wie beim PID-5. Jede Grundlage legt fest, wie ihr Punktwert entsteht und welches Intervall sie nennt, höchstens eines. Der Rechner beschreibt sie mit Stichprobe, Verfahren und Bezugsgruppen und nennt sie im Ergebnis. Publizierte Tabellen sind unverändert übernommen: Der Rechner schlägt den Rohwert nach und interpoliert nicht; fehlt ein Rohwert in der Tabelle, nennt er die benachbarten Zeilen.
 
 Was lineare, kumulative und modellbasierte T-Werte unterscheidet und welche Intervalle es gibt, erklärt die Seite [Normwerte und Intervalle](../normwerte.qmd).
 

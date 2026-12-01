@@ -27,7 +27,7 @@ Die SASPD (Olajide et al., 2018) ist ein Screening mit neun Items zum Schweregra
 
 ## Normwerte
 
-Für die deutsche SASPD gibt es keine publizierten Normtabellen. Der Rechner verwendet die gemeinsame Metrik für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Summenwert von 4 und T 70 einem Summenwert von 15. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler). Die Messgenauigkeit des SASPD-Gesamtwerts lag in dieser Studie durchgehend unter .70; entsprechend breit sind die Intervalle (rund ±8 bis ±10 T-Punkte).
+Für die deutsche SASPD gibt es keine publizierten Normtabellen. Der Rechner verwendet die [gemeinsame Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Summenwert von 4 und T 70 einem Summenwert von 15. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler). Die Messgenauigkeit des SASPD-Gesamtwerts lag in dieser Studie durchgehend unter .70; entsprechend breit sind die Intervalle (rund ±8 bis ±10 T-Punkte).
 
 Der [Normrechner für die SASPD](../rechner/saspd.qmd) wertet den Summenwert oder die neun Itemantworten aus.
 

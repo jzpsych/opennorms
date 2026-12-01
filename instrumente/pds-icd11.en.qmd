@@ -27,7 +27,7 @@ The PDS-ICD-11 (Bach et al., 2021) assesses the severity of personality disorder
 
 ## Norm values
 
-In Table S6 of the online supplement, Zimmermann et al. (2023) report two types of norm values for the total score. The descriptive T scores are based on the cumulative percentile rank distribution, for the total sample and for five age groups from 18 to 74 years; there are no separate values by gender. The model-based T scores are EAP estimates from the graded response model and cover all total scores from 0 to 32; for each, the table gives a 95% confidence interval, which the calculator also reports.
+In Table S6 of the online supplement, Zimmermann et al. (2023) report two types of norm values for the total score. The descriptive T scores are based on the cumulative frequency distribution, for the total sample and for five age groups from 18 to 74 years; there are no separate values by gender. The model-based T scores are EAP estimates from the graded response model and cover all total scores from 0 to 32; for each, the table gives a 95% confidence interval, which the calculator also reports.
 
 Both sets of norms are considered preliminary: The sample comes from an online panel, people with little formal education were underrepresented, and data were collected during the COVID-19 pandemic. The PDS-ICD-11 is not part of the common metric.
 

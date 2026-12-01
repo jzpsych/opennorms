@@ -41,6 +41,7 @@ const GRUNDLAGE = {
   gemeinsame_metrik: {
     name: t("Gemeinsame Metrik"),
     text: t("Mehrere Fragebögen zum selben Merkmal sind über ein gemeinsames IRT-Modell auf eine T-Skala gebracht, die auf die Allgemeinbevölkerung bezogen ist. So lassen sich Werte verschiedener Fragebögen vergleichen."),
+    link: "https://www.common-metrics.org/",
   },
   bayes: {
     name: t("Bayesianische Normen (normpipe)"),
@@ -57,7 +58,7 @@ const PUNKTWERT = {
   },
   mitte: {
     kurz: t("Prozentrangmitte"),
-    name: t("T-Werte aus der Mitte des Prozentrangs"),
+    name: t("T-Werte aus der Prozentrangmitte"),
     text: t("Der Prozentrang ist der Anteil der Normstichprobe mit niedrigerem Rohwert plus die Hälfte des Anteils mit gleichem Rohwert, der T-Wert der Wert der Normalverteilung mit diesem Prozentrang (Flächentransformation)."),
   },
   linear: {
@@ -192,7 +193,7 @@ function dokuHTML(q) {
   const iv = intervallArt(q);
   const zeilen = [];
   const text = (name) => feld(q, name);
-  if (g) zeilen.push([t("Art"), `<b>${esc(g.name)}.</b> ${esc(g.text)}`]);
+  if (g) zeilen.push([t("Art"), `<b>${esc(g.name)}.</b> ${esc(g.text)}${g.link ? ` ${t("Mehr dazu:")} ${mitLinks(g.link)}` : ""}`]);
   zeilen.push([t("Punktwert"), `<b>${esc(pw.name)}.</b> ${esc(pw.text)}`]);
   if (text("methode")) zeilen.push([t("Verfahren"), esc(satz(text("methode")))]);
   if (text("stichprobe")) zeilen.push([t("Stichprobe"), esc(satz(text("stichprobe")))]);
@@ -538,7 +539,7 @@ function lesehilfeHTML(q) {
   const pr = PROZENTRANG_BEDEUTUNG[art];
   const absaetze = [];
   if (q.kennwert !== "PR") {
-    absaetze.push(t("Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Durchschnitt, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht."));
+    absaetze.push(t("Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht."));
   }
   if (pr) absaetze.push(t("Der <b>Prozentrang</b> gibt an, {bedeutung}.", { bedeutung: pr }));
   absaetze.push(t("Ein <b>Intervall</b> zeigt, wie genau ein Wert ist. Wo eine Normgrundlage keines liefert, ist der Wert trotzdem nur eine Schätzung. Kurze Fragebögen messen ungenauer als lange."));

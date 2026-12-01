@@ -17,7 +17,7 @@ The Maladaptive Interpersonal Patterns Q-Sort is a card-sorting procedure. With 
 <tr><th>Administration</th><td>The cards are freely distributed into nine piles from “most typical” to “least typical” and then put into a complete rank order within the piles. Standardized, with guidance from a test administrator</td></tr>
 <tr><th>Scoring</th><td>Extent of problems: number of items in the three more typical piles. Closeness and power: 10 items each; the ranks are scaled to a normal distribution, so that the ends of the rank order count more</td></tr>
 <tr><th>Psychometric properties</th><td>Acceptable internal consistencies and retest reliabilities; good convergent and discriminant validity; the scales predict future interpersonal stress</td></tr>
-<tr><th>Norms</th><td>None</td></tr>
+<tr><th>Norms</th><td>None available</td></tr>
 <tr><th>Languages</th><td>German</td></tr>
 <tr><th>Rights</th><td>The rights belong to the group of authors. Please send requests for use to the contact address below.</td></tr>
 </table>

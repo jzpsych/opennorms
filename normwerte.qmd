@@ -17,7 +17,7 @@ Der Punktwert ordnet einem Rohwert einen Normwert zu, in den Rechnern einen T-We
 
 T = 50 + 10 · (x − M) / SD, mit Mittelwert M und Standardabweichung SD der Normstichprobe. Die Form der Rohwertverteilung bleibt erhalten. Ist sie schief, entspricht derselbe T-Wert auf verschiedenen Skalen nicht derselben Seltenheit.
 
-**Prozentrang:** nur bei normalverteilten Rohwerten aus dem T-Wert ableitbar; der Rechner nennt dann keinen.\
+**Prozentrang:** nur bei normalverteilten Rohwerten aus dem T-Wert ableitbar; der Rechner nennt deshalb keinen.\
 **Im Portal:** derzeit keine Normgrundlage.
 :::
 
@@ -45,7 +45,7 @@ Personen mit gleichem Rohwert zählen zur Hälfte: PR = P(X < x) + ½ · P(X = x
 Ein Messmodell der Item-Response-Theorie schätzt aus den Antworten die Ausprägung des Merkmals, meist als Erwartungswert der A-posteriori-Verteilung (EAP). Der T-Wert bezieht sich auf die Verteilung des Merkmals in der Bezugsgruppe, nicht auf die der Rohwerte. Die Schätzung zieht extreme Werte zur Mitte hin, umso stärker, je ungenauer der Fragebogen misst.
 
 **Prozentrang:** folgt aus dem T-Wert über die Normalverteilung, die das Modell für das Merkmal annimmt.\
-**Im Portal:** gemeinsame Metrik für IPO-16, LPFS-BF 2.0, SASPD und SEFP-S; PDS-ICD-11 (modellbasiert).
+**Im Portal:** [gemeinsame Metrik](https://www.common-metrics.org/) für IPO-16, LPFS-BF 2.0, SASPD und SEFP-S; PDS-ICD-11 (modellbasiert).
 :::
 
 ::::
@@ -53,8 +53,6 @@ Ein Messmodell der Item-Response-Theorie schätzt aus den Antworten die Auspräg
 Manche Tabellen nennen statt T-Werten zu festen Prozenträngen die zugehörigen Rohwerte, beim RFQ-6 in Schritten von fünf. Der Rechner gibt dann den Prozentrangbereich an, in dem der Rohwert liegt.
 
 **Beispiel für den Unterschied zwischen kumulativ und mittig.** Beim PID-5-BF hat in der Gesamtbevölkerung rund jede neunte Person auf der Skala Verschlossenheit den niedrigsten Rohwert 0 (11,1 %). Kumulativ erhält dieser Wert den Prozentrang 11 und T&nbsp;37,8, nach der Prozentrangmitte etwa den Prozentrang 6 und T&nbsp;34,1.
-
-Ausführlicher beschreibt diese Unterscheidungen das Supplement zu Zimmermann et al. (2026).
 
 ## Intervalle {#intervalle}
 
@@ -84,6 +82,8 @@ Zwei weitere Intervalle nennen die Rechner nicht:
 
 - **Normband:** Es zeigt nur, wie genau der Normwert selbst geschätzt ist, nicht, wo der wahre Wert der Person liegt. normpipe gibt es mit aus; im integrierten Intervall ist diese Unsicherheit enthalten.
 - **Intervall um den beobachteten Wert:** beobachteter Wert ± z · Standardmessfehler (Äquivalenzhypothese), in vielen Testhandbüchern üblich. Es berücksichtigt die Messungenauigkeit, aber nicht, dass extreme beobachtete Werte anteilig Messfehler enthalten.
+
+Ausführlicher beschreibt diese Unterscheidungen das Supplement zu Zimmermann et al. (2026).
 
 ## Warum ein T-Wert außerhalb seines Intervalls liegen kann {#ausserhalb}
 

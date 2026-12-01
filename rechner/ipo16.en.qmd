@@ -7,7 +7,7 @@ css: ../assets/rechner.css
 ---
 
 ::: {.pr-nicht-drucken}
-The calculator relates the IPO-16 mean score or the 16 item responses to the population-representative norms by gender and age (Zimmermann et al., 2015) or to the common metric for the severity of personality disorder (Zimmermann et al., 2020). You get a T score with its percentile rank, with a 95% interval for the common metric, and a report to print or save as PDF.
+The calculator relates the IPO-16 mean score or the 16 item responses to the population-representative norms by gender and age (Zimmermann et al., 2015) or to the [common metric](https://www.common-metrics.org/) for the severity of personality disorder (Zimmermann et al., 2020). You get a T score with its percentile rank, with a 95% interval for the common metric, and a report to print or save as PDF.
 
 {{< include _hinweise.qmd >}}
 

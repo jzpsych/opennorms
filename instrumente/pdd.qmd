@@ -18,7 +18,7 @@ Das Personality Dynamics Diary ist ein Tagebuchverfahren. Die Person schätzt je
 <tr><th>Antwortformat</th><td>In der Entwicklungsstudie vierstufig, von 0 („very false“) bis 3 („very true“), bezogen auf die letzten 24 Stunden. Der deutsche Papierbogen verwendet „trifft überhaupt nicht zu“ (0), „trifft eher nicht zu“ (1), „trifft eher zu“ (2), „trifft genau zu“ (3). In der Smartphone-Fassung Schieberegler von 0 bis 100</td></tr>
 <tr><th>Durchführung</th><td>täglich am Abend, auf Papier oder per Smartphone; in der ambulanten Studie wurden mindestens 14 Tage empfohlen</td></tr>
 <tr><th>Auswertung</th><td>Personenmittelwerte der Skalen und Zusammenhänge innerhalb der Person über die Tage, etwa zwischen Situationen und Verhalten</td></tr>
-<tr><th>Normen</th><td>keine</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt</td></tr>
 <tr><th>Sprachen</th><td>Deutsch, Englisch</td></tr>
 <tr><th>Rechte</th><td>Die Rechte liegen bei der Autorengruppe; der Tagebuchbogen trägt den Vermerk „(c) Zimmermann &amp; Wright, 2014“.</td></tr>
 </table>
