@@ -22,13 +22,10 @@ and `calculator` in the front matter fill the columns and filters of the list.
 
 ## Moving or renaming a page
 
-Addresses of pages may be linked from elsewhere. When a page moves, add its old
-address and the new one to `pages` in `tools/redirects.json`, relative to the
-root of the site and without `en/`. `tools/render.py` then writes a redirect
-page at the old address in both languages. For a renamed folder of files, such
-as `materials/`, add the old and new folder to `folders`; the error page
-`404.html` forwards requests for files under the old folder. The browser test
-checks every entry.
+The site has no redirects: a page or file that moves is no longer found at its
+old address, and links to it from elsewhere stop working. Choose addresses that
+can stay, and update the links on the site itself; the browser test reports
+every dead link.
 
 ## Updating the PID-5 norms
 

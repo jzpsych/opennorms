@@ -9,7 +9,7 @@ python3 tools/render.py    # builds _site/ in both languages (English under _sit
 
 `render.py` finds Quarto on the search path or through the environment
 variable `QUARTO`. `quarto render` alone builds only the German version,
-without the language switch and without the redirects from old addresses.
+without the language switch.
 
 `_site/` can be copied to any web server; no server-side software is needed.
 The calculators load their tables with `fetch()`. A single HTML file opened by
@@ -56,8 +56,8 @@ the error page at widths of 1280 and 390 pixels. It reports
   requests,
 - requests to other servers, cookies, and browser storage,
 - violations of WCAG 2.2 A/AA (axe-core),
-- horizontal scroll bars, missing or duplicate main headings, dead links,
-  missing link targets, and links to old addresses.
+- horizontal scroll bars, missing or duplicate main headings, dead links, and
+  missing link targets.
 
 It checks that every page exists in both languages, declares its language, and
 that the language switch leads to the same page in the other language, and it
@@ -65,8 +65,6 @@ searches English pages for German interface words. In every calculator it
 enters the example values and evaluates every combination of norms, reference
 group, and gender; item entry, quick entry, and total score entry must give
 the same result. New pages and calculators are picked up from the sitemap.
-Finally, it opens every old address from `tools/redirects.json` in both
-languages and checks that it leads to the current page.
 
 ```
 python3 tools/render.py

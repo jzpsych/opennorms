@@ -39,7 +39,7 @@ const WIDTHS = [1280, 390];
 
 const errors = []; // { place, text }
 const report = (place, text) => errors.push({ place, text });
-const counter = { evaluations: 0, links: 0, anchors: 0, redirects: 0 };
+const counter = { evaluations: 0, links: 0, anchors: 0 };
 
 const links = new Map(); // address without fragment -> page on which the link is
 const anchors = new Map(); // "path#target" -> page on which the link is
@@ -58,7 +58,7 @@ const withoutLanguage = (path) => path.replace(/^en\//, "");
 // the same page in the other language; the error page leads to the English home page
 const counterpart = (path) => (path === "404.html" ? "en/index.html" : language(path) === "en" ? withoutLanguage(path) : "en/" + path);
 
-// redirect addresses of the published website to the test server
+// addresses of the published website lead to the test server
 function local(address) {
   const u = new URL(address, BASE);
   if (SITE && u.origin === SITE) return new URL(u.pathname.replace(/^\//, "") + u.search + u.hash, BASE);
@@ -378,12 +378,8 @@ async function checkFilter(page, place) {
 // Links
 // --------------------------------------------------------------------------
 
-// old addresses that redirect to the current pages (tools/redirects.json)
-const REDIRECTS = JSON.parse(readFileSync(new URL("../tools/redirects.json", import.meta.url), "utf8"));
-
 async function checkLinks() {
   for (const [address, source] of links) {
-    if (Object.hasOwn(REDIRECTS.pages, withoutLanguage(pathOf(new URL(address))))) report(source, `Link to an old address that only redirects: ${pathOf(new URL(address))}`);
     let response = await fetch(address, { method: "HEAD" });
     if (response.status === 405 || response.status === 501) response = await fetch(address);
     if (response.status !== 200) report(source, `Broken link (status ${response.status}): ${pathOf(new URL(address))}`);
@@ -396,53 +392,6 @@ async function checkLinks() {
     if (!present.has(target.slice(hash + 1))) report(source, `Link target missing: ${target}`);
     counter.anchors++;
   }
-}
-
-// Every old page address leads to the current page, with query and fragment.
-// Files from renamed folders are forwarded by 404.html, which GitHub Pages
-// serves for unknown addresses; the test server does not, so the test serves
-// it for the old address itself.
-async function checkRedirects(browser) {
-  const context = await browser.newContext();
-  context.setDefaultTimeout(10000);
-  const page = await context.newPage();
-  page.on("pageerror", (e) => report("redirects", `Script error: ${e.message}`));
-  const prefixes = ["", "en/"];
-  for (const prefix of prefixes) {
-    for (const [old, current] of Object.entries(REDIRECTS.pages)) {
-      const target = new URL(prefix + current + "?probe=1#probe", BASE).href;
-      try {
-        await page.goto(new URL(prefix + old + "?probe=1#probe", BASE).href, { waitUntil: "commit" });
-        await page.waitForURL(target);
-        counter.redirects++;
-      } catch {
-        report(prefix + old, `Does not redirect to ${prefix + current} (ends at ${pathOf(new URL(page.url()))})`);
-      }
-    }
-  }
-  const errorPage = await (await fetch(new URL("404.html", BASE))).text();
-  for (const [oldFolder, newFolder] of Object.entries(REDIRECTS.folders)) {
-    for (const prefix of prefixes) {
-      // a file that the pages link to, under its old address
-      const file = [...links.keys()].map((a) => pathOf(new URL(a))).find((p) => p.startsWith(prefix + newFolder));
-      if (!file) {
-        report("redirects", `No link into ${prefix + newFolder} to test the folder redirect with`);
-        continue;
-      }
-      const old = prefix + oldFolder + file.slice((prefix + newFolder).length);
-      let arrived = null;
-      await page.route((u) => pathOf(u) === old, (r) => r.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body: errorPage }));
-      await page.route((u) => pathOf(u) === file, (r) => { arrived = pathOf(new URL(r.request().url())); return r.fulfill({ status: 200, contentType: "text/plain", body: "ok" }); });
-      try {
-        await page.goto(new URL(old, BASE).href, { waitUntil: "commit" });
-        await page.waitForURL((u) => pathOf(u) === file);
-      } catch { /* reported below */ }
-      if (arrived === file) counter.redirects++;
-      else report(old, `404.html does not forward to ${file}`);
-      await page.unrouteAll();
-    }
-  }
-  await context.close();
 }
 
 // --------------------------------------------------------------------------
@@ -505,13 +454,12 @@ try {
     if (cookies.length) report(`Browser at ${width} px`, `Cookies: ${cookies.map((k) => k.name).join(", ")}`);
     await context.close();
   }
-  await checkRedirects(browser);
 } finally {
   await browser.close();
 }
 await checkLinks();
 
-console.log(`Click test: ${pages.length} pages at ${WIDTHS.join(" and ")} px, ${calculators.length} calculators with ${counter.evaluations} evaluations, ${counter.links} links, ${counter.anchors} link targets, and ${counter.redirects} redirects.`);
+console.log(`Click test: ${pages.length} pages at ${WIDTHS.join(" and ")} px, ${calculators.length} calculators with ${counter.evaluations} evaluations, ${counter.links} links, and ${counter.anchors} link targets.`);
 if (errors.length) {
   // combine identical messages
   const byText = new Map();

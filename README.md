@@ -62,7 +62,7 @@ data/
   pid5/                    PID-5 scoring key (no item texts), result texts, norm tables (CC BY 4.0)
 materials/<instrument>/    questionnaires and accompanying material for download
 norming/<instrument>/      norms computed with normpipe: configuration, script, result tables (no raw data)
-tools/                     build script, redirects from old addresses, tools for norm tables (Python standard library only)
+tools/                     build script and tools for norm tables (Python standard library only)
 tests/                     tests of the calculation code, comparison with R, browser test of the built site
 .github/workflows/         checks on every pull request, publication to GitHub Pages from main
 ```
