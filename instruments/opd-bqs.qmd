@@ -1,17 +1,17 @@
 ---
 title: "Beziehungsmuster-Q-Sort"
 subtitle: "OPD-BQS, deutschsprachige Version"
-kuerzel: "OPD-BQS"
-art: "Eigenentwicklung"
-sprachen: "Deutsch"
-normen: "keine hinterlegt"
-bereich: "Beziehungsmuster"
+abbreviation: "OPD-BQS"
+origin: "Eigenentwicklung"
+languages: "Deutsch"
+norms: "keine hinterlegt"
+area: "Beziehungsmuster"
 description: "Selbsteinschätzung dysfunktionaler Beziehungsmuster auf Grundlage der Operationalisierten Psychodynamischen Diagnostik."
 ---
 
 Der Beziehungsmuster-Q-Sort ist ein Kartensortierverfahren. Die Person schätzt damit ein, welche dysfunktionalen Verhaltensweisen sie bei anderen und bei sich selbst als typisch erlebt. Die 32 Items beruhen auf der Beziehungsachse der Operationalisierten Psychodynamischen Diagnostik (OPD) und wurden für Laien alltagssprachlich umformuliert. Die Selbsteinschätzungsversion (BQS-A) wurde in drei Stichproben mit zusammen 170 Personen geprüft (Zimmermann et al., 2014). Eine Version für die Fremdbeurteilung auf Grundlage eines OPD-Interviews (BQS-B) ist beschrieben, aber nicht Gegenstand dieser Validierung.
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Eigenentwicklung auf Grundlage der OPD-Beziehungsachse; englisch: Maladaptive Interpersonal Patterns Q-Sort (MIPQS)</td></tr>
 <tr><th>Aufbau</th><td>32 Items im Kartenformat, zweimal sortiert: zuerst für das Verhalten anderer, dann für das eigene Verhalten</td></tr>
 <tr><th>Durchführung</th><td>Die Karten werden frei auf neun Stapel von „am typischsten“ bis „am untypischsten“ verteilt und dann innerhalb der Stapel in eine vollständige Rangfolge gebracht. Standardisiert, mit Anleitung durch eine Versuchsleitung</td></tr>

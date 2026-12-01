@@ -1,19 +1,19 @@
 {
- "formatversion": 2,
+ "format_version": 3,
  "instrument": "SASPD",
  "name": "Standardized Assessment of Severity of Personality Disorder",
- "rohwert": {
-  "bezeichnung": "SASPD-Summenwert",
-  "bezeichnung_en": "SASPD sum score",
-  "art": "summe",
+ "raw_score": {
+  "label": "SASPD-Summenwert",
+  "label_en": "SASPD sum score",
+  "type": "sum",
   "items": 9,
   "item_min": 0,
   "item_max": 3,
-  "dezimalen": 0,
-  "erklaerung": "Summe der 9 Items (Antworten 0 bis 3)",
-  "erklaerung_en": "Sum of the 9 items (responses 0 to 3)",
-  "itemeingabe": {
-   "bloecke": [
+  "decimals": 0,
+  "explanation": "Summe der 9 Items (Antworten 0 bis 3)",
+  "explanation_en": "Sum of the 9 items (responses 0 to 3)",
+  "item_entry": {
+   "blocks": [
     {
      "items": [
       1,
@@ -26,11 +26,11 @@
       8,
       9
      ],
-     "werte": [
+     "values": [
       1,
       4
      ],
-     "punkte": [
+     "points": [
       0,
       1,
       2,
@@ -38,9 +38,9 @@
      ]
     }
    ],
-   "hinweis": "Je Bereich eintragen, die wievielte der vier Aussagen angekreuzt wurde (1 bis 4, von oben gezählt). Der Rechner vergibt dafür 0 bis 3 Punkte.",
-   "hinweis_en": "For each area, enter which of the four statements was marked (1 to 4, counted from the top). The calculator assigns 0 to 3 points.",
-   "beispiel": {
+   "note": "Je Bereich eintragen, die wievielte der vier Aussagen angekreuzt wurde (1 bis 4, von oben gezählt). Der Rechner vergibt dafür 0 bis 3 Punkte.",
+   "note_en": "For each area, enter which of the four statements was marked (1 to 4, counted from the top). The calculator assigns 0 to 3 points.",
+   "example": {
     "1": 2,
     "2": 3,
     "3": 2,
@@ -53,41 +53,41 @@
    }
   }
  },
- "quellen": [
+ "sources": [
   {
-   "id": "gemeinsame_metrik",
-   "art": "gemeinsame_metrik",
-   "grundlage": "gemeinsame_metrik",
-   "titel": "Gemeinsame Metrik",
-   "titel_en": "Common metric",
-   "kurz": "Zimmermann et al. (2020)",
-   "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
-   "fundstelle": "Online-Supplement, Tabelle S4",
-   "fundstelle_en": "Online supplement, Table S4",
-   "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
-   "stichprobe_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
-   "kennwert": "T",
-   "dezimalen_kennwert": 1,
-   "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
-   "methode_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
-   "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
-   "hinweis_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
-   "rohwert_hinweis": "SASPD-Summenwert",
-   "abgleich": "raster",
-   "bezugsgruppen": [
-    "gesamt"
+   "id": "common_metric",
+   "type": "common_metric",
+   "basis": "common_metric",
+   "title": "Gemeinsame Metrik",
+   "title_en": "Common metric",
+   "short": "Zimmermann et al. (2020)",
+   "citation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
+   "location": "Online-Supplement, Tabelle S4",
+   "location_en": "Online supplement, Table S4",
+   "sample": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "sample_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
+   "score": "T",
+   "score_decimals": 1,
+   "method": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "method_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
+   "note": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "note_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
+   "raw_score_note": "SASPD-Summenwert",
+   "matching": "grid",
+   "reference_groups": [
+    "total"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "gesamt",
+     "id": "total",
      "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)",
      "name_en": "General population (referenced via the IPO-16 norm sample)"
     }
    ],
-   "spalten": [
-    "gesamt"
+   "columns": [
+    "total"
    ],
-   "zeilen": [
+   "rows": [
     [
      0,
      39.09
@@ -201,13 +201,13 @@
      89.17
     ]
    ],
-   "intervall": {
-    "typ": "individuell",
-    "art": "standardfehler",
-    "niveau": 95,
+   "interval": {
+    "type": "individual",
+    "format": "standard_error",
+    "level": 95,
     "z": 1.96,
-    "faktor": 7.766,
-    "werte": [
+    "factor": 7.766,
+    "values": [
      0.65,
      0.62,
      0.6,
@@ -237,8 +237,8 @@
      0.59,
      0.59
     ],
-    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
-    "erklaerung_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
+    "explanation": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
+    "explanation_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
    }
   }
  ]

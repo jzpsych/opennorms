@@ -1,25 +1,25 @@
 ---
-# Vorlage für eine neue Instrumentenseite: nach instruments/<kuerzel>.qmd kopieren.
-# title, kuerzel, bereich, art, sprachen, normen und rechner erscheinen in der
-# Instrumentenliste; bereich speist den Filter „Bereich“.
+# Template for a new instrument page: copy to instruments/<abbreviation>.qmd.
+# title, abbreviation, area, origin, languages, norms, and calculator appear in the
+# instrument list; area feeds the filter "Bereich".
 title: "Vollständiger Name des Instruments"
 subtitle: "KÜRZEL, Fassung"
-kuerzel: "KÜRZEL"
-art: "Eigenentwicklung"          # Eigenentwicklung | Übersetzung | Adaption
-sprachen: "Deutsch"
-normen: "keine hinterlegt"       # z. B. "Bevölkerungsnormen, gemeinsame Metrik"
-bereich: "Persönlichkeitsfunktionsniveau"   # einer der Bereiche der Instrumentenliste
-# rechner: "kuerzel"             # nur mit Rechner: Name von data/norms/<kuerzel>.json
+abbreviation: "KÜRZEL"
+origin: "Eigenentwicklung"          # Eigenentwicklung | Übersetzung | Adaption
+languages: "Deutsch"
+norms: "keine hinterlegt"       # e.g., "Bevölkerungsnormen, gemeinsame Metrik"
+area: "Persönlichkeitsfunktionsniveau"   # one of the areas of the instrument list
+# calculator: "abbreviation"        # only with a calculator: name of data/norms/<abbreviation>.json
 description: "Ein Satz dazu, was das Instrument erfasst."
 ---
 
 Zwei bis drei Sätze: was das Verfahren erfasst, für wen es gedacht ist, worauf es beruht.
 
-<!-- nur mit Rechner:
-[Normwert berechnen](../calculators/<kuerzel>.qmd){.btn .btn-primary .knopf-rechner}
+<!-- only with a calculator:
+[Normwert berechnen](../calculators/<abbreviation>.qmd){.btn .btn-primary .calculator-button}
 -->
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>…</td></tr>
 <tr><th>Aufbau</th><td>Itemzahl, Skalen</td></tr>
 <tr><th>Antwortformat</th><td>…</td></tr>
@@ -36,7 +36,7 @@ Nur mit Normen: Grundlage, Stichprobe, Bezugsgruppen, Fundstelle; mit Rechner ei
 
 ## Materialien
 
-- Fragebogen (PDF): [KÜRZEL_deutsch.pdf](../materials/<kuerzel>/KÜRZEL_deutsch.pdf)
+- Fragebogen (PDF): [KÜRZEL_deutsch.pdf](../materials/<abbreviation>/KÜRZEL_deutsch.pdf)
 
 ## Literatur
 

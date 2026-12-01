@@ -1,19 +1,19 @@
 {
- "formatversion": 2,
+ "format_version": 3,
  "instrument": "SEFP-S",
  "name": "Skala zur Erfassung des Funktionsniveaus der Persönlichkeit (LPFS-SR)",
- "rohwert": {
-  "bezeichnung": "SEFP-S-Mittelwert",
-  "bezeichnung_en": "SEFP-S mean score",
-  "art": "mittelwert",
+ "raw_score": {
+  "label": "SEFP-S-Mittelwert",
+  "label_en": "SEFP-S mean score",
+  "type": "mean",
   "items": 80,
   "item_min": 1,
   "item_max": 4,
-  "dezimalen": 2,
-  "erklaerung": "Mittelwert der 80 Items (Antworten 1 bis 4), die 12 Items zu adaptiven Aspekten umgepolt",
-  "erklaerung_en": "Mean of the 80 items (responses 1 to 4), with the 12 items on adaptive aspects reverse-scored",
-  "itemeingabe": {
-   "bloecke": [
+  "decimals": 2,
+  "explanation": "Mittelwert der 80 Items (Antworten 1 bis 4), die 12 Items zu adaptiven Aspekten umgepolt",
+  "explanation_en": "Mean of the 80 items (responses 1 to 4), with the 12 items on adaptive aspects reverse-scored",
+  "item_entry": {
+   "blocks": [
     {
      "items": [
       1,
@@ -97,13 +97,13 @@
       79,
       80
      ],
-     "werte": [
+     "values": [
       1,
       4
      ]
     }
    ],
-   "umgepolt": [
+   "reversed": [
     1,
     4,
     11,
@@ -117,11 +117,11 @@
     61,
     76
    ],
-   "hinweis": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („stimmt überhaupt nicht“) bis 4 („stimmt voll und ganz“). Die zwölf Items zu adaptiven Aspekten (1, 4, 11, 14, 26, 37, 39, 40, 44, 51, 61 und 76) polt der Rechner um.",
-   "hinweis_en": "Enter the responses as they were marked: 1 (“stimmt überhaupt nicht” [not at all true]) to 4 (“stimmt voll und ganz” [completely true]). The calculator reverse-scores the twelve items on adaptive aspects (1, 4, 11, 14, 26, 37, 39, 40, 44, 51, 61, and 76).",
-   "subskalen": [
+   "note": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („stimmt überhaupt nicht“) bis 4 („stimmt voll und ganz“). Die zwölf Items zu adaptiven Aspekten (1, 4, 11, 14, 26, 37, 39, 40, 44, 51, 61 und 76) polt der Rechner um.",
+   "note_en": "Enter the responses as they were marked: 1 (“stimmt überhaupt nicht” [not at all true]) to 4 (“stimmt voll und ganz” [completely true]). The calculator reverse-scores the twelve items on adaptive aspects (1, 4, 11, 14, 26, 37, 39, 40, 44, 51, 61, and 76).",
+   "subscales": [
     {
-     "id": "identitaet",
+     "id": "identity",
      "name": "Identität",
      "name_en": "Identity",
      "items": [
@@ -149,11 +149,11 @@
       77,
       79
      ],
-     "art": "mittelwert",
-     "dezimalen": 2
+     "type": "mean",
+     "decimals": 2
     },
     {
-     "id": "selbststeuerung",
+     "id": "self_direction",
      "name": "Selbststeuerung",
      "name_en": "Self-direction",
      "items": [
@@ -179,11 +179,11 @@
       78,
       80
      ],
-     "art": "mittelwert",
-     "dezimalen": 2
+     "type": "mean",
+     "decimals": 2
     },
     {
-     "id": "empathie",
+     "id": "empathy",
      "name": "Empathie",
      "name_en": "Empathy",
      "items": [
@@ -204,11 +204,11 @@
       68,
       75
      ],
-     "art": "mittelwert",
-     "dezimalen": 2
+     "type": "mean",
+     "decimals": 2
     },
     {
-     "id": "naehe",
+     "id": "intimacy",
      "name": "Nähe",
      "name_en": "Intimacy",
      "items": [
@@ -233,11 +233,11 @@
       69,
       73
      ],
-     "art": "mittelwert",
-     "dezimalen": 2
+     "type": "mean",
+     "decimals": 2
     }
    ],
-   "beispiel": {
+   "example": {
     "1": 3,
     "2": 1,
     "3": 2,
@@ -321,41 +321,41 @@
    }
   }
  },
- "quellen": [
+ "sources": [
   {
-   "id": "gemeinsame_metrik",
-   "art": "gemeinsame_metrik",
-   "grundlage": "gemeinsame_metrik",
-   "titel": "Gemeinsame Metrik",
-   "titel_en": "Common metric",
-   "kurz": "Zimmermann et al. (2020)",
-   "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
-   "fundstelle": "Online-Supplement, Tabelle S4",
-   "fundstelle_en": "Online supplement, Table S4",
-   "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
-   "stichprobe_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
-   "kennwert": "T",
-   "dezimalen_kennwert": 1,
-   "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
-   "methode_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
-   "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
-   "hinweis_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
-   "rohwert_hinweis": "SEFP-S-Mittelwert (LPFS-SR)",
-   "abgleich": "raster",
-   "bezugsgruppen": [
-    "gesamt"
+   "id": "common_metric",
+   "type": "common_metric",
+   "basis": "common_metric",
+   "title": "Gemeinsame Metrik",
+   "title_en": "Common metric",
+   "short": "Zimmermann et al. (2020)",
+   "citation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
+   "location": "Online-Supplement, Tabelle S4",
+   "location_en": "Online supplement, Table S4",
+   "sample": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "sample_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
+   "score": "T",
+   "score_decimals": 1,
+   "method": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "method_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
+   "note": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "note_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
+   "raw_score_note": "SEFP-S-Mittelwert (LPFS-SR)",
+   "matching": "grid",
+   "reference_groups": [
+    "total"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "gesamt",
+     "id": "total",
      "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)",
      "name_en": "General population (referenced via the IPO-16 norm sample)"
     }
    ],
-   "spalten": [
-    "gesamt"
+   "columns": [
+    "total"
    ],
-   "zeilen": [
+   "rows": [
     [
      1.0,
      21.16
@@ -1321,13 +1321,13 @@
      102.17
     ]
    ],
-   "intervall": {
-    "typ": "individuell",
-    "art": "standardfehler",
-    "niveau": 95,
+   "interval": {
+    "type": "individual",
+    "format": "standard_error",
+    "level": 95,
     "z": 1.96,
-    "faktor": 7.766,
-    "werte": [
+    "factor": 7.766,
+    "values": [
      0.55,
      0.54,
      0.53,
@@ -1570,8 +1570,8 @@
      0.49,
      0.5
     ],
-    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
-    "erklaerung_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
+    "explanation": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
+    "explanation_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
    }
   }
  ]

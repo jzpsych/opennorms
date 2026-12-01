@@ -1,5 +1,5 @@
 {
- "hinweis": "Texts of the result display. Based on texts_en.json of the formr platform (pid5-norms-platform); terms as in the other norm calculators (percentile rank, 95% interval).",
+ "note": "Texts of the result display in English. Based on texts_en.json of the formr platform (pid5-norms-platform); terms as in the other norm calculators (percentile rank, 95% interval).",
  "results": {
   "heading": "Result",
   "instrument_line": "Instrument: <b>{instrument}</b>. Input: {mode}.",
@@ -90,11 +90,11 @@
   "3": "Sometimes or somewhat true",
   "4": "Very true or often true"
  },
- "normgrundlage": {
-  "titel": "Population norms",
-  "kurz": "Zimmermann et al. (2026), preprint version 2",
-  "kurzinfo": "cumulative frequency distribution, Bayesian estimate · N = 4,727 (GESIS Panel) and 2,471 (supplementary samples) · Reference groups: overall, by gender and age group, by gender and age in years · integrated 95% interval",
-  "doku": [
+ "norms": {
+  "title": "Population norms",
+  "short": "Zimmermann et al. (2026), preprint version 2",
+  "summary": "cumulative frequency distribution, Bayesian estimate · N = 4,727 (GESIS Panel) and 2,471 (supplementary samples) · Reference groups: overall, by gender and age group, by gender and age in years · integrated 95% interval",
+  "doc": [
    [
     "Type",
     "<b>Bayesian norms.</b> The distribution of raw scores in each reference group is estimated with Bayesian methods; point values and intervals summarize this estimate."

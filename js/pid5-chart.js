@@ -1,150 +1,150 @@
-// pid5-chart.js – Profilgrafiken als SVG (ohne Bibliotheken), angelehnt an
-// pf_plot_domains() und pf_plot_facets() der formr-Plattform.
-// Farben der Bereiche wie dort; Text, Punkte und Achsen folgen der Textfarbe,
-// damit die Grafik im hellen und dunklen Design sowie im Druck lesbar ist.
+// pid5-chart.js – profile charts as SVG (without libraries), modeled on
+// pf_plot_domains() and pf_plot_facets() of the formr platform.
+// Colors of the bands as there; text, dots, and axes follow the text color,
+// so that the chart is legible in the light and dark design and in print.
 
 import { t } from "./i18n.js";
 
-const BAND_FARBEN = ["#fdf0d5", "#f8c9a0", "#f28e7a"]; // leicht, mäßig, stark erhöht
-const SCHWELLEN = [60, 65, 70];
+const BAND_COLORS = ["#fdf0d5", "#f8c9a0", "#f28e7a"]; // mildly, moderately, severely elevated
+const THRESHOLDS = [60, 65, 70];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const zahl = (x) => typeof x === "number" && Number.isFinite(x);
+const isNumber = (x) => typeof x === "number" && Number.isFinite(x);
 const r1 = (x) => Math.round(x * 10) / 10;
 
 // R: pf_y_limits
-export function achsenGrenzen(werteLo, werteHi) {
-  const lo = Math.min(20, ...werteLo.filter(zahl).map((v) => v - 3));
-  const hi = Math.max(80, ...werteHi.filter(zahl).map((v) => v + 3));
+export function axisLimits(valuesLo, valuesHi) {
+  const lo = Math.min(20, ...valuesLo.filter(isNumber).map((v) => v - 3));
+  const hi = Math.max(80, ...valuesHi.filter(isNumber).map((v) => v + 3));
   return [Math.max(0, Math.floor(lo / 5) * 5), Math.min(100, Math.ceil(hi / 5) * 5)];
 }
 
-// strwrap(width = 12): an Leerzeichen umbrechen
-function umbrechen(text, breite = 12) {
-  const woerter = String(text).split(/\s+/);
-  const zeilen = [];
-  let akt = "";
-  for (const w of woerter) {
-    if (akt && (akt + " " + w).length > breite) { zeilen.push(akt); akt = w; } else akt = akt ? akt + " " + w : w;
+// strwrap(width = 12): wrap at spaces
+function wrap(text, width = 12) {
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let current = "";
+  for (const w of words) {
+    if (current && (current + " " + w).length > width) { lines.push(current); current = w; } else current = current ? current + " " + w : w;
   }
-  if (akt) zeilen.push(akt);
-  return zeilen;
+  if (current) lines.push(current);
+  return lines;
 }
 
-function punkt(form, x, y, offen, groesse) {
-  const stil = offen
-    ? `fill="var(--pr-hintergrund, #fff)" stroke="currentColor" stroke-width="1.6"`
+function marker(shape, x, y, open, size) {
+  const style = open
+    ? `fill="var(--calc-background, #fff)" stroke="currentColor" stroke-width="1.6"`
     : `fill="currentColor" stroke="currentColor" stroke-width="1"`;
-  if (form === "kreis") return `<circle cx="${r1(x)}" cy="${r1(y)}" r="${groesse}" ${stil}/>`;
-  if (form === "quadrat") {
-    const s = groesse * 1.7;
-    return `<rect x="${r1(x - s / 2)}" y="${r1(y - s / 2)}" width="${r1(s)}" height="${r1(s)}" ${stil}/>`;
+  if (shape === "circle") return `<circle cx="${r1(x)}" cy="${r1(y)}" r="${size}" ${style}/>`;
+  if (shape === "square") {
+    const s = size * 1.7;
+    return `<rect x="${r1(x - s / 2)}" y="${r1(y - s / 2)}" width="${r1(s)}" height="${r1(s)}" ${style}/>`;
   }
-  const s = groesse * 1.6; // Raute
-  return `<path d="M${r1(x)} ${r1(y - s)} L${r1(x + s)} ${r1(y)} L${r1(x)} ${r1(y + s)} L${r1(x - s)} ${r1(y)} Z" ${stil}/>`;
+  const s = size * 1.6; // diamond
+  return `<path d="M${r1(x)} ${r1(y - s)} L${r1(x + s)} ${r1(y)} L${r1(x)} ${r1(y + s)} L${r1(x - s)} ${r1(y)} Z" ${style}/>`;
 }
 
-// Domänenprofil: Domänen und rechts, abgesetzt, der Gesamtwert
-export function profilDomaenen(zeilen, beschriftungen, bandTexte, titel, untertitel) {
+// Domain profile: the domains and, set off on the right, the total score
+export function domainProfile(rows, captions, bandTexts, title, subtitle) {
   const W = 760, H = 410, L = 54, R = 118, O = 14, U = 78;
   const pw = W - L - R, ph = H - O - U;
-  const [ymin, ymax] = achsenGrenzen(zeilen.flatMap((z) => [z.T_lo, z.T]), zeilen.flatMap((z) => [z.T_hi, z.T]));
+  const [ymin, ymax] = axisLimits(rows.flatMap((r) => [r.T_lo, r.T]), rows.flatMap((r) => [r.T_hi, r.T]));
   const y = (w) => O + (ymax - Math.min(Math.max(w, ymin), ymax)) / (ymax - ymin) * ph;
-  const n = zeilen.length;
-  const schritt = pw / (n + 0.6);
-  const x = (i) => L + (i + 0.8) * schritt;
-  const teile = [];
+  const n = rows.length;
+  const step = pw / (n + 0.6);
+  const x = (i) => L + (i + 0.8) * step;
+  const parts = [];
 
-  teile.push(`<g opacity="0.55">`);
-  const grenzen = [...SCHWELLEN, Infinity];
+  parts.push(`<g opacity="0.55">`);
+  const limits = [...THRESHOLDS, Infinity];
   for (let b = 0; b < 3; b++) {
-    const von = Math.max(grenzen[b], ymin), bis = Math.min(grenzen[b + 1], ymax);
-    if (bis > von) teile.push(`<rect x="${L}" y="${r1(y(bis))}" width="${pw}" height="${r1(y(von) - y(bis))}" fill="${BAND_FARBEN[b]}"/>`);
+    const from = Math.max(limits[b], ymin), to = Math.min(limits[b + 1], ymax);
+    if (to > from) parts.push(`<rect x="${L}" y="${r1(y(to))}" width="${pw}" height="${r1(y(from) - y(to))}" fill="${BAND_COLORS[b]}"/>`);
   }
-  teile.push(`</g>`);
+  parts.push(`</g>`);
   for (let w = Math.ceil(ymin / 10) * 10; w <= ymax; w += 10) {
-    teile.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(w))}" y2="${r1(y(w))}" stroke="currentColor" stroke-opacity="0.12"/>`);
-    teile.push(`<text x="${L - 8}" y="${r1(y(w) + 4)}" text-anchor="end" font-size="12" fill="currentColor">${w}</text>`);
+    parts.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(w))}" y2="${r1(y(w))}" stroke="currentColor" stroke-opacity="0.12"/>`);
+    parts.push(`<text x="${L - 8}" y="${r1(y(w) + 4)}" text-anchor="end" font-size="12" fill="currentColor">${w}</text>`);
   }
-  for (const s of SCHWELLEN) {
-    if (s > ymin && s < ymax) teile.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(s))}" y2="${r1(y(s))}" stroke="currentColor" stroke-opacity="0.45" stroke-width="0.8"/>`);
+  for (const s of THRESHOLDS) {
+    if (s > ymin && s < ymax) parts.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(s))}" y2="${r1(y(s))}" stroke="currentColor" stroke-opacity="0.45" stroke-width="0.8"/>`);
   }
-  teile.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(50))}" y2="${r1(y(50))}" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.2" stroke-dasharray="6 4"/>`);
-  bandTexte.forEach((w, b) => {
-    const s = SCHWELLEN[b];
-    if (s < ymax) teile.push(`<text x="${L + pw + 8}" y="${r1(y(s + 0.6))}" font-size="11.5" fill="currentColor" opacity="0.8">${esc(w)}</text>`);
+  parts.push(`<line x1="${L}" x2="${L + pw}" y1="${r1(y(50))}" y2="${r1(y(50))}" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.2" stroke-dasharray="6 4"/>`);
+  bandTexts.forEach((w, b) => {
+    const s = THRESHOLDS[b];
+    if (s < ymax) parts.push(`<text x="${L + pw + 8}" y="${r1(y(s + 0.6))}" font-size="11.5" fill="currentColor" opacity="0.8">${esc(w)}</text>`);
   });
-  const trenn = L + (n - 1 + 0.3) * schritt;
-  teile.push(`<line x1="${r1(trenn)}" x2="${r1(trenn)}" y1="${O}" y2="${O + ph}" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="2 4"/>`);
-  teile.push(`<line x1="${L}" x2="${L}" y1="${O}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
-  teile.push(`<line x1="${L}" x2="${L + pw}" y1="${O + ph}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
-  teile.push(`<text transform="translate(16 ${r1(O + ph / 2)}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${esc(t("T-Wert"))}</text>`);
+  const divider = L + (n - 1 + 0.3) * step;
+  parts.push(`<line x1="${r1(divider)}" x2="${r1(divider)}" y1="${O}" y2="${O + ph}" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="2 4"/>`);
+  parts.push(`<line x1="${L}" x2="${L}" y1="${O}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
+  parts.push(`<line x1="${L}" x2="${L + pw}" y1="${O + ph}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
+  parts.push(`<text transform="translate(16 ${r1(O + ph / 2)}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${esc(t("T-Wert"))}</text>`);
 
-  zeilen.forEach((z, i) => {
+  rows.forEach((r, i) => {
     const xi = x(i);
-    const gesamt = z.scale === "total";
-    if (zahl(z.T_lo) && zahl(z.T_hi)) {
-      teile.push(`<line x1="${r1(xi)}" x2="${r1(xi)}" y1="${r1(y(z.T_lo))}" y2="${r1(y(z.T_hi))}" style="stroke: var(--pr-intervall, #1f4e79)" stroke-width="9" stroke-opacity="0.85"/>`);
+    const total = r.scale === "total";
+    if (isNumber(r.T_lo) && isNumber(r.T_hi)) {
+      parts.push(`<line x1="${r1(xi)}" x2="${r1(xi)}" y1="${r1(y(r.T_lo))}" y2="${r1(y(r.T_hi))}" style="stroke: var(--calc-interval, #1f4e79)" stroke-width="9" stroke-opacity="0.85"/>`);
     }
-    if (zahl(z.T)) teile.push(punkt(gesamt ? "raute" : "kreis", xi, y(z.T), z.flag_missing, gesamt ? 6 : 5.5));
-    const zeilenText = umbrechen(beschriftungen[i]);
-    const versatz = (i % 2) * 30; // wie guide_axis(n.dodge = 2)
-    zeilenText.forEach((w, k) => {
-      teile.push(`<text x="${r1(xi)}" y="${O + ph + 18 + versatz + k * 14}" text-anchor="middle" font-size="12.5" fill="currentColor"${gesamt ? ' font-weight="600"' : ""}>${esc(w)}</text>`);
+    if (isNumber(r.T)) parts.push(marker(total ? "diamond" : "circle", xi, y(r.T), r.flag_missing, total ? 6 : 5.5));
+    const lines = wrap(captions[i]);
+    const offset = (i % 2) * 30; // as guide_axis(n.dodge = 2)
+    lines.forEach((w, k) => {
+      parts.push(`<text x="${r1(xi)}" y="${O + ph + 18 + offset + k * 14}" text-anchor="middle" font-size="12.5" fill="currentColor"${total ? ' font-weight="600"' : ""}>${esc(w)}</text>`);
     });
   });
 
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="pr-gd-t pr-gd-d" class="pr-grafik" xmlns="http://www.w3.org/2000/svg">` +
-    `<title id="pr-gd-t">${esc(titel)}</title><desc id="pr-gd-d">${esc(untertitel)}</desc>${teile.join("")}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="calc-chart-domains-title calc-chart-domains-desc" class="calc-chart" xmlns="http://www.w3.org/2000/svg">` +
+    `<title id="calc-chart-domains-title">${esc(title)}</title><desc id="calc-chart-domains-desc">${esc(subtitle)}</desc>${parts.join("")}</svg>`;
 }
 
-// Facettenprofil: waagerecht, nach Domänen gruppiert
-export function profilFacetten(gruppen, titel, untertitel) {
-  // gruppen: [{ titel, zeilen: [{ label, primaer, T, T_lo, T_hi, flag_missing }] }]
-  const alle = gruppen.flatMap((g) => g.zeilen);
-  // Platz für die längste Beschriftung (ca. 7 px je Zeichen bei 12,5 px Schriftgröße)
-  const laengste = Math.max(...alle.map((z) => String(z.label).length));
-  const W = 760, L = Math.round(Math.min(340, Math.max(200, 18 + 7 * laengste))), R = 22, O = 8, U = 52, ZH = 21, GH = 26;
+// Facet profile: horizontal, grouped by domain
+export function facetProfile(groups, title, subtitle) {
+  // groups: [{ title, rows: [{ label, primary, T, T_lo, T_hi, flag_missing }] }]
+  const all = groups.flatMap((g) => g.rows);
+  // Room for the longest caption (about 7 px per character at a font size of 12.5 px)
+  const longest = Math.max(...all.map((r) => String(r.label).length));
+  const W = 760, L = Math.round(Math.min(340, Math.max(200, 18 + 7 * longest))), R = 22, O = 8, U = 52, RH = 21, GH = 26;
   const pw = W - L - R;
-  const ph = gruppen.length * GH + alle.length * ZH;
+  const ph = groups.length * GH + all.length * RH;
   const H = O + ph + U;
-  const [xmin, xmax] = achsenGrenzen(alle.flatMap((z) => [z.T_lo, z.T]), alle.flatMap((z) => [z.T_hi, z.T]));
+  const [xmin, xmax] = axisLimits(all.flatMap((r) => [r.T_lo, r.T]), all.flatMap((r) => [r.T_hi, r.T]));
   const x = (w) => L + (Math.min(Math.max(w, xmin), xmax) - xmin) / (xmax - xmin) * pw;
-  const teile = [];
+  const parts = [];
 
-  teile.push(`<g opacity="0.55">`);
-  const grenzen = [...SCHWELLEN, Infinity];
+  parts.push(`<g opacity="0.55">`);
+  const limits = [...THRESHOLDS, Infinity];
   for (let b = 0; b < 3; b++) {
-    const von = Math.max(grenzen[b], xmin), bis = Math.min(grenzen[b + 1], xmax);
-    if (bis > von) teile.push(`<rect x="${r1(x(von))}" y="${O}" width="${r1(x(bis) - x(von))}" height="${ph}" fill="${BAND_FARBEN[b]}"/>`);
+    const from = Math.max(limits[b], xmin), to = Math.min(limits[b + 1], xmax);
+    if (to > from) parts.push(`<rect x="${r1(x(from))}" y="${O}" width="${r1(x(to) - x(from))}" height="${ph}" fill="${BAND_COLORS[b]}"/>`);
   }
-  teile.push(`</g>`);
+  parts.push(`</g>`);
   for (let w = Math.ceil(xmin / 10) * 10; w <= xmax; w += 10) {
-    teile.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(w))}" x2="${r1(x(w))}" stroke="currentColor" stroke-opacity="0.12"/>`);
-    teile.push(`<text x="${r1(x(w))}" y="${O + ph + 18}" text-anchor="middle" font-size="12" fill="currentColor">${w}</text>`);
+    parts.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(w))}" x2="${r1(x(w))}" stroke="currentColor" stroke-opacity="0.12"/>`);
+    parts.push(`<text x="${r1(x(w))}" y="${O + ph + 18}" text-anchor="middle" font-size="12" fill="currentColor">${w}</text>`);
   }
-  for (const s of SCHWELLEN) {
-    if (s > xmin && s < xmax) teile.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(s))}" x2="${r1(x(s))}" stroke="currentColor" stroke-opacity="0.45" stroke-width="0.8"/>`);
+  for (const s of THRESHOLDS) {
+    if (s > xmin && s < xmax) parts.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(s))}" x2="${r1(x(s))}" stroke="currentColor" stroke-opacity="0.45" stroke-width="0.8"/>`);
   }
-  teile.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(50))}" x2="${r1(x(50))}" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.2" stroke-dasharray="6 4"/>`);
-  teile.push(`<line x1="${L}" x2="${L + pw}" y1="${O + ph}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
-  teile.push(`<text x="${r1(L + pw / 2)}" y="${O + ph + 40}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${esc(t("T-Wert"))}</text>`);
+  parts.push(`<line y1="${O}" y2="${O + ph}" x1="${r1(x(50))}" x2="${r1(x(50))}" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.2" stroke-dasharray="6 4"/>`);
+  parts.push(`<line x1="${L}" x2="${L + pw}" y1="${O + ph}" y2="${O + ph}" stroke="currentColor" stroke-width="1.2"/>`);
+  parts.push(`<text x="${r1(L + pw / 2)}" y="${O + ph + 40}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${esc(t("T-Wert"))}</text>`);
 
   let yy = O;
-  for (const g of gruppen) {
-    teile.push(`<rect x="0" y="${yy + 2}" width="${W}" height="${GH - 4}" fill="currentColor" fill-opacity="0.07"/>`);
-    teile.push(`<text x="8" y="${yy + GH / 2 + 4.5}" font-size="12.5" font-weight="700" fill="currentColor">${esc(g.titel)}</text>`);
+  for (const g of groups) {
+    parts.push(`<rect x="0" y="${yy + 2}" width="${W}" height="${GH - 4}" fill="currentColor" fill-opacity="0.07"/>`);
+    parts.push(`<text x="8" y="${yy + GH / 2 + 4.5}" font-size="12.5" font-weight="700" fill="currentColor">${esc(g.title)}</text>`);
     yy += GH;
-    for (const z of g.zeilen) {
-      const ym = yy + ZH / 2;
-      teile.push(`<text x="${L - 10}" y="${r1(ym + 4)}" text-anchor="end" font-size="12.5" fill="currentColor"${z.primaer ? ' font-weight="600"' : ""}>${esc(z.label)}</text>`);
-      if (zahl(z.T_lo) && zahl(z.T_hi)) {
-        teile.push(`<line y1="${r1(ym)}" y2="${r1(ym)}" x1="${r1(x(z.T_lo))}" x2="${r1(x(z.T_hi))}" style="stroke: var(--pr-intervall, #1f4e79)" stroke-width="7" stroke-opacity="0.85"/>`);
+    for (const r of g.rows) {
+      const ym = yy + RH / 2;
+      parts.push(`<text x="${L - 10}" y="${r1(ym + 4)}" text-anchor="end" font-size="12.5" fill="currentColor"${r.primary ? ' font-weight="600"' : ""}>${esc(r.label)}</text>`);
+      if (isNumber(r.T_lo) && isNumber(r.T_hi)) {
+        parts.push(`<line y1="${r1(ym)}" y2="${r1(ym)}" x1="${r1(x(r.T_lo))}" x2="${r1(x(r.T_hi))}" style="stroke: var(--calc-interval, #1f4e79)" stroke-width="7" stroke-opacity="0.85"/>`);
       }
-      if (zahl(z.T)) teile.push(punkt(z.primaer ? "kreis" : "quadrat", x(z.T), ym, z.flag_missing, 4.6));
-      yy += ZH;
+      if (isNumber(r.T)) parts.push(marker(r.primary ? "circle" : "square", x(r.T), ym, r.flag_missing, 4.6));
+      yy += RH;
     }
   }
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="pr-gf-t pr-gf-d" class="pr-grafik" xmlns="http://www.w3.org/2000/svg">` +
-    `<title id="pr-gf-t">${esc(titel)}</title><desc id="pr-gf-d">${esc(untertitel)}</desc>${teile.join("")}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="calc-chart-facets-title calc-chart-facets-desc" class="calc-chart" xmlns="http://www.w3.org/2000/svg">` +
+    `<title id="calc-chart-facets-title">${esc(title)}</title><desc id="calc-chart-facets-desc">${esc(subtitle)}</desc>${parts.join("")}</svg>`;
 }

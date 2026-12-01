@@ -28,9 +28,13 @@ run.
   place, a keyword precedes it: `t("Skala|stark erhöht")` shows "stark erhöht"
   in German and has its own entry.
 - In the norm files, every displayed text has its English version next to it
-  with the suffix `_en` (`titel_en`, `stichprobe_en`, `name_en` of the groups,
-  and so on). `kurz`, `zitation`, and `instrument` are mostly the same in both
-  languages and need `_en` only where they differ.
+  with the suffix `_en` (`title_en`, `sample_en`, `name_en` of the groups,
+  and so on). `short`, `citation`, and `instrument` are mostly the same in both
+  languages and need `_en` only where they differ. `field(object, "title")` in
+  `js/i18n.js` picks the version of the page language.
+- The PID-5 calculator takes its result texts from `data/pid5/texts_de.json`
+  and `texts_en.json` and the scale names from `labels` in
+  `data/pid5/scales.json`.
 - On English pages the PID-5 calculator exports CSV with a comma as separator
   and a decimal point.
 
@@ -38,6 +42,7 @@ run.
 
 `tests/i18n.mjs` checks that every text of the calculators is translated and
 no dictionary entry is orphaned, that the norm files have all English fields,
-and that `data/pid5/texts_de.json` and `texts_en.json` have the same keys. If
+that `data/pid5/texts_de.json` and `texts_en.json` have the same keys, and that
+`scales.json` names every scale in both languages. If
 a translation is still missing in the browser, the German text stays, and the
 console reports it; the browser test counts that as an error.

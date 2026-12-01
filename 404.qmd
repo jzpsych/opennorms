@@ -5,10 +5,10 @@ toc: false
 search: false
 ---
 
-::: {.fehlerseite}
+::: {.error-page}
 Diese Adresse gibt es auf Open Norms nicht. Vielleicht wurde die Seite verschoben oder die Adresse ist unvollständig.
 
-::: {.knopfzeile}
+::: {.button-row}
 [Zur Startseite](/index.qmd){.btn .btn-primary}
 [Normrechner](/calculators/index.qmd){.btn .btn-outline-primary}
 [Instrumente](/instruments.qmd){.btn .btn-outline-primary}
@@ -17,7 +17,7 @@ Diese Adresse gibt es auf Open Norms nicht. Vielleicht wurde die Seite verschobe
 ::: {lang="en"}
 This address does not exist on Open Norms. The page may have moved, or the address may be incomplete.
 
-::: {.knopfzeile}
+::: {.button-row}
 [Home](/en/index.html){.btn .btn-primary}
 [Calculators](/en/calculators/index.html){.btn .btn-outline-primary}
 [Instruments](/en/instruments.html){.btn .btn-outline-primary}

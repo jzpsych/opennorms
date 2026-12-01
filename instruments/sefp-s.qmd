@@ -1,20 +1,20 @@
 ---
 title: "Skala zur Erfassung des Funktionsniveaus der Persönlichkeit"
 subtitle: "SEFP-S, deutsche Übersetzung der LPFS-SR"
-kuerzel: "SEFP-S"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "gemeinsame Metrik"
-bereich: "Persönlichkeitsfunktionsniveau"
-rechner: "sefp-s"
+abbreviation: "SEFP-S"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "gemeinsame Metrik"
+area: "Persönlichkeitsfunktionsniveau"
+calculator: "sefp-s"
 description: "Selbstbericht zum Funktionsniveau der Persönlichkeit nach dem Alternativen DSM-5-Modell."
 ---
 
 Die SEFP-S ist die deutsche Fassung der Level of Personality Functioning Scale – Self-Report (LPFS-SR; Morey, 2017). Sie beschreibt für die Bereiche Identität, Selbststeuerung, Empathie und Nähe jeweils fünf Stufen der Beeinträchtigung, wie sie Kriterium A des Alternativen DSM-5-Modells für Persönlichkeitsstörungen vorsieht. Mit 80 Items ist sie das umfangreichste der sechs Schweregradmaße, die Zimmermann et al. (2020) auf eine gemeinsame Metrik gebracht haben; in dieser Studie erreichte sie zusammen mit dem PID5BF+ die höchste Messgenauigkeit.
 
-[Normwert berechnen](../calculators/sefp-s.qmd){.btn .btn-primary .knopf-rechner}
+[Normwert berechnen](../calculators/sefp-s.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung der LPFS-SR (Morey, 2017) durch Steffen Müller und Johannes Zimmermann. Sie wurde bisher nur in der Studie zur gemeinsamen Metrik eingesetzt (Zimmermann et al., 2020) und ist entsprechend zu zitieren</td></tr>
 <tr><th>Aufbau</th><td>80 Items zu Identität (23 Items), Selbststeuerung (21), Empathie (16) und Nähe (20); 12 Items beschreiben adaptive Aspekte</td></tr>
 <tr><th>Antwortformat</th><td>vierstufig (1 bis 4): „stimmt überhaupt nicht“, „stimmt ein wenig“, „stimmt weitgehend“, „stimmt voll und ganz“; im Original von „totally false, not at all true“ bis „very true“</td></tr>

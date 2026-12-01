@@ -1,155 +1,155 @@
 #!/usr/bin/env Rscript
 # reference_from_r.R
-# Erzeugt Referenzfälle mit dem Original-Skript pid5_platform.R der formr-Plattform,
-# gegen die tests/compare_with_r.mjs die JavaScript-Auswertung prüft.
+# Generates reference cases with the original script pid5_platform.R of the formr
+# platform, against which tests/compare_with_r.mjs checks the JavaScript scoring.
 #
 #   Rscript tests/reference_from_r.R
 #   Rscript tests/reference_from_r.R ../pid5-norms-platform/assets 2000
 #
-# Argumente (optional):
-#   1. Ordner "assets" des Repositorys pid5-norms-platform oder dessen URL
-#      (Standard: GitHub, jzpsych/pid5-norms-platform, Zweig main)
-#   2. Anzahl der Fälle (Standard 1000; altersgenaue Fälle dauern in R je ~0,3 s)
-# Benötigt: R >= 4.0 und das Paket jsonlite. Schreibt tests/reference_cases.json.
+# Arguments (optional):
+#   1. Folder "assets" of the repository pid5-norms-platform or its URL
+#      (default: GitHub, jzpsych/pid5-norms-platform, branch main)
+#   2. Number of cases (default 1000; age-specific cases take about 0.3 s each in R)
+# Requires R >= 4.0 and the package jsonlite. Writes tests/reference_cases.json.
 #
-# Getestet wird pf_run() unverändert. Damit die Normtabellen nicht für jeden Fall
-# neu gelesen werden, wird nur pf_read_url() mit einem Zwischenspeicher umhüllt.
+# pf_run() is tested unchanged. Only pf_read_url() is wrapped with a cache, so that
+# the norm tables are not read again for every case.
 
 suppressPackageStartupMessages(library(jsonlite))
 
 args   <- commandArgs(trailingOnly = TRUE)
-quelle <- if (length(args) >= 1) args[1] else
+source_dir <- if (length(args) >= 1) args[1] else
   "https://raw.githubusercontent.com/jzpsych/pid5-norms-platform/main/assets/"
-anzahl <- if (length(args) >= 2) as.integer(args[2]) else 1000L
+n_cases <- if (length(args) >= 2) as.integer(args[2]) else 1000L
 
-skript_ordner <- local({
+script_dir <- local({
   a <- commandArgs(trailingOnly = FALSE)
   f <- sub("^--file=", "", a[grepl("^--file=", a)])
   if (length(f)) dirname(normalizePath(f)) else getwd()
 })
 
-versionen <- c("full", "sf", "bfplus_m", "bf")
+versions <- c("full", "sf", "bfplus_m", "bf")
 
-# Bei einer URL alle benötigten Dateien einmal in einen temporären Ordner laden
-if (grepl("^https?://", quelle)) {
-  if (!grepl("/$", quelle)) quelle <- paste0(quelle, "/")
-  lokal <- file.path(tempdir(), "pid5_assets")
-  dir.create(lokal, showWarnings = FALSE)
-  dateien <- c("pid5_platform.R", "texts_de.json",
-               paste0("norms_", versionen, ".csv"), paste0("norms_", versionen, "_age.rds"))
-  for (d in dateien) {
-    ziel <- file.path(lokal, d)
-    if (!file.exists(ziel)) utils::download.file(paste0(quelle, d), ziel, mode = "wb", quiet = TRUE)
+# For a URL, download all required files once into a temporary folder
+if (grepl("^https?://", source_dir)) {
+  if (!grepl("/$", source_dir)) source_dir <- paste0(source_dir, "/")
+  local_dir <- file.path(tempdir(), "pid5_assets")
+  dir.create(local_dir, showWarnings = FALSE)
+  files <- c("pid5_platform.R", "texts_de.json",
+             paste0("norms_", versions, ".csv"), paste0("norms_", versions, "_age.rds"))
+  for (f in files) {
+    target <- file.path(local_dir, f)
+    if (!file.exists(target)) utils::download.file(paste0(source_dir, f), target, mode = "wb", quiet = TRUE)
   }
-  quelle <- lokal
+  source_dir <- local_dir
 }
-quelle <- normalizePath(quelle)
-source(file.path(quelle, "pid5_platform.R"), encoding = "UTF-8")
+source_dir <- normalizePath(source_dir)
+source(file.path(source_dir, "pid5_platform.R"), encoding = "UTF-8")
 
 pf_read_url <- local({
-  ablage <- new.env()
+  store <- new.env()
   original <- pf_read_url
   function(base_url, file, reader) {
-    schluessel <- paste(base_url, file)
-    if (!exists(schluessel, envir = ablage, inherits = FALSE))
-      assign(schluessel, original(base_url, file, reader), envir = ablage)
-    get(schluessel, envir = ablage, inherits = FALSE)
+    key <- paste(base_url, file)
+    if (!exists(key, envir = store, inherits = FALSE))
+      assign(key, original(base_url, file, reader), envir = store)
+    get(key, envir = store, inherits = FALSE)
   }
 })
 
-ziehe <- function(x) x[sample.int(length(x), 1)]
+draw <- function(x) x[sample.int(length(x), 1)]
 
 item_ids <- function(inst) {
   if (inst$item_numbering == "full") sort(unique(unlist(inst$facets))) else seq_len(inst$n_items)
 }
 
-felder <- c("scale", "level", "n_items", "n_answered", "sum", "raw", "T", "T_lo", "T_hi",
+fields <- c("scale", "level", "n_items", "n_answered", "sum", "raw", "T", "T_lo", "T_hi",
             "pctl", "extrap", "approx", "flag_missing", "flag_none", "flag_extrap")
 
-zeilen <- function(df) {
+rows_of <- function(df) {
   if (is.null(df)) return(NULL)
   lapply(seq_len(nrow(df)), function(i) {
-    z <- lapply(felder, function(f) {
+    r <- lapply(fields, function(f) {
       v <- df[[f]][i]
       if (is.factor(v)) v <- as.character(v)
       v
     })
-    names(z) <- felder
-    z
+    names(r) <- fields
+    r
   })
 }
 
 set.seed(20261029)
-faelle <- vector("list", anzahl)
-for (fid in seq_len(anzahl)) {
-  version    <- ziehe(versionen)
-  inst       <- pf_instruments[[version]]
-  modus      <- ziehe(c("items", "summen"))
-  rahmen     <- ziehe(c("overall", "cell", "age", "age"))
-  geschlecht <- if (rahmen == "overall") ziehe(c(NA, "f")) else ziehe(c("f", "m", "f", "m", "d", NA))
-  alter      <- ziehe(c(18, 19, 34, 35, 49, 50, 64, 65, 85, 86, 110, NA, sample(18:90, 6)))
-  intro <- data.frame(frame = rahmen, gender = geschlecht, age = alter, stringsAsFactors = FALSE)
+cases <- vector("list", n_cases)
+for (id in seq_len(n_cases)) {
+  version <- draw(versions)
+  inst    <- pf_instruments[[version]]
+  mode    <- draw(c("items", "sums"))
+  frame   <- draw(c("overall", "cell", "age", "age"))
+  gender  <- if (frame == "overall") draw(c(NA, "f")) else draw(c("f", "m", "f", "m", "d", NA))
+  age     <- draw(c(18, 19, 34, 35, 49, 50, 64, 65, 85, 86, 110, NA, sample(18:90, 6)))
+  intro <- data.frame(frame = frame, gender = gender, age = age, stringsAsFactors = FALSE)
 
-  fall <- list(id = fid, version = version, modus = modus, rahmen = rahmen,
-               geschlecht = if (is.na(geschlecht)) NULL else geschlecht,
-               alter = if (is.na(alter)) NULL else alter, kodierung = 0L)
+  case <- list(id = id, version = version, mode = mode, frame = frame,
+               gender = if (is.na(gender)) NULL else gender,
+               age = if (is.na(age)) NULL else age, coding = 0L)
 
-  if (modus == "items") {
+  if (mode == "items") {
     ids <- item_ids(inst)
-    gewichte <- list(c(.55, .3, .1, .05), c(.3, .3, .25, .15), c(.1, .2, .3, .4), rep(.25, 4))[[sample.int(4, 1)]]
-    anteil_fehlend <- ziehe(c(0, 0, 0.02, 0.05, 0.15, 0.4))
-    werte <- sample(1:4, length(ids), replace = TRUE, prob = gewichte)
-    werte[runif(length(ids)) < anteil_fehlend] <- NA
-    names(werte) <- paste0("pid5_", ids)
+    weights <- list(c(.55, .3, .1, .05), c(.3, .3, .25, .15), c(.1, .2, .3, .4), rep(.25, 4))[[sample.int(4, 1)]]
+    share_missing <- draw(c(0, 0, 0.02, 0.05, 0.15, 0.4))
+    values <- sample(1:4, length(ids), replace = TRUE, prob = weights)
+    values[runif(length(ids)) < share_missing] <- NA
+    names(values) <- paste0("pid5_", ids)
     if (!is.null(inst$facets) && runif(1) < 0.15) {
-      f <- ziehe(names(inst$facets))
-      werte[paste0("pid5_", inst$facets[[f]])] <- NA
+      f <- draw(names(inst$facets))
+      values[paste0("pid5_", inst$facets[[f]])] <- NA
     }
-    if (runif(1) < 0.03) werte[] <- NA
-    items <- as.data.frame(as.list(werte))
-    ergebnis <- pf_run(version, "de", quelle, intro, items = items)
-    fall$items <- as.list(werte)      # formr-Kodierung 1..4, NA = fehlend
-    fall$kodierung <- 1L
+    if (runif(1) < 0.03) values[] <- NA
+    items <- as.data.frame(as.list(values))
+    result <- pf_run(version, "de", source_dir, intro, items = items)
+    case$items <- as.list(values)      # formr coding 1..4, NA = missing
+    case$coding <- 1L
   } else {
-    ebene <- if (inst$report_facets) "facet" else "domain"
-    keys  <- if (ebene == "facet") inst$facets else inst$domains
-    kod   <- ziehe(c(0L, 1L))
-    sc <- list(coding = kod)
-    summen <- list()
-    fehlend <- list()
+    level <- if (inst$report_facets) "facet" else "domain"
+    keys  <- if (level == "facet") inst$facets else inst$domains
+    coding <- draw(c(0L, 1L))
+    sc <- list(coding = coding)
+    sums <- list()
+    missing <- list()
     for (k in names(keys)) {
       ids <- keys[[k]]
       n <- if (is.numeric(ids)) length(ids) else sum(lengths(inst$facets[ids]))
-      m <- if (runif(1) < 0.5) ziehe(c(0, 0, 0, 0, 1, 2, n)) else 0
+      m <- if (runif(1) < 0.5) draw(c(0, 0, 0, 0, 1, 2, n)) else 0
       m <- min(m, n)
       a <- n - m
-      s <- ziehe(0:(3 * a)) + (if (kod == 1L) a else 0)
-      if (runif(1) < 0.03) s <- 4 * n   # oberhalb des Bereichs, wird begrenzt
+      s <- draw(0:(3 * a)) + (if (coding == 1L) a else 0)
+      if (runif(1) < 0.03) s <- 4 * n   # above the range, gets capped
       sc[[paste0("s_", k)]] <- s
       sc[[paste0("m_", k)]] <- m
-      summen[[k]] <- s
-      fehlend[[k]] <- m
+      sums[[k]] <- s
+      missing[[k]] <- m
     }
     scores <- as.data.frame(sc)
-    ergebnis <- pf_run(version, "de", quelle, intro, scores = scores)
-    fall$summen <- summen
-    fall$fehlend <- fehlend
-    fall$kodierung <- kod
+    result <- pf_run(version, "de", source_dir, intro, scores = scores)
+    case$sums <- sums
+    case$missing <- missing
+    case$coding <- coding
   }
 
-  if (!isTRUE(ergebnis$ok)) stop("pf_run meldet einen Fehler in Fall ", fid, ": ", ergebnis$message)
-  fall$erwartet <- list(
-    rahmen = list(frame = ergebnis$frame$frame, gender = ergebnis$frame$gender,
-                  age_group = ergebnis$frame$age_group, hinweise = length(ergebnis$frame$notes)),
-    domaenen = zeilen(ergebnis$domains),
-    gesamt   = zeilen(ergebnis$total)[[1]],
-    facetten = zeilen(ergebnis$facets))
-  faelle[[fid]] <- fall
-  if (fid %% 100 == 0) message(fid, " von ", anzahl, " Fällen")
+  if (!isTRUE(result$ok)) stop("pf_run reports an error in case ", id, ": ", result$message)
+  case$expected <- list(
+    frame = list(frame = result$frame$frame, gender = result$frame$gender,
+                 age_group = result$frame$age_group, notes = length(result$frame$notes)),
+    domains = rows_of(result$domains),
+    total   = rows_of(result$total)[[1]],
+    facets  = rows_of(result$facets))
+  cases[[id]] <- case
+  if (id %% 100 == 0) message(id, " of ", n_cases, " cases")
 }
 
-ausgabe <- list(erzeugt_mit = paste0("pid5_platform.R ", pf_version_tag, " | ", R.version.string),
-                faelle = faelle)
-ziel <- file.path(skript_ordner, "reference_cases.json")
-writeLines(toJSON(ausgabe, auto_unbox = TRUE, na = "null", null = "null", digits = NA), ziel, useBytes = TRUE)
-message("Geschrieben: ", ziel)
+output <- list(created_with = paste0("pid5_platform.R ", pf_version_tag, " | ", R.version.string),
+               cases = cases)
+target <- file.path(script_dir, "reference_cases.json")
+writeLines(toJSON(output, auto_unbox = TRUE, na = "null", null = "null", digits = NA), target, useBytes = TRUE)
+message("Written: ", target)

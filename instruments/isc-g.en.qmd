@@ -1,17 +1,17 @@
 ---
 title: "Interpersonal Sensitivities Circumplex"
 subtitle: "ISC-G, German adaptation"
-kuerzel: "ISC-G"
-art: "Adaptation"
-sprachen: "German"
-normen: "None available"
-bereich: "Relationship patterns"
+abbreviation: "ISC-G"
+origin: "Adaptation"
+languages: "German"
+norms: "None available"
+area: "Relationship patterns"
 description: "Self-report measure of other people's behaviors that are experienced as aversive."
 ---
 
 The ISC-G assesses how much it bothers people when others behave in certain ways, for example in a dominant, submissive, rejecting, or overly affectionate way. It is based on the Interpersonal Sensitivities Circumplex (ISC; Hopwood et al., 2011), which arranges these sensitivities in the interpersonal circumplex with the axes dominance (agency) and warmth (communion). Because the directly translated items of the original did not work well in a pilot study, the German version is an adaptation with revised and new items. A total of 1,519 people took part in its development and validation; one of the samples also included informant reports (Müller et al., 2024).
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German adaptation of the ISC. The translation was back-translated, approved by the first author of the original, and then revised</td></tr>
 <tr><th>Structure</th><td>40 items in eight octant scales with five items each; 22 items translated directly, 11 revised, 7 new</td></tr>
 <tr><th>Response format</th><td>Eight-point: “überhaupt nicht / nie” [not at all / never] (1), “sehr wenig / sehr selten” [very little / very rarely] (2), “wenig / manchmal” [a little / sometimes] (3), “etwas / ab und zu” [somewhat / now and then] (4), “einigermaßen / öfter” [moderately / fairly often] (5), “ziemlich / häufig” [quite / often] (6), “sehr / meistens” [very / mostly] (7), “extrem / immer” [extremely / always] (8). Each item completes the sentence stem “Es stört mich, wenn jemand …” [It bothers me when someone …]</td></tr>

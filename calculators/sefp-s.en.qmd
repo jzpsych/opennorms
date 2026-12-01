@@ -6,7 +6,7 @@ toc: false
 css: ../assets/calculator.css
 ---
 
-::: {.pr-nicht-drucken}
+::: {.calc-no-print}
 The calculator relates the SEFP-S mean score or the 80 item responses to the [common metric](https://www.common-metrics.org/) for the severity of personality disorder (Zimmermann et al., 2020); there are no published norm tables for the SEFP-S. With item entry, the calculator reverse-scores the twelve items on adaptive aspects and computes the mean scores of the four subscales. You get a T score with its percentile rank and 95% interval, and a report to print or save as PDF.
 
 {{< include _notes.qmd >}}
@@ -15,7 +15,7 @@ The questionnaire, scoring, and literature are on the [SEFP-S page](../instrumen
 :::
 
 ```{=html}
-<div class="normrechner rechner" data-instrument="sefp-s">
+<div class="norm-calculator calculator" data-instrument="sefp-s">
   <p>The calculator is loading …</p>
   <noscript><p>The calculator requires JavaScript. All calculations take place in your browser.</p></noscript>
 </div>

@@ -1,17 +1,17 @@
 ---
 title: "Personality Dynamics Diary"
 subtitle: "PDD, German and English versions"
-kuerzel: "PDD"
-art: "Original development"
-sprachen: "German, English"
-normen: "None available"
-bereich: "Personality dynamics"
+abbreviation: "PDD"
+origin: "Original development"
+languages: "German, English"
+norms: "None available"
+area: "Personality dynamics"
 description: "Diary method for assessing the dynamics of personality in daily life."
 ---
 
 The Personality Dynamics Diary is a diary method. Every evening, the person rates which situations they experienced that day and how they behaved. When used repeatedly, the PDD shows not only how pronounced problematic personality dispositions are but also how they are related to situational triggers and consequences (Happel & Zimmermann, 2019). It was developed in a student sample (*N* = 314) and tested with 77 inpatients and 35 outpatients in psychotherapy and their therapists (Zimmermann et al., 2019).
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>Original development of the research group, with German and English item versions developed in parallel</td></tr>
 <tr><th>Structure</th><td>32 items: 11 on situations experienced, 21 on one's own behavior</td></tr>
 <tr><th>Scales</th><td>Situations: Positive Events, Social Stress, Workload. Behavior: Sociability, Externalizing Symptoms, Internalizing Symptoms, Perfectionism; plus Attention Seeking (only for comparisons between persons) and Daydreaming (only for changes within a person). Two items belong to no scale</td></tr>

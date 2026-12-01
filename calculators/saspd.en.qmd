@@ -6,7 +6,7 @@ toc: false
 css: ../assets/calculator.css
 ---
 
-::: {.pr-nicht-drucken}
+::: {.calc-no-print}
 The calculator relates the SASPD sum score or the nine item responses to the [common metric](https://www.common-metrics.org/) for the severity of personality disorder (Zimmermann et al., 2020); there are no published norm tables for the SASPD. You get a T score with its percentile rank and 95% interval, and a report to print or save as PDF.
 
 {{< include _notes.qmd >}}
@@ -15,7 +15,7 @@ The questionnaire, scoring, and literature are on the [SASPD page](../instrument
 :::
 
 ```{=html}
-<div class="normrechner rechner" data-instrument="saspd">
+<div class="norm-calculator calculator" data-instrument="saspd">
   <p>The calculator is loading …</p>
   <noscript><p>The calculator requires JavaScript. All calculations take place in your browser.</p></noscript>
 </div>

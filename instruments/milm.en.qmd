@@ -1,17 +1,17 @@
 ---
 title: "Meaning in Life Measure"
 subtitle: "MILM, German translation"
-kuerzel: "MILM"
-art: "Translation"
-sprachen: "German"
-normen: "None available"
-bereich: "Self-experience"
+abbreviation: "MILM"
+origin: "Translation"
+languages: "German"
+norms: "None available"
+area: "Self-experience"
 description: "Brief self-report measure of experienced meaning in life and of reflecting on it."
 ---
 
 The MILM (Hill et al., 2019) uses eight items to assess two sides of meaning in life: how much people experience their lives as meaningful (MILM-E, Experience) and how much they reflect on the meaning of their lives (MILM-R, Reflectivity). The German translation was tested in two studies (Anoschin et al., 2025). In an online sample (*N* = 1,189), the items formed two positively correlated factors, as in the English original. A follow-up nine months later (*N* = 300) confirmed this structure and examined the associations with other measures of meaning in life and with well-being, life satisfaction, self-efficacy, rumination, intuition, and religiosity.
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German translation by Johannes Zimmermann and Carina Remmers. The back translation was produced with a machine translation service and reviewed and approved by Clara E. Hill, the author of the original</td></tr>
 <tr><th>Structure</th><td>8 items in two subscales of four items each. MILM-E (items 1 to 4): general felt sense of meaning, mattering, purpose, and coherence. MILM-R (items 5 to 8): reflecting on meaning in life</td></tr>
 <tr><th>Response format</th><td>Nine-point, from 1 to 9; the endpoints and the midpoint carry verbal labels (in the article: 1 = “strongly disagree,” 5 = “neutral,” 9 = “strongly agree”). The German wording is in the questionnaire (see Materials)</td></tr>

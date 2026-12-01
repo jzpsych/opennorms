@@ -1,34 +1,33 @@
 #!/usr/bin/env python3
-"""Bereitet die Ausgaben der PID-5-Normpipeline (Stufe X1) für die Website auf.
+"""Prepares the outputs of the PID-5 norm pipeline (stage X1) for the website.
 
-    python3 tools/prepare_pid5_norms.py <ordner-mit-pipeline-ausgaben>
+    python3 tools/prepare_pid5_norms.py <folder-with-pipeline-outputs>
 
-Erwartet im Eingabeordner je Version (full, sf, bfplus_m, bf):
-    norms_<version>.csv         Gesamtbevölkerung und Geschlecht x Altersgruppe
-    norms_<version>_age.rds     altersgenaue Normen (alternativ norms_<version>_age.csv)
+Expects in the input folder, per version (full, sf, bfplus_m, bf):
+    norms_<version>.csv         total population and gender x age group
+    norms_<version>_age.rds     age-specific norms (alternatively norms_<version>_age.csv)
 
-Schreibt nach data/pid5/norms/:
-    norms_<version>.csv         unverändert kopiert (die publizierte Tabelle bleibt Quelle)
-    age_<version>.json        altersgenaue Normen in kompakter Form (siehe unten)
-    manifest.json               Erzeugungsdatum und SHA-256-Prüfsummen aller Dateien
+Writes to data/pid5/norms/:
+    norms_<version>.csv         copied unchanged (the published table stays the source)
+    age_<version>.json          age-specific norms in compact form (see below)
+    manifest.json               creation date and SHA-256 checksums of all files
 
-Warum die altersgenauen Normen umgewandelt werden: Als Tabelle sind sie für den
-Browser zu groß (PID-5: rund 340.000 Zeilen). Eine Datei pro Alter wäre klein,
-würde aber Alter und Geschlecht der ausgewerteten Person über die abgerufene
-Adresse in den Server-Protokollen sichtbar machen. Die kompakte Form enthält alle
-Alters- und Geschlechtszellen einer Version und wird nur geladen, wenn jemand
-altersgenaue Normen wählt.
+Why the age-specific norms are converted: as a table they are too large for the
+browser (PID-5: about 340,000 rows). One file per age would be small but would
+reveal the age and gender of the assessed person in the server logs through the
+requested address. The compact form contains all age and gender cells of a
+version and is only loaded when someone chooses age-specific norms.
 
-Format von age_<version>.json (verlustfrei, alle Werte sind in der Pipeline auf
-1 bzw. 4 Dezimalstellen gerundet):
-    skalen["<level>|<scale>"] = {
-        "raw": [Rohwertraster],
-        "T10":  {"f": [[T*10 je Rasterpunkt] je Alter], "m": ...},
-        "P10000": {"f": [[Perzentil*10000 ...] je Alter], "m": ...},
-        "ok": {"f": [[erster, letzter] nicht extrapolierter Rasterindex je Alter], "m": ...}
+Format of age_<version>.json (lossless; the pipeline rounds all values to 1 or
+4 decimal places):
+    scales["<level>|<scale>"] = {
+        "raw": [raw score grid],
+        "T10":  {"f": [[T*10 per grid point] per age], "m": ...},
+        "P10000": {"f": [[percentile*10000 ...] per age], "m": ...},
+        "ok": {"f": [[first, last] non-extrapolated grid index per age], "m": ...}
     }
 
-Nur Python-Standardbibliothek.
+Python standard library only.
 """
 import csv
 import datetime
@@ -39,116 +38,116 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from read_rds import lies_datenrahmen  # noqa: E402
+from read_rds import read_data_frame  # noqa: E402
 
-VERSIONEN = ["full", "sf", "bfplus_m", "bf"]
-ZIEL = Path(__file__).resolve().parent.parent / "data" / "pid5" / "norms"
+VERSIONS = ["full", "sf", "bfplus_m", "bf"]
+TARGET = Path(__file__).resolve().parent.parent / "data" / "pid5" / "norms"
 
 
-def lies_altersnormen(ordner, version):
-    rds = ordner / ("norms_%s_age.rds" % version)
-    tab = ordner / ("norms_%s_age.csv" % version)
-    if tab.exists():
-        with open(tab, encoding="utf-8") as f:
-            zeilen = list(csv.DictReader(f))
-        spalten = {k: [z[k] for z in zeilen] for k in zeilen[0]}
+def read_age_norms(folder, version):
+    rds = folder / ("norms_%s_age.rds" % version)
+    table = folder / ("norms_%s_age.csv" % version)
+    if table.exists():
+        with open(table, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        columns = {k: [row[k] for row in rows] for k in rows[0]}
         for k in ("age", "raw", "T", "pctl_med", "extrapolation"):
-            spalten[k] = [float(v) for v in spalten[k]]
-        return spalten
+            columns[k] = [float(v) for v in columns[k]]
+        return columns
     if rds.exists():
-        return lies_datenrahmen(rds)
+        return read_data_frame(rds)
     return None
 
 
-def kompakt(spalten, version):
-    n = len(spalten["raw"])
-    alter = sorted({int(a) for a in spalten["age"]})
-    gruppen = {}
+def compact(columns, version):
+    n = len(columns["raw"])
+    ages = sorted({int(a) for a in columns["age"]})
+    groups = {}
     for i in range(n):
-        if spalten["version"][i] != version:
-            raise ValueError("Zeile %d gehört zu Version %s" % (i, spalten["version"][i]))
-        a = spalten["age"][i]
+        if columns["version"][i] != version:
+            raise ValueError("Row %d belongs to version %s" % (i, columns["version"][i]))
+        a = columns["age"][i]
         if float(a) != int(a):
-            raise ValueError("Nicht ganzzahliges Alter in Zeile %d" % i)
-        schluessel = "%s|%s" % (spalten["level"][i], spalten["scale"][i])
-        gruppen.setdefault(schluessel, {}).setdefault((spalten["gender"][i], int(a)), []).append(i)
+            raise ValueError("Age that is not a whole number in row %d" % i)
+        key = "%s|%s" % (columns["level"][i], columns["scale"][i])
+        groups.setdefault(key, {}).setdefault((columns["gender"][i], int(a)), []).append(i)
 
-    skalen = {}
-    for schluessel, zellen in gruppen.items():
-        raster = None
-        eintrag = {"raw": None, "T10": {}, "P10000": {}, "ok": {}}
+    scales = {}
+    for key, cells in groups.items():
+        grid = None
+        entry = {"raw": None, "T10": {}, "P10000": {}, "ok": {}}
         for g in ("f", "m"):
-            t_alle, p_alle, ok_alle = [], [], []
-            for a in alter:
-                idx = zellen.get((g, a))
+            t_all, p_all, ok_all = [], [], []
+            for a in ages:
+                idx = cells.get((g, a))
                 if not idx:
-                    raise ValueError("Fehlende Zelle %s %s %d" % (schluessel, g, a))
-                idx = sorted(idx, key=lambda i: spalten["raw"][i])
-                r = [spalten["raw"][i] for i in idx]
-                if raster is None:
-                    raster = r
-                elif r != raster:
-                    raise ValueError("Rohwertraster von %s unterscheidet sich zwischen Zellen" % schluessel)
+                    raise ValueError("Missing cell %s %s %d" % (key, g, a))
+                idx = sorted(idx, key=lambda i: columns["raw"][i])
+                r = [columns["raw"][i] for i in idx]
+                if grid is None:
+                    grid = r
+                elif r != grid:
+                    raise ValueError("Raw score grid of %s differs between cells" % key)
                 t, p, ok = [], [], []
                 for k, i in enumerate(idx):
-                    t10, p4 = round(spalten["T"][i] * 10), round(spalten["pctl_med"][i] * 10000)
-                    # verlustfrei? (Pipeline rundet T auf 1, Perzentile auf 4 Dezimalstellen)
-                    if t10 / 10 != spalten["T"][i] or p4 / 10000 != spalten["pctl_med"][i]:
-                        raise ValueError("Wert nicht verlustfrei kodierbar: %s %s %d" % (schluessel, g, a))
+                    t10, p4 = round(columns["T"][i] * 10), round(columns["pctl_med"][i] * 10000)
+                    # lossless? (the pipeline rounds T to 1 and percentiles to 4 decimal places)
+                    if t10 / 10 != columns["T"][i] or p4 / 10000 != columns["pctl_med"][i]:
+                        raise ValueError("Value cannot be encoded losslessly: %s %s %d" % (key, g, a))
                     t.append(t10)
                     p.append(p4)
-                    if not spalten["extrapolation"][i]:
+                    if not columns["extrapolation"][i]:
                         ok.append(k)
                 if ok and ok != list(range(ok[0], ok[-1] + 1)):
-                    raise ValueError("Nicht extrapolierte Werte sind nicht zusammenhängend: %s" % schluessel)
-                t_alle.append(t)
-                p_alle.append(p)
-                ok_alle.append([ok[0], ok[-1]] if ok else None)
-            eintrag["T10"][g], eintrag["P10000"][g], eintrag["ok"][g] = t_alle, p_alle, ok_alle
-        for r in raster:
+                    raise ValueError("Non-extrapolated values are not contiguous: %s" % key)
+                t_all.append(t)
+                p_all.append(p)
+                ok_all.append([ok[0], ok[-1]] if ok else None)
+            entry["T10"][g], entry["P10000"][g], entry["ok"][g] = t_all, p_all, ok_all
+        for r in grid:
             if float("%.4f" % r) != r:
-                raise ValueError("Rohwert %r ist nicht auf 4 Dezimalstellen gerundet" % r)
-        eintrag["raw"] = [float("%.4f" % r) for r in raster]
-        skalen[schluessel] = eintrag
-    return {"format": "pid5-altersnormen-1", "version": version, "alter": alter,
-            "geschlechter": ["f", "m"], "skalen": skalen}
+                raise ValueError("Raw score %r is not rounded to 4 decimal places" % r)
+        entry["raw"] = [float("%.4f" % r) for r in grid]
+        scales[key] = entry
+    return {"format": "pid5-age-norms-1", "version": version, "ages": ages,
+            "genders": ["f", "m"], "scales": scales}
 
 
-def pruefsumme(pfad):
-    return hashlib.sha256(Path(pfad).read_bytes()).hexdigest()
+def checksum(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    ordner = Path(sys.argv[1])
-    ZIEL.mkdir(parents=True, exist_ok=True)
-    dateien = {}
-    for v in VERSIONEN:
-        quelle = ordner / ("norms_%s.csv" % v)
-        if not quelle.exists():
-            sys.exit("Fehlt: %s" % quelle)
-        shutil.copyfile(quelle, ZIEL / quelle.name)
-        dateien[quelle.name] = pruefsumme(ZIEL / quelle.name)
-        alt = lies_altersnormen(ordner, v)
-        if alt is None:
-            print("Hinweis: keine altersgenauen Normen für %s gefunden." % v)
+    folder = Path(sys.argv[1])
+    TARGET.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for v in VERSIONS:
+        source = folder / ("norms_%s.csv" % v)
+        if not source.exists():
+            sys.exit("Missing: %s" % source)
+        shutil.copyfile(source, TARGET / source.name)
+        files[source.name] = checksum(TARGET / source.name)
+        age = read_age_norms(folder, v)
+        if age is None:
+            print("Note: no age-specific norms found for %s." % v)
             continue
-        ziel = ZIEL / ("age_%s.json" % v)
-        ziel.write_text(json.dumps(kompakt(alt, v), separators=(",", ":")), encoding="utf-8")
-        dateien[ziel.name] = pruefsumme(ziel)
-        print("%-22s %6.1f MB" % (ziel.name, ziel.stat().st_size / 1e6))
+        target = TARGET / ("age_%s.json" % v)
+        target.write_text(json.dumps(compact(age, v), separators=(",", ":")), encoding="utf-8")
+        files[target.name] = checksum(target)
+        print("%-22s %6.1f MB" % (target.name, target.stat().st_size / 1e6))
     manifest = {
-        "erzeugt": datetime.date.today().isoformat(),
-        "quelle": ("Zimmermann, J., Kerber, A., Kemper, C. J., & Weweck, K. (2026). Getting the Personality "
+        "created": datetime.date.today().isoformat(),
+        "source": ("Zimmermann, J., Kerber, A., Kemper, C. J., & Weweck, K. (2026). Getting the Personality "
                    "Inventory for DSM-5 ready for clinical practice: Population-representative norms that "
                    "embrace uncertainty (Version 2) [Preprint]. https://doi.org/10.31234/osf.io/5hm43_v2"),
-        "archiv": "https://doi.org/10.5281/zenodo.22280403",
-        "lizenz": "CC BY 4.0",
-        "dateien": dateien,
+        "archive": "https://doi.org/10.5281/zenodo.22280403",
+        "license": "CC BY 4.0",
+        "files": files,
     }
-    (ZIEL / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("Fertig. Dateien in", ZIEL)
+    (TARGET / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Done. Files in", TARGET)
 
 
 if __name__ == "__main__":

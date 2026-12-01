@@ -1,31 +1,31 @@
 /*-- scss:defaults --*/
 
-// Nur Systemschriften: keine Abrufe bei Google Fonts oder anderen Anbietern.
-// Eine serifenlose Schrift für alles, Ziffern in gleicher Breite.
+// System fonts only: no requests to Google Fonts or other providers.
+// One sans-serif font for everything, digits of equal width.
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
 $headings-font-family: $font-family-sans-serif;
 $headings-font-weight: 650;
 
-// Tintenblau der Intervalle als Leitfarbe; die Bereichsfarben der T-Wert-Skala
-// (leicht, mäßig, stark erhöht) als einzige Zusatzfarben.
-$tinte: #1f4e79;
-$tinte-dunkel: #163a5c;
-$tinte-hell: #e9eff6;
-$band-leicht: #fdf0d5;
-$band-maessig: #f8c9a0;
-$band-stark: #f28e7a;
-$leise: #5b6170;
+// The ink blue of the intervals as the main color; the range colors of the T scale
+// (mildly, moderately, severely elevated) as the only additional colors.
+$ink: #1f4e79;
+$ink-dark: #163a5c;
+$ink-light: #e9eff6;
+$band-mild: #fdf0d5;
+$band-moderate: #f8c9a0;
+$band-severe: #f28e7a;
+$muted: #5b6170;
 
-$primary: $tinte;
+$primary: $ink;
 $body-color: #1b1f27;
 $headings-color: #141a24;
-$link-color: $tinte;
+$link-color: $ink;
 $border-color: #d9dee6;
 $navbar-bg: #ffffff;
 $navbar-fg: #1b1f27;
-$navbar-hl: $tinte;
+$navbar-hl: $ink;
 $footer-bg: #f6f8fb;
-$footer-fg: $leise;
+$footer-fg: $muted;
 $border-radius: 0.45rem;
 $btn-border-radius: 0.5rem;
 $btn-border-radius-lg: 0.6rem;
@@ -35,8 +35,8 @@ $btn-font-weight: 600;
 
 body {
   font-variant-numeric: tabular-nums;
-  // Ein Wort, das allein nicht in die Zeile passt, bricht um, statt die Seite
-  // zu verbreitern (Systemschriften sind verschieden breit)
+  // A word that does not fit on the line by itself breaks instead of widening
+  // the page (system fonts differ in width)
   overflow-wrap: break-word;
 }
 
@@ -44,15 +44,15 @@ h1, h2, h3, h4 {
   letter-spacing: -0.012em;
 }
 
-// Am Telefon wächst der Titel nicht über 6,1 % der Fensterbreite, damit lange
-// Wörter wie „Persönlichkeitsorganisation“ in eine Zeile passen
+// On phones the title grows to at most 6.1% of the window width, so that long
+// words such as "Persönlichkeitsorganisation" fit on one line
 @media (max-width: 575.98px) {
   h1 {
     font-size: min(calc(1.325rem + 0.9vw), 6.1vw);
   }
 }
 
-// Kopfzeile mit Wortmarke
+// Header with word mark
 #quarto-header .navbar {
   border-bottom: 1px solid $border-color;
 }
@@ -64,7 +64,7 @@ h1, h2, h3, h4 {
 .navbar-title {
   font-weight: 750;
   letter-spacing: -0.015em;
-  color: $tinte !important;
+  color: $ink !important;
 }
 
 .navbar-logo {
@@ -78,14 +78,14 @@ h1, h2, h3, h4 {
   font-weight: 500;
 }
 
-// Sprachumschalter rechts in der Kopfzeile (setzt tools/render.py ein)
-.quarto-navbar-tools .sprachwahl {
+// Language switch on the right of the header (inserted by tools/render.py)
+.quarto-navbar-tools .language-switch {
   display: inline-block;
   margin-left: 0.5rem;
   padding: 0.2rem 0.65rem;
   border: 1px solid $border-color;
   border-radius: 999px;
-  color: $tinte;
+  color: $ink;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.4;
@@ -94,29 +94,29 @@ h1, h2, h3, h4 {
 
   &:hover,
   &:focus-visible {
-    background-color: $tinte-hell;
-    border-color: $tinte;
-    color: $tinte-dunkel;
+    background-color: $ink-light;
+    border-color: $ink;
+    color: $ink-dark;
   }
 }
 
-// Am Telefon nur „EN“ oder „DE“, damit Umschalter und Suche in eine Zeile passen;
-// der ausgeschriebene Name bleibt für Vorlesesoftware erhalten
-.sprachwahl-kurz {
+// On phones only "EN" or "DE", so that the switch and the search fit on one line;
+// the full name stays for screen readers
+.language-switch-short {
   display: none;
 }
 
 @media (max-width: 575.98px) {
-  .quarto-navbar-tools .sprachwahl {
+  .quarto-navbar-tools .language-switch {
     margin-left: 0;
     padding: 0.2rem 0.45rem;
   }
 
-  .sprachwahl-kurz {
+  .language-switch-short {
     display: inline;
   }
 
-  .sprachwahl-name {
+  .language-switch-name {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -129,13 +129,13 @@ h1, h2, h3, h4 {
   }
 }
 
-// Fußzeile
+// Footer
 .nav-footer {
   border-top: 1px solid $border-color;
   font-size: 0.9rem;
 }
 
-// Lesetexte bleiben schmal, auch auf breiten Seiten
+// Running text stays narrow, even on wide pages
 main p,
 main li,
 main dd {
@@ -146,12 +146,12 @@ main dd {
   color: #3a404d;
 }
 
-// Die Seitenbeschreibung dient nur Suchmaschinen und Vorschauen
+// The page description only serves search engines and previews
 #title-block-header .description {
   display: none;
 }
 
-// Auf breiten Seiten steht der Titel im selben Raster wie der Inhalt
+// On wide pages the title sits in the same grid as the content
 .page-layout-full main.column-page > #title-block-header {
   width: 100%;
   max-width: 72rem;
@@ -159,13 +159,13 @@ main dd {
   margin-right: auto;
 }
 
-// Schaltflächen
+// Buttons
 .btn-primary {
-  --bs-btn-hover-bg: #{$tinte-dunkel};
-  --bs-btn-hover-border-color: #{$tinte-dunkel};
+  --bs-btn-hover-bg: #{$ink-dark};
+  --bs-btn-hover-border-color: #{$ink-dark};
 }
 
-.knopfzeile {
+.button-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -176,14 +176,14 @@ main dd {
   }
 }
 
-// Breite Seiten (Start, Normrechner): Raster bis 72rem, mittig
-.seite-breit {
+// Wide pages (home, norm calculators): grid up to 72rem, centered
+.page-wide {
   max-width: 72rem;
   margin: 0 auto;
 }
 
-// Startseite: Kopfbereich
-.held {
+// Home page: hero
+.hero {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 2.5rem;
@@ -194,7 +194,7 @@ main dd {
     font-size: clamp(2.5rem, 6vw, 3.6rem);
     font-weight: 780;
     letter-spacing: -0.03em;
-    color: $tinte;
+    color: $ink;
     margin: 0 0 0.35rem;
     border: 0;
   }
@@ -206,12 +206,12 @@ main dd {
     margin: 0 0 1rem;
   }
 
-  .einleitung {
+  .intro {
     font-size: 1.05rem;
     color: #3a404d;
   }
 
-  .held-bild svg {
+  .hero-image svg {
     width: 100%;
     height: auto;
     display: block;
@@ -220,19 +220,19 @@ main dd {
 }
 
 @media (max-width: 800px) {
-  .held {
+  .hero {
     grid-template-columns: 1fr;
     gap: 1rem;
     padding-top: 1.25rem;
 
-    .held-bild {
+    .hero-image {
       order: 2;
     }
   }
 }
 
-// Abschnitte der breiten Seiten
-.abschnitt {
+// Sections of the wide pages
+.page-section {
   margin: 2.25rem 0 1rem;
 
   > h2 {
@@ -242,14 +242,14 @@ main dd {
   }
 }
 
-// Kacheln der Normrechner
-.kacheln {
+// Tiles of the norm calculators
+.tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
   gap: 1rem;
   margin: 1rem 0 1.5rem;
 
-  // Quarto macht aus den Einträgen mit Überschrift <section>-Elemente
+  // Quarto turns the entries with a heading into <section> elements
   > * {
     position: relative;
     border: 1px solid $border-color;
@@ -261,7 +261,7 @@ main dd {
 
     &:hover,
     &:focus-within {
-      border-color: $tinte;
+      border-color: $ink;
       box-shadow: 0 3px 14px rgba(31, 78, 121, 0.12);
     }
   }
@@ -273,7 +273,7 @@ main dd {
     a {
       text-decoration: none;
 
-      // die ganze Kachel ist anklickbar
+      // the whole tile is clickable
       &::after {
         content: "";
         position: absolute;
@@ -285,7 +285,7 @@ main dd {
         outline: none;
 
         &::after {
-          outline: 3px solid $tinte;
+          outline: 3px solid $ink;
           outline-offset: 2px;
         }
       }
@@ -297,32 +297,32 @@ main dd {
     font-size: 0.92rem;
   }
 
-  .was {
-    color: $leise;
+  .measures {
+    color: $muted;
     display: block;
     margin-bottom: 0.3rem;
   }
 }
 
-.marke {
+.tag {
   display: inline-block;
   font-size: 0.78rem;
   font-weight: 650;
   line-height: 1.5;
   padding: 0.05rem 0.55rem;
   border-radius: 999px;
-  background: $tinte-hell;
-  color: $tinte;
+  background: $ink-light;
+  color: $ink;
   white-space: nowrap;
 }
 
-.marke-aus {
+.tag-off {
   background: #f0f1f3;
   color: #4d5361;
 }
 
-// T-Wert-Skala
-.t-skala {
+// T scale
+.t-scale {
   margin: 1rem 0 0.25rem;
 
   svg {
@@ -335,20 +335,20 @@ main dd {
 
   figcaption {
     font-size: 0.9rem;
-    color: $leise;
+    color: $muted;
     max-width: 44rem;
   }
 }
 
-// kurze Grundsätze
-.grundsaetze {
+// short principles
+.principles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 0.5rem 1.75rem;
   margin: 0.5rem 0 1rem;
 
   > * {
-    border-top: 3px solid $tinte;
+    border-top: 3px solid $ink;
     padding-top: 0.6rem;
   }
 
@@ -357,8 +357,8 @@ main dd {
   }
 }
 
-// Instrumentenseiten
-.steckbrief {
+// Instrument pages
+.fact-sheet {
   border-collapse: collapse;
   margin: 0.5rem 0 1.5rem;
 
@@ -381,37 +381,37 @@ main dd {
 }
 
 @media (max-width: 600px) {
-  .steckbrief,
-  .steckbrief tbody,
-  .steckbrief tr,
-  .steckbrief th,
-  .steckbrief td {
+  .fact-sheet,
+  .fact-sheet tbody,
+  .fact-sheet tr,
+  .fact-sheet th,
+  .fact-sheet td {
     display: block;
   }
 
-  .steckbrief th {
+  .fact-sheet th {
     padding: 0.55rem 0 0.05rem;
     white-space: normal;
   }
 
-  .steckbrief td {
+  .fact-sheet td {
     padding: 0 0 0.45rem;
   }
 
-  .steckbrief tr + tr th {
+  .fact-sheet tr + tr th {
     border-top: 1px solid $border-color;
   }
 
-  .steckbrief tr + tr td {
+  .fact-sheet tr + tr td {
     border-top: 0;
   }
 }
 
-.knopf-rechner {
+.calculator-button {
   margin: 0.25rem 0 1.25rem;
 }
 
-// Instrumentenliste
+// Instrument list
 .il-filter {
   display: flex;
   flex-wrap: wrap;
@@ -423,7 +423,7 @@ main dd {
   border-radius: 0.6rem;
   background: #f8fafc;
 
-  // Pandoc fasst die Bedienelemente in einen Absatz; der soll das Flex-Layout nicht stören
+  // Pandoc wraps the controls in a paragraph; it should not disturb the flex layout
   > p {
     display: contents;
   }
@@ -445,18 +445,18 @@ main dd {
     flex: 0 1 auto;
   }
 
-  .il-haken {
+  .il-check {
     font-weight: 500;
   }
 
-  .il-anzahl {
-    color: $leise;
+  .il-count {
+    color: $muted;
     font-size: 0.9rem;
     margin-left: auto;
   }
 }
 
-.il-tabelle {
+.il-table {
   width: 100%;
   font-size: 0.95rem;
 
@@ -472,14 +472,14 @@ main dd {
     font-weight: 650;
   }
 
-  .il-titel {
+  .il-title {
     display: block;
-    color: $leise;
+    color: $muted;
     font-size: 0.88rem;
     line-height: 1.35;
   }
 
-  .il-rechner {
+  .il-calculator {
     white-space: nowrap;
   }
 
@@ -489,7 +489,7 @@ main dd {
 }
 
 @media (max-width: 700px) {
-  .il-tabelle thead {
+  .il-table thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -497,53 +497,53 @@ main dd {
     clip: rect(0 0 0 0);
   }
 
-  .il-tabelle,
-  .il-tabelle tbody,
-  .il-tabelle tr,
-  .il-tabelle td {
+  .il-table,
+  .il-table tbody,
+  .il-table tr,
+  .il-table td {
     display: block;
     width: 100%;
   }
 
-  .il-tabelle tr {
+  .il-table tr {
     border: 1px solid $border-color;
     border-radius: 0.6rem;
     padding: 0.6rem 0.8rem;
     margin-bottom: 0.7rem;
   }
 
-  .il-tabelle td {
+  .il-table td {
     border: 0;
     padding: 0.1rem 0;
   }
 
-  .il-tabelle td[data-titel]:not(.il-name)::before {
-    content: attr(data-titel) ": ";
-    color: $leise;
+  .il-table td[data-label]:not(.il-name)::before {
+    content: attr(data-label) ": ";
+    color: $muted;
     font-size: 0.85rem;
   }
 
-  .il-filter .il-anzahl {
+  .il-filter .il-count {
     margin-left: 0;
   }
 
-  // ohne Rechner braucht die Karte keine eigene Zeile
-  .il-tabelle td.il-ohne {
+  // without a calculator the card needs no line of its own
+  .il-table td.il-none {
     display: none;
   }
 }
 
-// Seite „Normwerte und Intervalle“: eine Karte je Art von Punktwert oder Intervall
-.normarten {
+// Page "Normwerte und Intervalle": one card per type of point value or interval
+.norm-types {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
   gap: 1rem;
   margin: 1rem 0 1.25rem;
 
-  // Quarto macht aus den Einträgen mit Überschrift <section>-Elemente
+  // Quarto turns the entries with a heading into <section> elements
   > * {
     border: 1px solid $border-color;
-    border-top: 3px solid $tinte;
+    border-top: 3px solid $ink;
     border-radius: 0.6rem;
     padding: 0.9rem 1.1rem 0.4rem;
     background: #fff;
@@ -561,7 +561,7 @@ main dd {
   }
 }
 
-.uebersicht {
+.overview {
   dt {
     margin-top: 0.9rem;
     font-weight: 650;
@@ -573,30 +573,30 @@ main dd {
   }
 }
 
-.literatur p {
+.references p {
   padding-left: 1.5rem;
   text-indent: -1.5rem;
 }
 
-// Hinweiskästen der Rechtstexte
-.entwurf {
-  border-left: 4px solid $band-maessig;
-  background: rgba($band-leicht, 0.6);
+// Notice boxes of the legal texts
+.draft {
+  border-left: 4px solid $band-moderate;
+  background: rgba($band-mild, 0.6);
   padding: 0.6rem 0.9rem;
   border-radius: 0 6px 6px 0;
   max-width: 44rem;
 }
 
-// Lange Adressen in Literaturangaben umbrechen, statt die Seite zu verbreitern
+// Break long addresses in references instead of widening the page
 a.uri {
   overflow-wrap: anywhere;
 }
 
-// Fehlerseite
-.fehlerseite {
+// Error page
+.error-page {
   padding: 2rem 0;
 
   h1 {
-    color: $tinte;
+    color: $ink;
   }
 }

@@ -5,34 +5,34 @@ page-layout: full
 toc: false
 ---
 
-::::::: {.seite-breit}
+::::::: {.page-wide}
 
-:::::: {.held}
-::::: {.held-text}
+:::::: {.hero}
+::::: {.hero-text}
 ```{=html}
-<!-- eigene Kopfzeile, damit Quarto die Überschrift nicht aus dem Kopfbereich herauslöst -->
-<header class="quarto-title-block held-kopf">
+<!-- header of its own, so that Quarto does not move the heading out of the hero -->
+<header class="quarto-title-block hero-header">
 <h1>Open Norms</h1>
 <p class="claim">Norm values for psychological questionnaires</p>
 </header>
 ```
 
-::: {.einleitung}
+::: {.intro}
 Open Norms converts raw scores into norm values and discloses what each set of norms is based on: sample, method, reference group, and precision. The calculation runs entirely in your browser.
 :::
 
-::: {.knopfzeile}
+::: {.button-row}
 [Calculate norm values](calculators/index.qmd){.btn .btn-primary .btn-lg}
 [Browse instruments](instruments.qmd){.btn .btn-outline-primary .btn-lg}
 :::
 :::::
 
-::::: {.held-bild}
+::::: {.hero-image}
 ```{=html}
-<svg viewBox="0 0 480 270" role="img" aria-labelledby="held-titel held-text" xmlns="http://www.w3.org/2000/svg">
-  <title id="held-titel">Normal distribution of T scores</title>
-  <desc id="held-text">Bell curve from T 20 to 80 with the median of the reference group at T 50. The ranges from T 60, 65, and 70 are shaded as mildly, moderately, and severely elevated. An example score of T 63 is marked with its interval from 57 to 69.</desc>
-  <style>.h-text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: currentColor; text-anchor: middle; } .h-leise { fill-opacity: 0.7; } .h-kurz { display: none; } @media (max-width: 560px) { .h-text { font-size: 17px; } .h-beispiel { display: none; } .h-kurz { display: inline; } }</style>
+<svg viewBox="0 0 480 270" role="img" aria-labelledby="hero-title hero-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="hero-title">Normal distribution of T scores</title>
+  <desc id="hero-text">Bell curve from T 20 to 80 with the median of the reference group at T 50. The ranges from T 60, 65, and 70 are shaded as mildly, moderately, and severely elevated. An example score of T 63 is marked with its interval from 57 to 69.</desc>
+  <style>.h-text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: currentColor; text-anchor: middle; } .h-muted { fill-opacity: 0.7; } .h-short { display: none; } @media (max-width: 560px) { .h-text { font-size: 17px; } .h-example { display: none; } .h-short { display: inline; } }</style>
   <path d="M310.0 103.0 L317.0 112.6 L324.0 122.1 L331.0 131.3 L338.0 140.0 L345.0 148.1 L345.0 200 L310.0 200Z" fill="#fdf0d5"/>
   <path d="M345.0 148.1 L352.0 155.5 L359.0 162.3 L366.0 168.3 L373.0 173.7 L380.0 178.3 L380.0 200 L345.0 200Z" fill="#f8c9a0"/>
   <path d="M380.0 178.3 L387.0 182.4 L394.0 185.8 L401.0 188.6 L408.0 191.0 L415.0 193.0 L422.0 194.6 L429.0 195.8 L436.0 196.8 L443.0 197.6 L450.0 198.2 L450.0 200 L380.0 200Z" fill="#f28e7a" fill-opacity="0.85"/>
@@ -42,15 +42,15 @@ Open Norms converts raw scores into norm values and discloses what each set of n
   <g class="h-text"><text x="30" y="222">20</text><text x="100" y="222">30</text><text x="170" y="222">40</text><text x="240" y="222">50</text><text x="310" y="222">60</text><text x="380" y="222">70</text><text x="450" y="222">80</text></g>
   <line x1="289" x2="373" y1="246" y2="246" stroke="#1f4e79" stroke-width="8" stroke-linecap="round"/>
   <circle cx="331" cy="246" r="7.5" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
-  <text class="h-text h-leise" x="240" y="30">Median</text>
-  <text class="h-text h-leise h-beispiel" x="212" y="251" text-anchor="end" style="text-anchor: end">Example: T 63 with interval</text>
-  <text class="h-text h-leise h-kurz" x="272" y="252" text-anchor="end" style="text-anchor: end">Example: T 63</text>
+  <text class="h-text h-muted" x="240" y="30">Median</text>
+  <text class="h-text h-muted h-example" x="212" y="251" text-anchor="end" style="text-anchor: end">Example: T 63 with interval</text>
+  <text class="h-text h-muted h-short" x="272" y="252" text-anchor="end" style="text-anchor: end">Example: T 63</text>
 </svg>
 ```
 :::::
 ::::::
 
-:::: {.abschnitt}
+:::: {.page-section}
 ## Norm calculators
 
 Seven calculators for questionnaires on personality and its disorders. You enter a total score or the item responses and choose the norms and the reference group; the result states both and can be printed as a report.
@@ -58,28 +58,28 @@ Seven calculators for questionnaires on personality and its disorders. You enter
 {{< include _calculator-tiles.qmd >}}
 ::::
 
-:::: {.abschnitt}
+:::: {.page-section}
 ## How to read the result
 
 ```{=html}
-<figure class="t-skala">
-<svg viewBox="0 0 800 142" role="img" aria-labelledby="tskala-titel tskala-text" xmlns="http://www.w3.org/2000/svg">
-  <title id="tskala-titel">T-score scale with an example score</title>
-  <desc id="tskala-text">Scale from 20 to 80. The median of the reference group is at 50; from 60, a score is considered mildly, from 65 moderately, and from 70 severely elevated. Example: T = 63 with a 95 percent interval from 57 to 69.</desc>
+<figure class="t-scale">
+<svg viewBox="0 0 800 142" role="img" aria-labelledby="tscale-title tscale-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="tscale-title">T-score scale with an example score</title>
+  <desc id="tscale-text">Scale from 20 to 80. The median of the reference group is at 50; from 60, a score is considered mildly, from 65 moderately, and from 70 severely elevated. Example: T = 63 with a 95 percent interval from 57 to 69.</desc>
   <style>
-    .tk-text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: currentColor; }
-    .tk-mitte { text-anchor: middle; }
-    @media (max-width: 560px) { .tk-band { display: none; } }
+    .ts-text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: currentColor; }
+    .ts-center { text-anchor: middle; }
+    @media (max-width: 560px) { .ts-band { display: none; } }
   </style>
   <rect x="520" y="30" width="60" height="60" fill="#fdf0d5"/>
   <rect x="580" y="30" width="60" height="60" fill="#f8c9a0"/>
   <rect x="640" y="30" width="120" height="60" fill="#f28e7a" fill-opacity="0.85"/>
-  <text class="tk-text tk-band tk-mitte" x="550" y="22">mild</text>
-  <text class="tk-text tk-band tk-mitte" x="610" y="22">moderate</text>
-  <text class="tk-text tk-band tk-mitte" x="700" y="22">severe</text>
+  <text class="ts-text ts-band ts-center" x="550" y="22">mild</text>
+  <text class="ts-text ts-band ts-center" x="610" y="22">moderate</text>
+  <text class="ts-text ts-band ts-center" x="700" y="22">severe</text>
   <line x1="400" x2="400" y1="30" y2="90" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="5 4"/>
-  <text class="tk-text tk-band" x="392" y="22" text-anchor="end">Median of the reference group</text>
-  <line x1="484" x2="628" y1="60" y2="60" style="stroke: var(--pr-intervall-farbe, #1f4e79)" stroke-width="10"/>
+  <text class="ts-text ts-band" x="392" y="22" text-anchor="end">Median of the reference group</text>
+  <line x1="484" x2="628" y1="60" y2="60" style="stroke: var(--calc-interval-color, #1f4e79)" stroke-width="10"/>
   <circle cx="556" cy="60" r="7.5" fill="currentColor" style="stroke: var(--bs-body-bg, #ffffff)" stroke-width="2"/>
   <line x1="40" x2="760" y1="90" y2="90" stroke="currentColor" stroke-width="1.3"/>
   <g stroke="currentColor" stroke-width="1.3">
@@ -87,28 +87,28 @@ Seven calculators for questionnaires on personality and its disorders. You enter
     <line x1="400" x2="400" y1="90" y2="97"/><line x1="520" x2="520" y1="90" y2="97"/><line x1="640" x2="640" y1="90" y2="97"/>
     <line x1="760" x2="760" y1="90" y2="97"/>
   </g>
-  <g class="tk-text tk-mitte">
+  <g class="ts-text ts-center">
     <text x="40" y="114">20</text><text x="160" y="114">30</text><text x="280" y="114">40</text><text x="400" y="114">50</text>
     <text x="520" y="114">60</text><text x="640" y="114">70</text><text x="760" y="114">80</text>
   </g>
-  <text class="tk-text" x="40" y="138" fill-opacity="0.75">T score</text>
+  <text class="ts-text" x="40" y="138" fill-opacity="0.75">T score</text>
 </svg>
 <figcaption>The dot is the T score, the bar the 95% interval. T&nbsp;50 corresponds to the median of the reference group, and ten T points to one standard deviation; a score from T&nbsp;60 is usually considered mildly, from T&nbsp;65 moderately, and from T&nbsp;70 severely elevated. Where a set of norms provides no interval, the score is still only an estimate; for short forms, the intervals are wide.</figcaption>
 </figure>
 ```
 ::::
 
-:::: {.abschnitt}
+:::: {.page-section}
 ## Principles
 
-::: {.grundsaetze}
-::: {.grundsatz}
+::: {.principles}
+::: {.principle}
 **Open.** Norm tables, methods, and code are public. New norms are computed with [normpipe](https://github.com/jzpsych/normpipe), an open R package that generalizes the method behind the PID-5 norms.
 :::
-::: {.grundsatz}
+::: {.principle}
 **In your browser.** Your entries never leave your device. No cookies, no analytics, no third-party servers.
 :::
-::: {.grundsatz}
+::: {.principle}
 **Transparent.** Every result states the norms and the reference group and, where the norms provide one, an interval.
 :::
 :::

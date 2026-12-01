@@ -1,10 +1,10 @@
 {
- "format": "pid5-skalen-1",
- "hinweis": "Auswertungsschlüssel des PID-5 und seiner Kurzformen, extrahiert aus pid5_platform.R (Version 2026-09-14). Itemnummern: PID-5 und PID-5-SF verwenden die Nummern der 220-Item-Fassung, PID-5-BF und PID5BF+M die Position im jeweiligen Bogen. Enthält keine Itemtexte.",
- "quelle_skript_version": "2026-09-14",
- "fehlend_toleranz": 0.8,
- "altersgruppen": {
-  "grenzen": [
+ "format": "pid5-scales-1",
+ "note": "Scoring key of the PID-5 and its short forms, extracted from pid5_platform.R (version 2026-09-14). Item numbers: PID-5 and PID-5-SF use the numbers of the 220-item version, PID-5-BF and PID5BF+M the position in the respective form. Contains no item texts.",
+ "source_script_version": "2026-09-14",
+ "missing_tolerance": 0.8,
+ "age_groups": {
+  "breaks": [
    18,
    35,
    50,
@@ -17,19 +17,19 @@
    "[65,Inf)"
   ]
  },
- "schwellen": [
+ "thresholds": [
   60,
   65,
   70
  ],
- "domaenen_dsm": [
+ "dsm_domains": [
   "negative_affectivity",
   "detachment",
   "antagonism",
   "disinhibition",
   "psychoticism"
  ],
- "facetten_anzeige": {
+ "facet_display": {
   "negative_affectivity": [
    "emo_lability",
    "anxiousness",
@@ -66,12 +66,12 @@
    "percept_dysreg"
   ]
  },
- "instrumente": {
+ "instruments": {
   "full": {
    "name": "PID-5 (220 Items)",
-   "items": 220,
-   "nummerierung": "full",
-   "facetten": {
+   "n_items": 220,
+   "item_numbering": "full",
+   "facets": {
     "anhedonia": [
      1,
      23,
@@ -343,7 +343,7 @@
      186
     ]
    },
-   "domaenen": {
+   "domains": {
     "negative_affectivity": [
      "emo_lability",
      "anxiousness",
@@ -370,8 +370,8 @@
      "percept_dysreg"
     ]
    },
-   "domaenen_typ": "facet_mean",
-   "umgepolt": [
+   "domain_type": "facet_mean",
+   "reverse": [
     7,
     30,
     35,
@@ -389,8 +389,8 @@
     210,
     215
    ],
-   "facetten_berichten": true,
-   "gesamt_items": [
+   "report_facets": true,
+   "total_items": [
     1,
     2,
     3,
@@ -612,14 +612,14 @@
     219,
     220
    ],
-   "gesamt_domaenen": [
+   "total_domains": [
     "negative_affectivity",
     "detachment",
     "antagonism",
     "disinhibition",
     "psychoticism"
    ],
-   "bogen_reihenfolge": [
+   "form_order": [
     1,
     2,
     3,
@@ -844,9 +844,9 @@
   },
   "sf": {
    "name": "PID-5-SF (100 Items)",
-   "items": 100,
-   "nummerierung": "full",
-   "facetten": {
+   "n_items": 100,
+   "item_numbering": "full",
+   "facets": {
     "anhedonia": [
      23,
      26,
@@ -998,7 +998,7 @@
      186
     ]
    },
-   "domaenen": {
+   "domains": {
     "negative_affectivity": [
      "emo_lability",
      "anxiousness",
@@ -1025,10 +1025,10 @@
      "percept_dysreg"
     ]
    },
-   "domaenen_typ": "facet_mean",
-   "umgepolt": [],
-   "facetten_berichten": true,
-   "gesamt_items": [
+   "domain_type": "facet_mean",
+   "reverse": [],
+   "report_facets": true,
+   "total_items": [
     2,
     4,
     9,
@@ -1130,14 +1130,14 @@
     218,
     219
    ],
-   "gesamt_domaenen": [
+   "total_domains": [
     "negative_affectivity",
     "detachment",
     "antagonism",
     "disinhibition",
     "psychoticism"
    ],
-   "bogen_reihenfolge": [
+   "form_order": [
     23,
     79,
     74,
@@ -1242,9 +1242,9 @@
   },
   "bfplus_m": {
    "name": "PID5BF+M (36 Items)",
-   "items": 36,
-   "nummerierung": "form",
-   "facetten": {
+   "n_items": 36,
+   "item_numbering": "form",
+   "facets": {
     "emo_lability": [
      1,
      19
@@ -1318,7 +1318,7 @@
      36
     ]
    },
-   "domaenen": {
+   "domains": {
     "negative_affectivity": [
      "emo_lability",
      "anxiousness",
@@ -1350,13 +1350,13 @@
      "orderliness"
     ]
    },
-   "domaenen_typ": "facet_mean",
-   "itemmittel_domaenen": [
+   "domain_type": "facet_mean",
+   "item_mean_domains": [
     "anankastia"
    ],
-   "umgepolt": [],
-   "facetten_berichten": false,
-   "gesamt_items": [
+   "reverse": [],
+   "report_facets": false,
+   "total_items": [
     1,
     2,
     3,
@@ -1388,14 +1388,14 @@
     34,
     35
    ],
-   "gesamt_domaenen": [
+   "total_domains": [
     "negative_affectivity",
     "detachment",
     "antagonism",
     "disinhibition",
     "psychoticism"
    ],
-   "bogen_reihenfolge": [
+   "form_order": [
     1,
     2,
     3,
@@ -1436,10 +1436,10 @@
   },
   "bf": {
    "name": "PID-5-BF (25 Items)",
-   "items": 25,
-   "nummerierung": "form",
-   "facetten": null,
-   "domaenen": {
+   "n_items": 25,
+   "item_numbering": "form",
+   "facets": null,
+   "domains": {
     "negative_affectivity": [
      8,
      9,
@@ -1476,10 +1476,10 @@
      24
     ]
    },
-   "domaenen_typ": "item_mean",
-   "umgepolt": [],
-   "facetten_berichten": false,
-   "gesamt_items": [
+   "domain_type": "item_mean",
+   "reverse": [],
+   "report_facets": false,
+   "total_items": [
     1,
     2,
     3,
@@ -1506,14 +1506,14 @@
     24,
     25
    ],
-   "gesamt_domaenen": [
+   "total_domains": [
     "negative_affectivity",
     "detachment",
     "antagonism",
     "disinhibition",
     "psychoticism"
    ],
-   "bogen_reihenfolge": [
+   "form_order": [
     1,
     2,
     3,
@@ -1542,9 +1542,9 @@
    ]
   }
  },
- "bezeichnungen": {
+ "labels": {
   "de": {
-   "domaenen": {
+   "domains": {
     "negative_affectivity": "Negative Affektivität",
     "detachment": "Verschlossenheit",
     "antagonism": "Antagonismus",
@@ -1552,7 +1552,7 @@
     "psychoticism": "Psychotizismus",
     "anankastia": "Anankasmus"
    },
-   "facetten": {
+   "facets": {
     "anhedonia": "Anhedonie",
     "anxiousness": "Ängstlichkeit",
     "attention_seek": "Suche nach Aufmerksamkeit",
@@ -1582,8 +1582,8 @@
     "rigidity": "Rigidität",
     "orderliness": "Ordnungsliebe"
    },
-   "gesamt": "Gesamtwert",
-   "instrumente": {
+   "total": "Gesamtwert",
+   "instruments": {
     "full": "PID-5 (220 Items)",
     "sf": "PID-5-SF (100 Items)",
     "bfplus_m": "PID5BF+M (36 Items)",
@@ -1591,7 +1591,7 @@
    }
   },
   "en": {
-   "domaenen": {
+   "domains": {
     "negative_affectivity": "Negative Affectivity",
     "detachment": "Detachment",
     "antagonism": "Antagonism",
@@ -1599,7 +1599,7 @@
     "psychoticism": "Psychoticism",
     "anankastia": "Anankastia"
    },
-   "facetten": {
+   "facets": {
     "anhedonia": "Anhedonia",
     "anxiousness": "Anxiousness",
     "attention_seek": "Attention Seeking",
@@ -1629,8 +1629,8 @@
     "rigidity": "Rigidity",
     "orderliness": "Orderliness"
    },
-   "gesamt": "Total score",
-   "instrumente": {
+   "total": "Total score",
+   "instruments": {
     "full": "PID-5 (220 items)",
     "sf": "PID-5-SF (100 items)",
     "bfplus_m": "PID5BF+M (36 items)",

@@ -1,20 +1,20 @@
 ---
 title: "Level of Personality Functioning Scale – Brief Form 2.0"
 subtitle: "LPFS-BF 2.0, German translation"
-kuerzel: "LPFS-BF 2.0"
-art: "Translation"
-sprachen: "German"
-normen: "Population norms, common metric"
-bereich: "Level of personality functioning"
-rechner: "lpfs-bf"
+abbreviation: "LPFS-BF 2.0"
+origin: "Translation"
+languages: "German"
+norms: "Population norms, common metric"
+area: "Level of personality functioning"
+calculator: "lpfs-bf"
 description: "Brief scale for the level of personality functioning according to the Alternative DSM-5 Model."
 ---
 
 The LPFS-BF 2.0 (Weekers et al., 2019) uses 12 items to assess the level of personality functioning according to Criterion A of the Alternative DSM-5 Model for Personality Disorders, separately for problems with the self and problems in relationships. The German version was tested and normed in a representative population sample (*n* = 2,470) and a second nonclinical sample (*n* = 849); the two-factor structure of the original was confirmed in both samples (Spitzer et al., 2021).
 
-[Calculate norm values](../calculators/lpfs-bf.qmd){.btn .btn-primary .knopf-rechner}
+[Calculate norm values](../calculators/lpfs-bf.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German translation, back-translated and approved by the author of the original (J. Hutsebaut)</td></tr>
 <tr><th>Structure</th><td>12 items; subscales Self (6 items) and Interpersonal (6 items)</td></tr>
 <tr><th>Response format</th><td>Four-point: “trifft überhaupt nicht zu” [not at all true] (1), “trifft eher nicht zu” [rather not true] (2), “trifft eher zu” [rather true] (3), “trifft genau zu” [exactly true] (4)</td></tr>

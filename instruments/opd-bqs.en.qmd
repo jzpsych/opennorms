@@ -1,17 +1,17 @@
 ---
 title: "Maladaptive Interpersonal Patterns Q-Sort"
 subtitle: "OPD-BQS (Beziehungsmuster-Q-Sort), German version"
-kuerzel: "OPD-BQS"
-art: "Original development"
-sprachen: "German"
-normen: "None available"
-bereich: "Relationship patterns"
+abbreviation: "OPD-BQS"
+origin: "Original development"
+languages: "German"
+norms: "None available"
+area: "Relationship patterns"
 description: "Self-rating of dysfunctional relationship patterns based on Operationalized Psychodynamic Diagnosis."
 ---
 
 The Maladaptive Interpersonal Patterns Q-Sort is a card-sorting procedure. With it, people rate which dysfunctional behaviors they experience as typical of others and of themselves. The 32 items are based on the relationship axis of Operationalized Psychodynamic Diagnosis (OPD) and were rephrased in everyday language for laypeople. The self-rating version (BQS-A) was tested in three samples with a total of 170 people (Zimmermann et al., 2014). A version for observer ratings based on an OPD interview (BQS-B) has been described but is not part of this validation.
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>Original development based on the OPD relationship axis; English name: Maladaptive Interpersonal Patterns Q-Sort (MIPQS)</td></tr>
 <tr><th>Structure</th><td>32 items in card format, sorted twice: first for the behavior of others, then for one's own behavior</td></tr>
 <tr><th>Administration</th><td>The cards are freely distributed into nine piles from “most typical” to “least typical” and then put into a complete rank order within the piles. Standardized, with guidance from a test administrator</td></tr>

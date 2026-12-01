@@ -6,7 +6,7 @@ toc: false
 css: ../assets/calculator.css
 ---
 
-::: {.pr-nicht-drucken}
+::: {.calc-no-print}
 The calculator relates the LPFS-BF 2.0 total score or the 12 item responses to the norms of the German general population (Spitzer et al., 2021) or to the [common metric](https://www.common-metrics.org/) for the severity of personality disorder (Zimmermann et al., 2020). With item entry, it also computes the Self and Interpersonal subscales. You get a T score with its percentile rank, with a 95% interval for the common metric, and a report to print or save as PDF.
 
 {{< include _notes.qmd >}}
@@ -15,7 +15,7 @@ The questionnaire, scoring, and literature are on the [LPFS-BF 2.0 page](../inst
 :::
 
 ```{=html}
-<div class="normrechner rechner" data-instrument="lpfs-bf">
+<div class="norm-calculator calculator" data-instrument="lpfs-bf">
   <p>The calculator is loading …</p>
   <noscript><p>The calculator requires JavaScript. All calculations take place in your browser.</p></noscript>
 </div>

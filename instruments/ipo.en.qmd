@@ -1,20 +1,20 @@
 ---
 title: "Inventory of Personality Organization"
 subtitle: "IPO, German translation, with the short forms IPO-16 and IPO-30"
-kuerzel: "IPO"
-art: "Translation"
-sprachen: "German"
-normen: "Population norms (IPO-16), common metric"
-bereich: "Personality organization"
-rechner: "ipo16"
+abbreviation: "IPO"
+origin: "Translation"
+languages: "German"
+norms: "Population norms (IPO-16), common metric"
+area: "Personality organization"
+calculator: "ipo16"
 description: "Personality organization according to Kernberg; German version with the short forms IPO-16 and IPO-30."
 ---
 
 The Inventory of Personality Organization (IPO; Lenzenweger et al., 2001) assesses by self-report structural impairments in the sense of Kernberg's model, with the main scales identity diffusion, primitive defenses, and impaired reality testing. The short form IPO-16 consists of 16 items that the German-language IPO versions have in common and measures the severity of structural impairment with a total score (Zimmermann et al., 2013). Population-representative norms are available for it (Zimmermann et al., 2015). The short form IPO-30 implements a bifactor model: a general factor of personality functioning and three specific factors (Hörz-Sagstetter et al., 2021).
 
-[Calculate norm values](../calculators/ipo16.qmd){.btn .btn-primary .knopf-rechner}
+[Calculate norm values](../calculators/ipo16.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German translation with two short forms</td></tr>
 <tr><th>Structure</th><td>IPO-16: 16 items, one total score. IPO-30: 30 items, a general factor and the specific factors aggression, reality testing, and moral values; constructed from the German 83-item version</td></tr>
 <tr><th>Response format</th><td>Five-point: “trifft nie zu” [never true] (1), “trifft selten zu” [rarely true] (2), “trifft gelegentlich zu” [sometimes true] (3), “trifft oft zu” [often true] (4), “trifft immer zu” [always true] (5)</td></tr>

@@ -1,12 +1,12 @@
 ---
 title: "Reflective Functioning Questionnaire"
 subtitle: "RFQ, deutsche Version, mit der Kurzskala RFQ-6"
-kuerzel: "RFQ"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "Bevölkerungsnormen (RFQ-6)"
-bereich: "Mentalisierung"
-rechner: "rfq"
+abbreviation: "RFQ"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "Bevölkerungsnormen (RFQ-6)"
+area: "Mentalisierung"
+calculator: "rfq"
 description: "Kurzfragebogen zum Mentalisieren; deutsche Fassung mit der eindimensionalen Kurzskala RFQ-6 und Prozenträngen."
 ---
 
@@ -16,9 +16,9 @@ Der RFQ (Fonagy et al., 2016) soll mit acht Items (RFQ-8) zwei Formen beeinträc
 **Zur Verwendung.** Die Autorinnen und Autoren der deutschen Studie sehen den Einsatz des RFQ-8 in Klinik und Forschung wegen seiner teststatistischen Mängel sehr kritisch, besonders für die Erfassung von Hypermentalisieren. Die RFQ-6 misst Unsicherheit über mentale Zustände. Eine ausführlichere Prüfung der Validität enthält Müller et al. (2022). Ein weiteres Verfahren aus dem Fachgebiet, das die Gewissheit über eigene und fremde mentale Zustände getrennt erfasst, ist der [CAMSQ](camsq.qmd).
 :::
 
-[Normwert berechnen](../calculators/rfq.qmd){.btn .btn-primary .knopf-rechner}
+[Normwert berechnen](../calculators/rfq.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Version des RFQ-8 (Fonagy et al., 2016)</td></tr>
 <tr><th>Aufbau</th><td>RFQ-8: 8 Items. RFQ-6: die Items 1, 2, 3, 5, 6 und 8; Item 7 lud kaum auf dem gemeinsamen Faktor, Item 4 überschneidet sich inhaltlich und statistisch mit Item 3</td></tr>
 <tr><th>Antwortformat</th><td>siebenstufig, von 1 („stimme gar nicht zu“) bis 7 („stimme völlig zu“)</td></tr>

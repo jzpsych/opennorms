@@ -1,10 +1,12 @@
-# IPO-16: Konfiguration für normpipe (https://github.com/jzpsych/normpipe)
+# IPO-16: configuration for normpipe (https://github.com/jzpsych/normpipe)
 #
-# 16 Items, fünfstufig von 1 („trifft nie zu“) bis 5 („trifft immer zu“),
-# ein Gesamtwert als Mittelwert der Items (Zimmermann et al., 2013).
-# Normstichprobe: bevölkerungsrepräsentative Umfrage, N = 2.502
-# (Zimmermann et al., 2015). Das Skript compute_norms.R liest die
-# Rohdaten, bildet die Stichprobe und ruft normpipe mit dieser Datei auf.
+# 16 items, five-point scale from 1 ("trifft nie zu", never true) to 5
+# ("trifft immer zu", always true), one total score as the mean of the items
+# (Zimmermann et al., 2013). Norm sample: population-representative survey,
+# N = 2,502 (Zimmermann et al., 2015). The script compute_norms.R reads the
+# raw data, builds the sample, and calls normpipe with this file. The texts
+# (name, label, reference) are German, like the export (language: de); the
+# scale id "gesamt" stays because normpipe derives its random seeds from it.
 id: ipo16
 name: Inventar der Persönlichkeitsorganisation, 16-Item-Version (IPO-16)
 items:
@@ -22,12 +24,12 @@ versions:
         items: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
         metric: mean
         model: grm
-        # Mittelwert der beantworteten Items bei höchstens zwei fehlenden
-        # Antworten (14 von 16), wie in der publizierten Normierung
+        # mean of the answered items with at most two missing responses
+        # (14 of 16), as in the published norming
         min_answered: 0.875
-# Bezugsgruppen wie in den publizierten Tabellen: Geschlecht und sechs
-# Altersgruppen (unter 21, 21–30, 31–40, 41–65, 66–75, über 75 Jahre),
-# dazu die Gesamtnorm und altersgenaue Normen je Geschlecht.
+# Reference groups as in the published tables: gender and six age groups
+# (under 21, 21–30, 31–40, 41–65, 66–75, over 75 years), plus the total norms
+# and norms per year of age for each gender.
 groups:
   by:
     gender: [f, m]

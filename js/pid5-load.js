@@ -1,33 +1,33 @@
-// pid5-load.js – lädt Auswertungsschlüssel, Texte und Normtabellen im Browser.
-// Es werden nur Dateien dieser Website abgerufen; Eingaben verlassen den Browser nicht.
-// Die Adressen enthalten weder Alter noch Geschlecht der ausgewerteten Person.
+// pid5-load.js – loads the scoring key, texts, and norm tables in the browser.
+// Only files of this site are requested; entries do not leave the browser.
+// The addresses contain neither the age nor the gender of the assessed person.
 
-import { zellnormenAus, altersnormenAus } from "./pid5-core.js";
-import { t, aktuelleSprache } from "./i18n.js";
+import { cellNormsFrom, ageNormsFrom } from "./pid5-core.js";
+import { t, currentLanguage } from "./i18n.js";
 
-const BASIS = new URL("../data/pid5/", import.meta.url);
-const ablage = new Map();
+const DATA = new URL("../data/pid5/", import.meta.url);
+const cache = new Map();
 
-function einmal(schluessel, laden) {
-  if (!ablage.has(schluessel)) {
-    ablage.set(schluessel, laden().catch((e) => { ablage.delete(schluessel); throw e; }));
+function once(key, load) {
+  if (!cache.has(key)) {
+    cache.set(key, load().catch((e) => { cache.delete(key); throw e; }));
   }
-  return ablage.get(schluessel);
+  return cache.get(key);
 }
 
-async function hole(pfad, art) {
-  const antwort = await fetch(new URL(pfad, BASIS));
-  if (!antwort.ok) throw new Error(t("{pfad} konnte nicht geladen werden ({status}).", { pfad, status: antwort.status }));
-  return art === "json" ? antwort.json() : antwort.text();
+async function fetchFile(path, type) {
+  const response = await fetch(new URL(path, DATA));
+  if (!response.ok) throw new Error(t("{path} konnte nicht geladen werden ({status}).", { path, status: response.status }));
+  return type === "json" ? response.json() : response.text();
 }
 
-export const ladeDefinition = () => einmal("skalen", () => hole("scales.json", "json"));
-// Ergebnistexte in der Sprache der Seite: texts_de.json oder texts_en.json
-export const ladeTexte = () => einmal("texte", () => hole(`texts_${aktuelleSprache()}.json`, "json"));
-export const ladeManifest = () => einmal("manifest", () => hole("norms/manifest.json", "json"));
+export const loadDefinition = () => once("scales", () => fetchFile("scales.json", "json"));
+// Result texts in the language of the page: texts_de.json or texts_en.json
+export const loadTexts = () => once("texts", () => fetchFile(`texts_${currentLanguage()}.json`, "json"));
+export const loadManifest = () => once("manifest", () => fetchFile("norms/manifest.json", "json"));
 
-export const ladeZellnormen = (version) =>
-  einmal("zellen:" + version, async () => zellnormenAus(await hole(`norms/norms_${version}.csv`, "text")));
+export const loadCellNorms = (version) =>
+  once("cells:" + version, async () => cellNormsFrom(await fetchFile(`norms/norms_${version}.csv`, "text")));
 
-export const ladeAltersnormen = (version) =>
-  einmal("alter:" + version, async () => altersnormenAus(await hole(`norms/age_${version}.json`, "json")));
+export const loadAgeNorms = (version) =>
+  once("age:" + version, async () => ageNormsFrom(await fetchFile(`norms/age_${version}.json`, "json")));

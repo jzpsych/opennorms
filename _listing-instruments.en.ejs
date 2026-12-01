@@ -1,61 +1,61 @@
 <%
-// Instrumentenliste: Tabelle mit zwei Filtern (Bereich, mit Normrechner).
-// Die Filter blendet ein kleines Skript unten ein; ohne JavaScript bleibt die volle Liste.
-const bereiche = [...new Set(items.map((i) => i.bereich).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en"));
-const mitRechner = items.filter((i) => i.rechner).length;
+// Instrument list: table with two filters (area, with norm calculator).
+// A small script at the bottom shows the filters; without JavaScript the full list stays.
+const areas = [...new Set(items.map((i) => i.area).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en"));
+const withCalculator = items.filter((i) => i.calculator).length;
 %>
 <div class="il-filter" id="il-filter" hidden>
-  <label for="il-bereich">Area
-    <select id="il-bereich" class="form-select form-select-sm">
+  <label for="il-area">Area
+    <select id="il-area" class="form-select form-select-sm">
       <option value="">all areas</option>
-<% for (const b of bereiche) { %>      <option value="<%= b %>"><%= b %></option>
+<% for (const a of areas) { %>      <option value="<%= a %>"><%= a %></option>
 <% } %>    </select>
   </label>
-  <label for="il-mit-rechner" class="il-haken">
-    <input type="checkbox" id="il-mit-rechner" class="form-check-input"> only with norm calculator (<%= mitRechner %>)
+  <label for="il-with-calculator" class="il-check">
+    <input type="checkbox" id="il-with-calculator" class="form-check-input"> only with norm calculator (<%= withCalculator %>)
   </label>
-  <span class="il-anzahl" id="il-anzahl" aria-live="polite"><%= items.length %> instruments</span>
+  <span class="il-count" id="il-count" aria-live="polite"><%= items.length %> instruments</span>
 </div>
 
-<table class="il-tabelle table">
+<table class="il-table table">
 <thead>
 <tr><th scope="col">Instrument</th><th scope="col">Area</th><th scope="col">Origin</th><th scope="col">Languages</th><th scope="col">Norms</th><th scope="col">Norm calculator</th></tr>
 </thead>
 <tbody>
-<% for (const item of items) { %><tr data-bereich="<%= item.bereich %>" data-rechner="<%= item.rechner ? 'ja' : 'nein' %>">
-<td class="il-name"><a href="<%- item.path %>"><%= item.kuerzel %></a><span class="il-titel"><%= item.title %></span></td>
-<td data-titel="Area"><%= item.bereich %></td>
-<td data-titel="Origin"><%= item.art %></td>
-<td data-titel="Languages"><%= item.sprachen %></td>
-<td data-titel="Norms"><%= item.normen %></td>
-<% if (item.rechner) { %><td class="il-rechner" data-titel="Norm calculator"><a href="/calculators/<%= item.rechner %>.qmd">Calculate norm values<span class="visually-hidden"> (<%= item.kuerzel %>)</span></a></td><% } else { %><td class="il-rechner il-ohne" data-titel="Norm calculator">–</td><% } %>
+<% for (const item of items) { %><tr data-area="<%= item.area %>" data-calculator="<%= item.calculator ? 'yes' : 'no' %>">
+<td class="il-name"><a href="<%- item.path %>"><%= item.abbreviation %></a><span class="il-title"><%= item.title %></span></td>
+<td data-label="Area"><%= item.area %></td>
+<td data-label="Origin"><%= item.origin %></td>
+<td data-label="Languages"><%= item.languages %></td>
+<td data-label="Norms"><%= item.norms %></td>
+<% if (item.calculator) { %><td class="il-calculator" data-label="Norm calculator"><a href="/calculators/<%= item.calculator %>.qmd">Calculate norm values<span class="visually-hidden"> (<%= item.abbreviation %>)</span></a></td><% } else { %><td class="il-calculator il-none" data-label="Norm calculator">–</td><% } %>
 </tr>
 <% } %></tbody>
 </table>
 
 <script>
 (() => {
-  const leiste = document.getElementById("il-filter");
-  const bereich = document.getElementById("il-bereich");
-  const haken = document.getElementById("il-mit-rechner");
-  const anzahl = document.getElementById("il-anzahl");
-  const zeilen = Array.from(document.querySelectorAll(".il-tabelle tbody tr"));
-  if (!leiste || !bereich || !haken || !anzahl) return;
-  leiste.hidden = false;
-  const filtern = () => {
+  const bar = document.getElementById("il-filter");
+  const area = document.getElementById("il-area");
+  const check = document.getElementById("il-with-calculator");
+  const count = document.getElementById("il-count");
+  const rows = Array.from(document.querySelectorAll(".il-table tbody tr"));
+  if (!bar || !area || !check || !count) return;
+  bar.hidden = false;
+  const filter = () => {
     let n = 0;
-    for (const z of zeilen) {
-      const passt = (!bereich.value || z.dataset.bereich === bereich.value) &&
-        (!haken.checked || z.dataset.rechner === "ja");
-      z.hidden = !passt;
-      if (passt) n += 1;
+    for (const row of rows) {
+      const fits = (!area.value || row.dataset.area === area.value) &&
+        (!check.checked || row.dataset.calculator === "yes");
+      row.hidden = !fits;
+      if (fits) n += 1;
     }
-    anzahl.textContent = n === 1 ? "1 instrument" : n + " instruments";
+    count.textContent = n === 1 ? "1 instrument" : n + " instruments";
   };
-  bereich.addEventListener("change", filtern);
-  haken.addEventListener("change", filtern);
-  // nach „Zurück“ stellt der Browser die Formularwerte wieder her
-  window.addEventListener("pageshow", filtern);
-  filtern();
+  area.addEventListener("change", filter);
+  check.addEventListener("change", filter);
+  // after "Back", the browser restores the form values
+  window.addEventListener("pageshow", filter);
+  filter();
 })();
 </script>

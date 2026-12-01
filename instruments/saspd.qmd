@@ -1,20 +1,20 @@
 ---
 title: "Standardized Assessment of Severity of Personality Disorder"
 subtitle: "SASPD, deutsche Übersetzung"
-kuerzel: "SASPD"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "gemeinsame Metrik"
-bereich: "Persönlichkeitsfunktionsniveau"
-rechner: "saspd"
+abbreviation: "SASPD"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "gemeinsame Metrik"
+area: "Persönlichkeitsfunktionsniveau"
+calculator: "saspd"
 description: "Kurzes Screening zum Schweregrad von Persönlichkeitsstörungen."
 ---
 
 Die SASPD (Olajide et al., 2018) ist ein Screening mit neun Items zum Schweregrad von Persönlichkeitsstörungen, entwickelt nach dem ursprünglichen Vorschlag für die ICD-11. Jedes Item beschreibt ein eigenes Merkmal, etwa leicht die Beherrschung zu verlieren, anderen nicht zu trauen oder übermäßig ordentlich zu sein, und hat eigene, nach Schwere gestufte Antwortbeschreibungen. Die deutsche Übersetzung (Zimmermann & Leising, 2015) wurde in drei nichtklinischen und drei klinischen Stichproben mit zusammen 1.991 Personen geprüft (Rek et al., 2020).
 
-[Normwert berechnen](../calculators/saspd.qmd){.btn .btn-primary .knopf-rechner}
+[Normwert berechnen](../calculators/saspd.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung (Zimmermann &amp; Leising, 2015, unveröffentlicht)</td></tr>
 <tr><th>Aufbau</th><td>9 Items zu den fünf Merkmalsbereichen des ursprünglichen ICD-11-Vorschlags: negative Affektivität (3 Items), Distanziertheit (2), Dissozialität (2), Anankasmus (1) und Enthemmung (1)</td></tr>
 <tr><th>Antwortformat</th><td>vier Stufen von 0 bis 3, mit eigenen Beschreibungen je Item; die Person kreuzt je Bereich die Aussage an, die sie im Allgemeinen am besten beschreibt</td></tr>

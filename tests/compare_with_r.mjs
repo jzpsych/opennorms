@@ -1,134 +1,134 @@
 // compare_with_r.mjs
-// Vergleicht die JavaScript-Auswertung (js/pid5-core.js) mit Referenzfällen,
-// die tests/reference_from_r.R mit dem Original-Skript pid5_platform.R erzeugt.
+// Compares the JavaScript scoring (js/pid5-core.js) with reference cases that
+// tests/reference_from_r.R generates with the original script pid5_platform.R.
 //
-//   Rscript tests/reference_from_r.R            # schreibt tests/reference_cases.json
-//   node tests/compare_with_r.mjs            # vergleicht, Exit-Code 1 bei Abweichung
-//   node tests/compare_with_r.mjs andere_datei.json
+//   Rscript tests/reference_from_r.R         # writes tests/reference_cases.json
+//   node tests/compare_with_r.mjs            # compares, exit code 1 on deviations
+//   node tests/compare_with_r.mjs other_file.json
 //
-// Grenzfälle: Liegt ein Rohwert (nur bei fehlenden Items möglich) genau zwischen
-// zwei Zeilen der Normtabelle, entscheiden Rundungsdetails, welche Zeile gewählt
-// wird – in R sogar je nach Rechnerarchitektur. Solche Fälle werden gesondert
-// ausgewiesen und zählen nicht als Fehler.
+// Borderline cases: if a raw score (only possible with missing items) lies exactly
+// between two rows of the norm table, rounding details decide which row is chosen,
+// in R even depending on the processor architecture. Such cases are reported
+// separately and do not count as errors.
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { auswerten, zellnormenAus, altersnormenAus } from "../js/pid5-core.js";
+import { evaluate, cellNormsFrom, ageNormsFrom } from "../js/pid5-core.js";
 
-const wurzel = join(dirname(fileURLToPath(import.meta.url)), "..");
-const daten = join(wurzel, "data", "pid5");
-const datei = process.argv[2] || join(wurzel, "tests", "reference_cases.json");
-const def = JSON.parse(readFileSync(join(daten, "scales.json"), "utf8"));
-const ref = JSON.parse(readFileSync(datei, "utf8"));
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const data = join(root, "data", "pid5");
+const file = process.argv[2] || join(root, "tests", "reference_cases.json");
+const def = JSON.parse(readFileSync(join(data, "scales.json"), "utf8"));
+const ref = JSON.parse(readFileSync(file, "utf8"));
 
 const cache = new Map();
-function normenFuer(version, mitAlter) {
+function normsFor(version, withAge) {
   if (!cache.has(version)) {
     cache.set(version, {
-      zellen: zellnormenAus(readFileSync(join(daten, "norms", `norms_${version}.csv`), "utf8")),
-      alter: altersnormenAus(JSON.parse(readFileSync(join(daten, "norms", `age_${version}.json`), "utf8"))),
+      cells: cellNormsFrom(readFileSync(join(data, "norms", `norms_${version}.csv`), "utf8")),
+      age: ageNormsFrom(JSON.parse(readFileSync(join(data, "norms", `age_${version}.json`), "utf8"))),
     });
   }
   const n = cache.get(version);
-  return { zellen: n.zellen, alter: mitAlter ? n.alter : null };
+  return { cells: n.cells, age: withAge ? n.age : null };
 }
 
-// R-Spaltennamen (pid5_<k>, Werte 1..4 wie in formr) -> Bogenpositionen
-function antwortenAusR(version, items) {
-  const reihenfolge = def.instrumente[version].bogen_reihenfolge;
-  const pos = new Map(reihenfolge.map((intern, i) => [intern, i + 1]));
+// R column names (pid5_<k>, values 1..4 as in formr) -> positions on the form
+function responsesFromR(version, items) {
+  const order = def.instruments[version].form_order;
+  const pos = new Map(order.map((internal, i) => [internal, i + 1]));
   const out = {};
-  for (const [name, wert] of Object.entries(items || {})) {
+  for (const [name, value] of Object.entries(items || {})) {
     const k = Number(name.replace("pid5_", ""));
-    if (wert !== null && wert !== undefined) out[pos.get(k)] = wert;
+    if (value !== null && value !== undefined) out[pos.get(k)] = value;
   }
   return out;
 }
 
 const TOL = 1e-9;
-const gleich = (a, b) => {
-  const leerA = a === null || a === undefined || (typeof a === "number" && Number.isNaN(a));
-  const leerB = b === null || b === undefined || (typeof b === "number" && Number.isNaN(b));
-  if (leerA || leerB) return leerA && leerB;
+const equal = (a, b) => {
+  const emptyA = a === null || a === undefined || (typeof a === "number" && Number.isNaN(a));
+  const emptyB = b === null || b === undefined || (typeof b === "number" && Number.isNaN(b));
+  if (emptyA || emptyB) return emptyA && emptyB;
   if (typeof a === "number" && typeof b === "number") return Math.abs(a - b) <= TOL * Math.max(1, Math.abs(b));
   return a === b;
 };
 
-// Ist der Rohwert ein Grenzfall zwischen zwei Normzeilen?
-function istGrenzfall(normen, version, zeile, rahmen) {
-  if (zeile.raw === null || zeile.raw === undefined) return false;
-  let raster = null;
-  if (rahmen.frame === "age") {
-    const s = normen.alter && normen.alter.skalen[`${zeile.level}|${zeile.scale}`];
-    raster = s ? s.raw : null;
+// Is the raw score a borderline case between two norm rows?
+function isBorderline(norms, row, frame) {
+  if (row.raw === null || row.raw === undefined) return false;
+  let grid = null;
+  if (frame.frame === "age") {
+    const s = norms.age && norms.age.scales[`${row.level}|${row.scale}`];
+    grid = s ? s.raw : null;
   } else {
-    const d = normen.zellen.index.get([zeile.level, zeile.scale, rahmen.gender, rahmen.age_group].join("|"));
-    raster = d ? d.raw : null;
+    const d = norms.cells.index.get([row.level, row.scale, frame.gender, frame.age_group].join("|"));
+    grid = d ? d.raw : null;
   }
-  if (!raster) return false;
-  const abst = raster.map((r) => Math.abs(r - zeile.raw)).sort((a, b) => a - b);
-  return abst.length > 1 && abst[1] - abst[0] < 1e-9;
+  if (!grid) return false;
+  const distances = grid.map((r) => Math.abs(r - row.raw)).sort((a, b) => a - b);
+  return distances.length > 1 && distances[1] - distances[0] < 1e-9;
 }
 
-const FELDER = ["n_items", "n_answered", "sum", "raw", "T", "T_lo", "T_hi", "pctl",
+const FIELDS = ["n_items", "n_answered", "sum", "raw", "T", "T_lo", "T_hi", "pctl",
   "extrap", "approx", "flag_missing", "flag_none", "flag_extrap"];
-const NORMFELDER = new Set(["T", "T_lo", "T_hi", "pctl", "extrap", "flag_extrap"]);
+const NORM_FIELDS = new Set(["T", "T_lo", "T_hi", "pctl", "extrap", "flag_extrap"]);
 
-let geprueft = 0;
-let fehler = 0;
-let grenzfaelle = 0;
-const meldungen = [];
+let checked = 0;
+let errors = 0;
+let borderline = 0;
+const messages = [];
 
-for (const fall of ref.faelle) {
-  const modus = fall.modus === "items" ? "items" : "summen";
-  const eingabe = {
-    version: fall.version, modus, rahmen: fall.rahmen, geschlecht: fall.geschlecht ?? "",
-    alter: fall.alter ?? null, kodierung: fall.kodierung ?? 0,
+for (const c of ref.cases) {
+  const mode = c.mode === "items" ? "items" : "sums";
+  const input = {
+    version: c.version, mode, frame: c.frame, gender: c.gender ?? "",
+    age: c.age ?? null, coding: c.coding ?? 0,
   };
-  if (modus === "items") { eingabe.antworten = antwortenAusR(fall.version, fall.items); eingabe.kodierung = 1; }
-  else { eingabe.summen = fall.summen || {}; eingabe.fehlend = fall.fehlend || {}; }
-  const normen = normenFuer(fall.version, fall.rahmen === "age");
-  const js = auswerten(def, eingabe, normen);
-  const r = fall.erwartet;
+  if (mode === "items") { input.responses = responsesFromR(c.version, c.items); input.coding = 1; }
+  else { input.sums = c.sums || {}; input.missing = c.missing || {}; }
+  const norms = normsFor(c.version, c.frame === "age");
+  const js = evaluate(def, input, norms);
+  const r = c.expected;
 
-  const rr = r.rahmen;
+  const rf = r.frame;
   for (const k of ["frame", "gender", "age_group"]) {
-    if (!gleich(js.rahmen[k], rr[k] ?? null)) {
-      fehler++;
-      meldungen.push(`Fall ${fall.id}: Bezugsgruppe ${k}: JS ${js.rahmen[k]} / R ${rr[k]}`);
+    if (!equal(js.frame[k], rf[k] ?? null)) {
+      errors++;
+      messages.push(`Case ${c.id}: reference group ${k}: JS ${js.frame[k]} / R ${rf[k]}`);
     }
   }
-  if ((rr.hinweise ?? 0) !== js.rahmen.hinweise.length) {
-    fehler++;
-    meldungen.push(`Fall ${fall.id}: Anzahl Hinweise JS ${js.rahmen.hinweise.length} / R ${rr.hinweise}`);
+  if ((rf.notes ?? 0) !== js.frame.notes.length) {
+    errors++;
+    messages.push(`Case ${c.id}: number of notes JS ${js.frame.notes.length} / R ${rf.notes}`);
   }
 
-  const gruppen = [["domaenen", js.domaenen, r.domaenen], ["gesamt", [js.gesamt], [r.gesamt]],
-    ["facetten", js.facetten, r.facetten]];
-  for (const [name, jsZeilen, rZeilen] of gruppen) {
-    if (!rZeilen || rZeilen.length === 0) {
-      if (jsZeilen && jsZeilen.length) { fehler++; meldungen.push(`Fall ${fall.id}: ${name} nur in JS`); }
+  const groups = [["domains", js.domains, r.domains], ["total", [js.total], [r.total]],
+    ["facets", js.facets, r.facets]];
+  for (const [name, jsRows, rRows] of groups) {
+    if (!rRows || rRows.length === 0) {
+      if (jsRows && jsRows.length) { errors++; messages.push(`Case ${c.id}: ${name} only in JS`); }
       continue;
     }
-    for (const rz of rZeilen) {
-      const jz = (jsZeilen || []).find((z) => z.scale === rz.scale);
-      geprueft++;
-      if (!jz) { fehler++; meldungen.push(`Fall ${fall.id}: ${name}/${rz.scale} fehlt in JS`); continue; }
-      const abw = FELDER.filter((f) => !gleich(jz[f], rz[f] ?? null));
-      if (abw.length === 0) continue;
-      const nurNorm = abw.every((f) => NORMFELDER.has(f));
-      if (nurNorm && istGrenzfall(normen, fall.version, jz, js.rahmen)) { grenzfaelle++; continue; }
-      fehler++;
-      meldungen.push(`Fall ${fall.id} (${fall.version}, ${modus}, ${js.rahmen.frame}): ${name}/${rz.scale}: ` +
-        abw.map((f) => `${f} JS ${jz[f]} / R ${rz[f]}`).join("; "));
+    for (const rr of rRows) {
+      const jr = (jsRows || []).find((x) => x.scale === rr.scale);
+      checked++;
+      if (!jr) { errors++; messages.push(`Case ${c.id}: ${name}/${rr.scale} missing in JS`); continue; }
+      const deviating = FIELDS.filter((f) => !equal(jr[f], rr[f] ?? null));
+      if (deviating.length === 0) continue;
+      const normOnly = deviating.every((f) => NORM_FIELDS.has(f));
+      if (normOnly && isBorderline(norms, jr, js.frame)) { borderline++; continue; }
+      errors++;
+      messages.push(`Case ${c.id} (${c.version}, ${mode}, ${js.frame.frame}): ${name}/${rr.scale}: ` +
+        deviating.map((f) => `${f} JS ${jr[f]} / R ${rr[f]}`).join("; "));
     }
   }
 }
 
-console.log(`Referenz: ${ref.erzeugt_mit || datei}`);
-console.log(`${ref.faelle.length} Fälle, ${geprueft} Skalenzeilen geprüft.`);
-console.log(`Abweichungen: ${fehler}. Grenzfälle (Rohwert genau zwischen zwei Normzeilen): ${grenzfaelle}.`);
-for (const m of meldungen.slice(0, 40)) console.log("  " + m);
-if (meldungen.length > 40) console.log(`  ... und ${meldungen.length - 40} weitere`);
-process.exit(fehler ? 1 : 0);
+console.log(`Reference: ${ref.created_with || file}`);
+console.log(`${ref.cases.length} cases, ${checked} scale rows checked.`);
+console.log(`Deviations: ${errors}. Borderline cases (raw score exactly between two norm rows): ${borderline}.`);
+for (const m of messages.slice(0, 40)) console.log("  " + m);
+if (messages.length > 40) console.log(`  ... and ${messages.length - 40} more`);
+process.exit(errors ? 1 : 0);

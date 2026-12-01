@@ -1,19 +1,19 @@
 {
- "formatversion": 2,
+ "format_version": 3,
  "instrument": "IPO-16",
  "name": "Inventar der Persönlichkeitsorganisation, 16-Item-Version",
- "rohwert": {
-  "bezeichnung": "IPO-16-Mittelwert",
-  "bezeichnung_en": "IPO-16 mean score",
-  "art": "mittelwert",
+ "raw_score": {
+  "label": "IPO-16-Mittelwert",
+  "label_en": "IPO-16 mean score",
+  "type": "mean",
   "items": 16,
   "item_min": 1,
   "item_max": 5,
-  "dezimalen": 2,
-  "erklaerung": "Mittelwert der 16 Items (Antworten 1 bis 5)",
-  "erklaerung_en": "Mean of the 16 items (responses 1 to 5)",
-  "itemeingabe": {
-   "bloecke": [
+  "decimals": 2,
+  "explanation": "Mittelwert der 16 Items (Antworten 1 bis 5)",
+  "explanation_en": "Mean of the 16 items (responses 1 to 5)",
+  "item_entry": {
+   "blocks": [
     {
      "items": [
       1,
@@ -33,15 +33,15 @@
       15,
       16
      ],
-     "werte": [
+     "values": [
       1,
       5
      ]
     }
    ],
-   "hinweis": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („trifft nie zu“) bis 5 („trifft immer zu“).",
-   "hinweis_en": "Enter the responses as they were marked: 1 (“trifft nie zu” [never true]) to 5 (“trifft immer zu” [always true]).",
-   "beispiel": {
+   "note": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („trifft nie zu“) bis 5 („trifft immer zu“).",
+   "note_en": "Enter the responses as they were marked: 1 (“trifft nie zu” [never true]) to 5 (“trifft immer zu” [always true]).",
+   "example": {
     "1": 3,
     "2": 2,
     "3": 3,
@@ -61,102 +61,102 @@
    }
   }
  },
- "quellen": [
+ "sources": [
   {
    "id": "zimmermann2015",
-   "art": "publiziert",
-   "grundlage": "verteilung",
-   "prozentrang": "kumulativ",
+   "type": "published",
+   "basis": "distribution",
+   "percentile_rank": "cumulative",
    "n": 2502,
-   "titel": "Publizierte Normen",
-   "titel_en": "Published norms",
-   "kurz": "Zimmermann et al. (2015)",
-   "zitation": "Zimmermann, J., Benecke, C., Hörz-Sagstetter, S., & Dammann, G. (2015). Normierung der deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). Zeitschrift für Psychosomatische Medizin und Psychotherapie, 61(1), 5–18. https://doi.org/10.13109/zptm.2015.61.1.5",
-   "fundstelle": "Anhang, Tabellen 1 und 2",
-   "fundstelle_en": "Appendix, Tables 1 and 2",
-   "stichprobe": "bevölkerungsrepräsentative Umfrage, N = 2.502 (1.330 Frauen, 1.172 Männer)",
-   "stichprobe_en": "Population-representative survey, N = 2,502 (1,330 women, 1,172 men)",
-   "kennwert": "T",
-   "methode": "T-Werte aus der relativen kumulativen Häufigkeitsverteilung, getrennt nach Geschlecht und Altersgruppe",
-   "methode_en": "T scores from the relative cumulative frequency distribution, separately by gender and age group",
-   "hinweis": "Tabelliert sind die häufigsten Mittelwerte von 1,00 bis 3,50. Die kritische Differenz für Veränderungen beträgt 0,66 (Retest über zwei Monate .85).",
-   "hinweis_en": "The table covers the most frequent mean scores from 1.00 to 3.50. The critical difference for change is 0.66 (two-month retest reliability .85).",
-   "bezugsgruppen": [
-    "geschlecht_alter"
+   "title": "Publizierte Normen",
+   "title_en": "Published norms",
+   "short": "Zimmermann et al. (2015)",
+   "citation": "Zimmermann, J., Benecke, C., Hörz-Sagstetter, S., & Dammann, G. (2015). Normierung der deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). Zeitschrift für Psychosomatische Medizin und Psychotherapie, 61(1), 5–18. https://doi.org/10.13109/zptm.2015.61.1.5",
+   "location": "Anhang, Tabellen 1 und 2",
+   "location_en": "Appendix, Tables 1 and 2",
+   "sample": "bevölkerungsrepräsentative Umfrage, N = 2.502 (1.330 Frauen, 1.172 Männer)",
+   "sample_en": "Population-representative survey, N = 2,502 (1,330 women, 1,172 men)",
+   "score": "T",
+   "method": "T-Werte aus der relativen kumulativen Häufigkeitsverteilung, getrennt nach Geschlecht und Altersgruppe",
+   "method_en": "T scores from the relative cumulative frequency distribution, separately by gender and age group",
+   "note": "Tabelliert sind die häufigsten Mittelwerte von 1,00 bis 3,50. Die kritische Differenz für Veränderungen beträgt 0,66 (Retest über zwei Monate .85).",
+   "note_en": "The table covers the most frequent mean scores from 1.00 to 3.50. The critical difference for change is 0.66 (two-month retest reliability .85).",
+   "reference_groups": [
+    "gender_age"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "w_u21",
+     "id": "f_under21",
      "name": "Frauen, unter 21 Jahre",
      "name_en": "Women, under 21 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       null,
       20
      ],
      "n": 60
     },
     {
-     "id": "w_21_30",
+     "id": "f_21_30",
      "name": "Frauen, 21–30 Jahre",
      "name_en": "Women, 21–30 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       21,
       30
      ],
      "n": 189
     },
     {
-     "id": "w_31_40",
+     "id": "f_31_40",
      "name": "Frauen, 31–40 Jahre",
      "name_en": "Women, 31–40 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       31,
       40
      ],
      "n": 174
     },
     {
-     "id": "w_41_65",
+     "id": "f_41_65",
      "name": "Frauen, 41–65 Jahre",
      "name_en": "Women, 41–65 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       41,
       65
      ],
      "n": 580
     },
     {
-     "id": "w_66_75",
+     "id": "f_66_75",
      "name": "Frauen, 66–75 Jahre",
      "name_en": "Women, 66–75 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       66,
       75
      ],
      "n": 208
     },
     {
-     "id": "w_ue75",
+     "id": "f_over75",
      "name": "Frauen, über 75 Jahre",
      "name_en": "Women, over 75 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       76,
       null
      ],
      "n": 119
     },
     {
-     "id": "m_u21",
+     "id": "m_under21",
      "name": "Männer, unter 21 Jahre",
      "name_en": "Men, under 21 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       null,
       20
      ],
@@ -166,8 +166,8 @@
      "id": "m_21_30",
      "name": "Männer, 21–30 Jahre",
      "name_en": "Men, 21–30 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       21,
       30
      ],
@@ -177,8 +177,8 @@
      "id": "m_31_40",
      "name": "Männer, 31–40 Jahre",
      "name_en": "Men, 31–40 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       31,
       40
      ],
@@ -188,8 +188,8 @@
      "id": "m_41_65",
      "name": "Männer, 41–65 Jahre",
      "name_en": "Men, 41–65 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       41,
       65
      ],
@@ -199,40 +199,40 @@
      "id": "m_66_75",
      "name": "Männer, 66–75 Jahre",
      "name_en": "Men, 66–75 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       66,
       75
      ],
      "n": 171
     },
     {
-     "id": "m_ue75",
+     "id": "m_over75",
      "name": "Männer, über 75 Jahre",
      "name_en": "Men, over 75 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       76,
       null
      ],
      "n": 79
     }
    ],
-   "spalten": [
-    "w_u21",
-    "w_21_30",
-    "w_31_40",
-    "w_41_65",
-    "w_66_75",
-    "w_ue75",
-    "m_u21",
+   "columns": [
+    "f_under21",
+    "f_21_30",
+    "f_31_40",
+    "f_41_65",
+    "f_66_75",
+    "f_over75",
+    "m_under21",
     "m_21_30",
     "m_31_40",
     "m_41_65",
     "m_66_75",
-    "m_ue75"
+    "m_over75"
    ],
-   "zeilen": [
+   "rows": [
     [
      1.0,
      32,
@@ -851,39 +851,39 @@
    ]
   },
   {
-   "id": "gemeinsame_metrik",
-   "art": "gemeinsame_metrik",
-   "grundlage": "gemeinsame_metrik",
-   "titel": "Gemeinsame Metrik",
-   "titel_en": "Common metric",
-   "kurz": "Zimmermann et al. (2020)",
-   "zitation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
-   "fundstelle": "Online-Supplement, Tabelle S4",
-   "fundstelle_en": "Online supplement, Table S4",
-   "stichprobe": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
-   "stichprobe_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
-   "kennwert": "T",
-   "dezimalen_kennwert": 1,
-   "methode": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
-   "methode_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
-   "hinweis": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
-   "hinweis_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
-   "rohwert_hinweis": "IPO-16-Mittelwert",
-   "abgleich": "raster",
-   "bezugsgruppen": [
-    "gesamt"
+   "id": "common_metric",
+   "type": "common_metric",
+   "basis": "common_metric",
+   "title": "Gemeinsame Metrik",
+   "title_en": "Common metric",
+   "short": "Zimmermann et al. (2020)",
+   "citation": "Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. Psychopathology, 53(3–4), 168–178. https://doi.org/10.1159/000507377",
+   "location": "Online-Supplement, Tabelle S4",
+   "location_en": "Online supplement, Table S4",
+   "sample": "IRT-Verknüpfung an N = 849, auf T-Werte der Allgemeinbevölkerung bezogen über die repräsentative IPO-16-Stichprobe (N = 2.502)",
+   "sample_en": "IRT linking in N = 849, referenced to general-population T scores via the representative IPO-16 sample (N = 2,502)",
+   "score": "T",
+   "score_decimals": 1,
+   "method": "T-Werte aus der gemeinsamen IRT-Skala (EAP-Schätzung des Schweregrads je Gesamtwert)",
+   "method_en": "T scores on the common IRT scale (EAP estimate of severity for each total score)",
+   "note": "Die Autoren empfehlen die Umrechnung vor allem zum Zusammenführen ganzer Datensätze; für Einzelfälle ist sie mit erheblicher Unsicherheit verbunden.",
+   "note_en": "The authors recommend the conversion mainly for combining entire data sets; for individual cases, it involves considerable uncertainty.",
+   "raw_score_note": "IPO-16-Mittelwert",
+   "matching": "grid",
+   "reference_groups": [
+    "total"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "gesamt",
+     "id": "total",
      "name": "Allgemeinbevölkerung (Bezug über die IPO-16-Normstichprobe)",
      "name_en": "General population (referenced via the IPO-16 norm sample)"
     }
    ],
-   "spalten": [
-    "gesamt"
+   "columns": [
+    "total"
    ],
-   "zeilen": [
+   "rows": [
     [
      1.0,
      35.23
@@ -1145,13 +1145,13 @@
      90.63
     ]
    ],
-   "intervall": {
-    "typ": "individuell",
-    "art": "standardfehler",
-    "niveau": 95,
+   "interval": {
+    "type": "individual",
+    "format": "standard_error",
+    "level": 95,
     "z": 1.96,
-    "faktor": 7.766,
-    "werte": [
+    "factor": 7.766,
+    "values": [
      0.54,
      0.49,
      0.46,
@@ -1218,102 +1218,102 @@
      0.41,
      0.44
     ],
-    "erklaerung": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
-    "erklaerung_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
+    "explanation": "Berechnet als T ± 1,96 × Standardfehler und deshalb ungefähr. Tabelle S4 nennt den Standardfehler auf der Theta-Skala; ein Theta-Punkt entspricht dort 7,766 T-Punkten.",
+    "explanation_en": "Computed as T ± 1.96 × standard error and therefore approximate. Table S4 gives the standard error on the theta scale; one theta point there corresponds to 7.766 T points."
    }
   },
   {
    "id": "normpipe",
-   "art": "normpipe",
-   "grundlage": "bayes",
-   "prozentrang": "mitte",
+   "type": "normpipe",
+   "basis": "bayes",
+   "percentile_rank": "midpoint",
    "n": 2502,
-   "titel": "Normen mit normpipe",
-   "titel_en": "Norms computed with normpipe",
-   "kurz": "Daten: Zimmermann et al. (2015)",
-   "kurz_en": "Data: Zimmermann et al. (2015)",
-   "zitation": "Zimmermann, J., Benecke, C., Hörz-Sagstetter, S., & Dammann, G. (2015). Normierung der deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). Zeitschrift für Psychosomatische Medizin und Psychotherapie, 61(1), 5–18. https://doi.org/10.13109/zptm.2015.61.1.5 Zimmermann, J. (2026). normpipe: Population-referenced norms with two layers of uncertainty for any questionnaire (R package version 1.0.0). https://github.com/jzpsych/normpipe",
-   "stichprobe": "bevölkerungsrepräsentative Umfrage von 2013, N = 2.502 (1.330 Frauen, 1.172 Männer), gewichtet nach Haushaltsgröße, Alter, Geschlecht und Bundesland",
-   "stichprobe_en": "Population-representative survey from 2013, N = 2,502 (1,330 women, 1,172 men), weighted by household size, age, gender, and federal state",
-   "kennwert": "T",
-   "dezimalen_kennwert": 1,
-   "methode": "Bayesianische Normen, berechnet mit normpipe: Prozentränge und T-Werte je Bezugsgruppe als Median über Ziehungen eines bayesianischen Bootstraps (Dirichlet-Prior über die möglichen Rohwerte)",
-   "methode_en": "Bayesian norms computed with normpipe: percentile ranks and T scores per reference group as the median over draws of a Bayesian bootstrap (Dirichlet prior over the possible raw scores)",
-   "hinweis": "Dieselbe Stichprobe wie die publizierten Normen, neu ausgewertet: mit Umfragegewicht, Prozentrangmitte statt kumulativem Prozentrang, alle möglichen Mittelwerte von 1,00 bis 5,00 und zusätzlich die Gesamtstichprobe als Bezugsgruppe. Die T-Werte weichen deshalb von den publizierten Tabellen ab.",
-   "hinweis_en": "The same sample as the published norms, reanalyzed: with the survey weight, midpoint instead of cumulative percentile rank, all possible mean scores from 1.00 to 5.00, and the total sample as an additional reference group. The T scores therefore differ from the published tables.",
-   "abgleich": "raster",
-   "bezugsgruppen": [
-    "gesamt",
-    "geschlecht_alter"
+   "title": "Normen mit normpipe",
+   "title_en": "Norms computed with normpipe",
+   "short": "Daten: Zimmermann et al. (2015)",
+   "short_en": "Data: Zimmermann et al. (2015)",
+   "citation": "Zimmermann, J., Benecke, C., Hörz-Sagstetter, S., & Dammann, G. (2015). Normierung der deutschsprachigen 16-Item-Version des Inventars der Persönlichkeitsorganisation (IPO-16). Zeitschrift für Psychosomatische Medizin und Psychotherapie, 61(1), 5–18. https://doi.org/10.13109/zptm.2015.61.1.5 Zimmermann, J. (2026). normpipe: Population-referenced norms with two layers of uncertainty for any questionnaire (R package version 1.0.0). https://github.com/jzpsych/normpipe",
+   "sample": "bevölkerungsrepräsentative Umfrage von 2013, N = 2.502 (1.330 Frauen, 1.172 Männer), gewichtet nach Haushaltsgröße, Alter, Geschlecht und Bundesland",
+   "sample_en": "Population-representative survey from 2013, N = 2,502 (1,330 women, 1,172 men), weighted by household size, age, gender, and federal state",
+   "score": "T",
+   "score_decimals": 1,
+   "method": "Bayesianische Normen, berechnet mit normpipe: Prozentränge und T-Werte je Bezugsgruppe als Median über Ziehungen eines bayesianischen Bootstraps (Dirichlet-Prior über die möglichen Rohwerte)",
+   "method_en": "Bayesian norms computed with normpipe: percentile ranks and T scores per reference group as the median over draws of a Bayesian bootstrap (Dirichlet prior over the possible raw scores)",
+   "note": "Dieselbe Stichprobe wie die publizierten Normen, neu ausgewertet: mit Umfragegewicht, Prozentrangmitte statt kumulativem Prozentrang, alle möglichen Mittelwerte von 1,00 bis 5,00 und zusätzlich die Gesamtstichprobe als Bezugsgruppe. Die T-Werte weichen deshalb von den publizierten Tabellen ab.",
+   "note_en": "The same sample as the published norms, reanalyzed: with the survey weight, midpoint instead of cumulative percentile rank, all possible mean scores from 1.00 to 5.00, and the total sample as an additional reference group. The T scores therefore differ from the published tables.",
+   "matching": "grid",
+   "reference_groups": [
+    "total",
+    "gender_age"
    ],
-   "gruppen": [
+   "groups": [
     {
-     "id": "gesamt",
+     "id": "total",
      "name": "Gesamtstichprobe",
      "name_en": "Total sample",
      "n_eff": 2127
     },
     {
-     "id": "w_14_20",
+     "id": "f_14_20",
      "name": "Frauen, 14–20 Jahre",
      "name_en": "Women, 14–20 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       14,
       20
      ],
      "n_eff": 54
     },
     {
-     "id": "w_21_30",
+     "id": "f_21_30",
      "name": "Frauen, 21–30 Jahre",
      "name_en": "Women, 21–30 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       21,
       30
      ],
      "n_eff": 160
     },
     {
-     "id": "w_31_40",
+     "id": "f_31_40",
      "name": "Frauen, 31–40 Jahre",
      "name_en": "Women, 31–40 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       31,
       40
      ],
      "n_eff": 147
     },
     {
-     "id": "w_41_65",
+     "id": "f_41_65",
      "name": "Frauen, 41–65 Jahre",
      "name_en": "Women, 41–65 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       41,
       65
      ],
      "n_eff": 496
     },
     {
-     "id": "w_66_75",
+     "id": "f_66_75",
      "name": "Frauen, 66–75 Jahre",
      "name_en": "Women, 66–75 years",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       66,
       75
      ],
      "n_eff": 185
     },
     {
-     "id": "w_76_x",
+     "id": "f_76_x",
      "name": "Frauen, ab 76 Jahre",
      "name_en": "Women, 76 years and older",
-     "geschlecht": "w",
-     "alter": [
+     "gender": "f",
+     "age": [
       76,
       null
      ],
@@ -1323,8 +1323,8 @@
      "id": "m_14_20",
      "name": "Männer, 14–20 Jahre",
      "name_en": "Men, 14–20 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       14,
       20
      ],
@@ -1334,8 +1334,8 @@
      "id": "m_21_30",
      "name": "Männer, 21–30 Jahre",
      "name_en": "Men, 21–30 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       21,
       30
      ],
@@ -1345,8 +1345,8 @@
      "id": "m_31_40",
      "name": "Männer, 31–40 Jahre",
      "name_en": "Men, 31–40 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       31,
       40
      ],
@@ -1356,8 +1356,8 @@
      "id": "m_41_65",
      "name": "Männer, 41–65 Jahre",
      "name_en": "Men, 41–65 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       41,
       65
      ],
@@ -1367,8 +1367,8 @@
      "id": "m_66_75",
      "name": "Männer, 66–75 Jahre",
      "name_en": "Men, 66–75 years",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       66,
       75
      ],
@@ -1378,22 +1378,22 @@
      "id": "m_76_x",
      "name": "Männer, ab 76 Jahre",
      "name_en": "Men, 76 years and older",
-     "geschlecht": "m",
-     "alter": [
+     "gender": "m",
+     "age": [
       76,
       null
      ],
      "n_eff": 74
     }
    ],
-   "spalten": [
-    "gesamt",
-    "w_14_20",
-    "w_21_30",
-    "w_31_40",
-    "w_41_65",
-    "w_66_75",
-    "w_76_x",
+   "columns": [
+    "total",
+    "f_14_20",
+    "f_21_30",
+    "f_31_40",
+    "f_41_65",
+    "f_66_75",
+    "f_76_x",
     "m_14_20",
     "m_21_30",
     "m_31_40",
@@ -1401,7 +1401,7 @@
     "m_66_75",
     "m_76_x"
    ],
-   "zeilen": [
+   "rows": [
     [
      1.0,
      30.7,
@@ -2443,12 +2443,12 @@
      87.2
     ]
    ],
-   "intervall": {
-    "typ": "integriert",
-    "art": "grenzen",
-    "niveau": 95,
-    "je_spalte": true,
-    "werte": [
+   "interval": {
+    "type": "integrated",
+    "format": "bounds",
+    "level": 95,
+    "per_column": true,
+    "values": [
      [
       [
        30.3,
@@ -5960,10 +5960,10 @@
       ]
      ]
     ],
-    "erklaerung": "normpipe mischt dafür die A-posteriori-Verteilungen über Ziehungen der Itemparameter und der Normwerte.",
-    "erklaerung_en": "normpipe mixes the posterior distributions over draws of the item parameters and the norm values."
+    "explanation": "normpipe mischt dafür die A-posteriori-Verteilungen über Ziehungen der Itemparameter und der Normwerte.",
+    "explanation_en": "normpipe mixes the posterior distributions over draws of the item parameters and the norm values."
    },
-   "prozentraenge": [
+   "percentile_ranks": [
     [
      2.7,
      0.8,
@@ -6940,7 +6940,7 @@
      100.0
     ]
    ],
-   "extrapoliert": [
+   "extrapolated": [
     [
      false,
      false,
@@ -7917,12 +7917,12 @@
      true
     ]
    ],
-   "erzeugt_mit": "normpipe 1.0.0 (https://github.com/jzpsych/normpipe), Ausgabeformat 1, Konfiguration 74a90f4d8d4f, erstellt 2026-12-01 14:24:19 UTC",
-   "erzeugt_mit_en": "normpipe 1.0.0 (https://github.com/jzpsych/normpipe), output format 1, configuration 74a90f4d8d4f, created 2026-12-01 14:24:19 UTC",
+   "created_with": "normpipe 1.0.0 (https://github.com/jzpsych/normpipe), Ausgabeformat 1, Konfiguration 74a90f4d8d4f, erstellt 2026-12-01 16:57:44 UTC",
+   "created_with_en": "normpipe 1.0.0 (https://github.com/jzpsych/normpipe), output format 1, configuration 74a90f4d8d4f, created 2026-12-01 16:57:44 UTC",
    "normpipe": {
     "version": "ipo16",
-    "skala": "gesamt",
-    "verschiebung": 0.0
+    "scale": "gesamt",
+    "shift": 0.0
    }
   }
  ]

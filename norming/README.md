@@ -62,10 +62,10 @@ size, age, gender, and federal state.
 
 | Option | Effect |
 |---|---|
-| `--ungewichtet` | computes without the survey weight (variable `gewicht`) |
-| `--kumulativ` | percentile rank as P(X ≤ x), as in the published tables |
-| `--schnell` | 100 bootstrap draws, for trying out |
-| `--nur-pruefen` | steps 1 and 2 only |
+| `--unweighted` | computes without the survey weight (variable `gewicht`) |
+| `--cumulative` | percentile rank as P(X ≤ x), as in the published tables |
+| `--quick` | 100 bootstrap draws, for trying out |
+| `--check-only` | steps 1 and 2 only |
 
 A second argument names the output folder (default
 `norming/ipo16/output`).

@@ -1,58 +1,58 @@
-// i18n.js – Sprache der Seite für die Rechner.
+// i18n.js – language of the page for the calculators.
 //
-// Die Rechner sind auf Deutsch geschrieben. Auf englischen Seiten
-// (<html lang="en">) schlägt t() jeden Text im Wörterbuch en.js nach,
-// mit dem deutschen Text als Schlüssel; Platzhalter in geschweiften Klammern
-// wie {n} ersetzt es durch die übergebenen Werte. Braucht derselbe deutsche
-// Text an einer Stelle eine andere Übersetzung, steht vor ihm ein Stichwort mit
-// senkrechtem Strich, etwa "Skala|stark erhöht"; angezeigt wird nur der Teil
-// nach dem Strich, nachgeschlagen der ganze Text. Texte aus den Normdateien
-// stehen dort in beiden Sprachen (Feld und Feld_en); feld() wählt die passende
-// Fassung. tests/i18n.mjs prüft, dass jeder Text eine Übersetzung hat; fehlt
-// trotzdem eine, bleibt der deutsche Text stehen und die Konsole meldet es.
+// The calculators are written in German, the primary language of the site. On
+// English pages (<html lang="en">), t() looks up every text in the dictionary
+// en.js, with the German text as the key, and replaces placeholders in braces
+// such as {n} with the values passed. Where the same German text needs a
+// different translation in one place, it is preceded by a keyword and a
+// vertical bar, as in "Skala|stark erhöht"; only the part after the bar is
+// shown, and the whole text is looked up. Texts from the norm files are given
+// there in both languages (`name` and `name_en`); field() picks the matching
+// version. tests/i18n.mjs checks that every text has a translation; if one is
+// missing nevertheless, the German text is shown and the console reports it.
 
 import EN from "./en.js";
 
-let sprache = "de";
-const gemeldet = new Set();
+let language = "de";
+const reported = new Set();
 
-// "de" oder "en"; ohne Seite (Node) gilt Deutsch
-export function setzeSprache(code) {
-  sprache = String(code ?? "").toLowerCase().startsWith("en") ? "en" : "de";
+// "de" or "en"; without a page (Node), German applies
+export function setLanguage(code) {
+  language = String(code ?? "").toLowerCase().startsWith("en") ? "en" : "de";
 }
-setzeSprache(globalThis.document?.documentElement?.lang);
+setLanguage(globalThis.document?.documentElement?.lang);
 
-export const aktuelleSprache = () => sprache;
+export const currentLanguage = () => language;
 
-// Gebietsschema für Zahlen und Datumsangaben
-export const gebietsschema = () => (sprache === "en" ? "en-US" : "de-DE");
+// Locale for numbers and dates
+export const locale = () => (language === "en" ? "en-US" : "de-DE");
 
-export function t(text, werte = null) {
-  // ohne Übersetzung gilt der Text ohne das Stichwort vor dem Strich
+export function t(text, values = null) {
+  // without a translation, the text applies without the keyword before the bar
   let s = text.slice(text.indexOf("|") + 1);
-  if (sprache === "en") {
+  if (language === "en") {
     if (Object.hasOwn(EN, text)) s = EN[text];
-    else if (!gemeldet.has(text)) {
-      gemeldet.add(text);
-      console.warn(`Übersetzung fehlt: ${text}`);
+    else if (!reported.has(text)) {
+      reported.add(text);
+      console.warn(`Missing translation: ${text}`);
     }
   }
-  return werte ? s.replace(/\{(\w+)\}/g, (m, k) => (Object.hasOwn(werte, k) ? String(werte[k]) : m)) : s;
+  return values ? s.replace(/\{(\w+)\}/g, (m, k) => (Object.hasOwn(values, k) ? String(values[k]) : m)) : s;
 }
 
-// Felder, die in beiden Sprachen meist gleich lauten (Kurzzitat, Literaturangabe,
-// Name des Instruments); ein Feld mit _en ist dort nur nötig, wenn es abweicht.
-export const SPRACHNEUTRAL = new Set(["kurz", "zitation", "instrument"]);
+// Fields that mostly read the same in both languages (short reference, citation,
+// name of the instrument); a field with _en is needed there only where it differs.
+export const LANGUAGE_NEUTRAL = new Set(["short", "citation", "instrument"]);
 
-// Text aus einer Normdatei: auf Englisch `name_en`, sonst `name`
-export function feld(objekt, name) {
-  if (!objekt) return undefined;
-  if (sprache !== "en") return objekt[name];
-  if (objekt[name + "_en"] !== undefined) return objekt[name + "_en"];
-  const wert = objekt[name];
-  if (typeof wert === "string" && wert && !SPRACHNEUTRAL.has(name) && !gemeldet.has(wert)) {
-    gemeldet.add(wert);
-    console.warn(`Übersetzung fehlt: ${name}_en zu „${wert}“`);
+// Text from a norm file: `name_en` in English, otherwise `name`
+export function field(object, name) {
+  if (!object) return undefined;
+  if (language !== "en") return object[name];
+  if (object[name + "_en"] !== undefined) return object[name + "_en"];
+  const value = object[name];
+  if (typeof value === "string" && value && !LANGUAGE_NEUTRAL.has(name) && !reported.has(value)) {
+    reported.add(value);
+    console.warn(`Missing translation: ${name}_en for "${value}"`);
   }
-  return wert;
+  return value;
 }

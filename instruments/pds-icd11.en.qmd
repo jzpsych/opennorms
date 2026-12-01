@@ -1,20 +1,20 @@
 ---
 title: "Personality Disorder Severity ICD-11"
 subtitle: "PDS-ICD-11, German version"
-kuerzel: "PDS-ICD-11"
-art: "Translation"
-sprachen: "German"
-normen: "Preliminary norms, also model-based with interval"
-bereich: "Level of personality functioning"
-rechner: "pds-icd11"
+abbreviation: "PDS-ICD-11"
+origin: "Translation"
+languages: "German"
+norms: "Preliminary norms, also model-based with interval"
+area: "Level of personality functioning"
+calculator: "pds-icd11"
 description: "Brief scale for the severity of personality disorder according to ICD-11."
 ---
 
 The PDS-ICD-11 (Bach et al., 2021) assesses the severity of personality disorder as described in ICD-11. The 14 items address impairments in the self (four items), in relationships (four items), in the regulation of emotions and cognitions (one item each), and in behavior (three items), as well as general psychosocial impairment (one item). For each item, the person chooses the most applicable of up to five descriptions. The German version was tested with nominal response models in a general population sample (*N* = 1,228); the intended scoring scheme was confirmed with a few deviations (Zimmermann et al., 2023).
 
-[Calculate norm values](../calculators/pds-icd11.qmd){.btn .btn-primary .knopf-rechner}
+[Calculate norm values](../calculators/pds-icd11.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>German translation by three of the study's authors (according to the questionnaire, Johannes Zimmermann, Leon P. Wendt, and Sascha Müller), independently back-translated and approved by the original authors</td></tr>
 <tr><th>Structure</th><td>14 items, 10 of them bipolar (the extremes describe opposite forms of impairment) and 4 unipolar</td></tr>
 <tr><th>Response format</th><td>Choice of the most applicable of up to five descriptions</td></tr>

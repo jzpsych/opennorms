@@ -1,17 +1,17 @@
 ---
 title: "Personality Dynamics Diary"
 subtitle: "PDD, deutsch- und englischsprachige Version"
-kuerzel: "PDD"
-art: "Eigenentwicklung"
-sprachen: "Deutsch, Englisch"
-normen: "keine hinterlegt"
-bereich: "Persönlichkeitsdynamik"
+abbreviation: "PDD"
+origin: "Eigenentwicklung"
+languages: "Deutsch, Englisch"
+norms: "keine hinterlegt"
+area: "Persönlichkeitsdynamik"
 description: "Tagebuchverfahren zur Erfassung der Dynamik von Persönlichkeit im Alltag."
 ---
 
 Das Personality Dynamics Diary ist ein Tagebuchverfahren. Die Person schätzt jeden Abend ein, welche Situationen sie an diesem Tag erlebt und wie sie sich verhalten hat. Bei wiederholter Anwendung zeigt das PDD nicht nur, wie stark problematische Persönlichkeitsdispositionen ausgeprägt sind, sondern auch, wie sie mit situativen Auslösern und Folgen zusammenhängen (Happel & Zimmermann, 2019). Entwickelt wurde es in einer Studierendenstichprobe (*N* = 314), erprobt bei 77 stationären und 35 ambulanten Psychotherapiepatientinnen und -patienten sowie deren Therapeutinnen und Therapeuten (Zimmermann et al., 2019).
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Eigenentwicklung des Fachgebiets, deutsche und englische Itemfassung parallel</td></tr>
 <tr><th>Aufbau</th><td>32 Items: 11 zu erlebten Situationen, 21 zum eigenen Verhalten</td></tr>
 <tr><th>Skalen</th><td>Situationen: Positive Ereignisse, Sozialer Stress, Arbeitsbelastung. Verhalten: Geselligkeit, Externalisierende Symptome, Internalisierende Symptome, Perfektionismus; dazu Aufmerksamkeitssuche (nur im Vergleich zwischen Personen) und Tagträumen (nur im Verlauf innerhalb einer Person). Zwei Items gehören zu keiner Skala</td></tr>

@@ -1,17 +1,17 @@
 ---
 title: "Certainty About Mental States Questionnaire"
 subtitle: "CAMSQ, deutsch- und englischsprachige Fassung"
-kuerzel: "CAMSQ"
-art: "Eigenentwicklung"
-sprachen: "Deutsch, Englisch"
-normen: "keine hinterlegt"
-bereich: "Mentalisierung"
+abbreviation: "CAMSQ"
+origin: "Eigenentwicklung"
+languages: "Deutsch, Englisch"
+norms: "keine hinterlegt"
+area: "Mentalisierung"
 description: "Selbstbericht zur Gewissheit über eigene mentale Zustände und die anderer Menschen."
 ---
 
 Der CAMSQ erfasst im Selbstbericht, wie sicher sich Menschen darin sind, ihre eigenen mentalen Zustände und die anderer Menschen zu erkennen. Die deutsche und die englische Fassung wurden parallel entwickelt und rückübersetzt (Müller, Wendt & Zimmermann, 2023).
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Eigenentwicklung des Fachgebiets</td></tr>
 <tr><th>Aufbau</th><td>20 Items, je 10 für die Skalen Self-Certainty und Other-Certainty</td></tr>
 <tr><th>Antwortformat</th><td>siebenstufige Häufigkeitsskala, von 1 („never“) bis 7 („always“)</td></tr>

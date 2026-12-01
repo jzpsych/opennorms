@@ -1,30 +1,30 @@
-// Klicktest der fertigen Website.
+// Click test of the finished website.
 //
-// Öffnet jede Seite der Sitemap (deutsche Seiten und englische unter en/) und
-// die Fehlerseite bei 1280 und 390 Pixeln Breite und prüft dabei:
-//   - keine Skriptfehler, Konsolenmeldungen oder fehlgeschlagenen Abrufe,
-//   - keine Anfragen an andere Server, keine Cookies, kein Browserspeicher,
-//   - Barrierefreiheit nach WCAG 2.2, Stufen A und AA (axe-core), mit
-//     aufgeklappten Erläuterungen,
-//   - keine waagrechte Scrollleiste, auch nicht auf dem Telefon und auch
-//     nicht mit einer breiten Systemschrift,
-//   - genau eine Hauptüberschrift je Seite,
-//   - erreichbare interne Links und vorhandene Sprungziele,
-//   - Rechnerübersicht und Instrumentenliste verlinken alle Seiten, die
-//     Filter der Instrumentenliste zeigen die passenden Zeilen,
-//   - jede Seite gibt es in beiden Sprachen, sie nennt ihre Sprache, und der
-//     Sprachumschalter führt zur selben Seite in der anderen Sprache,
-//   - auf englischen Seiten keine deutschen Wörter der Oberfläche, außer in
-//     Literaturangaben und in Abschnitten, die als Deutsch ausgezeichnet sind.
-// In jedem Rechner trägt der Test die Beispielwerte ein und wertet sie aus.
-// Danach rechnet er jede Kombination aus Normgrundlage, Bezugsgruppe,
-// Geschlecht und Intervallart durch. Itemeingabe, Schnelleingabe und
-// Gesamtwerteingabe müssen dasselbe Ergebnis liefern.
+// Opens every page of the sitemap (German pages and English pages under en/)
+// and the error page at widths of 1280 and 390 pixels and checks:
+//   - no script errors, console messages, or failed requests,
+//   - no requests to other servers, no cookies, no browser storage,
+//   - accessibility according to WCAG 2.2, levels A and AA (axe-core), with
+//     the explanations expanded,
+//   - no horizontal scroll bar, also not on phones and also not with a wide
+//     system font,
+//   - exactly one main heading per page,
+//   - reachable internal links and existing link targets,
+//   - the calculator overview and the instrument list link all pages, the
+//     filters of the instrument list show the matching rows,
+//   - every page exists in both languages, states its language, and the
+//     language switch leads to the same page in the other language,
+//   - no German words of the interface on English pages, except in references
+//     and in sections marked as German.
+// In every calculator the test fills in the example values and evaluates them.
+// It then runs through every combination of norm source, reference group,
+// gender, and interval type. Item entry, quick entry, and total score entry
+// must give the same result.
 //
-// Aufruf, nachdem `python3 tools/render.py` den Ordner _site erzeugt hat:
+// Run after `python3 tools/render.py` has built the folder _site:
 //   (cd _site && python3 -m http.server 8000 --bind 127.0.0.1) &
 //   node tests/site.mjs http://127.0.0.1:8000/
-// Benötigt die npm-Pakete playwright (mit Chromium) und axe-core.
+// Requires the npm packages playwright (with Chromium) and axe-core.
 
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -33,368 +33,368 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
-const BASIS = new URL(process.argv[2] ?? "http://127.0.0.1:8000/");
-const AXE_REGELN = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-const BREITEN = [1280, 390];
+const BASE = new URL(process.argv[2] ?? "http://127.0.0.1:8000/");
+const AXE_RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const WIDTHS = [1280, 390];
 
-const fehler = []; // { ort, text }
-const melde = (ort, text) => fehler.push({ ort, text });
-const zaehler = { auswertungen: 0, links: 0, sprungziele: 0, weiterleitungen: 0 };
+const errors = []; // { place, text }
+const report = (place, text) => errors.push({ place, text });
+const counter = { evaluations: 0, links: 0, anchors: 0, redirects: 0 };
 
-const links = new Map(); // Adresse ohne Sprungziel -> Seite, auf der der Link steht
-const sprungziele = new Map(); // "pfad#ziel" -> Seite, auf der der Link steht
-const ids = new Map(); // pfad -> vorhandene ids
-let SITE = null; // Ursprung der veröffentlichten Website laut Sitemap
+const links = new Map(); // address without fragment -> page on which the link is
+const anchors = new Map(); // "path#target" -> page on which the link is
+const ids = new Map(); // path -> existing ids
+let SITE = null; // origin of the published website according to the sitemap
 
 // --------------------------------------------------------------------------
-// Adressen
+// Addresses
 // --------------------------------------------------------------------------
 
-const eigen = (u) => u.origin === BASIS.origin;
+const own = (u) => u.origin === BASE.origin;
 
-// Englische Seiten liegen unter en/, alle anderen sind deutsch
-const sprache = (pfad) => (pfad.startsWith("en/") ? "en" : "de");
-const ohneSprache = (pfad) => pfad.replace(/^en\//, "");
-// dieselbe Seite in der anderen Sprache; die Fehlerseite führt zur englischen Startseite
-const gegenstueck = (pfad) => (pfad === "404.html" ? "en/index.html" : sprache(pfad) === "en" ? ohneSprache(pfad) : "en/" + pfad);
+// English pages are under en/, all others are German
+const language = (path) => (path.startsWith("en/") ? "en" : "de");
+const withoutLanguage = (path) => path.replace(/^en\//, "");
+// the same page in the other language; the error page leads to the English home page
+const counterpart = (path) => (path === "404.html" ? "en/index.html" : language(path) === "en" ? withoutLanguage(path) : "en/" + path);
 
-// Adressen der veröffentlichten Website auf den Testserver umlenken
-function lokal(adresse) {
-  const u = new URL(adresse, BASIS);
-  if (SITE && u.origin === SITE) return new URL(u.pathname.replace(/^\//, "") + u.search + u.hash, BASIS);
+// redirect addresses of the published website to the test server
+function local(address) {
+  const u = new URL(address, BASE);
+  if (SITE && u.origin === SITE) return new URL(u.pathname.replace(/^\//, "") + u.search + u.hash, BASE);
   return u;
 }
 
-function pfadVon(u) {
-  let p = u.pathname.slice(BASIS.pathname.length);
+function pathOf(u) {
+  let p = u.pathname.slice(BASE.pathname.length);
   if (p === "" || p.endsWith("/")) p += "index.html";
   return decodeURIComponent(p);
 }
 
-async function seitenliste() {
-  const antwort = await fetch(new URL("sitemap.xml", BASIS));
-  if (!antwort.ok) throw new Error(`sitemap.xml ist nicht abrufbar (Status ${antwort.status})`);
-  const orte = [...(await antwort.text()).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => new URL(m[1]));
-  if (!orte.length) throw new Error("sitemap.xml nennt keine Seiten");
-  SITE = orte[0].origin;
-  return [...new Set(orte.map((u) => u.pathname.replace(/^\//, "")))].sort();
+async function pageList() {
+  const response = await fetch(new URL("sitemap.xml", BASE));
+  if (!response.ok) throw new Error(`sitemap.xml cannot be fetched (status ${response.status})`);
+  const locations = [...(await response.text()).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => new URL(m[1]));
+  if (!locations.length) throw new Error("sitemap.xml lists no pages");
+  SITE = locations[0].origin;
+  return [...new Set(locations.map((u) => u.pathname.replace(/^\//, "")))].sort();
 }
 
 // --------------------------------------------------------------------------
-// Allgemeine Prüfungen
+// General checks
 // --------------------------------------------------------------------------
 
-async function oeffne(kontext, pfad, breite) {
-  const seite = await kontext.newPage();
-  const ort = `${pfad} bei ${breite} px`;
-  seite.on("console", (m) => {
-    if (m.type() === "error" || m.type() === "warning") melde(ort, `Konsole (${m.type()}): ${m.text()}`);
+async function open(context, path, width) {
+  const page = await context.newPage();
+  const place = `${path} at ${width} px`;
+  page.on("console", (m) => {
+    if (m.type() === "error" || m.type() === "warning") report(place, `Console (${m.type()}): ${m.text()}`);
   });
-  seite.on("pageerror", (e) => melde(ort, `Skriptfehler: ${e.message}`));
-  seite.on("requestfailed", (r) => {
-    if (eigen(new URL(r.url()))) melde(ort, `Abruf fehlgeschlagen: ${r.url()} (${r.failure()?.errorText ?? "ohne Angabe"})`);
+  page.on("pageerror", (e) => report(place, `Script error: ${e.message}`));
+  page.on("requestfailed", (r) => {
+    if (own(new URL(r.url()))) report(place, `Request failed: ${r.url()} (${r.failure()?.errorText ?? "no details"})`);
   });
-  seite.on("response", (r) => {
-    if (r.status() >= 400) melde(ort, `Abruf mit Status ${r.status()}: ${r.url()}`);
+  page.on("response", (r) => {
+    if (r.status() >= 400) report(place, `Request with status ${r.status()}: ${r.url()}`);
   });
-  await seite.route("**/*", (route) => {
+  await page.route("**/*", (route) => {
     const u = new URL(route.request().url());
-    if (eigen(u)) return route.continue();
-    melde(ort, `Anfrage an einen anderen Server: ${u.href}`);
+    if (own(u)) return route.continue();
+    report(place, `Request to another server: ${u.href}`);
     return route.abort("blockedbyclient");
   });
-  const antwort = await seite.goto(new URL(pfad, BASIS).href, { waitUntil: "networkidle" });
-  if (antwort?.status() !== 200) melde(ort, `Seite antwortet mit Status ${antwort?.status() ?? "(keine Antwort)"}`);
-  return { seite, ort };
+  const response = await page.goto(new URL(path, BASE).href, { waitUntil: "networkidle" });
+  if (response?.status() !== 200) report(place, `Page responds with status ${response?.status() ?? "(no response)"}`);
+  return { page, place };
 }
 
-// Systemschriften sind verschieden breit, auf Linux-Rechnern ist es oft DejaVu
-// Sans. Die Breitenprüfung läuft deshalb zweimal: mit der Schrift, die der
-// Browser für die Seite wählt, und mit einer breiten Ersatzschrift.
-const BREITE_SCHRIFT = 'body, body * { font-family: "DejaVu Sans", Verdana, sans-serif !important; }';
+// System fonts differ in width; on Linux computers it is often DejaVu Sans.
+// The width check therefore runs twice: with the font that the browser chooses
+// for the page and with a wide substitute font.
+const WIDE_FONT = 'body, body * { font-family: "DejaVu Sans", Verdana, sans-serif !important; }';
 
-function ermittleUeberstand() {
+function findOverflow() {
   const cw = document.documentElement.clientWidth;
   const sw = document.documentElement.scrollWidth;
   if (sw <= cw + 1) return null;
-  const beschreibe = (e) => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + [...e.classList].map((k) => "." + k).join("");
-  // Inhalt eines Bereichs mit eigener Scrollleiste verbreitert die Seite nicht
-  const eingefasst = (knoten) => {
-    for (let a = knoten.parentElement; a && a !== document.body; a = a.parentElement) {
+  const describe = (e) => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + [...e.classList].map((k) => "." + k).join("");
+  // content of an area with its own scroll bar does not widen the page
+  const contained = (node) => {
+    for (let a = node.parentElement; a && a !== document.body; a = a.parentElement) {
       if (getComputedStyle(a).overflowX !== "visible") return true;
     }
     return false;
   };
-  const kandidaten = [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > cw + 1 && !eingefasst(e));
-  const funde = kandidaten.filter((e) => ![...e.children].some((k) => kandidaten.includes(k))).map(beschreibe);
-  // Ein langes Wort kann aus seinem Block ragen, ohne dass ein Element breiter wird
-  const gang = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let t = gang.nextNode(); t && funde.length < 4; t = gang.nextNode()) {
-    if (!t.textContent.trim() || eingefasst(t)) continue;
-    const bereich = document.createRange();
-    bereich.selectNodeContents(t);
-    if ([...bereich.getClientRects()].some((r) => r.right > cw + 1)) {
-      funde.push(`${beschreibe(t.parentElement)} „${t.textContent.trim().slice(0, 60)}“`);
+  const candidates = [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > cw + 1 && !contained(e));
+  const found = candidates.filter((e) => ![...e.children].some((k) => candidates.includes(k))).map(describe);
+  // a long word can stick out of its block without any element getting wider
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t && found.length < 4; t = walker.nextNode()) {
+    if (!t.textContent.trim() || contained(t)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    if ([...range.getClientRects()].some((r) => r.right > cw + 1)) {
+      found.push(`${describe(t.parentElement)} "${t.textContent.trim().slice(0, 60)}"`);
     }
   }
-  return { sw, cw, funde: funde.slice(0, 4) };
+  return { sw, cw, found: found.slice(0, 4) };
 }
 
-async function pruefeBreite(seite, ort, wann = "") {
-  for (const schrift of ["", " bei breiter Schrift"]) {
-    const stil = schrift ? await seite.addStyleTag({ content: BREITE_SCHRIFT }) : null;
-    const zuBreit = await seite.evaluate(ermittleUeberstand);
-    if (stil) await stil.evaluate((s) => s.remove());
-    if (zuBreit) {
-      melde(ort, `Seite${wann} ist${schrift} ${zuBreit.sw} px breit statt ${zuBreit.cw} px (ragt hinaus: ${zuBreit.funde.join(", ") || "nicht ermittelt"})`);
+async function checkWidth(page, place, when = "") {
+  for (const font of ["", " with a wide font"]) {
+    const style = font ? await page.addStyleTag({ content: WIDE_FONT }) : null;
+    const tooWide = await page.evaluate(findOverflow);
+    if (style) await style.evaluate((s) => s.remove());
+    if (tooWide) {
+      report(place, `Page${when} is${font} ${tooWide.sw} px wide instead of ${tooWide.cw} px (sticking out: ${tooWide.found.join(", ") || "not determined"})`);
       return;
     }
   }
 }
 
-async function pruefeSpeicher(seite, ort) {
-  const s = await seite.evaluate(() => ({
+async function checkStorage(page, place) {
+  const s = await page.evaluate(() => ({
     cookie: document.cookie,
-    schluessel: [
+    keys: [
       ...Object.keys(localStorage).map((k) => "localStorage " + k),
       ...Object.keys(sessionStorage).map((k) => "sessionStorage " + k),
     ],
   }));
-  if (s.cookie) melde(ort, `Cookie gesetzt: ${s.cookie}`);
-  if (s.schluessel.length) melde(ort, `Browserspeicher benutzt: ${s.schluessel.join(", ")}`);
+  if (s.cookie) report(place, `Cookie set: ${s.cookie}`);
+  if (s.keys.length) report(place, `Browser storage used: ${s.keys.join(", ")}`);
 }
 
-async function pruefeSprache(seite, ort, pfad) {
-  const { lang, umschalter } = await seite.evaluate(() => ({
+async function checkLanguage(page, place, path) {
+  const { lang, switches } = await page.evaluate(() => ({
     lang: document.documentElement.lang,
-    umschalter: [...document.querySelectorAll("a.sprachwahl")].map((a) => a.href),
+    switches: [...document.querySelectorAll("a.language-switch")].map((a) => a.href),
   }));
-  if (!lang.startsWith(sprache(pfad))) melde(ort, `Sprache der Seite „${lang}“ statt „${sprache(pfad)}“`);
-  if (umschalter.length !== 1) {
-    melde(ort, `${umschalter.length} Sprachumschalter statt einem`);
+  if (!lang.startsWith(language(path))) report(place, `Language of the page "${lang}" instead of "${language(path)}"`);
+  if (switches.length !== 1) {
+    report(place, `${switches.length} language switches instead of one`);
     return;
   }
-  const ziel = pfadVon(lokal(umschalter[0]));
-  if (ziel !== gegenstueck(pfad)) melde(ort, `Der Sprachumschalter führt zu ${ziel} statt zu ${gegenstueck(pfad)}`);
+  const target = pathOf(local(switches[0]));
+  if (target !== counterpart(path)) report(place, `The language switch leads to ${target} instead of ${counterpart(path)}`);
 }
 
-// Wörter, die nur in einer unübersetzten Oberfläche vorkommen
-const DEUTSCH = "\\b(Prozentrang|Prozentränge|Normgrundlage|Bezugsgruppe|Auswerten|Auswertung|Ergebnis|Normwert|Normwerte|Intervall|Gesamtwert|Summenwert|Mittelwert|Frauen|Männer|Jahre|Bitte|Seite|Eingabe)\\b";
+// words that only occur in an untranslated interface
+const GERMAN = "\\b(Prozentrang|Prozentränge|Normgrundlage|Bezugsgruppe|Auswerten|Auswertung|Ergebnis|Normwert|Normwerte|Intervall|Gesamtwert|Summenwert|Mittelwert|Frauen|Männer|Jahre|Bitte|Seite|Eingabe)\\b";
 
-async function pruefeDeutsch(seite, ort) {
-  const funde = await seite.evaluate((quelle) => {
-    const muster = new RegExp(quelle, "g");
-    const ausgenommen = 'script, style, noscript, [lang^="de"], #references, #literatur, .literatur, .literaturangabe';
-    const gefunden = new Set();
-    const gang = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let t = gang.nextNode(); t; t = gang.nextNode()) {
-      if (t.parentElement?.closest(ausgenommen)) continue;
-      for (const m of t.textContent.matchAll(muster)) gefunden.add(m[0]);
+async function checkGerman(page, place) {
+  const found = await page.evaluate((source) => {
+    const pattern = new RegExp(source, "g");
+    const excluded = 'script, style, noscript, [lang^="de"], #references, .references, .reference';
+    const words = new Set();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+      if (t.parentElement?.closest(excluded)) continue;
+      for (const m of t.textContent.matchAll(pattern)) words.add(m[0]);
     }
-    return [...gefunden];
-  }, DEUTSCH);
-  if (funde.length) melde(ort, `Deutsche Wörter auf der englischen Seite: ${funde.join(", ")}`);
+    return [...words];
+  }, GERMAN);
+  if (found.length) report(place, `German words on the English page: ${found.join(", ")}`);
 }
 
-async function pruefeAxe(seite, ort, wann = "") {
-  // Ruhezustand: kein Fokus, Maus abseits, Übergänge abgeschlossen. Erläuterungen
-  // aufklappen, damit auch ihr Inhalt geprüft wird.
-  await seite.mouse.move(0, 0);
-  await seite.evaluate(() => {
+async function checkAxe(page, place, when = "") {
+  // At rest: no focus, mouse out of the way, transitions finished. Expand the
+  // explanations so that their content is checked too.
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => {
     document.activeElement?.blur?.();
     document.querySelectorAll("details:not([open])").forEach((d) => {
       d.open = true;
-      d.dataset.klicktest = "1";
+      d.dataset.clickTest = "1";
     });
   });
-  await seite.waitForTimeout(400);
-  if (!(await seite.evaluate(() => typeof window.axe === "object"))) await seite.addScriptTag({ content: AXE });
-  const ergebnis = await seite.evaluate((regeln) => window.axe.run(document, {
-    runOnly: { type: "tag", values: regeln }, resultTypes: ["violations"],
-  }), AXE_REGELN);
-  for (const v of ergebnis.violations) {
-    const ziele = v.nodes.map((n) => n.target.join(" "));
-    const weitere = ziele.length > 3 ? ` und ${ziele.length - 3} weitere` : "";
-    const genauer = v.nodes[0]?.any?.[0]?.message ?? v.nodes[0]?.all?.[0]?.message ?? "";
-    melde(ort, `Barrierefreiheit${wann}: ${v.id} (${v.impact}): ${v.help}. Betroffen: ${ziele.slice(0, 3).join(" | ")}${weitere}${genauer ? `. ${genauer}` : ""}`);
+  await page.waitForTimeout(400);
+  if (!(await page.evaluate(() => typeof window.axe === "object"))) await page.addScriptTag({ content: AXE });
+  const result = await page.evaluate((rules) => window.axe.run(document, {
+    runOnly: { type: "tag", values: rules }, resultTypes: ["violations"],
+  }), AXE_RULES);
+  for (const v of result.violations) {
+    const targets = v.nodes.map((n) => n.target.join(" "));
+    const more = targets.length > 3 ? ` and ${targets.length - 3} more` : "";
+    const detail = v.nodes[0]?.any?.[0]?.message ?? v.nodes[0]?.all?.[0]?.message ?? "";
+    report(place, `Accessibility${when}: ${v.id} (${v.impact}): ${v.help}. Affected: ${targets.slice(0, 3).join(" | ")}${more}${detail ? `. ${detail}` : ""}`);
   }
-  await seite.evaluate(() => document.querySelectorAll("details[data-klicktest]").forEach((d) => {
+  await page.evaluate(() => document.querySelectorAll("details[data-click-test]").forEach((d) => {
     d.open = false;
-    delete d.dataset.klicktest;
+    delete d.dataset.clickTest;
   }));
 }
 
-async function sammleLinks(seite, pfad) {
-  const { verweise, vorhanden } = await seite.evaluate(() => ({
-    verweise: [
+async function collectLinks(page, path) {
+  const { references, present } = await page.evaluate(() => ({
+    references: [
       ...[...document.querySelectorAll("a[href]")].map((a) => a.href),
       ...[...document.querySelectorAll("link[href]")].filter((l) => l.rel !== "preconnect" && l.rel !== "dns-prefetch").map((l) => l.href),
       ...[...document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')].map((m) => m.content),
       ...[...document.querySelectorAll("img[src], script[src], iframe[src]")].map((e) => e.src),
     ],
-    vorhanden: [...document.querySelectorAll("[id], a[name]")].map((e) => e.id || e.getAttribute("name")),
+    present: [...document.querySelectorAll("[id], a[name]")].map((e) => e.id || e.getAttribute("name")),
   }));
-  ids.set(pfad, new Set(vorhanden));
-  const ziele = new Set();
-  for (const v of verweise) {
+  ids.set(path, new Set(present));
+  const targets = new Set();
+  for (const r of references) {
     let u;
-    try { u = lokal(v); } catch { continue; }
-    if (!eigen(u)) continue;
-    const ohne = new URL(u);
-    ohne.hash = "";
-    ziele.add(pfadVon(ohne));
-    if (!links.has(ohne.href)) links.set(ohne.href, pfad);
+    try { u = local(r); } catch { continue; }
+    if (!own(u)) continue;
+    const bare = new URL(u);
+    bare.hash = "";
+    targets.add(pathOf(bare));
+    if (!links.has(bare.href)) links.set(bare.href, path);
     if (u.hash.length > 1) {
-      const z = `${pfadVon(u)}#${decodeURIComponent(u.hash.slice(1))}`;
-      if (!sprungziele.has(z)) sprungziele.set(z, pfad);
+      const a = `${pathOf(u)}#${decodeURIComponent(u.hash.slice(1))}`;
+      if (!anchors.has(a)) anchors.set(a, path);
     }
   }
-  return ziele;
+  return targets;
 }
 
-const werteVon = (seite, name) => seite.$$eval(`input[name="${name}"]:not([disabled])`, (el) => el.map((e) => e.value));
+const valuesOf = (page, name) => page.$$eval(`input[name="${name}"]:not([disabled])`, (el) => el.map((e) => e.value));
 
-async function auswerten(seite, ort, ziel, was) {
-  await seite.click(".pr-form .pr-knopf");
+async function calculate(page, place, target, what) {
+  await page.click(".calc-form .calc-button");
   try {
-    await seite.waitForSelector(`${ziel}:not([hidden])`, { timeout: 5000 });
+    await page.waitForSelector(`${target}:not([hidden])`, { timeout: 5000 });
   } catch {
-    const meldungen = await seite.$$eval(".pr-form .pr-fehler, .pr-form .pr-status", (el) => el.map((e) => e.textContent.trim()).filter(Boolean));
-    melde(ort, `${was}: kein Ergebnis${meldungen.length ? ` (${meldungen.join("; ")})` : ""}`);
+    const messages = await page.$$eval(".calc-form .calc-error, .calc-form .calc-status", (el) => el.map((e) => e.textContent.trim()).filter(Boolean));
+    report(place, `${what}: no result${messages.length ? ` (${messages.join("; ")})` : ""}`);
     return false;
   }
-  zaehler.auswertungen++;
+  counter.evaluations++;
   return true;
 }
 
 // --------------------------------------------------------------------------
-// Rechner
+// Calculators
 // --------------------------------------------------------------------------
 
-async function bereit(seite, pfad) {
-  if (ohneSprache(pfad) === "calculators/pid5.html") await seite.waitForSelector("#pid5-rechner form");
-  else await seite.waitForSelector('.normrechner[data-bereit="1"]');
+async function ready(page, path) {
+  if (withoutLanguage(path) === "calculators/pid5.html") await page.waitForSelector("#pid5-calculator form");
+  else await page.waitForSelector('.norm-calculator[data-ready="1"]');
 }
 
-async function beispielAuswerten(seite, ort, ziel) {
-  await seite.click('[data-aktion="beispiel"]');
-  await seite.waitForSelector(`${ziel}:not([hidden])`);
-  zaehler.auswertungen++;
-  if (!(await seite.locator(`${ziel} .pr-beispiel-marke`).count())) melde(ort, "Beispielauswertung ohne Hinweis auf die erfundene Person");
+async function evaluateExample(page, place, target) {
+  await page.click('[data-action="example"]');
+  await page.waitForSelector(`${target}:not([hidden])`);
+  counter.evaluations++;
+  if (!(await page.locator(`${target} .calc-example-tag`).count())) report(place, "Example evaluation without a note on the fictitious person");
 }
 
-async function pruefeNormrechner(seite, ort) {
-  const kennwert = () => seite.innerText("#nr-ergebnis .nr-kennwert");
-  await beispielAuswerten(seite, ort, "#nr-ergebnis");
-  const beispiel = await kennwert();
-  if (!/\d/.test(beispiel)) melde(ort, `Beispielauswertung ohne Normwert: ${beispiel.slice(0, 80)}`);
+async function checkNormCalculator(page, place) {
+  const statistic = () => page.innerText("#nc-result .nc-statistic");
+  await evaluateExample(page, place, "#nc-result");
+  const example = await statistic();
+  if (!/\d/.test(example)) report(place, `Example evaluation without a norm value: ${example.slice(0, 80)}`);
 
-  if (await seite.locator("[data-nr]").count()) {
-    const roh = (await seite.locator("#nr-ergebnis tr.pr-gesamt td.num").first().innerText()).trim();
-    const antworten = await seite.$$eval("[data-nr]", (el) => el.map((e) => e.value || ".").join(""));
+  if (await page.locator("[data-item]").count()) {
+    const raw = (await page.locator("#nc-result tr.calc-total td.num").first().innerText()).trim();
+    const responses = await page.$$eval("[data-item]", (el) => el.map((e) => e.value || ".").join(""));
 
-    // Neue Auswertung leert die Eingabe, die Schnelleingabe füllt sie wieder
-    await seite.click('[data-aktion="neu"]');
-    if (!(await seite.locator("#nr-ergebnis").isHidden())) melde(ort, "„Neue Auswertung“ blendet das Ergebnis nicht aus");
-    const stehen = await seite.$$eval("[data-nr]", (el) => el.filter((e) => e.value !== "").length);
-    if (stehen) melde(ort, `„Neue Auswertung“ lässt ${stehen} Itemantworten stehen`);
-    await seite.click("details.pr-schnell > summary");
-    await seite.fill(".pr-schnellfeld", antworten);
-    await seite.click('[data-aktion="schnell"]');
-    const uebernommen = await seite.$$eval("[data-nr]", (el) => el.map((e) => e.value || ".").join(""));
-    if (uebernommen !== antworten) melde(ort, "Die Schnelleingabe überträgt die Antworten nicht unverändert");
-    if (await auswerten(seite, ort, "#nr-ergebnis", "Schnelleingabe") && (await kennwert()) !== beispiel) {
-      melde(ort, "Die Schnelleingabe liefert ein anderes Ergebnis als die Itemeingabe");
+    // a new evaluation empties the entry, the quick entry fills it again
+    await page.click('[data-action="new"]');
+    if (!(await page.locator("#nc-result").isHidden())) report(place, "\"New evaluation\" does not hide the result");
+    const left = await page.$$eval("[data-item]", (el) => el.filter((e) => e.value !== "").length);
+    if (left) report(place, `"New evaluation" leaves ${left} item responses in place`);
+    await page.click("details.calc-quick > summary");
+    await page.fill(".calc-quick-field", responses);
+    await page.click('[data-action="quick"]');
+    const taken = await page.$$eval("[data-item]", (el) => el.map((e) => e.value || ".").join(""));
+    if (taken !== responses) report(place, "The quick entry does not transfer the responses unchanged");
+    if (await calculate(page, place, "#nc-result", "Quick entry") && (await statistic()) !== example) {
+      report(place, "The quick entry gives a different result than the item entry");
     }
 
-    // Gesamtwert eingeben: bei Mittelwertskalen die Summe der Itemantworten
-    const summe = roh.match(/(?:Summe|Sum)\s+(\d+)/);
-    await seite.check('input[name="modus"][value="gesamt"]');
-    if (summe) await seite.check('input[name="wertModus"][value="summe"]');
-    await seite.fill('input[name="wert"]', summe ? summe[1] : roh);
-    if (await auswerten(seite, ort, "#nr-ergebnis", `Gesamtwert ${summe ? summe[1] : roh}`) && (await kennwert()) !== beispiel) {
-      melde(ort, "Die Gesamtwerteingabe liefert ein anderes Ergebnis als die Itemeingabe");
+    // enter the total score: for mean scales the sum of the item responses
+    const sum = raw.match(/(?:Summe|Sum)\s+(\d+)/);
+    await page.check('input[name="mode"][value="total"]');
+    if (sum) await page.check('input[name="valueMode"][value="sum"]');
+    await page.fill('input[name="value"]', sum ? sum[1] : raw);
+    if (await calculate(page, place, "#nc-result", `Total score ${sum ? sum[1] : raw}`) && (await statistic()) !== example) {
+      report(place, "The total score entry gives a different result than the item entry");
     }
   }
 
-  // Jede Kombination aus Normgrundlage, Bezugsgruppe und Geschlecht; zu jedem
-  // Normwert gehört ein Prozentrang (bei T-Werten umgerechnet oder aus der Tabelle)
-  for (const quelle of await werteVon(seite, "quelle")) {
-    await seite.check(`input[name="quelle"][value="${quelle}"]`);
-    for (const art of await werteVon(seite, "art")) {
-      await seite.check(`input[name="art"][value="${art}"]`);
-      if (art.includes("alter")) await seite.fill('input[name="alter"]', "34");
-      const geschlechter = art.includes("geschlecht") ? await werteVon(seite, "geschlecht") : [null];
-      for (const g of geschlechter) {
-        if (g) await seite.check(`input[name="geschlecht"][value="${g}"]`);
-        const was = [quelle, art, g].filter(Boolean).join(", ");
-        if (!(await auswerten(seite, ort, "#nr-ergebnis", was))) continue;
-        const text = await kennwert();
-        if (!/\d/.test(text)) melde(ort, `${was}: Ergebnis ohne Normwert`);
-        else if (!/Prozentrang|percentile rank/i.test(text)) melde(ort, `${was}: Ergebnis ohne Prozentrang`);
+  // every combination of norm source, reference group, and gender; every norm
+  // value comes with a percentile rank (converted for T scores or from the table)
+  for (const source of await valuesOf(page, "source")) {
+    await page.check(`input[name="source"][value="${source}"]`);
+    for (const reference of await valuesOf(page, "reference")) {
+      await page.check(`input[name="reference"][value="${reference}"]`);
+      if (reference.includes("age")) await page.fill('input[name="age"]', "34");
+      const genders = reference.includes("gender") ? await valuesOf(page, "gender") : [null];
+      for (const g of genders) {
+        if (g) await page.check(`input[name="gender"][value="${g}"]`);
+        const what = [source, reference, g].filter(Boolean).join(", ");
+        if (!(await calculate(page, place, "#nc-result", what))) continue;
+        const text = await statistic();
+        if (!/\d/.test(text)) report(place, `${what}: result without a norm value`);
+        else if (!/Prozentrang|percentile rank/i.test(text)) report(place, `${what}: result without a percentile rank`);
       }
     }
   }
 }
 
-async function pruefePid5(seite, ort) {
-  await beispielAuswerten(seite, ort, "#pr-ergebnis");
-  const zeilen = await seite.locator("#pr-ergebnis table tbody tr").count();
-  if (zeilen < 25) melde(ort, `Die Beispielauswertung zeigt nur ${zeilen} Tabellenzeilen`);
-  const kopf = await seite.locator("#pr-ergebnis table thead").first().innerText();
-  if (!/Prozentrang|percentile rank/i.test(kopf) || !/Intervall|interval/i.test(kopf)) melde(ort, `Die Ergebnistabelle nennt nicht Prozentrang und Intervall: ${kopf.replace(/\s+/g, " ")}`);
-  for (const rahmen of await werteVon(seite, "rahmen")) {
-    await seite.check(`input[name="rahmen"][value="${rahmen}"]`);
-    await auswerten(seite, ort, "#pr-ergebnis", `Bezugsgruppe ${rahmen}`);
+async function checkPid5(page, place) {
+  await evaluateExample(page, place, "#calc-result");
+  const rows = await page.locator("#calc-result table tbody tr").count();
+  if (rows < 25) report(place, `The example evaluation shows only ${rows} table rows`);
+  const head = await page.locator("#calc-result table thead").first().innerText();
+  if (!/Prozentrang|percentile rank/i.test(head) || !/Intervall|interval/i.test(head)) report(place, `The result table does not state percentile rank and interval: ${head.replace(/\s+/g, " ")}`);
+  for (const frame of await valuesOf(page, "frame")) {
+    await page.check(`input[name="frame"][value="${frame}"]`);
+    await calculate(page, place, "#calc-result", `Reference group ${frame}`);
   }
 }
 
 // --------------------------------------------------------------------------
-// Übersichten
+// Overviews
 // --------------------------------------------------------------------------
 
-async function pruefeFilter(seite, ort) {
-  await seite.waitForSelector("#il-filter:not([hidden])");
-  const sichtbar = (merkmal) => seite.$$eval(".il-tabelle tbody tr:not([hidden])", (z, m) => z.map((e) => e.dataset[m]), merkmal);
-  const alle = await seite.locator(".il-tabelle tbody tr").count();
-  for (const b of await seite.$$eval("#il-bereich option", (o) => o.map((e) => e.value).filter(Boolean))) {
-    await seite.selectOption("#il-bereich", b);
-    const z = await sichtbar("bereich");
-    if (!z.length || z.some((x) => x !== b)) melde(ort, `Der Filter „${b}“ zeigt die falschen Zeilen`);
-    const anzahl = await seite.innerText("#il-anzahl");
-    if (!anzahl.startsWith(`${z.length} `)) melde(ort, `Der Filter „${b}“ zeigt ${z.length} Zeilen, die Anzahl lautet „${anzahl}“`);
+async function checkFilter(page, place) {
+  await page.waitForSelector("#il-filter:not([hidden])");
+  const visible = (key) => page.$$eval(".il-table tbody tr:not([hidden])", (rows, k) => rows.map((e) => e.dataset[k]), key);
+  const all = await page.locator(".il-table tbody tr").count();
+  for (const a of await page.$$eval("#il-area option", (o) => o.map((e) => e.value).filter(Boolean))) {
+    await page.selectOption("#il-area", a);
+    const rows = await visible("area");
+    if (!rows.length || rows.some((x) => x !== a)) report(place, `The filter "${a}" shows the wrong rows`);
+    const count = await page.innerText("#il-count");
+    if (!count.startsWith(`${rows.length} `)) report(place, `The filter "${a}" shows ${rows.length} rows, the count reads "${count}"`);
   }
-  await seite.selectOption("#il-bereich", "");
-  await seite.check("#il-mit-rechner");
-  const mit = await sichtbar("rechner");
-  if (!mit.length || mit.some((x) => x !== "ja")) melde(ort, "Der Filter „nur mit Normrechner“ zeigt Zeilen ohne Rechner");
-  const beschriftung = await seite.innerText('label[for="il-mit-rechner"]');
-  if (!beschriftung.includes(`(${mit.length})`)) melde(ort, `„${beschriftung.trim()}“ passt nicht zu ${mit.length} Zeilen mit Rechner`);
-  await seite.uncheck("#il-mit-rechner");
-  if ((await seite.locator(".il-tabelle tbody tr:not([hidden])").count()) !== alle) melde(ort, "Ohne Filter fehlen Zeilen");
+  await page.selectOption("#il-area", "");
+  await page.check("#il-with-calculator");
+  const withCalculator = await visible("calculator");
+  if (!withCalculator.length || withCalculator.some((x) => x !== "yes")) report(place, "The filter \"only with norm calculator\" shows rows without a calculator");
+  const label = await page.innerText('label[for="il-with-calculator"]');
+  if (!label.includes(`(${withCalculator.length})`)) report(place, `"${label.trim()}" does not match ${withCalculator.length} rows with a calculator`);
+  await page.uncheck("#il-with-calculator");
+  if ((await page.locator(".il-table tbody tr:not([hidden])").count()) !== all) report(place, "Rows are missing without a filter");
 }
 
 // --------------------------------------------------------------------------
 // Links
 // --------------------------------------------------------------------------
 
-// Old addresses that redirect to the current pages (tools/redirects.json)
+// old addresses that redirect to the current pages (tools/redirects.json)
 const REDIRECTS = JSON.parse(readFileSync(new URL("../tools/redirects.json", import.meta.url), "utf8"));
 
-async function pruefeLinks() {
-  for (const [adresse, quelle] of links) {
-    if (Object.hasOwn(REDIRECTS.pages, ohneSprache(pfadVon(new URL(adresse))))) melde(quelle, `Link to an old address that only redirects: ${pfadVon(new URL(adresse))}`);
-    let antwort = await fetch(adresse, { method: "HEAD" });
-    if (antwort.status === 405 || antwort.status === 501) antwort = await fetch(adresse);
-    if (antwort.status !== 200) melde(quelle, `Link ins Leere (Status ${antwort.status}): ${pfadVon(new URL(adresse))}`);
-    zaehler.links++;
+async function checkLinks() {
+  for (const [address, source] of links) {
+    if (Object.hasOwn(REDIRECTS.pages, withoutLanguage(pathOf(new URL(address))))) report(source, `Link to an old address that only redirects: ${pathOf(new URL(address))}`);
+    let response = await fetch(address, { method: "HEAD" });
+    if (response.status === 405 || response.status === 501) response = await fetch(address);
+    if (response.status !== 200) report(source, `Broken link (status ${response.status}): ${pathOf(new URL(address))}`);
+    counter.links++;
   }
-  for (const [ziel, quelle] of sprungziele) {
-    const raute = ziel.indexOf("#");
-    const vorhanden = ids.get(ziel.slice(0, raute));
-    if (!vorhanden) continue; // keine Seite der Sitemap, etwa ein PDF
-    if (!vorhanden.has(ziel.slice(raute + 1))) melde(quelle, `Sprungziel fehlt: ${ziel}`);
-    zaehler.sprungziele++;
+  for (const [target, source] of anchors) {
+    const hash = target.indexOf("#");
+    const present = ids.get(target.slice(0, hash));
+    if (!present) continue; // not a page of the sitemap, for example a PDF
+    if (!present.has(target.slice(hash + 1))) report(source, `Link target missing: ${target}`);
+    counter.anchors++;
   }
 }
 
@@ -402,125 +402,125 @@ async function pruefeLinks() {
 // Files from renamed folders are forwarded by 404.html, which GitHub Pages
 // serves for unknown addresses; the test server does not, so the test serves
 // it for the old address itself.
-async function pruefeWeiterleitungen(browser) {
-  const kontext = await browser.newContext();
-  kontext.setDefaultTimeout(10000);
-  const seite = await kontext.newPage();
-  seite.on("pageerror", (e) => melde("redirects", `Skriptfehler: ${e.message}`));
+async function checkRedirects(browser) {
+  const context = await browser.newContext();
+  context.setDefaultTimeout(10000);
+  const page = await context.newPage();
+  page.on("pageerror", (e) => report("redirects", `Script error: ${e.message}`));
   const prefixes = ["", "en/"];
   for (const prefix of prefixes) {
-    for (const [alt, neu] of Object.entries(REDIRECTS.pages)) {
-      const ziel = new URL(prefix + neu + "?probe=1#probe", BASIS).href;
+    for (const [old, current] of Object.entries(REDIRECTS.pages)) {
+      const target = new URL(prefix + current + "?probe=1#probe", BASE).href;
       try {
-        await seite.goto(new URL(prefix + alt + "?probe=1#probe", BASIS).href, { waitUntil: "commit" });
-        await seite.waitForURL(ziel);
-        zaehler.weiterleitungen++;
+        await page.goto(new URL(prefix + old + "?probe=1#probe", BASE).href, { waitUntil: "commit" });
+        await page.waitForURL(target);
+        counter.redirects++;
       } catch {
-        melde(prefix + alt, `Does not redirect to ${prefix + neu} (ends at ${pfadVon(new URL(seite.url()))})`);
+        report(prefix + old, `Does not redirect to ${prefix + current} (ends at ${pathOf(new URL(page.url()))})`);
       }
     }
   }
-  const fehlerseite = await (await fetch(new URL("404.html", BASIS))).text();
-  for (const [altOrdner, neuOrdner] of Object.entries(REDIRECTS.folders)) {
+  const errorPage = await (await fetch(new URL("404.html", BASE))).text();
+  for (const [oldFolder, newFolder] of Object.entries(REDIRECTS.folders)) {
     for (const prefix of prefixes) {
       // a file that the pages link to, under its old address
-      const datei = [...links.keys()].map((a) => pfadVon(new URL(a))).find((p) => p.startsWith(prefix + neuOrdner));
-      if (!datei) {
-        melde("redirects", `No link into ${prefix + neuOrdner} to test the folder redirect with`);
+      const file = [...links.keys()].map((a) => pathOf(new URL(a))).find((p) => p.startsWith(prefix + newFolder));
+      if (!file) {
+        report("redirects", `No link into ${prefix + newFolder} to test the folder redirect with`);
         continue;
       }
-      const alt = prefix + altOrdner + datei.slice((prefix + neuOrdner).length);
-      let angekommen = null;
-      await seite.route((u) => pfadVon(u) === alt, (r) => r.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body: fehlerseite }));
-      await seite.route((u) => pfadVon(u) === datei, (r) => { angekommen = pfadVon(new URL(r.request().url())); return r.fulfill({ status: 200, contentType: "text/plain", body: "ok" }); });
+      const old = prefix + oldFolder + file.slice((prefix + newFolder).length);
+      let arrived = null;
+      await page.route((u) => pathOf(u) === old, (r) => r.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body: errorPage }));
+      await page.route((u) => pathOf(u) === file, (r) => { arrived = pathOf(new URL(r.request().url())); return r.fulfill({ status: 200, contentType: "text/plain", body: "ok" }); });
       try {
-        await seite.goto(new URL(alt, BASIS).href, { waitUntil: "commit" });
-        await seite.waitForURL((u) => pfadVon(u) === datei);
+        await page.goto(new URL(old, BASE).href, { waitUntil: "commit" });
+        await page.waitForURL((u) => pathOf(u) === file);
       } catch { /* reported below */ }
-      if (angekommen === datei) zaehler.weiterleitungen++;
-      else melde(alt, `404.html does not forward to ${datei}`);
-      await seite.unrouteAll();
+      if (arrived === file) counter.redirects++;
+      else report(old, `404.html does not forward to ${file}`);
+      await page.unrouteAll();
     }
   }
-  await kontext.close();
+  await context.close();
 }
 
 // --------------------------------------------------------------------------
-// Ablauf
+// Run
 // --------------------------------------------------------------------------
 
-const seiten = [...(await seitenliste()), "404.html"];
-const rechner = seiten.filter((p) => /^(en\/)?calculators\/.+\.html$/.test(p) && ohneSprache(p) !== "calculators/index.html");
-const instrumente = seiten.filter((p) => /^(en\/)?instruments\/.+\.html$/.test(p));
-if (!rechner.length) melde("sitemap.xml", "keine Rechnerseiten");
-if (!seiten.some((p) => sprache(p) === "en")) melde("sitemap.xml", "keine englischen Seiten");
-for (const p of seiten) {
-  if (!seiten.includes(gegenstueck(p))) melde("sitemap.xml", `${p} fehlt in der anderen Sprache (${gegenstueck(p)})`);
+const pages = [...(await pageList()), "404.html"];
+const calculators = pages.filter((p) => /^(en\/)?calculators\/.+\.html$/.test(p) && withoutLanguage(p) !== "calculators/index.html");
+const instruments = pages.filter((p) => /^(en\/)?instruments\/.+\.html$/.test(p));
+if (!calculators.length) report("sitemap.xml", "no calculator pages");
+if (!pages.some((p) => language(p) === "en")) report("sitemap.xml", "no English pages");
+for (const p of pages) {
+  if (!pages.includes(counterpart(p))) report("sitemap.xml", `${p} is missing in the other language (${counterpart(p)})`);
 }
 
 const browser = await chromium.launch();
 try {
-  for (const breite of BREITEN) {
-    const kontext = await browser.newContext({ viewport: { width: breite, height: breite > 600 ? 900 : 844 }, locale: "de-DE" });
-    kontext.setDefaultTimeout(10000);
-    for (const pfad of seiten) {
-      const { seite, ort } = await oeffne(kontext, pfad, breite);
+  for (const width of WIDTHS) {
+    const context = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, locale: "de-DE" });
+    context.setDefaultTimeout(10000);
+    for (const path of pages) {
+      const { page, place } = await open(context, path, width);
       try {
-        const istRechner = rechner.includes(pfad);
-        if (istRechner) await bereit(seite, pfad);
-        const h1 = await seite.locator("h1").count();
-        if (h1 !== 1) melde(ort, `${h1} Hauptüberschriften (h1) statt einer`);
-        if (breite === BREITEN[0]) {
-          const ziele = await sammleLinks(seite, pfad);
-          // Übersichten verlinken alle Seiten ihrer Sprache
-          const fehlt = (liste) => liste.filter((p) => sprache(p) === sprache(pfad) && !ziele.has(p)).join(", ");
-          if (ohneSprache(pfad) === "calculators/index.html" && fehlt(rechner)) melde(ort, `Die Übersicht verlinkt nicht: ${fehlt(rechner)}`);
-          if (ohneSprache(pfad) === "instruments.html" && fehlt(instrumente)) melde(ort, `Die Liste verlinkt nicht: ${fehlt(instrumente)}`);
-          await pruefeSprache(seite, ort, pfad);
+        const isCalculator = calculators.includes(path);
+        if (isCalculator) await ready(page, path);
+        const h1 = await page.locator("h1").count();
+        if (h1 !== 1) report(place, `${h1} main headings (h1) instead of one`);
+        if (width === WIDTHS[0]) {
+          const targets = await collectLinks(page, path);
+          // overviews link all pages of their language
+          const missing = (list) => list.filter((p) => language(p) === language(path) && !targets.has(p)).join(", ");
+          if (withoutLanguage(path) === "calculators/index.html" && missing(calculators)) report(place, `The overview does not link: ${missing(calculators)}`);
+          if (withoutLanguage(path) === "instruments.html" && missing(instruments)) report(place, `The list does not link: ${missing(instruments)}`);
+          await checkLanguage(page, place, path);
         }
-        await pruefeBreite(seite, ort);
-        await pruefeAxe(seite, ort);
-        if (ohneSprache(pfad) === "instruments.html") await pruefeFilter(seite, ort);
-        const istPid5 = ohneSprache(pfad) === "calculators/pid5.html";
-        if (istRechner) {
-          const ziel = istPid5 ? "#pr-ergebnis" : "#nr-ergebnis";
-          if (breite === BREITEN[0]) {
-            if (istPid5) await pruefePid5(seite, ort);
-            else await pruefeNormrechner(seite, ort);
+        await checkWidth(page, place);
+        await checkAxe(page, place);
+        if (withoutLanguage(path) === "instruments.html") await checkFilter(page, place);
+        const isPid5 = withoutLanguage(path) === "calculators/pid5.html";
+        if (isCalculator) {
+          const target = isPid5 ? "#calc-result" : "#nc-result";
+          if (width === WIDTHS[0]) {
+            if (isPid5) await checkPid5(page, place);
+            else await checkNormCalculator(page, place);
           } else {
-            await beispielAuswerten(seite, ort, ziel);
+            await evaluateExample(page, place, target);
           }
-          await pruefeBreite(seite, ort, " mit Ergebnis");
-          await pruefeAxe(seite, ort, " mit Ergebnis");
+          await checkWidth(page, place, " with result");
+          await checkAxe(page, place, " with result");
         }
-        // nach den Auswertungen, damit auch die Ergebnisse geprüft sind
-        if (sprache(pfad) === "en" && breite === BREITEN[0]) await pruefeDeutsch(seite, ort);
-        await pruefeSpeicher(seite, ort);
+        // after the evaluations, so that the results are checked too
+        if (language(path) === "en" && width === WIDTHS[0]) await checkGerman(page, place);
+        await checkStorage(page, place);
       } catch (e) {
-        melde(ort, `Abbruch: ${String(e.message).split("\n")[0]}`);
+        report(place, `Aborted: ${String(e.message).split("\n")[0]}`);
       }
-      await seite.close();
+      await page.close();
     }
-    const kekse = await kontext.cookies();
-    if (kekse.length) melde(`Browser bei ${breite} px`, `Cookies: ${kekse.map((k) => k.name).join(", ")}`);
-    await kontext.close();
+    const cookies = await context.cookies();
+    if (cookies.length) report(`Browser at ${width} px`, `Cookies: ${cookies.map((k) => k.name).join(", ")}`);
+    await context.close();
   }
-  await pruefeWeiterleitungen(browser);
+  await checkRedirects(browser);
 } finally {
   await browser.close();
 }
-await pruefeLinks();
+await checkLinks();
 
-console.log(`Klicktest: ${seiten.length} Seiten bei ${BREITEN.join(" und ")} px, ${rechner.length} Rechner mit ${zaehler.auswertungen} Auswertungen, ${zaehler.links} Links, ${zaehler.sprungziele} Sprungziele und ${zaehler.weiterleitungen} Weiterleitungen.`);
-if (fehler.length) {
-  // gleiche Meldungen zusammenfassen
-  const nachText = new Map();
-  for (const { ort, text } of fehler) nachText.set(text, [...(nachText.get(text) ?? []), ort]);
-  console.error(`\n${fehler.length} Fehler, ${nachText.size} verschiedene:`);
-  for (const [text, orte] of nachText) {
-    const wo = orte.length > 3 ? `${orte.slice(0, 3).join("; ")} und ${orte.length - 3} weitere` : orte.join("; ");
-    console.error(`- ${text}\n    ${wo}`);
+console.log(`Click test: ${pages.length} pages at ${WIDTHS.join(" and ")} px, ${calculators.length} calculators with ${counter.evaluations} evaluations, ${counter.links} links, ${counter.anchors} link targets, and ${counter.redirects} redirects.`);
+if (errors.length) {
+  // combine identical messages
+  const byText = new Map();
+  for (const { place, text } of errors) byText.set(text, [...(byText.get(text) ?? []), place]);
+  console.error(`\n${errors.length} errors, ${byText.size} different:`);
+  for (const [text, places] of byText) {
+    const where = places.length > 3 ? `${places.slice(0, 3).join("; ")} and ${places.length - 3} more` : places.join("; ");
+    console.error(`- ${text}\n    ${where}`);
   }
   process.exit(1);
 }
-console.log("Keine Fehler.");
+console.log("No errors.");

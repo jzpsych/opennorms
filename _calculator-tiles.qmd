@@ -1,73 +1,73 @@
-:::: {.kacheln}
+:::: {.tiles}
 
-::: {.kachel}
+::: {.tile}
 ### [PID-5](/calculators/pid5.qmd)
-[Persönlichkeitsmerkmale nach DSM-5 und ICD-11: PID-5, PID-5-SF, PID5BF+M, PID-5-BF]{.was}
+[Persönlichkeitsmerkmale nach DSM-5 und ICD-11: PID-5, PID-5-SF, PID5BF+M, PID-5-BF]{.measures}
 
 **Normen:** bayesianische Bevölkerungsnormen, Zimmermann et al. (2026)\
 **Bezugsgruppen:** gesamt, Geschlecht und Alter, altersgenau
 
-[mit Intervall]{.marke}
+[mit Intervall]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [IPO-16](/calculators/ipo16.qmd)
-[Persönlichkeitsorganisation, 16 Items]{.was}
+[Persönlichkeitsorganisation, 16 Items]{.measures}
 
 **Normen:** Zimmermann et al. (2015), publiziert und mit normpipe; gemeinsame Metrik\
 **Bezugsgruppen:** Geschlecht und Alter; gesamt
 
-[Intervall bei normpipe]{.marke} [Intervall bei gemeinsamer Metrik]{.marke}
+[Intervall bei normpipe]{.tag} [Intervall bei gemeinsamer Metrik]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [LPFS-BF 2.0](/calculators/lpfs-bf.qmd)
-[Funktionsniveau der Persönlichkeit, 12 Items]{.was}
+[Funktionsniveau der Persönlichkeit, 12 Items]{.measures}
 
 **Normen:** Spitzer et al. (2021); gemeinsame Metrik\
 **Bezugsgruppen:** gesamt, Geschlecht, Geschlecht und Alter
 
-[Intervall bei gemeinsamer Metrik]{.marke}
+[Intervall bei gemeinsamer Metrik]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [SEFP-S](/calculators/sefp-s.qmd)
-[Funktionsniveau der Persönlichkeit, 80 Items]{.was}
+[Funktionsniveau der Persönlichkeit, 80 Items]{.measures}
 
 **Normen:** gemeinsame Metrik, Zimmermann et al. (2020)\
 **Bezugsgruppen:** gesamt
 
-[mit Intervall]{.marke}
+[mit Intervall]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [SASPD](/calculators/saspd.qmd)
-[Schweregrad von Persönlichkeitsstörungen, 9 Items]{.was}
+[Schweregrad von Persönlichkeitsstörungen, 9 Items]{.measures}
 
 **Normen:** gemeinsame Metrik, Zimmermann et al. (2020)\
 **Bezugsgruppen:** gesamt
 
-[mit Intervall]{.marke}
+[mit Intervall]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [PDS-ICD-11](/calculators/pds-icd11.qmd)
-[Schweregrad von Persönlichkeitsstörungen nach ICD-11, 14 Items]{.was}
+[Schweregrad von Persönlichkeitsstörungen nach ICD-11, 14 Items]{.measures}
 
 **Normen:** Zimmermann et al. (2023), deskriptiv und modellbasiert, vorläufig\
 **Bezugsgruppen:** gesamt, Alter
 
-[Intervall bei modellbasierten Normen]{.marke}
+[Intervall bei modellbasierten Normen]{.tag}
 :::
 
-::: {.kachel}
+::: {.tile}
 ### [RFQ-6](/calculators/rfq.qmd)
-[Mentalisieren, 6 Items]{.was}
+[Mentalisieren, 6 Items]{.measures}
 
 **Normen:** Spitzer et al. (2021), Prozentränge\
 **Bezugsgruppen:** gesamt, Geschlecht
 
-[ohne Intervall]{.marke .marke-aus}
+[ohne Intervall]{.tag .tag-off}
 :::
 
 ::::

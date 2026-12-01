@@ -1,17 +1,17 @@
 ---
 title: "Interpersonal Sensitivities Circumplex"
 subtitle: "ISC-G, deutsche Adaption"
-kuerzel: "ISC-G"
-art: "Adaption"
-sprachen: "Deutsch"
-normen: "keine hinterlegt"
-bereich: "Beziehungsmuster"
+abbreviation: "ISC-G"
+origin: "Adaption"
+languages: "Deutsch"
+norms: "keine hinterlegt"
+area: "Beziehungsmuster"
 description: "Selbstbericht über als aversiv erlebtes Verhalten anderer Menschen."
 ---
 
 Der ISC-G erfasst, wie sehr es Menschen stört, wenn andere sich auf bestimmte Weise verhalten, etwa dominant, unterwürfig, abweisend oder übermäßig zugewandt. Er beruht auf dem Interpersonal Sensitivities Circumplex (ISC; Hopwood et al., 2011), der diese Empfindlichkeiten im interpersonalen Kreismodell mit den Achsen Dominanz (Agency) und Zugewandtheit (Communion) anordnet. Weil die direkt übersetzten Items des Originals in einer Pilotstudie nicht gut funktionierten, ist die deutsche Fassung eine Adaption mit überarbeiteten und neuen Items. An Entwicklung und Validierung nahmen insgesamt 1.519 Personen teil; eine der Stichproben enthielt auch Fremdurteile (Müller et al., 2024).
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Adaption des ISC. Die Übersetzung wurde rückübersetzt und vom Erstautor des Originals freigegeben und danach überarbeitet</td></tr>
 <tr><th>Aufbau</th><td>40 Items in acht Oktantenskalen mit je fünf Items; 22 Items direkt übersetzt, 11 überarbeitet, 7 neu</td></tr>
 <tr><th>Antwortformat</th><td>achtstufig: „überhaupt nicht / nie“ (1), „sehr wenig / sehr selten“ (2), „wenig / manchmal“ (3), „etwas / ab und zu“ (4), „einigermaßen / öfter“ (5), „ziemlich / häufig“ (6), „sehr / meistens“ (7), „extrem / immer“ (8). Jedes Item ergänzt den Satzanfang „Es stört mich, wenn jemand …“</td></tr>

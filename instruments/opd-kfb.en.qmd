@@ -1,11 +1,11 @@
 ---
 title: "OPD Conflict Questionnaire"
 subtitle: "OPD-KFB (OPD-Konfliktfragebogen), German version (OPD-KF in the article)"
-kuerzel: "OPD-KFB"
-art: "Original development"
-sprachen: "German"
-normen: "None available"
-bereich: "Conflicts"
+abbreviation: "OPD-KFB"
+origin: "Original development"
+languages: "German"
+norms: "None available"
+area: "Conflicts"
 description: "Self-report measure of psychodynamic conflicts according to Operationalized Psychodynamic Diagnosis."
 ---
 
@@ -19,7 +19,7 @@ The OPD Conflict Questionnaire assesses by self-report how people cope with unco
 **Short form.** A short form of the OPD Conflict Questionnaire is now available. This page describes the original version with 66 items.
 :::
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Type</th><td>Developed by the group of authors based on the OPD</td></tr>
 <tr><th>Structure</th><td>66 items in 13 scales: active and passive mode for the conflicts dependency vs. individuation, submission vs. control, care vs. autarky, self-worth, guilt, and the oedipal conflict, plus the defended perception of conflicts and feelings. Not enough suitable items were found for the identity conflict</td></tr>
 <tr><th>Response format</th><td>Five-point, from “trifft gar nicht zu” [not true at all] to “trifft völlig zu” [completely true]</td></tr>

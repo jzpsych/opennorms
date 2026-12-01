@@ -1,20 +1,20 @@
 ---
 title: "Personality Disorder Severity ICD-11"
 subtitle: "PDS-ICD-11, deutsche Version"
-kuerzel: "PDS-ICD-11"
-art: "Übersetzung"
-sprachen: "Deutsch"
-normen: "vorläufige Normen, auch modellbasiert mit Intervall"
-bereich: "Persönlichkeitsfunktionsniveau"
-rechner: "pds-icd11"
+abbreviation: "PDS-ICD-11"
+origin: "Übersetzung"
+languages: "Deutsch"
+norms: "vorläufige Normen, auch modellbasiert mit Intervall"
+area: "Persönlichkeitsfunktionsniveau"
+calculator: "pds-icd11"
 description: "Kurzskala zum Schweregrad von Persönlichkeitsstörungen nach ICD-11."
 ---
 
 Die PDS-ICD-11 (Bach et al., 2021) erfasst den Schweregrad einer Persönlichkeitsstörung so, wie die ICD-11 ihn beschreibt. Die 14 Items betreffen Beeinträchtigungen im Selbst (vier Items), in Beziehungen (vier Items), in der Regulation von Emotionen und Kognitionen (je ein Item) und im Verhalten (drei Items) sowie die allgemeine psychosoziale Beeinträchtigung (ein Item). Zu jedem Item wählt die Person aus bis zu fünf Beschreibungen die zutreffendste. Die deutsche Version wurde in einer Bevölkerungsstichprobe (*N* = 1.228) mit nominalen Antwortmodellen geprüft; das vorgesehene Auswertungsschema bestätigte sich mit wenigen Abweichungen (Zimmermann et al., 2023).
 
-[Normwert berechnen](../calculators/pds-icd11.qmd){.btn .btn-primary .knopf-rechner}
+[Normwert berechnen](../calculators/pds-icd11.qmd){.btn .btn-primary .calculator-button}
 
-<table class="steckbrief">
+<table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung, von drei Autorinnen und Autoren der Studie übersetzt (laut Fragebogen Johannes Zimmermann, Leon P. Wendt und Sascha Müller), unabhängig rückübersetzt und von den Originalautoren freigegeben</td></tr>
 <tr><th>Aufbau</th><td>14 Items, davon 10 bipolar (die Extreme beschreiben entgegengesetzte Formen der Beeinträchtigung) und 4 unipolar</td></tr>
 <tr><th>Antwortformat</th><td>Auswahl der zutreffendsten von bis zu fünf Beschreibungen</td></tr>

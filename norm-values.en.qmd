@@ -4,15 +4,15 @@ subtitle: "Which types of point values and intervals the norm calculators report
 description: "Linear and area-transformed T scores, cumulative and midpoint percentile ranks, model-based estimates of the true score, confidence intervals, and integrated intervals: how the norms of the calculators differ."
 ---
 
-Each set of norms determines two things: how its **point value** is derived and which **interval** it reports with it, if any. If you want a different type of norm value, choose a different set of norms in the calculator, provided one is available for the instrument. Which set of norms uses which type is shown in the [overview](#uebersicht) at the end of this page and in every calculator under “About these norms.”
+Each set of norms determines two things: how its **point value** is derived and which **interval** it reports with it, if any. If you want a different type of norm value, choose a different set of norms in the calculator, provided one is available for the instrument. Which set of norms uses which type is shown in the [overview](#overview) at the end of this page and in every calculator under “About these norms.”
 
-## Point values {#punktwerte}
+## Point values {#point-values}
 
 The point value assigns a norm value to a raw score: in the calculators, a T score (mean 50, standard deviation 10) and, where it can be determined, a percentile rank. Four approaches are common.
 
-:::: {.normarten}
+:::: {.norm-types}
 
-::: {.normart}
+::: {.norm-type}
 ### Linear T scores
 
 T = 50 + 10 · (x − M) / SD, with the mean M and the standard deviation SD of the norm sample. The shape of the raw score distribution is preserved. If it is skewed, the same T score does not correspond to the same rarity on different scales.
@@ -21,7 +21,7 @@ T = 50 + 10 · (x − M) / SD, with the mean M and the standard deviation SD of 
 **On this site:** currently no set of norms.
 :::
 
-::: {.normart}
+::: {.norm-type}
 ### T scores from the cumulative frequency distribution
 
 The percentile rank is the proportion of the norm sample with the same or a lower raw score: PR = P(X ≤ x). The T score is the value of the normal distribution at this percentile rank, T = 50 + 10 · Φ⁻¹(PR) (area transformation). The highest observed raw score receives a percentile rank of 100; the T score is capped there, at T&nbsp;87.2 in the PID-5 tables.
@@ -30,7 +30,7 @@ The percentile rank is the proportion of the norm sample with the same or a lowe
 **On this site:** published norms of the IPO-16, LPFS-BF 2.0, and PDS-ICD-11 (descriptive); PID-5 norms (preprint, version 2).
 :::
 
-::: {.normart}
+::: {.norm-type}
 ### T scores from midpoint percentile ranks
 
 People with the same raw score count half: PR = P(X < x) + ½ · P(X = x) (Lienert & Raatz, 1998). As above, the T score follows via the normal distribution. The mean percentile rank of the norm sample is then exactly 50, and no observed raw score receives a percentile rank of 0 or 100. Compared with the cumulative variant, the values are lower, most clearly for raw scores that many people have.
@@ -39,7 +39,7 @@ People with the same raw score count half: PR = P(X < x) + ½ · P(X = x) (Liene
 **On this site:** IPO-16 (norms computed with normpipe). Midpoint percentile ranks are the default of [normpipe](https://github.com/jzpsych/normpipe); sets of norms from normpipe adopt the convention of their table.
 :::
 
-::: {.normart}
+::: {.norm-type}
 ### Model-based estimate of the true score
 
 An item response theory measurement model estimates the trait level from the responses, usually as the expected value of the posterior distribution (EAP). The T score refers to the distribution of the trait in the reference group, not to that of the raw scores. The estimate pulls extreme values toward the mean, the more so the less precisely the questionnaire measures.
@@ -54,13 +54,13 @@ Instead of T scores, some tables list the raw scores that correspond to fixed pe
 
 **Example of the difference between cumulative and midpoint percentile ranks.** On the PID-5-BF, about one in nine people in the general population has the lowest raw score of 0 on the Detachment scale (11.1%). With cumulative percentile ranks, this score receives a percentile rank of 11 and T&nbsp;37.8; with midpoint percentile ranks, a percentile rank of about 6 and T&nbsp;34.1.
 
-## Intervals {#intervalle}
+## Intervals {#intervals}
 
 An interval shows how precisely a person's score is determined. Most published norm tables report none. Even then, the score is only an estimate, and for short forms the uncertainty is large.
 
-:::: {.normarten}
+:::: {.norm-types}
 
-::: {.normart}
+::: {.norm-type}
 ### Confidence interval around the estimated true score
 
 Range for the person's true score. It accounts for the measurement error of the questionnaire; the norm values are treated as fixed. It is centered on the estimated true score, which lies closer to the mean of the reference group than the observed score. Classically, the true score is estimated from the reliability (regression estimate); in model-based approaches, as the EAP estimate with its standard error.
@@ -68,7 +68,7 @@ Range for the person's true score. It accounts for the measurement error of the 
 **On this site:** common metric (T ± 1.96 standard errors), PDS-ICD-11 (model-based, limits from Table S6); selectable for sets of norms from normpipe (interval with fixed norm values).
 :::
 
-::: {.normart}
+::: {.norm-type}
 ### Integrated interval
 
 Like the confidence interval, but it also includes the uncertainty of the norm values, which are estimated from a sample. Computed with Bayesian methods, it is a credible interval: The true score lies within it with 95% probability. It is wider than the confidence interval, especially in small reference groups and for rare raw scores.
@@ -85,7 +85,7 @@ Two further intervals are not reported by the calculators:
 
 The supplement to Zimmermann et al. (2026) describes these distinctions in more detail.
 
-## Why a T score can fall outside its interval {#ausserhalb}
+## Why a T score can fall outside its interval {#outside-interval}
 
 For T scores from the frequency distribution, the point value describes the observed raw score, whereas the interval describes the true score. Because extreme observed scores partly reflect measurement error, the true score is expected to lie closer to the mean. The interval is therefore shifted toward the mean, and for very high or very low raw scores the T score can fall outside it. This is not an error.
 
@@ -93,7 +93,7 @@ Example from the PID-5 norms (PID-5-BF, general population): A mean score of 1.8
 
 For model-based norm values, this does not occur, because the point value and the interval both refer to the estimated true score.
 
-## Further differences between sets of norms {#weitere}
+## Further differences between sets of norms {#further-differences}
 
 - **Reference group:** general population, women and men, age groups, or both. With age groups, the norm value jumps at the group boundaries. Continuous-age norms weight neighboring years of age and avoid these jumps; the PID-5 calculator offers them.
 - **Counted or estimated:** Published tables count the frequencies in the norm sample. Bayesian methods such as normpipe estimate the raw score distribution of each reference group and report the median of this estimate; its uncertainty enters the integrated interval.
@@ -101,9 +101,9 @@ For model-based norm values, this does not occur, because the point value and th
 - **Norm scale:** The calculators report T scores. z scores, IQ scores, stanines, and stens are conversions of the same standard scores; normpipe can output them.
 - **Reference values:** The classification as mildly, moderately, and severely elevated from T&nbsp;60, 65, and 70 applies to all T scores. Where an interval is available, it says more than the point value.
 
-## Overview of the norms {#uebersicht}
+## Overview of the norms {#overview}
 
-::: {.uebersicht}
+::: {.overview}
 [IPO-16](calculators/ipo16.qmd)
 :   Published norms, Zimmermann et al. (2015): cumulative frequency distribution, no interval
 :   Common metric, Zimmermann et al. (2020): model-based, confidence interval
@@ -130,9 +130,9 @@ For model-based norm values, this does not occur, because the point value and th
 :   Common metric, Zimmermann et al. (2020): model-based, confidence interval
 :::
 
-## References {#literatur}
+## References {#references}
 
-::: {.literatur}
+::: {.references}
 Lienert, G. A., & Raatz, U. (1998). *Testaufbau und Testanalyse* (6th ed.). Beltz, Psychologie Verlags Union.
 
 Zimmermann, J. (2026). *normpipe: Population-referenced norms with two layers of uncertainty for any questionnaire* \[R package\]. <https://github.com/jzpsych/normpipe>

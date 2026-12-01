@@ -10,14 +10,14 @@ listing:
     - "instruments/*.qmd"
     - "!instruments/*.en.qmd"
   template: _listing-instruments.ejs
-  sort: "kuerzel"
-  fields: [title, kuerzel, bereich, art, sprachen, normen, rechner]
+  sort: "abbreviation"
+  fields: [title, abbreviation, area, origin, languages, norms, calculator]
   page-size: 100
 ---
 
-::: {.seite-breit}
+::: {.page-wide}
 Jede Instrumentenseite beschreibt Aufbau, Auswertung und Normen eines Verfahrens und nennt Materialien, Zitation und Rechte. Mit den Filtern finden Sie Instrumente nach Bereich oder mit Normrechner.
 
-::: {#instrumentenliste}
+::: {#instrument-list}
 :::
 :::
