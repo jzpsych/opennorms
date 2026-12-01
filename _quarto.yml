@@ -1,7 +1,7 @@
 project:
   type: website
   output-dir: _site
-  # nur die Seiten rendern, nicht README.md oder LIZENZEN.md; die englischen
+  # nur die Seiten rendern, nicht README.md, LICENSE.md oder docs/; die englischen
   # Schwesterdateien (*.en.qmd) rendert werkzeuge/rendern.py in einem eigenen Lauf
   render:
     - "*.qmd"
@@ -10,12 +10,14 @@ project:
     - "!*.en.qmd"
     - "!instrumente/*.en.qmd"
     - "!rechner/*.en.qmd"
-  # Dateien, die die Rechner zur Laufzeit laden, unverändert mitkopieren
+  # Dateien, die die Rechner zur Laufzeit laden, unverändert mitkopieren. Der
+  # Schrägstrich am Anfang bindet das Muster an den Projektordner; ohne ihn
+  # träfe "daten/**" auch die Rohdaten unter normierung/<instrument>/daten/
   resources:
-    - "js/**"
-    - "daten/**"
-    - "materialien/**"
-    - "assets/og-bild.png"
+    - "/js/**"
+    - "/daten/**"
+    - "/materialien/**"
+    - "/assets/og-bild.png"
   # Quarto-Modul ohne Browserspeicher, siehe Skript
   post-render: werkzeuge/nach_dem_rendern.py
 

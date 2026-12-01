@@ -202,6 +202,14 @@ def nacharbeit():
     return len(de), len(en), paare
 
 
+def ohne_normierung():
+    """Der Ordner normierung/ gehört nicht auf die Website: Lokal liegen dort Rohdaten."""
+    for ordner in (AUSGABE / "normierung", AUSGABE / "en" / "normierung"):
+        if ordner.exists():
+            raise Fehler(f"{ordner} enthält Dateien aus normierung/; die Muster unter "
+                         "resources in _quarto.yml dürfen diesen Ordner nicht treffen.")
+
+
 def main():
     try:
         # fehlende Schwestern melden, bevor die erste Fassung entsteht
@@ -209,6 +217,7 @@ def main():
         rendern(WURZEL)
         n = englisch_rendern()
         de, en, paare = nacharbeit()
+        ohne_normierung()
     except Fehler as e:
         print(f"Fehler: {e}", file=sys.stderr)
         return 1
