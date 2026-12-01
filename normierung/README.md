@@ -1,35 +1,37 @@
-# Normen mit normpipe berechnen
+# Computing norms with normpipe
 
-Dieser Ordner enthält je Instrument, was nötig ist, um aus den Rohdaten einer
-Normstichprobe mit [normpipe](https://github.com/jzpsych/normpipe) Normtabellen
-zu berechnen und als Normgrundlage in den Normrechner zu übernehmen:
+For each instrument, this folder contains what is needed to compute norm tables
+from the raw data of a norm sample with
+[normpipe](https://github.com/jzpsych/normpipe) and to add them to the norm
+calculator as a set of norms:
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `<instrument>/<instrument>.yml` | Konfiguration für normpipe: Items, Skala, Bezugsgruppen, Einstellungen |
-| `<instrument>/normen_berechnen.R` | liest die Rohdaten, bildet die Normstichprobe, prüft sie und ruft normpipe auf |
-| `<instrument>/datengrundlage.md` | Erhebung, Stichprobe, Ausschöpfung, Gewichtung und Variablen |
-| `<instrument>/ergebnis/` | Tabellen des Laufs, aus dem die Normgrundlage im Rechner stammt: `norm_tables.csv`, `reliability.csv`, `run_info.json` |
+| `<instrument>/<instrument>.yml` | configuration for normpipe: items, scale, reference groups, settings |
+| `<instrument>/normen_berechnen.R` | reads the raw data, forms the norm sample, checks it, and calls normpipe |
+| `<instrument>/data-source.md` | survey, sample, response rate, weighting, and variables |
+| `<instrument>/ergebnis/` | tables of the run behind the set of norms in the calculator: `norm_tables.csv`, `reliability.csv`, `run_info.json` |
 
-Rohdaten und Ausgabeordner gehören nicht ins Repository. Rohdaten sind
-Einzeldaten, und auch der Ausgabeordner enthält sie (`reference_scores.rds` und
-`cache/`). `.gitignore` schließt `normierung/*/daten/` und
-`normierung/*/ausgabe/` aus. Nach `ergebnis/` kommen nur die drei genannten
-Dateien; sie enthalten Werte je Bezugsgruppe, keine Einzeldaten.
+Raw data and output folders do not belong in the repository. Raw data are
+individual-level data, and the output folder contains them as well
+(`reference_scores.rds` and `cache/`). `.gitignore` excludes
+`normierung/*/daten/` and `normierung/*/ausgabe/`. Only the three files named
+above go into `ergebnis/`; they contain values per reference group, no
+individual-level data.
 
-## Voraussetzungen
+## Requirements
 
-R ab Version 4.2, normpipe ab Version 1.0.0 und für SPSS-Dateien `haven`:
+R 4.2 or later, normpipe 1.0.0 or later, and `haven` for SPSS files:
 
 ```r
 remotes::install_github("jzpsych/normpipe")
 ```
 
-Mit dem Paket `mirt` kalibriert normpipe das Messmodell damit; ohne `mirt`
-verwendet es seinen eingebauten Schätzer. Welcher Schätzer lief, steht in
-`run_info.json` unter `measurement_engine`. Die Ergebnisse unter `ergebnis/`
-sind mit `mirt` gerechnet. `jsonlite` wird für den Vergleich mit
-den publizierten Tabellen und für die JSON-Ausgabe gebraucht.
+With the package `mirt` installed, normpipe calibrates the measurement model
+with it; without `mirt` it uses its built-in estimator. `run_info.json` records
+which estimator ran under `measurement_engine`. The results under `ergebnis/`
+were computed with `mirt`. `jsonlite` is needed for the comparison with the
+published tables and for the JSON output.
 
 ## IPO-16
 
@@ -37,65 +39,63 @@ den publizierten Tabellen und für die JSON-Ausgabe gebraucht.
 Rscript normierung/ipo16/normen_berechnen.R
 ```
 
-Ohne Angabe liest das Skript `normierung/ipo16/daten/R21_BENECKE.SAV`; ein
-erstes Argument nennt eine andere SPSS- oder CSV-Datei. Was die Erhebung und
-ihre Gewichte ausmacht, beschreibt [`ipo16/datengrundlage.md`](ipo16/datengrundlage.md).
+By default the script reads `normierung/ipo16/daten/R21_BENECKE.SAV`; a first
+argument names another SPSS or CSV file. The survey and its weights are
+described in [`ipo16/data-source.md`](ipo16/data-source.md).
 
-Das Skript
+The script
 
-1. bildet die Normstichprobe von Zimmermann et al. (2015): Personen mit
-   höchstens zwei fehlenden Antworten (*N* = 2.502; 1.330 Frauen, 1.172 Männer),
-2. prüft, dass sie die publizierten Normtabellen ergibt: Die T-Werte aus der
-   ungewichteten kumulativen Häufigkeitsverteilung je Geschlecht und
-   Altersgruppe stimmen mit allen 486 Werten in `daten/normen/ipo16.json`
-   überein,
-3. berechnet mit normpipe Normwerte für die zwölf Gruppen nach Geschlecht und
-   Alter, für die Gesamtstichprobe und altersgenau je Geschlecht.
+1. forms the norm sample of Zimmermann et al. (2015): persons with at most two
+   missing responses (*N* = 2,502; 1,330 women, 1,172 men),
+2. checks that it yields the published norm tables: The T scores from the
+   unweighted cumulative frequency distribution per gender and age group match
+   all 486 values in `daten/normen/ipo16.json`,
+3. computes norm values with normpipe for the twelve groups by gender and age,
+   for the total sample, and by year of age for each gender.
 
-Der IPO-16-Mittelwert wird wie in der Publikation aus den beantworteten Items
-gebildet, wenn höchstens zwei fehlen. Voreingestellt sind das Umfragegewicht,
-die Prozentrangmitte und 1.000 Bootstrap-Ziehungen. Die publizierten Tabellen
-sind ungewichtet berechnet; mit dem Gewicht beziehen sich die Normen auf die
-Bevölkerung ab 14 Jahren, wie sie der Mikrozensus nach Haushaltsgröße, Alter,
-Geschlecht und Bundesland beschreibt.
+As in the publication, the IPO-16 mean is formed from the answered items when
+at most two are missing. The defaults are the survey weight, midpoint
+percentile ranks, and 1,000 bootstrap draws. The published tables were computed
+without weights; with the weight, the norms refer to the population aged 14 and
+over as the Mikrozensus (the German microcensus) describes it by household
+size, age, gender, and federal state.
 
-| Option | Wirkung |
+| Option | Effect |
 |---|---|
-| `--ungewichtet` | rechnet ohne das Umfragegewicht (Variable `gewicht`) |
-| `--kumulativ` | Prozentrang als P(X ≤ x) wie in den publizierten Tabellen |
-| `--schnell` | 100 Bootstrap-Ziehungen, zum Ausprobieren |
-| `--nur-pruefen` | nur Schritt 1 und 2 |
+| `--ungewichtet` | computes without the survey weight (variable `gewicht`) |
+| `--kumulativ` | percentile rank as P(X ≤ x), as in the published tables |
+| `--schnell` | 100 bootstrap draws, for trying out |
+| `--nur-pruefen` | steps 1 and 2 only |
 
-Ein zweites Argument nennt den Ausgabeordner (Voreinstellung
+A second argument names the output folder (default
 `normierung/ipo16/ausgabe`).
 
-### Ausgabe
+### Output
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `norm_tables.csv` | je Bezugsgruppe und Mittelwert: Prozentrang und T-Wert mit Normband, Intervall bei festen Normwerten (`T_cond_lo`, `T_cond_hi`), integriertes Intervall (`T_int_lo`, `T_int_hi`), effektive Gruppengröße |
-| `norm_tables_continuous.csv` | Normen je Geschlecht und Lebensjahr |
-| `compact/`, `json/` | kompakte Tabellen und JSON-Normdatei |
-| `reliability.csv` | marginale Reliabilität des Messmodells |
-| `run_info.json` | Versionen und Einstellungen des Laufs |
+| `norm_tables.csv` | per reference group and mean: percentile rank and T score with norm band, interval with fixed norm values (`T_cond_lo`, `T_cond_hi`), integrated interval (`T_int_lo`, `T_int_hi`), effective group size |
+| `norm_tables_continuous.csv` | norms per gender and year of age |
+| `compact/`, `json/` | compact tables and JSON norm file |
+| `reliability.csv` | marginal reliability of the measurement model |
+| `run_info.json` | versions and settings of the run |
 
-### In den Normrechner übernehmen
+### Adding the norms to the calculator
 
-Das Skript nennt am Ende den Aufruf von `werkzeuge/normpipe_uebernehmen.py`,
-der aus `norm_tables.csv` und `run_info.json` eine Normgrundlage in
-`daten/normen/ipo16.json` einträgt (siehe „Normen aus normpipe übernehmen“ im
-README des Repositorys). Für die Grundlage im Rechner zuerst
-`norm_tables.csv`, `reliability.csv` und `run_info.json` nach
-`normierung/ipo16/ergebnis/` kopieren und das Werkzeug mit diesen Dateien
-aufrufen; `node tests/normen.mjs` prüft dann, dass Rechner und Tabelle
-übereinstimmen. Weicht ein neuer Lauf in Stichprobe oder Einstellungen ab,
-auch die Texte zum IPO-16 anpassen (`rechner/ipo16.qmd`,
-`instrumente/ipo.qmd`, die Übersicht in `normwerte.qmd`, jeweils mit der
-englischen Schwester).
+At the end, the script prints the call of `werkzeuge/normpipe_uebernehmen.py`
+that enters a set of norms in `daten/normen/ipo16.json` from `norm_tables.csv`
+and `run_info.json` (see
+[docs/norm-files.md](../docs/norm-files.md#importing-norms-from-normpipe)). For
+the norms in the calculator, first copy `norm_tables.csv`, `reliability.csv`,
+and `run_info.json` to `normierung/ipo16/ergebnis/` and call the tool with
+these files; `node tests/normen.mjs` then checks that calculator and table
+agree. If a new run differs in sample or settings, also adapt the texts on the
+IPO-16 (`rechner/ipo16.qmd`, `instrumente/ipo.qmd`, the overview in
+`normwerte.qmd`, each with its English sister).
 
-## Weiteres Instrument
+## Another instrument
 
-Ordner anlegen, Konfiguration nach `vignette("instrument-config", package =
-"normpipe")` schreiben und das Skript des IPO-16 als Vorlage nehmen: Spalten
-des Datensatzes, Regel für die Stichprobe, Bezugsgruppen und, wo es publizierte
-Tabellen gibt, den Vergleich damit anpassen.
+Create a folder, write the configuration following
+`vignette("instrument-config", package = "normpipe")`, and use the IPO-16 script
+as a template: Adapt the columns of the data set, the rule for the sample, the
+reference groups, and, where published tables exist, the comparison with them.
