@@ -1,0 +1,23 @@
+---
+title: "Instrumente"
+subtitle: "Eigene Entwicklungen, Übersetzungen und Adaptionen"
+description: "Fünfzehn Verfahren zur Persönlichkeitsdiagnostik mit Steckbrief, Materialien, Normen und Nutzungsbedingungen."
+toc: false
+page-layout: full
+listing:
+  id: instrumentenliste
+  contents:
+    - "instruments/*.qmd"
+    - "!instruments/*.en.qmd"
+  template: _listing-instruments.ejs
+  sort: "kuerzel"
+  fields: [title, kuerzel, bereich, art, sprachen, normen, rechner]
+  page-size: 100
+---
+
+::: {.seite-breit}
+Jede Instrumentenseite beschreibt Aufbau, Auswertung und Normen eines Verfahrens und nennt Materialien, Zitation und Rechte. Mit den Filtern finden Sie Instrumente nach Bereich oder mit Normrechner.
+
+::: {#instrumentenliste}
+:::
+:::

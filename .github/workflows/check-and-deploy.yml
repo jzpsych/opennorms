@@ -31,20 +31,20 @@ jobs:
         with:
           node-version: 22
       - name: Unit tests
-        run: node tests/einheit.mjs
+        run: node tests/unit.mjs
       - name: Published norm tables and item entry
-        run: node tests/normen.mjs
+        run: node tests/norms.mjs
       - name: Import of normpipe norm tables
         run: node tests/normpipe.mjs
       - name: English version of calculators and norm files
-        run: node tests/sprache.mjs
+        run: node tests/i18n.mjs
       - uses: r-lib/actions/setup-r@v2
       - name: Install jsonlite
         run: Rscript -e 'install.packages("jsonlite", repos = "https://cloud.r-project.org")'
       - name: Create reference cases with pid5_platform.R
-        run: Rscript tests/referenz_aus_r.R https://raw.githubusercontent.com/jzpsych/pid5-norms-platform/main/assets/ 600
+        run: Rscript tests/reference_from_r.R https://raw.githubusercontent.com/jzpsych/pid5-norms-platform/main/assets/ 600
       - name: Compare JavaScript with R
-        run: node tests/vergleich_mit_r.mjs
+        run: node tests/compare_with_r.mjs
 
   site:
     runs-on: ubuntu-latest
@@ -54,7 +54,7 @@ jobs:
         with:
           version: 1.8.25
       - name: Build the site (German and English)
-        run: python3 werkzeuge/rendern.py
+        run: python3 tools/render.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -66,7 +66,7 @@ jobs:
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 --directory _site > /dev/null 2>&1 &
           for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8000/ && break; sleep 0.5; done
-          node tests/klicktest.mjs http://127.0.0.1:8000/
+          node tests/site.mjs http://127.0.0.1:8000/
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:

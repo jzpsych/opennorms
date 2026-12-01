@@ -1,0 +1,48 @@
+---
+title: "Skala zur Erfassung des Funktionsniveaus der Persönlichkeit"
+subtitle: "SEFP-S, deutsche Übersetzung der LPFS-SR"
+kuerzel: "SEFP-S"
+art: "Übersetzung"
+sprachen: "Deutsch"
+normen: "gemeinsame Metrik"
+bereich: "Persönlichkeitsfunktionsniveau"
+rechner: "sefp-s"
+description: "Selbstbericht zum Funktionsniveau der Persönlichkeit nach dem Alternativen DSM-5-Modell."
+---
+
+Die SEFP-S ist die deutsche Fassung der Level of Personality Functioning Scale – Self-Report (LPFS-SR; Morey, 2017). Sie beschreibt für die Bereiche Identität, Selbststeuerung, Empathie und Nähe jeweils fünf Stufen der Beeinträchtigung, wie sie Kriterium A des Alternativen DSM-5-Modells für Persönlichkeitsstörungen vorsieht. Mit 80 Items ist sie das umfangreichste der sechs Schweregradmaße, die Zimmermann et al. (2020) auf eine gemeinsame Metrik gebracht haben; in dieser Studie erreichte sie zusammen mit dem PID5BF+ die höchste Messgenauigkeit.
+
+[Normwert berechnen](../calculators/sefp-s.qmd){.btn .btn-primary .knopf-rechner}
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Deutsche Übersetzung der LPFS-SR (Morey, 2017) durch Steffen Müller und Johannes Zimmermann. Sie wurde bisher nur in der Studie zur gemeinsamen Metrik eingesetzt (Zimmermann et al., 2020) und ist entsprechend zu zitieren</td></tr>
+<tr><th>Aufbau</th><td>80 Items zu Identität (23 Items), Selbststeuerung (21), Empathie (16) und Nähe (20); 12 Items beschreiben adaptive Aspekte</td></tr>
+<tr><th>Antwortformat</th><td>vierstufig (1 bis 4): „stimmt überhaupt nicht“, „stimmt ein wenig“, „stimmt weitgehend“, „stimmt voll und ganz“; im Original von „totally false, not at all true“ bis „very true“</td></tr>
+<tr><th>Auswertung</th><td>Im Original ein gewichteter Summenwert; die Itemliste unten nennt für jedes Item den Bereich und das Gewicht (−0,5 bis 3,5, das Gewicht −0,5 tragen die 12 adaptiven Items). Zimmermann et al. (2020) verwenden vereinfacht den Mittelwert aller Items (1 bis 4) mit umgepolten adaptiven Items</td></tr>
+<tr><th>Normen</th><td>keine publizierten Normtabellen; gemeinsame Metrik mit Intervall. <a href="../calculators/sefp-s.html">Normrechner</a></td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
+</table>
+
+## Normwerte
+
+Für die SEFP-S gibt es keine publizierten Normtabellen. Der Rechner verwendet die [gemeinsame Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020, Tabelle S4 im Online-Supplement). Dort entspricht T 50 einem Mittelwert von 1,66 und T 70 einem Mittelwert von 2,90. Zu jedem möglichen Wert nennt die Tabelle einen T-Wert und einen Standardfehler; der Rechner gibt daraus ein ungefähres 95-%-Intervall an (T ± 1,96 Standardfehler). Grundlage ist der ungewichtete Mittelwert mit umgepolten adaptiven Items, nicht der gewichtete Summenwert des Originals.
+
+Der [Normrechner für die SEFP-S](../calculators/sefp-s.qmd) wertet den Mittelwert oder die 80 Itemantworten aus. Bei Itemantworten polt er die adaptiven Items um und nennt zusätzlich die Mittelwerte der vier Bereiche, für die es keine Normen gibt.
+
+## Materialien
+
+- Fragebogen mit Instruktion (PDF, sechs Seiten): [SEFP-S_deutsch.pdf](../materials/sefp-s/SEFP-S_deutsch.pdf)
+- Itemliste mit Bereich, Gewicht und englischem Originalwortlaut je Item (Excel): [SEFP-S_Itemliste.xlsx](../materials/sefp-s/SEFP-S_Itemliste.xlsx)
+
+Zitation der deutschen Fassung: Zimmermann et al. (2020); eine eigene Übersetzungs- oder Validierungsstudie gibt es nicht.
+
+## Literatur
+
+Morey, L. C. (2017). Development and initial evaluation of a self-report form of the DSM-5 Level of Personality Functioning Scale. *Psychological Assessment, 29*(10), 1302–1308.
+
+Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F. (2020). A common metric for self-reported severity of personality disorder. *Psychopathology, 53*(3–4), 168–178. <https://doi.org/10.1159/000507377>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

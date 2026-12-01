@@ -1,8 +1,8 @@
 # Norm files
 
-Every file `daten/normen/<instrument>.json` (`formatversion` 2) describes the
+Every file `data/norms/<instrument>.json` (`formatversion` 2) describes the
 raw score of an instrument and one or more sets of norms. The calculator page
-`rechner/<instrument>.qmd` embeds it with
+`calculators/<instrument>.qmd` embeds it with
 `<div class="normrechner" data-instrument="<instrument>">`.
 
 The keys of the format are German. Every displayed text has an English version
@@ -48,7 +48,7 @@ lower raw score plus half the proportion with the same raw score);
 deviation. The calculator takes the percentile rank in the result from
 `prozentraenge` (normpipe) or calculates it back from the T score through the
 normal distribution; for linear T scores it gives none. The page
-`normwerte.qmd` explains the types.
+`norm-values.qmd` explains the types.
 
 **Table:** `kennwert` (`T` or `PR`), `dezimalen_kennwert`, `bezugsgruppen`
 (reference groups: `gesamt`, `geschlecht`, `alter`, `geschlecht_alter`),
@@ -84,7 +84,7 @@ appears grayed out with the reason.
 
 Published tables are taken over unchanged; the calculator does not interpolate
 but names the neighboring rows where there are gaps. New tables are secured in
-`tests/normen.mjs` with samples from the printed table.
+`tests/norms.mjs` with samples from the printed table.
 
 The factor 7.766 for the common metric is derived from Table S4: Across all 524
 rows, T = 55.684 + 7.766 × theta holds (largest deviation 0.04 due to
@@ -94,13 +94,13 @@ rounding). The standard error in T points is therefore 7.766 × SE(theta).
 
 [normpipe](https://github.com/jzpsych/normpipe) writes the norm tables of a run
 to `norm_tables.csv` and the details of the run to `run_info.json`.
-`werkzeuge/normpipe_uebernehmen.py` turns them into a set of norms:
+`tools/import_normpipe.py` turns them into a set of norms:
 
 ```
-python3 werkzeuge/normpipe_uebernehmen.py <run>/norm_tables.csv <run>/run_info.json \
-    --instrument daten/normen/<instrument>.json --version <version> --skala <scale> \
+python3 tools/import_normpipe.py <run>/norm_tables.csv <run>/run_info.json \
+    --instrument data/norms/<instrument>.json --version <version> --skala <scale> \
     --id <source-id> --zitation "…" --einfuegen
-node tests/normen.mjs
+node tests/norms.mjs
 ```
 
 `--version` and `--skala` select the table from `norm_tables.csv`. The tool
@@ -126,5 +126,5 @@ flags for extrapolated values.
   `--help` lists all options.
 
 How a run is produced from the raw data of a norm sample is shown in the folder
-`normierung/` with the IPO-16 as the example (see
-[normierung/README.md](../normierung/README.md)).
+`norming/` with the IPO-16 as the example (see
+[norming/README.md](../norming/README.md)).

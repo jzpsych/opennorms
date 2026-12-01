@@ -1,0 +1,52 @@
+---
+title: "Reflective Functioning Questionnaire"
+subtitle: "RFQ, German version, with the short scale RFQ-6"
+kuerzel: "RFQ"
+art: "Translation"
+sprachen: "German"
+normen: "Population norms (RFQ-6)"
+bereich: "Mentalizing"
+rechner: "rfq"
+description: "Brief questionnaire on mentalizing; German version with the unidimensional short scale RFQ-6 and percentile ranks."
+---
+
+The RFQ (Fonagy et al., 2016) is intended to assess two forms of impaired mentalizing with eight items (RFQ-8): uncertainty about mental states (RFQ_U, hypomentalizing) and certainty about mental states (RFQ_C, hypermentalizing). In a large sample of the German general population, this two-scale structure was not confirmed; the items essentially reflect a single dimension. Spitzer et al. (2021) therefore recommend a scale of six items (RFQ-6) and report percentile rank norms for it.
+
+::: {.callout-important appearance="simple"}
+**On use.** Because of its psychometric shortcomings, the authors of the German study are very critical of using the RFQ-8 in clinical practice and research, especially for assessing hypermentalizing. The RFQ-6 measures uncertainty about mental states. A more detailed evaluation of validity is provided by Müller et al. (2022). Another instrument from the research group, which assesses certainty about one's own and others' mental states separately, is the [CAMSQ](camsq.qmd).
+:::
+
+[Calculate norm values](../calculators/rfq.qmd){.btn .btn-primary .knopf-rechner}
+
+<table class="steckbrief">
+<tr><th>Type</th><td>German version of the RFQ-8 (Fonagy et al., 2016)</td></tr>
+<tr><th>Structure</th><td>RFQ-8: 8 items. RFQ-6: items 1, 2, 3, 5, 6, and 8; item 7 hardly loaded on the common factor, and item 4 overlaps with item 3 in content and statistically</td></tr>
+<tr><th>Response format</th><td>Seven-point, from 1 (“stimme gar nicht zu” [strongly disagree]) to 7 (“stimme völlig zu” [strongly agree])</td></tr>
+<tr><th>Scoring</th><td>RFQ-6: mean of the responses without recoding (1 to 7); higher scores indicate more uncertainty about mental states. In the original, the responses are recoded differently for RFQ_C and RFQ_U, and four items count toward both scales</td></tr>
+<tr><th>Psychometric properties</th><td>RFQ-6: McDonald's ω = .88</td></tr>
+<tr><th>Norms</th><td>Percentile ranks of the RFQ-6 for the general population, overall and by gender. <a href="../calculators/rfq.html">Norm calculator</a></td></tr>
+<tr><th>Languages</th><td>German</td></tr>
+<tr><th>Rights</th><td>The rights to the original belong to the original authors. According to Spitzer et al. (2021), the German version is freely available on the <a href="https://www.ucl.ac.uk/psychoanalysis/research/reflective-functioning-questionnaire-rfq">RFQ page of University College London</a>; the terms of use stated there apply.</td></tr>
+</table>
+
+## Norm values for the RFQ-6
+
+Table 4 in Spitzer et al. (2021) lists the corresponding RFQ-6 mean score for each percentile rank from 5 to 95, in steps of five. The calculator therefore reports the percentile rank range in which a score lies. Several percentile ranks can have the same score; the calculator then reports the whole range. There is no common metric for the RFQ.
+
+The [RFQ-6 norm calculator](../calculators/rfq.qmd) scores the mean score or the responses to the six items.
+
+## Materials
+
+German version of the questionnaire: on the [RFQ page of University College London](https://www.ucl.ac.uk/psychoanalysis/research/reflective-functioning-questionnaire-rfq).
+
+## References
+
+Fonagy, P., Luyten, P., Moulton-Perkins, A., et al. (2016). Development and validation of a self-report measure of mentalizing: The Reflective Functioning Questionnaire. *PLoS ONE, 11*(7), e0158678. <https://doi.org/10.1371/journal.pone.0158678>
+
+Müller, S., Wendt, L. P., Spitzer, C., Masuhr, O., Back, S. N., & Zimmermann, J. (2022). A critical evaluation of the Reflective Functioning Questionnaire (RFQ). *Journal of Personality Assessment, 104*, 613–627. <https://doi.org/10.1080/00223891.2021.1981346>
+
+Spitzer, C., Zimmermann, J., Brähler, E., Euler, S., Wendt, L. P., & Müller, S. (2021). Die deutsche Version des Reflective Functioning Questionnaire (RFQ): Eine teststatistische Überprüfung in der Allgemeinbevölkerung. *Psychotherapie, Psychosomatik, Medizinische Psychologie, 71*(3–4), 124–131. <https://doi.org/10.1055/a-1234-6317>
+
+## Contact
+
+Questions about use, translations, and adaptations: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

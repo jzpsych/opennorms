@@ -1,0 +1,43 @@
+---
+title: "About Open Norms"
+description: "Purpose, background, and technology of Open Norms, plus norms, normpipe, terms of use, and how to cite."
+---
+
+## Purpose
+
+Open Norms converts raw scores of psychological questionnaires into norm values and discloses what each set of norms is based on: sample, method, reference group, and precision. In addition, it describes fifteen instruments with their literature and, where the rights allow, with the materials themselves.
+
+## Background
+
+Open Norms brings together instruments that Johannes Zimmermann helped develop, translate, or adapt together with the respective coauthors. He is Professor of Personality Psychology at the University of Kassel ([profile](https://www.uni-kassel.de/fb01/institute/institut-fuer-psychologie/fachgebiete/differentielle-psychologie/prof-dr-johannes-zimmermann.html)) and the provider of this website.
+
+## What the calculators are for
+
+The calculators implement published norm tables and norm models digitally. They serve research, teaching, and the expert interpretation of test results by professionals. They do not make diagnoses, do not give treatment recommendations, and do not replace a clinical assessment. Where a set of norms provides intervals, the calculator displays them; then interpret the interval, not just the point value. Most published norm tables contain no intervals, but even there a single score is only an estimate.
+
+## Norms
+
+An instrument can have several sets of norms: distribution-based norm tables from the validation articles, model-based norms, the [common metric](https://www.common-metrics.org/) for the severity of personality disorder, and Bayesian norms. The calculator lets you choose, describes each set with its sample, method, reference groups, and source, and names it in the result. Which types of point values and intervals exist and which set of norms uses which is explained on the page [Norm values and intervals](norm-values.qmd).
+
+## normpipe
+
+New norms are computed with [normpipe](https://github.com/jzpsych/normpipe), an open R package. It generalizes the method used to compute the PID-5 norms to other instruments: From the raw data of a norm sample, it estimates norm tables for freely selectable reference groups, each with intervals. The calculators adopt these tables directly, with percentile ranks and the integrated interval, which combines measurement error and the uncertainty of the norm values. The configuration and script of such a norm computation are in the [repository of this site](https://github.com/jzpsych/opennorms/tree/main/norming), currently for the IPO-16.
+
+## Terms of use
+
+- **Own instruments:** The terms are stated on the respective instrument page.
+- **Translated and adapted instruments:** The rights to the original belong to the original authors. Where a version is freely available, the instrument page names the source.
+- **Norm tables:** The PID-5 norms are licensed under CC BY 4.0. The other norm values come from the journal articles named on the instrument pages; the rights to these articles belong to the publishers. Please cite the source given in every case.
+- **Program code:** MIT License. The [code](https://github.com/jzpsych/opennorms) is public and may be reused in other applications.
+
+## How to cite
+
+Please cite the instrument and, if you report norm values, the norm source and the reference group used. The calculator's report contains both, plus the version of the calculator, for example: Open Norms, LPFS-BF 2.0 norm calculator, version 1.1.0 (opennorms.org).
+
+## Technology and testing
+
+The pages are static; there is no database and there are no user accounts. The calculators run as JavaScript in the browser, and entries never leave the device. The PID-5 calculator is automatically compared with the R scoring on which the published norms are based. The other norm tables were transcribed from the articles and are automatically checked against values read directly from the printed tables. Before every release, an automated test opens all calculator pages, scores example values, and checks the pages for accessibility. Source code, norm files, and tests are publicly available on [GitHub](https://github.com/jzpsych/opennorms).
+
+## Contact
+
+Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

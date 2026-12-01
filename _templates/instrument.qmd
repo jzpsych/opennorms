@@ -1,0 +1,45 @@
+---
+# Vorlage für eine neue Instrumentenseite: nach instruments/<kuerzel>.qmd kopieren.
+# title, kuerzel, bereich, art, sprachen, normen und rechner erscheinen in der
+# Instrumentenliste; bereich speist den Filter „Bereich“.
+title: "Vollständiger Name des Instruments"
+subtitle: "KÜRZEL, Fassung"
+kuerzel: "KÜRZEL"
+art: "Eigenentwicklung"          # Eigenentwicklung | Übersetzung | Adaption
+sprachen: "Deutsch"
+normen: "keine hinterlegt"       # z. B. "Bevölkerungsnormen, gemeinsame Metrik"
+bereich: "Persönlichkeitsfunktionsniveau"   # einer der Bereiche der Instrumentenliste
+# rechner: "kuerzel"             # nur mit Rechner: Name von data/norms/<kuerzel>.json
+description: "Ein Satz dazu, was das Instrument erfasst."
+---
+
+Zwei bis drei Sätze: was das Verfahren erfasst, für wen es gedacht ist, worauf es beruht.
+
+<!-- nur mit Rechner:
+[Normwert berechnen](../calculators/<kuerzel>.qmd){.btn .btn-primary .knopf-rechner}
+-->
+
+<table class="steckbrief">
+<tr><th>Art</th><td>…</td></tr>
+<tr><th>Aufbau</th><td>Itemzahl, Skalen</td></tr>
+<tr><th>Antwortformat</th><td>…</td></tr>
+<tr><th>Auswertung</th><td>Summen- oder Mittelwerte, Wertebereich</td></tr>
+<tr><th>Kennwerte</th><td>Reliabilität, Struktur, Validität in Stichworten</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt</td></tr>
+<tr><th>Sprachen</th><td>…</td></tr>
+<tr><th>Rechte</th><td>Eigene Instrumente: Lizenz oder Bedingungen. Übersetzungen und Adaptionen: Die Rechte am Original liegen bei den Originalautorinnen und -autoren.</td></tr>
+</table>
+
+## Normwerte
+
+Nur mit Normen: Grundlage, Stichprobe, Bezugsgruppen, Fundstelle; mit Rechner ein Satz mit Link auf die Rechnerseite.
+
+## Materialien
+
+- Fragebogen (PDF): [KÜRZEL_deutsch.pdf](../materials/<kuerzel>/KÜRZEL_deutsch.pdf)
+
+## Literatur
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

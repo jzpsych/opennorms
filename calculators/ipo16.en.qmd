@@ -1,0 +1,23 @@
+---
+title: "IPO-16: Calculate norm values"
+subtitle: "Inventory of Personality Organization, 16-item short form"
+description: "Norm values for the IPO-16: population-representative norms by gender and age, published or computed with normpipe, and the common metric."
+toc: false
+css: ../assets/calculator.css
+---
+
+::: {.pr-nicht-drucken}
+The calculator relates the IPO-16 mean score or the 16 item responses to the population-representative norms by gender and age (Zimmermann et al., 2015), to the [common metric](https://www.common-metrics.org/) for the severity of personality disorder (Zimmermann et al., 2020), or to norms computed with [normpipe](https://github.com/jzpsych/normpipe) from the same norm sample. You get a T score with its percentile rank, with a 95% interval for the common metric and the norms from normpipe, and a report to print or save as PDF.
+
+{{< include _notes.qmd >}}
+
+The questionnaire, scoring, and literature are on the [IPO page](../instruments/ipo.qmd).
+:::
+
+```{=html}
+<div class="normrechner rechner" data-instrument="ipo16">
+  <p>The calculator is loading …</p>
+  <noscript><p>The calculator requires JavaScript. All calculations take place in your browser.</p></noscript>
+</div>
+<script type="module" src="../js/norm-calculator.js"></script>
+```

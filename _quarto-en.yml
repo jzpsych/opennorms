@@ -1,4 +1,4 @@
-# English version, rendered by werkzeuge/rendern.py into _site/en/;
+# English version, rendered by tools/render.py into _site/en/;
 # shared settings are in _quarto.yml
 lang: en
 
@@ -11,19 +11,19 @@ website:
   navbar:
     logo-alt: "Home"
     left:
-      - href: rechner/index.qmd
+      - href: calculators/index.qmd
         text: Calculators
-      - href: instrumente.qmd
+      - href: instruments.qmd
         text: Instruments
-      - href: ueber.qmd
+      - href: about.qmd
         text: About
   page-footer:
     left: "Open Norms · Johannes Zimmermann"
     right:
       - text: Legal notice
-        href: impressum.qmd
+        href: legal-notice.qmd
       - text: Privacy
-        href: datenschutz.qmd
+        href: privacy.qmd
 
 format:
   html:

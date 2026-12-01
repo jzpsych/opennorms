@@ -1,0 +1,37 @@
+---
+title: "Beziehungsmuster-Q-Sort"
+subtitle: "OPD-BQS, deutschsprachige Version"
+kuerzel: "OPD-BQS"
+art: "Eigenentwicklung"
+sprachen: "Deutsch"
+normen: "keine hinterlegt"
+bereich: "Beziehungsmuster"
+description: "Selbsteinschätzung dysfunktionaler Beziehungsmuster auf Grundlage der Operationalisierten Psychodynamischen Diagnostik."
+---
+
+Der Beziehungsmuster-Q-Sort ist ein Kartensortierverfahren. Die Person schätzt damit ein, welche dysfunktionalen Verhaltensweisen sie bei anderen und bei sich selbst als typisch erlebt. Die 32 Items beruhen auf der Beziehungsachse der Operationalisierten Psychodynamischen Diagnostik (OPD) und wurden für Laien alltagssprachlich umformuliert. Die Selbsteinschätzungsversion (BQS-A) wurde in drei Stichproben mit zusammen 170 Personen geprüft (Zimmermann et al., 2014). Eine Version für die Fremdbeurteilung auf Grundlage eines OPD-Interviews (BQS-B) ist beschrieben, aber nicht Gegenstand dieser Validierung.
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Eigenentwicklung auf Grundlage der OPD-Beziehungsachse; englisch: Maladaptive Interpersonal Patterns Q-Sort (MIPQS)</td></tr>
+<tr><th>Aufbau</th><td>32 Items im Kartenformat, zweimal sortiert: zuerst für das Verhalten anderer, dann für das eigene Verhalten</td></tr>
+<tr><th>Durchführung</th><td>Die Karten werden frei auf neun Stapel von „am typischsten“ bis „am untypischsten“ verteilt und dann innerhalb der Stapel in eine vollständige Rangfolge gebracht. Standardisiert, mit Anleitung durch eine Versuchsleitung</td></tr>
+<tr><th>Auswertung</th><td>Ausmaß der Probleme: Zahl der Items in den drei eher typischen Stapeln. Nähe und Macht: je 10 Items, die Rangplätze werden normalverteilt skaliert, sodass die Enden der Rangfolge stärker zählen</td></tr>
+<tr><th>Kennwerte</th><td>Akzeptable interne Konsistenzen und Retest-Reliabilitäten; gute konvergente und diskriminante Validität; die Skalen sagen künftiges interpersonales Stresserleben vorher</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt</td></tr>
+<tr><th>Sprachen</th><td>Deutsch</td></tr>
+<tr><th>Rechte</th><td>Die Rechte liegen bei der Autorengruppe. Anfragen zur Verwendung richten Sie bitte an die Kontaktadresse unten.</td></tr>
+</table>
+
+## Materialien
+
+- Materialien zur Selbsteinschätzungsversion BQS-A, Version vom 5.10.2009 (PDF, 26 Seiten): [OPD-BQS-A_Materialien.pdf](../materials/opd-bqs/OPD-BQS-A_Materialien.pdf). Enthalten sind die Itemliste zum OPD-BQS, der Leitfaden und die mündliche Instruktion zum BQS-A, Hinweise für die Versuchsleitung, das Auswertungsblatt sowie die Karten für Subjekt und Objekt mit Kartenrückseite zum Ausdrucken. Die dort genannte Heidelberger Kontaktadresse ist nicht mehr aktuell; Kontakt siehe unten. Zitiert wird im PDF: Zimmermann, J., Stasch, M., Grande, T. & Cierpka, M. (2008). Beziehungsmuster-Q-Sort (OPD-BQS). Unveröffentlichtes Forschungsinstrument, Universität Heidelberg.
+
+Eine Tabelle mit den Kennwerten der einzelnen Items ist laut Artikel beim Erstautor erhältlich.
+
+## Literatur
+
+Zimmermann, J., Stasch, M., Grande, T., Schauenburg, H., & Cierpka, M. (2014). Der Beziehungsmuster-Q-Sort (OPD-BQS): Ein Selbsteinschätzungsinstrument zur Erfassung von dysfunktionalen Beziehungsmustern auf Grundlage der Operationalisierten Psychodynamischen Diagnostik. *Zeitschrift für Psychiatrie, Psychologie und Psychotherapie, 62*(1), 43–53. <https://doi.org/10.1024/1661-4747/a000177>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

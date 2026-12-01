@@ -1,0 +1,42 @@
+---
+title: "Personality Dynamics Diary"
+subtitle: "PDD, deutsch- und englischsprachige Version"
+kuerzel: "PDD"
+art: "Eigenentwicklung"
+sprachen: "Deutsch, Englisch"
+normen: "keine hinterlegt"
+bereich: "Persönlichkeitsdynamik"
+description: "Tagebuchverfahren zur Erfassung der Dynamik von Persönlichkeit im Alltag."
+---
+
+Das Personality Dynamics Diary ist ein Tagebuchverfahren. Die Person schätzt jeden Abend ein, welche Situationen sie an diesem Tag erlebt und wie sie sich verhalten hat. Bei wiederholter Anwendung zeigt das PDD nicht nur, wie stark problematische Persönlichkeitsdispositionen ausgeprägt sind, sondern auch, wie sie mit situativen Auslösern und Folgen zusammenhängen (Happel & Zimmermann, 2019). Entwickelt wurde es in einer Studierendenstichprobe (*N* = 314), erprobt bei 77 stationären und 35 ambulanten Psychotherapiepatientinnen und -patienten sowie deren Therapeutinnen und Therapeuten (Zimmermann et al., 2019).
+
+<table class="steckbrief">
+<tr><th>Art</th><td>Eigenentwicklung des Fachgebiets, deutsche und englische Itemfassung parallel</td></tr>
+<tr><th>Aufbau</th><td>32 Items: 11 zu erlebten Situationen, 21 zum eigenen Verhalten</td></tr>
+<tr><th>Skalen</th><td>Situationen: Positive Ereignisse, Sozialer Stress, Arbeitsbelastung. Verhalten: Geselligkeit, Externalisierende Symptome, Internalisierende Symptome, Perfektionismus; dazu Aufmerksamkeitssuche (nur im Vergleich zwischen Personen) und Tagträumen (nur im Verlauf innerhalb einer Person). Zwei Items gehören zu keiner Skala</td></tr>
+<tr><th>Antwortformat</th><td>In der Entwicklungsstudie vierstufig, von 0 („very false“) bis 3 („very true“), bezogen auf die letzten 24 Stunden. Der deutsche Papierbogen verwendet „trifft überhaupt nicht zu“ (0), „trifft eher nicht zu“ (1), „trifft eher zu“ (2), „trifft genau zu“ (3). In der Smartphone-Fassung Schieberegler von 0 bis 100</td></tr>
+<tr><th>Durchführung</th><td>täglich am Abend, auf Papier oder per Smartphone; in der ambulanten Studie wurden mindestens 14 Tage empfohlen</td></tr>
+<tr><th>Auswertung</th><td>Personenmittelwerte der Skalen und Zusammenhänge innerhalb der Person über die Tage, etwa zwischen Situationen und Verhalten</td></tr>
+<tr><th>Normen</th><td>keine hinterlegt</td></tr>
+<tr><th>Sprachen</th><td>Deutsch, Englisch</td></tr>
+<tr><th>Rechte</th><td>Die Rechte liegen bei der Autorengruppe; der Tagebuchbogen trägt den Vermerk „(c) Zimmermann &amp; Wright, 2014“.</td></tr>
+</table>
+
+Die Skalen erreichten eine akzeptable Reliabilität innerhalb und zwischen Personen. Die klinischen Studien stützen Reliabilität, Validität und klinischen Nutzen, zeigen aber auch Hürden in der Praxis und den Bedarf an weiterer Replikation (Zimmermann et al., 2019).
+
+## Materialien
+
+Die Itemformulierungen auf Deutsch und Englisch stehen in den Anhängen A und B von Zimmermann et al. (2019).
+
+- Deutscher Tagebuchbogen für einen Tag (PDF, zwei Seiten): [PDD_deutsch.pdf](../materials/pdd/PDD_deutsch.pdf). Abschnitt A enthält die 11 Situationen, Abschnitt B die 21 Erlebens- und Verhaltensweisen, jeweils mit einem Freitextfeld.
+
+## Literatur
+
+Happel, M., & Zimmermann, J. (2019). Klinische Persönlichkeitsdiagnostik anhand eines standardisierten Tagebuchs. *Ärztliche Psychotherapie, 14*, 46–52.
+
+Zimmermann, J., Woods, W. C., Ritter, S., Happel, M., Masuhr, O., Jaeger, U., Spitzer, C., & Wright, A. G. C. (2019). Integrating structure and dynamics in personality assessment: First steps toward the development and validation of a personality dynamics diary. *Psychological Assessment, 31*(4), 516–531. <https://doi.org/10.1037/pas0000625>
+
+## Kontakt
+
+Fragen zur Verwendung, zu Übersetzungen und Adaptionen: Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

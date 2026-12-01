@@ -1,0 +1,28 @@
+---
+title: "PID-5: Calculate norm values"
+subtitle: "Population-representative norms for the PID-5, the PID-5-SF, the PID5BF+M, and the PID-5-BF"
+toc: false
+css: ../assets/calculator.css
+---
+
+::: {.pr-nicht-drucken}
+The calculator relates sum scores or item responses to the norms of the German general population (Zimmermann, Kerber, Kemper, & Weweck, 2026). You get T scores and percentile ranks for all scales of the selected questionnaire, a 95% interval for the true score with each T score, and a report to print or save as PDF.
+
+::: {.callout-tip appearance="simple"}
+**Your entries stay on this device.** The calculation runs entirely in your browser. No entries are transmitted or stored; only the norm tables of this website are loaded. Even so, please do not enter names.
+:::
+
+::: {.callout-note appearance="simple"}
+**What the calculator is for.** It is the digital version of the published norm tables and supports research, teaching, and expert interpretation by professionals. It does not make a diagnosis and does not replace a clinical assessment.
+:::
+
+The questionnaires themselves are available from the rights holders; sources and literature are on the [PID-5 page](../instruments/pid5.qmd).
+:::
+
+```{=html}
+<div id="pid5-rechner" class="pid5-rechner rechner">
+  <p>The calculator is loading …</p>
+  <noscript><p>The calculator requires JavaScript. All calculations take place in your browser.</p></noscript>
+</div>
+<script type="module" src="../js/pid5-calculator.js"></script>
+```
