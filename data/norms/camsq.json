@@ -40,7 +40,7 @@
     }
    ],
    "note": "Antworten so eintragen, wie sie angekreuzt wurden: 1 („nie“) bis 7 („immer“).",
-   "note_en": "Enter the responses as they were marked: 1 (“nie” [never]) to 7 (“immer” [always]).",
+   "note_en": "Enter the responses as they were marked: 1 (“never”) to 7 (“always”).",
    "example": {
     "1": 5,
     "2": 4,
