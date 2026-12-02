@@ -26,6 +26,23 @@ where the items have different ranges (PDS-ICD-11: 0 to 32).
 - `note`: text above the entry fields; `example`: responses of the fictitious
   example person.
 
+## Several normed scales (`raw_score.scales`)
+
+Where one item entry gives several normed scales (CAMSQ: Self-Certainty and
+Other-Certainty), `raw_score` holds the item entry and the fields that apply to
+all scales: `type`, `items` (the number of items in the entry), `item_min`,
+`item_max`, and `decimals`. `scales` lists the scales, each with `id`, `label`,
+`items` (the numbers of its items in the questionnaire), and `explanation`; a
+scale can give its own `type`, `decimals`, `item_min`, `item_max`, `sum_min`,
+or `sum_max`. The calculator asks for the item responses once, or for one
+score per scale, and reports a norm value for each scale.
+
+A set of norms then gives its description, reference groups, groups, columns,
+and the type of its interval once and holds the tables of each scale in
+`scales.<id>`: `rows`, `percentile_ranks`, `extrapolated`, the `values` of the
+interval, and `n_eff` (effective size per group id) where the effective group
+sizes differ between the scales.
+
 ## Sets of norms (`sources`)
 
 Every set of norms appears in the calculator as a choice, with a description
@@ -101,7 +118,11 @@ python3 tools/import_normpipe.py <run>/norm_tables.csv <run>/run_info.json \
 node tests/norms.mjs
 ```
 
-`--version` and `--scale` select the table from `norm_tables.csv`. The tool
+`--version` and `--scale` select the table from `norm_tables.csv`. For an
+instrument file with several normed scales, `--scale` is given once per scale,
+with the ids of the scales in the file, which are those of normpipe
+(`--scale self --scale other`); all scales are imported together from one run
+and must have the same reference groups. The tool
 takes over T scores, percentile ranks, the percentile-rank convention, the
 interval level, and the effective group sizes, as well as one interval and the
 flags for extrapolated values. The set of norms gets the fields `normpipe`
@@ -124,5 +145,5 @@ flags for extrapolated values. The set of norms gets the fields `normpipe`
   `--output` to a file. `--help` lists all options.
 
 How a run is produced from the raw data of a norm sample is shown in the folder
-`norming/` with the IPO-16 and the LPFS-BF 2.0 as examples (see
+`norming/` with the IPO-16, the LPFS-BF 2.0, and the CAMSQ as examples (see
 [norming/README.md](../norming/README.md)).

@@ -1,7 +1,7 @@
 ---
 title: "Normrechner"
 subtitle: "Rohwerte in Normwerte umrechnen, mit offen dokumentierter Normgrundlage"
-description: "Sieben Normrechner für Fragebögen zur Persönlichkeit und ihren Störungen, mit wählbarer Normgrundlage und druckbarem Ergebnisbogen."
+description: "Acht Normrechner für Fragebögen zur Persönlichkeit und ihren Störungen, mit wählbarer Normgrundlage und druckbarem Ergebnisbogen."
 page-layout: full
 toc: false
 ---
@@ -19,7 +19,7 @@ Für ein Instrument kann es mehrere Normgrundlagen geben: die Normtabellen aus d
 
 Was lineare, kumulative und modellbasierte T-Werte unterscheidet und welche Intervalle es gibt, erklärt die Seite [Normwerte und Intervalle](../norm-values.qmd).
 
-Das offene R-Paket [normpipe](https://github.com/jzpsych/normpipe) verallgemeinert das Verfahren der PID-5-Normen für weitere Instrumente; die Rechner übernehmen seine Normtabellen direkt. Beim IPO-16 stehen solche Normen neben den publizierten zur Wahl.
+Das offene R-Paket [normpipe](https://github.com/jzpsych/normpipe) verallgemeinert das Verfahren der PID-5-Normen für weitere Instrumente; die Rechner übernehmen seine Normtabellen direkt. Beim IPO-16 und bei der LPFS-BF 2.0 stehen solche Normen neben den publizierten zur Wahl; beim CAMSQ sind sie die einzige Normgrundlage.
 ::::
 
 :::::

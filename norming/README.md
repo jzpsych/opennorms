@@ -10,6 +10,7 @@ calculator as a set of norms:
 | `<instrument>/<instrument>.yml` | configuration for normpipe: items, scale, reference groups, settings |
 | `<instrument>/compute_norms.R` | reads the raw data, forms the norm sample, checks it, and calls normpipe |
 | `<instrument>/data-source.md` | survey, sample, response rate, weighting, and variables |
+| `<instrument>/population/` | population figures for the weighting, where the data set has no weights (CAMSQ) |
 | `<instrument>/results/` | tables of the run behind the set of norms in the calculator: `norm_tables.csv`, `reliability.csv`, `run_info.json` |
 
 Raw data and output folders do not belong in the repository. Raw data are
@@ -97,6 +98,47 @@ For normpipe, the sample leaves out the one person without a weight (*N* =
 published age groups follow the age reached in 2020. The defaults and options
 are the same as for the IPO-16, and a second argument names the output folder
 (default `norming/lpfs-bf/output`).
+
+## CAMSQ
+
+```
+Rscript norming/camsq/compute_norms.R
+```
+
+By default the script reads
+`norming/camsq/data/JACUL_CAMSQ_Demografie_N1010.csv`; a first argument names
+another CSV file. The survey, the sample, and the weighting are described in
+[`camsq/data-source.md`](camsq/data-source.md); the survey is not yet
+published, and there is no citable source for the data yet.
+
+The script
+
+1. checks the data set against the figures of its documentation: *N* = 1,010,
+   the counts by gender and school-leaving qualification, mean and standard
+   deviation of both scales, and their correlation,
+2. forms the norm sample: persons aged 18 to 70 (*N* = 1,008; 520 women, 488
+   men),
+3. rakes the sample to two margins of the Federal Statistical Office in
+   `camsq/population/`: age group × gender (population on December 31, 2021)
+   and age group × school-leaving qualification (Mikrozensus 2022),
+4. computes norm values with normpipe for Self-Certainty and Other-Certainty,
+   for six age groups, for the total sample, and by year of age.
+
+The defaults are the weights from step 3, midpoint percentile ranks, and 1,000
+bootstrap draws. Both scales go into one norm file with one item entry,
+`data/norms/camsq.json` (see
+[docs/norm-files.md](../docs/norm-files.md#several-normed-scales-raw_scorescales)).
+
+| Option | Effect |
+|---|---|
+| `--unweighted` | computes without weights |
+| `--no-education` | weights by age group and gender only |
+| `--no-straightliners` | leaves out the 20 persons with the same response on all 20 items |
+| `--cumulative` | percentile rank as P(X ≤ x) |
+| `--quick` | 100 bootstrap draws, for trying out |
+| `--check-only` | steps 1 to 3 only |
+
+A second argument names the output folder (default `norming/camsq/output`).
 
 ## Output
 

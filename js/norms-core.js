@@ -5,9 +5,10 @@
 // they run in the browser and in Node.
 //
 // Data: data/norms/<instrument>.json. Each file describes the raw score of the
-// instrument, optionally the item entry, and one or more sets of norms
-// ("sources"): for example the table published in the validation article,
-// model-based norms, the common metric, or norms computed with normpipe.
+// instrument (or several normed scales from one item entry), optionally the
+// item entry, and one or more sets of norms ("sources"): for example the table
+// published in the validation article, model-based norms, the common metric,
+// or norms computed with normpipe.
 // Published tables are taken over unchanged from the articles; the calculator
 // does not interpolate but names the neighboring rows where there are gaps.
 // Each set of norms determines how its point value arises (pointValueType)
@@ -15,7 +16,7 @@
 
 import { t, field } from "./i18n.js";
 
-export const CORE_VERSION = "1.1.0";
+export const CORE_VERSION = "1.2.0";
 
 const EPS = 1e-9;
 const isNumber = (x) => typeof x === "number" && Number.isFinite(x);
@@ -76,6 +77,52 @@ export function rawScore(def, input) {
 }
 
 // ---------------------------------------------------------------------------
+// Normed scales
+// ---------------------------------------------------------------------------
+
+// A file describes one normed score in `raw_score`, or several normed scales
+// that share one item entry in `raw_score.scales` (CAMSQ: Self-Certainty and
+// Other-Certainty). Each scale gives `id`, `label`, `items` (the numbers of its
+// items in the questionnaire), and `explanation`, and takes `type`,
+// `item_min`, `item_max`, and `decimals` from `raw_score` unless it gives its
+// own. Each set of norms then has the tables of each scale in `scales.<id>`:
+//   rows, percentile_ranks, extrapolated   as in a set of norms of one score
+//   interval   only `values`; type, format, and level are in the interval
+//              of the set of norms
+//   n_eff      effective size per group id, where it differs between scales
+// Reference groups, groups, and columns are the same for all scales.
+//
+// normedScales returns one entry { id, def } per normed score. `def` has the
+// form of a file with one normed score (raw score and tables of the scale), so
+// that all functions of this file apply to it. A file without `scales` gives
+// one entry with id null and the file itself.
+export function normedScales(def) {
+  const r = def.raw_score;
+  if (!Array.isArray(r.scales)) return [{ id: null, def }];
+  // label, explanation, and sum range of the whole entry do not apply to a scale
+  const { scales, label, label_en, explanation, explanation_en, sum_min, sum_max, ...shared } = r;
+  return scales.map((s) => ({
+    id: s.id,
+    def: {
+      ...def,
+      raw_score: { ...shared, ...s, items: s.items.length, item_numbers: s.items },
+      sources: def.sources.map((q) => scaleSource(q, s.id)),
+    },
+  }));
+}
+
+function scaleSource(q, id) {
+  const { scales, ...source } = q;
+  const table = scales?.[id];
+  if (!table) return source;
+  const { interval, n_eff, ...rest } = table;
+  Object.assign(source, rest);
+  if (interval) source.interval = { ...q.interval, ...interval };
+  if (n_eff) source.groups = q.groups.map((g) => (isNumber(n_eff[g.id]) ? { ...g, n_eff: n_eff[g.id] } : g));
+  return source;
+}
+
+// ---------------------------------------------------------------------------
 // Item entry
 // ---------------------------------------------------------------------------
 
@@ -111,7 +158,8 @@ const list = (numbers) => numbers.join(", ");
 // responses = { item number: "entry" }. Returns
 //   { points, missing, invalid, answered, n, sum, subscales, error? }
 // `sum` and the subscales exist only when all items involved are validly
-// answered: the norm tables are based on complete questionnaires.
+// answered: the norm tables are based on complete questionnaires. For a
+// normed scale (normedScales), `sum` covers the items of the scale.
 export function scoreItems(def, responses) {
   const plan = itemPlan(def);
   if (!plan) return { error: t("Für dieses Instrument ist keine Itemeingabe hinterlegt.") };
@@ -151,7 +199,7 @@ export function scoreItems(def, responses) {
   } else if (missing.length) {
     result.error = t("Es fehlen Antworten bei Item {items}. Die Normen beruhen auf vollständig beantworteten Bögen; bitte alle Items eintragen.", { items: list(missing) });
   } else {
-    result.sum = sumOf(plan.items.map((it) => it.number));
+    result.sum = sumOf(def.raw_score.item_numbers ?? plan.items.map((it) => it.number));
   }
   return result;
 }

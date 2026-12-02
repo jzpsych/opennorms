@@ -1,0 +1,61 @@
+{
+ "format_version": 3,
+ "instrument": "TEST-4",
+ "name": "Testinstrument mit vier Items und zwei Skalen",
+ "raw_score": {
+  "type": "mean",
+  "items": 4,
+  "item_min": 1,
+  "item_max": 4,
+  "decimals": 1,
+  "item_entry": {
+   "blocks": [
+    {
+     "items": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "values": [
+      1,
+      4
+     ]
+    }
+   ],
+   "note": "Antworten 1 bis 4",
+   "note_en": "Responses 1 to 4",
+   "example": {
+    "1": 2,
+    "2": 3,
+    "3": 3,
+    "4": 4
+   }
+  },
+  "scales": [
+   {
+    "id": "a",
+    "label": "Skala A",
+    "label_en": "Scale A",
+    "items": [
+     1,
+     3
+    ],
+    "explanation": "Mittelwert der Items 1 und 3",
+    "explanation_en": "Mean of items 1 and 3"
+   },
+   {
+    "id": "b",
+    "label": "Skala B",
+    "label_en": "Scale B",
+    "items": [
+     2,
+     4
+    ],
+    "explanation": "Mittelwert der Items 2 und 4",
+    "explanation_en": "Mean of items 2 and 4"
+   }
+  ]
+ },
+ "sources": []
+}

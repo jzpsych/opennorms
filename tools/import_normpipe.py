@@ -5,6 +5,10 @@
         --instrument data/norms/<instrument>.json --version <id> --scale <id> \\
         --id <source-id> --citation "…" [more details] [--insert | --output FILE]
 
+For an instrument file with several normed scales (raw_score.scales), --scale
+is given once per scale, with the ids of the scales in the file:
+    --scale self --scale other
+
 Inputs from a normpipe run (https://github.com/jzpsych/normpipe):
     norm_tables.csv   one row per version, scale, reference group (cell), and raw score
     run_info.json     version of normpipe, percentile-rank convention, interval level, N
@@ -22,6 +26,12 @@ data/norms/*.json, with
                       the norm value, not the person, and is not imported.
     percentile_ranks  pctl_med in percent per reference group
     extrapolated      flag from normpipe (percentile rank below 0.5% or above 99.5%)
+
+With several normed scales, the tables of each scale go to `scales.<id>`
+(rows, percentile_ranks, extrapolated, the interval values, and the effective
+group sizes as n_eff); the description, the reference groups, and the type of
+interval apply to all scales. All scales of the instrument file are imported
+together from the same run and must have the same reference groups.
 
 Reference groups: The columns between `cell` and `raw` are the grouping
 variables. Supported are gender (f/m, also w) and age groups in interval
@@ -150,6 +160,18 @@ def group_from_cell(cell, values, variables):
     raise InputError(f"Cell {cell!r} has no group characteristics.")
 
 
+def normed_scores(r):
+    """Raw score definitions of the normed scores of an instrument file: the
+    raw score itself, or one per scale in raw_score.scales (as normedScales in
+    the calculator: the scale takes the shared fields of raw_score, and `items`
+    becomes the number of its items)."""
+    if "scales" not in r:
+        return {None: r}
+    shared = {k: v for k, v in r.items()
+              if k not in ("scales", "label", "label_en", "explanation", "explanation_en", "sum_min", "sum_max")}
+    return {s["id"]: {**shared, **s, "items": len(s["items"])} for s in r["scales"]}
+
+
 def raw_score_range(r):
     """Smallest and largest raw score of the instrument (as sumRange in the calculator)."""
     if r["type"] == "mean":
@@ -188,11 +210,9 @@ def bilingual(args, name, default=None):
     return de, en
 
 
-def build_source(args):
-    selection, variables, header = read_table(args.table, args.version, args.scale)
-    run = json.loads(Path(args.run_info).read_text(encoding="utf-8"))
-    instrument = json.loads(Path(args.instrument).read_text(encoding="utf-8"))
-    r = instrument["raw_score"]
+def build_table(args, scale, r):
+    """Norm table of one scale of the run, in the coding of the raw score r."""
+    selection, variables, header = read_table(args.table, args.version, scale)
 
     # Reference groups in the order of the table, total norms first
     groups, types, cells = [], set(), []
@@ -238,7 +258,7 @@ def build_source(args):
     def column(z, name):
         return number(z.get(name)) if z is not None else None
 
-    abbreviation, explanation, explanation_en = INTERVALS.get(args.interval, (None, None, None))
+    abbreviation = INTERVALS[args.interval][0] if args.interval in INTERVALS else None
     if abbreviation and f"T_{abbreviation}_lo" not in header:
         raise InputError(f"The table contains no interval {args.interval!r} (columns T_{abbreviation}_lo, T_{abbreviation}_hi).")
 
@@ -260,13 +280,44 @@ def build_source(args):
         extrapolated.append(ex)
         iv_values.append(iv_row)
 
+    if abbreviation and all(w is None for row in iv_values for w in row):
+        raise InputError(f"The interval {args.interval!r} is empty in the table (scale {scale!r}).")
+    return {"groups": groups, "types": types, "rows": rows, "percentile_ranks": percentile_ranks,
+            "extrapolated": extrapolated, "interval_values": iv_values if abbreviation else None,
+            "normpipe": {"version": args.version, "scale": scale, "shift": shift}}
+
+
+def build_source(args):
+    run = json.loads(Path(args.run_info).read_text(encoding="utf-8"))
+    instrument = json.loads(Path(args.instrument).read_text(encoding="utf-8"))
+    scores = normed_scores(instrument["raw_score"])
+    several = None not in scores
+    if several:
+        if sorted(args.scale) != sorted(scores):
+            raise InputError(f"The instrument file has the scales {', '.join(scores)}; import all of them together "
+                             f"(--scale {' --scale '.join(scores)}), not {', '.join(args.scale)}.")
+        tables = {sid: build_table(args, sid, r) for sid, r in scores.items()}
+    else:
+        if len(args.scale) != 1:
+            raise InputError("The instrument file has one normed score: give --scale once.")
+        tables = {None: build_table(args, args.scale[0], scores[None])}
+
+    first = next(iter(tables.values()))
+    groups, types = first["groups"], first["types"]
+    for sid, table in tables.items():
+        if [g["id"] for g in table["groups"]] != [g["id"] for g in groups]:
+            raise InputError(f"The scales have different reference groups ({sid!r}: "
+                             f"{', '.join(g['id'] for g in table['groups'])}; "
+                             f"{', '.join(g['id'] for g in groups)}).")
+
+    _, explanation, explanation_en = INTERVALS.get(args.interval, (None, None, None))
     interval = None
-    if abbreviation:
-        if all(w is None for row in iv_values for w in row):
-            raise InputError(f"The interval {args.interval!r} is empty in the table.")
+    if first["interval_values"] is not None:
         probs = (run.get("uncertainty") or {}).get("probs") or [0.025, 0.975]
         interval = {"type": args.interval, "format": "bounds", "level": round(100 * (probs[1] - probs[0])),
-                    "per_column": True, "values": iv_values, "explanation": explanation, "explanation_en": explanation_en}
+                    "per_column": True, "values": first["interval_values"],
+                    "explanation": explanation, "explanation_en": explanation_en}
+    d = args.decimals
 
     convention = (run.get("uncertainty") or {}).get("pctl_convention")
     percentile_rank = convention if convention in ("midpoint", "cumulative") else None
@@ -320,22 +371,39 @@ def build_source(args):
     })
     if args.note:
         source["note"], source["note_en"] = bilingual(args, "note")
-    if r["type"] == "mean":
+    if any(r["type"] == "mean" for r in scores.values()):
         source["matching"] = "grid"
-    source.update({
-        "reference_groups": [a for a in REFERENCE_ORDER if a in types],
-        "groups": groups,
-        "columns": [g["id"] for g in groups],
-        "rows": rows,
-    })
-    if interval:
-        source["interval"] = interval
-    source["percentile_ranks"] = percentile_ranks
-    if any(any(z) for z in extrapolated):
-        source["extrapolated"] = extrapolated
+    source["reference_groups"] = [a for a in REFERENCE_ORDER if a in types]
+    if not several:
+        source.update({"groups": groups, "columns": [g["id"] for g in groups], "rows": first["rows"]})
+        if interval:
+            source["interval"] = interval
+        source["percentile_ranks"] = first["percentile_ranks"]
+        if any(any(z) for z in first["extrapolated"]):
+            source["extrapolated"] = first["extrapolated"]
+    else:
+        # groups without sizes; the effective sizes differ between the scales
+        source["groups"] = [{k: v for k, v in g.items() if k != "n_eff"} for g in groups]
+        source["columns"] = [g["id"] for g in groups]
+        if interval:
+            source["interval"] = {k: v for k, v in interval.items() if k != "values"}
+        source["scales"] = {}
+        for sid, table in tables.items():
+            part = {"rows": table["rows"]}
+            if interval:
+                part["interval"] = {"values": table["interval_values"]}
+            part["percentile_ranks"] = table["percentile_ranks"]
+            if any(any(z) for z in table["extrapolated"]):
+                part["extrapolated"] = table["extrapolated"]
+            n_eff = {g["id"]: g["n_eff"] for g in table["groups"] if "n_eff" in g}
+            if n_eff:
+                part["n_eff"] = n_eff
+            part["normpipe"] = table["normpipe"]
+            source["scales"][sid] = part
     source["created_with"] = ", ".join(created)
     source["created_with_en"] = ", ".join(created_en)
-    source["normpipe"] = {"version": args.version, "scale": args.scale, "shift": shift}
+    if not several:
+        source["normpipe"] = first["normpipe"]
     return instrument, source
 
 
@@ -345,7 +413,8 @@ def main(argv=None):
     p.add_argument("run_info", help="run_info.json from normpipe")
     p.add_argument("--instrument", required=True, help="data/norms/<instrument>.json")
     p.add_argument("--version", required=True, help="version (form) in normpipe, for example full")
-    p.add_argument("--scale", required=True, help="scale in normpipe, for example total")
+    p.add_argument("--scale", required=True, action="append",
+                   help="scale in normpipe, for example total; once per scale for files with several normed scales")
     p.add_argument("--id", required=True, help="id of the set of norms, for example normpipe")
     p.add_argument("--citation", required=True, help="full reference of the norms")
     p.add_argument("--title", help=f"title of the set of norms (default: {TITLE[0]})")
@@ -375,8 +444,10 @@ def main(argv=None):
         instrument["sources"] = [q for q in instrument["sources"] if q.get("id") != source["id"]] + [source]
         instrument.setdefault("format_version", 3)
         Path(args.instrument).write_text(json.dumps(instrument, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{args.instrument}: set of norms {source['id']!r} entered ({len(source['rows'])} raw scores, "
-              f"{len(source['groups'])} reference groups, interval: {source.get('interval', {}).get('type', 'none')}).")
+        tables = list(source["scales"].values()) if "scales" in source else [source]
+        scales = f", {len(tables)} scales" if "scales" in source else ""
+        print(f"{args.instrument}: set of norms {source['id']!r} entered ({len(tables[0]['rows'])} raw scores, "
+              f"{len(source['groups'])} reference groups{scales}, interval: {source.get('interval', {}).get('type', 'none')}).")
     elif args.output:
         Path(args.output).write_text(text, encoding="utf-8")
     else:

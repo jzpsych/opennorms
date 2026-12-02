@@ -1,7 +1,7 @@
 ---
 title: "Norm calculators"
 subtitle: "Convert raw scores into norm values, with openly documented norms"
-description: "Seven norm calculators for questionnaires on personality and its disorders, with selectable norms and a printable report."
+description: "Eight norm calculators for questionnaires on personality and its disorders, with selectable norms and a printable report."
 page-layout: full
 toc: false
 ---
@@ -19,7 +19,7 @@ An instrument can have several sets of norms: the norm tables from the validatio
 
 For how linear, cumulative, and model-based T scores differ and which intervals exist, see the page [Norm values and intervals](../norm-values.qmd).
 
-The open R package [normpipe](https://github.com/jzpsych/normpipe) generalizes the method behind the PID-5 norms to other instruments; the calculators adopt its norm tables directly. For the IPO-16, such norms can be selected alongside the published ones.
+The open R package [normpipe](https://github.com/jzpsych/normpipe) generalizes the method behind the PID-5 norms to other instruments; the calculators adopt its norm tables directly. For the IPO-16 and the LPFS-BF 2.0, such norms can be selected alongside the published ones; for the CAMSQ, they are the only set of norms.
 ::::
 
 :::::

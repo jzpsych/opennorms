@@ -4,22 +4,33 @@ subtitle: "CAMSQ, deutsch- und englischsprachige Fassung"
 abbreviation: "CAMSQ"
 origin: "Eigenentwicklung"
 languages: "Deutsch, Englisch"
-norms: "keine hinterlegt"
+norms: "Normen aus einem Online-Panel, mit Intervall"
 area: "Mentalisierung"
+calculator: "camsq"
 description: "Selbstbericht zur Gewissheit über eigene mentale Zustände und die anderer Menschen."
 ---
 
 Der CAMSQ erfasst im Selbstbericht, wie sicher sich Menschen darin sind, ihre eigenen mentalen Zustände und die anderer Menschen zu erkennen. Die deutsche und die englische Fassung wurden parallel entwickelt und rückübersetzt (Müller, Wendt & Zimmermann, 2023).
+
+[Normwert berechnen](../calculators/camsq.qmd){.btn .btn-primary .calculator-button}
 
 <table class="fact-sheet">
 <tr><th>Art</th><td>Eigenentwicklung des Fachgebiets</td></tr>
 <tr><th>Aufbau</th><td>20 Items, je 10 für die Skalen Self-Certainty und Other-Certainty</td></tr>
 <tr><th>Antwortformat</th><td>siebenstufige Häufigkeitsskala, von 1 („never“) bis 7 („always“)</td></tr>
 <tr><th>Auswertung</th><td>Mittelwert der Items je Skala. Die Other-Self-Discrepancy ist die Differenz Other-Certainty minus Self-Certainty; die Autoren empfehlen, sie mit bedingungsbasierter Regression zu analysieren (Humberg et al., 2018), weil die einfache Differenz mit beiden Skalen konfundiert ist</td></tr>
-<tr><th>Normen</th><td>keine hinterlegt</td></tr>
+<tr><th>Normen</th><td>T-Werte beider Skalen der deutschen Fassung aus einer Online-Panel-Befragung von 2022 (Quotenstichprobe, <em>N</em> = 1.008, 18 bis 70 Jahre), mit normpipe berechnet und auf die Bevölkerung nach Alter, Geschlecht und Schulabschluss gewichtet; gesamt und für sechs Altersgruppen, mit Intervall. <a href="../calculators/camsq.html">Normrechner</a></td></tr>
 <tr><th>Sprachen</th><td>Deutsch, Englisch</td></tr>
 <tr><th>Rechte</th><td>CC BY-NC-ND 4.0 laut Validierungsartikel. Übersetzungen und andere Ableitungen, etwa Kurzformen, dürfen nur mit Zustimmung der Autoren veröffentlicht oder verbreitet werden</td></tr>
 </table>
+
+## Normwerte
+
+Die Normen beruhen auf einer Online-Befragung des Projekts JACUL der Universität Kassel vom April 2022, deren Ergebnisse noch nicht veröffentlicht sind; eine zitierbare Quelle für die Daten gibt es deshalb noch nicht. Die Teilnehmenden stammen aus einem Online-Panel, als Quotenstichprobe nach Alter, Geschlecht und Schulabschluss. Die Normstichprobe umfasst 1.008 Personen von 18 bis 70 Jahren, die die deutsche Fassung beantwortet haben. Weil darin Personen mit Abitur oder Fachhochschulreife ab 35 Jahren deutlich seltener sind als in der Bevölkerung, ist sie auf Werte des Statistischen Bundesamts gewichtet: die Bevölkerung Ende 2021 nach Alter und Geschlecht und den Schulabschluss nach Altersgruppe im Mikrozensus 2022.
+
+Mit [normpipe](https://github.com/jzpsych/normpipe) sind für beide Skalen T-Werte aus der Prozentrangmitte berechnet, für alle möglichen Mittelwerte von 1,0 bis 7,0, für die Gesamtstichprobe und sechs Altersgruppen, jeweils mit integriertem 95-%-Intervall. Normen nach Geschlecht gibt es nicht, weil sich Frauen und Männer auf beiden Skalen kaum unterscheiden. Ältere Personen beschreiben sich im Mittel als gewisser über ihre eigenen mentalen Zustände: Derselbe Mittelwert von 5,0 entspricht bei 18- bis 24-Jährigen T&nbsp;51,9, bei 65- bis 70-Jährigen T&nbsp;41,6. Skript, Konfiguration und die Beschreibung der Erhebung stehen im [Repository des Portals](https://github.com/jzpsych/opennorms/tree/main/norming/camsq); die Rohdaten sind nicht öffentlich.
+
+Der [Normrechner für den CAMSQ](../calculators/camsq.qmd) wertet die 20 Itemantworten oder die Mittelwerte der beiden Skalen aus und nennt für jede Skala einen T-Wert.
 
 ## Materialien
 

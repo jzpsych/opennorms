@@ -6,13 +6,15 @@
 // Built like the PID-5 calculator: 1 settings (norms, type of entry, reference
 // group), 2 entry (total score or item responses), then the result as a
 // printable report. Each set of norms brings its type of point value and at
-// most one interval; there is no separate switch for intervals.
+// most one interval; there is no separate switch for intervals. Where several
+// normed scales share one item entry (raw_score.scales), the result shows one
+// norm value per scale.
 //
 // The texts are written in German in t(); on English pages, i18n.js
 // translates them. field() reads texts from the norm files in the language of
 // the page.
 
-import { evaluate, band, parseNumber, sumRange, itemPlan, intervalSpec, pointValueType, percentileFor, CORE_VERSION } from "./norms-core.js";
+import { evaluate, band, parseNumber, sumRange, itemPlan, normedScales, intervalSpec, pointValueType, percentileFor, CORE_VERSION } from "./norms-core.js";
 import { t, field, locale } from "./i18n.js";
 
 const root = document.querySelector(".norm-calculator[data-instrument]");
@@ -124,13 +126,21 @@ const PERCENTILE_MEANING = {
 
 let def;
 let plan;
+let scales; // normed scores (normedScales): one, or one per scale of the item entry
 const state = {
-  source: null, mode: "total", valueMode: "sum", value: "",
+  source: null, mode: "total", valueMode: "sum", values: {},
   reference: "total", gender: "", age: "", responses: {}, example: false,
 };
 
 const currentSource = () => def.sources.find((q) => q.id === state.source);
 const availableSources = () => def.sources.filter((q) => q.available !== false);
+// Several normed scales from one item entry
+const withScales = () => scales[0].id !== null;
+const meanScores = () => scales.some((s) => s.def.raw_score.type === "mean");
+// Entry field of a normed score in the total score entry
+const valueName = (s) => (s.id === null ? "value" : `value-${s.id}`);
+// Whether every table of a set of norms has a field (with several scales: the table of every scale)
+const inTables = (q, name) => (q.scales ? Object.values(q.scales).every((x) => x[name] !== undefined) : q[name] !== undefined);
 
 // --------------------------------------------------------------------------
 // Description of the sets of norms
@@ -163,15 +173,32 @@ function percentileDoc(q) {
   const convention = type === "midpoint"
     ? t("Anteil der Normstichprobe mit niedrigerem Rohwert plus die Hälfte des Anteils mit gleichem Rohwert")
     : t("Anteil der Normstichprobe mit gleichem oder niedrigerem Rohwert");
-  if (q.percentile_ranks) return t("{convention}, aus der Normtabelle.", { convention });
+  if (inTables(q, "percentile_ranks")) return t("{convention}, aus der Normtabelle.", { convention });
   const parts = [t("{convention}. Die Tabelle nennt T-Werte; der Rechner rechnet sie über die Normalverteilung in Prozentränge zurück.", { convention })];
   if ((q.score_decimals ?? 0) === 0) parts.push(t("Weil die Tabelle ganze T-Werte nennt, ist er auf etwa zwei Punkte genau."));
   return parts.join(" ");
 }
 
+// Sizes of a group: n, or the effective n (normpipe), with several normed
+// scales the effective n of each scale
+function groupSizes(q, g) {
+  if (isNumber(g.n)) return { sizes: [g.n], effective: false };
+  const sizes = [g.n_eff, ...Object.values(q.scales ?? {}).map((x) => x.n_eff?.[g.id])].filter(isNumber);
+  return { sizes, effective: true };
+}
+
+function sizeText({ sizes, effective }) {
+  const values = { from: fmt(Math.min(...sizes)), to: fmt(Math.max(...sizes)) };
+  if (values.from === values.to) return effective ? t("effektives n = {n}", { n: values.from }) : `n = ${values.from}`;
+  return effective ? t("effektives n = {from} bis {to}", values) : t("n = {from} bis {to}", values);
+}
+
 function groupsText(q) {
   const parts = [];
-  const nText = (g) => (isNumber(g.n) ? ` (n = ${fmt(g.n)})` : isNumber(g.n_eff) ? ` (${t("effektives n = {n}", { n: fmt(g.n_eff) })})` : "");
+  const nText = (g) => {
+    const size = groupSizes(q, g);
+    return size.sizes.length ? ` (${sizeText(size)})` : "";
+  };
   const total = q.groups.find((g) => g.id === "total");
   if (total) parts.push(`${esc(field(total, "name"))}${nText(total)}`);
   const genderOnly = q.groups.filter((g) => g.gender && !g.age);
@@ -179,10 +206,12 @@ function groupsText(q) {
   for (const [title, filter] of [[t("nach Geschlecht und Alter"), (g) => g.gender && g.age], [t("nach Alter"), (g) => !g.gender && g.age]]) {
     const gs = q.groups.filter(filter);
     if (!gs.length) continue;
-    const ns = gs.map((g) => g.n ?? g.n_eff).filter(isNumber);
-    const values = { from: fmt(Math.min(...ns)), to: fmt(Math.max(...ns)) };
-    const effective = gs.some((g) => !isNumber(g.n) && isNumber(g.n_eff));
-    const span = !ns.length ? "" : ` (${effective ? t("effektives n = {from} bis {to}", values) : t("n = {from} bis {to}", values)})`;
+    const each = gs.map((g) => groupSizes(q, g));
+    const size = { sizes: each.flatMap((x) => x.sizes), effective: each.some((x) => x.effective && x.sizes.length) };
+    // a range for groups of different sizes
+    const span = !size.sizes.length ? "" : ` (${size.effective
+      ? t("effektives n = {from} bis {to}", { from: fmt(Math.min(...size.sizes)), to: fmt(Math.max(...size.sizes)) })
+      : t("n = {from} bis {to}", { from: fmt(Math.min(...size.sizes)), to: fmt(Math.max(...size.sizes)) })})`;
     parts.push(t("{count} Gruppen {title}", { count: gs.length, title }) + span);
   }
   return parts.join("; ");
@@ -275,7 +304,9 @@ function formHTML() {
       </fieldset>
       <div class="calc-columns">
         ${plan ? `<fieldset class="calc-group"><legend>${t("Eingabe")}</legend>${radios("mode", [
-          ["total", def.raw_score.type === "mean" ? t("Gesamtwert (Mittel- oder Summenwert)") : t("Gesamtwert (Summenwert)")],
+          ["total", withScales()
+            ? (meanScores() ? t("Skalenwerte (Mittel- oder Summenwerte)") : t("Skalenwerte (Summenwerte)"))
+            : (meanScores() ? t("Gesamtwert (Mittel- oder Summenwert)") : t("Gesamtwert (Summenwert)"))],
           ["items", t("Itemantworten vom Bogen übertragen")]], state.mode)}</fieldset>` : ""}
         <fieldset class="calc-group"><legend>${t("Bezugsgruppe der Normwerte")}</legend><div class="nc-reference">${referenceHTML()}</div></fieldset>
       </div>
@@ -294,21 +325,30 @@ function formHTML() {
 }
 
 function totalHTML() {
-  const r = def.raw_score;
-  const { sumMin, sumMax } = sumRange(r);
-  const modeChoice = r.type === "mean"
+  const modeChoice = meanScores()
     ? `<fieldset class="calc-group calc-row"><legend>${t("Eingabe als")}</legend>${radios("valueMode", [["mean", t("Mittelwert")], ["sum", t("Summenwert")]], state.valueMode)}</fieldset>`
     : "";
-  const rangeText = state.valueMode === "mean"
+  return modeChoice + scales.map(totalField).join("");
+}
+
+// Entry field for the total score of a normed score
+function totalField(s) {
+  const r = s.def.raw_score;
+  const name = valueName(s);
+  const { sumMin, sumMax } = sumRange(r);
+  const asMean = state.valueMode === "mean" && r.type === "mean";
+  const rangeText = asMean
     ? t("{from} bis {to}", { from: fmt(r.item_min, r.decimals), to: fmt(r.item_max, r.decimals) })
     : t("{from} bis {to}", { from: sumMin, to: sumMax });
   const label = esc(field(r, "label"));
-  const caption = state.valueMode === "mean" ? t("{label} (Mittelwert)", { label }) : r.type === "mean" ? t("Summe der Itemantworten") : label;
-  return `${modeChoice}
+  const caption = asMean
+    ? t("{label} (Mittelwert)", { label })
+    : r.type !== "mean" ? label : withScales() ? t("{label} (Summe der Itemantworten)", { label }) : t("Summe der Itemantworten");
+  return `
     <label class="calc-field nc-total-field">${caption}
-      <input type="text" name="value" inputmode="decimal" autocomplete="off" value="${esc(state.value)}" aria-describedby="nc-value-help nc-f-value">
-      <span class="calc-help" id="nc-value-help">${t("{explanation}; möglich sind {range}.", { explanation: esc(field(r, "explanation")), range: rangeText })}</span>
-      <span class="calc-error" id="nc-f-value" aria-live="polite"></span>
+      <input type="text" name="${name}" inputmode="decimal" autocomplete="off" value="${esc(state.values[name] ?? "")}" aria-describedby="nc-${name}-help nc-f-${name}">
+      <span class="calc-help" id="nc-${name}-help">${t("{explanation}; möglich sind {range}.", { explanation: esc(field(r, "explanation")), range: rangeText })}</span>
+      <span class="calc-error" id="nc-f-${name}" aria-live="polite"></span>
     </label>`;
 }
 
@@ -403,7 +443,7 @@ function scoreHTML(e) {
   const q = e.source;
   const r = e.result;
   const sd = q.score_decimals ?? 0;
-  const rd = def.raw_score.decimals;
+  const rd = e.def.raw_score.decimals;
   const noValues = `<p>${t("Für diese Gruppe enthält die Tabelle keine Werte.")}</p>`;
   if (q.score === "PR") {
     if (r.status === "exact") {
@@ -459,10 +499,10 @@ function normValueCell(e) {
 }
 
 function rawScoreText(e) {
-  const r = def.raw_score;
+  const r = e.def.raw_score;
   const grid = e.grid;
   const rd = r.decimals;
-  const sum = e.items ? e.items.sum : state.valueMode === "sum" ? parseNumber(state.value) : null;
+  const sum = e.items ? e.items.sum : state.valueMode === "sum" ? parseNumber(state.values[e.name]) : null;
   const converted = grid && Math.abs(grid.raw - e.raw) > 1e-9 ? t("in der Umrechnungstabelle als {raw} geführt", { raw: fmt(grid.raw, rd) }) : "";
   let text = fmt(e.raw, rd);
   if (r.type === "mean" && isNumber(sum)) {
@@ -474,21 +514,24 @@ function rawScoreText(e) {
   return text;
 }
 
-function tableHTML(e) {
-  const q = e.source;
-  const r = e.result;
+function tableHTML(results) {
+  const q = results[0].source;
   const sd = q.score_decimals ?? 0;
-  const iv = r.interval;
+  const level = results.map((e) => e.result.interval?.level).find(isNumber);
   const scoreColumn = q.score === "PR" ? t("Prozentrang") : t("T-Wert");
   // Next to T scores is the percentile rank, except for linear T scores
   const withPR = q.score !== "PR" && pointValueType(q) !== "linear";
-  const rating = q.score !== "PR" && r.status === "exact" ? (BAND[band(Number(r.value.toFixed(sd)))] ?? "–") : "–";
-  const intervalColumn = iv ? t("{level}-%-Intervall", { level: iv.level }) : t("Intervall");
+  const intervalColumn = isNumber(level) ? t("{level}-%-Intervall", { level }) : t("Intervall");
   const [rawColumn, prColumn, ratingColumn] = [t("Rohwert"), t("Prozentrang"), t("Einordnung")];
-  // data-label labels the values when the table appears as a list on narrow screens
-  let rows = `<tr class="calc-total"><th scope="row">${esc(field(def.raw_score, "label"))}</th><td class="num" data-label="${rawColumn}">${rawScoreText(e)}</td>
+  // one row per normed score; data-label labels the values when the table appears as a list on narrow screens
+  let rows = results.map((e) => {
+    const r = e.result;
+    const iv = r.interval;
+    const rating = q.score !== "PR" && r.status === "exact" ? (BAND[band(Number(r.value.toFixed(sd)))] ?? "–") : "–";
+    return `<tr class="calc-total"><th scope="row">${esc(field(e.def.raw_score, "label"))}</th><td class="num" data-label="${rawColumn}">${rawScoreText(e)}</td>
     <td class="num" data-label="${scoreColumn}">${normValueCell(e)}</td>${withPR ? `<td class="num" data-label="${prColumn}">${percentileText(percentileFor(q, r), true)}</td>` : ""}<td class="num" data-label="${intervalColumn}">${iv ? `${fmt(iv.lower, sd)}–${fmt(iv.upper, sd)}` : "–"}</td><td data-label="${ratingColumn}">${rating}</td></tr>`;
-  for (const s of e.items?.subscales ?? []) {
+  }).join("");
+  for (const s of results[0].items?.subscales ?? []) {
     const rangeText = s.type === "mean"
       ? t("{from} bis {to}", { from: fmt(s.min, s.decimals), to: fmt(s.max, s.decimals) })
       : t("{from} bis {to}", { from: fmt(s.min), to: fmt(s.max) });
@@ -501,29 +544,33 @@ function tableHTML(e) {
     <tbody>${rows}</tbody></table></div>`;
 }
 
-function notesHTML(e) {
-  const r = def.raw_score;
+function notesHTML(results) {
   const notes = [];
-  if (e.result.extrapolated) notes.push(t("Der Rohwert liegt in einem sehr seltenen Bereich, in dem die Normen über die beobachteten Werte hinaus fortgeschrieben sind. Der Normwert ist dort besonders unsicher."));
-  if (e.grid && r.type === "mean" && state.mode === "total" && state.valueMode === "mean" && Math.abs(e.grid.possible - e.exact) > 0.0051) {
-    notes.push(t("Der eingegebene Mittelwert ist bei {items} vollständig beantworteten Items nicht möglich. Verwendet wird der nächste mögliche Wert.", { items: r.items }));
+  for (const e of results) {
+    const r = e.def.raw_score;
+    // with several scales, the note names its scale
+    const scale = (text) => (withScales() ? t("{scale}: {text}", { scale: field(r, "label"), text }) : text);
+    if (e.result.extrapolated) notes.push(scale(t("Der Rohwert liegt in einem sehr seltenen Bereich, in dem die Normen über die beobachteten Werte hinaus fortgeschrieben sind. Der Normwert ist dort besonders unsicher.")));
+    if (e.grid && r.type === "mean" && state.mode === "total" && state.valueMode === "mean" && Math.abs(e.grid.possible - e.exact) > 0.0051) {
+      notes.push(scale(t("Der eingegebene Mittelwert ist bei {items} vollständig beantworteten Items nicht möglich. Verwendet wird der nächste mögliche Wert.", { items: r.items })));
+    }
   }
   return notes.map((text) => `<div class="calc-note">${esc(text)}</div>`).join("");
 }
 
-function footnotesHTML(e) {
-  const q = e.source;
-  const iv = e.result.interval;
+function footnotesHTML(results) {
+  const q = results[0].source;
+  const iv = results.map((e) => e.result.interval).find(Boolean);
   const type = pointValueType(q);
-  const pr = percentileFor(q, e.result);
+  const converted = results.some((e) => percentileFor(q, e.result)?.origin === "converted");
   const parts = [];
   if (iv) {
     const explanation = field(intervalSpec(q), "explanation");
     parts.push(`${capitalize(INTERVAL[iv.type].short(iv.level))}: ${INTERVAL[iv.type].text}${explanation ? " " + sentence(explanation) : ""}`);
-  } else if (q.score !== "PR" && e.result.status === "exact" && !intervalSpec(q)) {
+  } else if (q.score !== "PR" && results.some((e) => e.result.status === "exact") && !intervalSpec(q)) {
     parts.push(t("Die Tabelle nennt Punktwerte ohne Intervall; die Messungenauigkeit des Fragebogens ist darin nicht abgebildet."));
   }
-  if (pr?.origin === "converted") {
+  if (converted) {
     parts.push(type === "model"
       ? t("Der Prozentrang folgt aus dem T-Wert über die Normalverteilung, die das Messmodell für das Merkmal annimmt.")
       : (q.score_decimals ?? 0) === 0
@@ -531,7 +578,7 @@ function footnotesHTML(e) {
         : t("Der Prozentrang ist aus dem T-Wert der Tabelle über die Normalverteilung zurückgerechnet."));
   }
   if (q.score !== "PR") parts.push(t("Einordnung nach den üblichen Orientierungswerten: ab T 60 leicht, ab T 65 mäßig, ab T 70 stark erhöht."));
-  if (e.items?.subscales?.length) parts.push(t("Für die Subskalen gibt es keine Normen; angegeben sind ihre Rohwerte."));
+  if (results[0].items?.subscales?.length) parts.push(t("Für die Subskalen gibt es keine Normen; angegeben sind ihre Rohwerte."));
   return `<p class="calc-small">${parts.map(esc).join(" ")}</p>`;
 }
 
@@ -548,12 +595,28 @@ function readingGuideHTML(q) {
   return `<div class="nc-reading-guide">${paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>`;
 }
 
-function resultHTML(e) {
+// Size of the reference group in the result; with several scales the effective n can differ per scale
+function resultSizeText(results) {
+  const g = results[0].group;
+  if (isNumber(g.n)) return ` (n&nbsp;=&nbsp;${fmt(g.n)})`;
+  const sizes = results.map((e) => e.group.n_eff).filter(isNumber);
+  if (!sizes.length) return "";
+  const [from, to] = [fmt(Math.min(...sizes)), fmt(Math.max(...sizes))];
+  return ` (${from === to ? t("effektives n&nbsp;=&nbsp;{n}", { n: from }) : t("effektives n&nbsp;=&nbsp;{from} bis {to}", { from, to })})`;
+}
+
+function statisticHTML(results) {
+  if (!withScales()) return `<div class="nc-statistic">${scoreHTML(results[0])}</div>`;
+  return results.map((e) => `<div class="nc-statistic"><h3 class="nc-statistic-title">${esc(field(e.def.raw_score, "label"))}</h3>${scoreHTML(e)}</div>`).join("");
+}
+
+function resultHTML(results) {
+  const e = results[0];
   const q = e.source;
   const date = new Date().toLocaleDateString(locale(), { year: "numeric", month: "long", day: "numeric" });
-  const input = e.items ? t("Itemantworten ({answered} von {n} Items)", { answered: e.items.answered, n: e.items.n }) : t("Gesamtwert");
+  const input = e.items ? t("Itemantworten ({answered} von {n} Items)", { answered: e.items.answered, n: e.items.n }) : withScales() ? t("Skalenwerte") : t("Gesamtwert");
   const location = field(e.group, "location") ?? field(q, "location");
-  const nText = isNumber(e.group.n) ? ` (n&nbsp;=&nbsp;${fmt(e.group.n)})` : isNumber(e.group.n_eff) ? ` (${t("effektives n&nbsp;=&nbsp;{n}", { n: fmt(e.group.n_eff) })})` : "";
+  const nText = resultSizeText(results);
   const instrument = esc(field(def, "instrument"));
   const norm = `${esc(field(q, "title"))}, ${esc(field(q, "short"))}${location ? `, ${esc(location)}` : ""}`;
   return `<div class="calc-result-head">
@@ -565,12 +628,12 @@ function resultHTML(e) {
           ${t("Ausgewertet am {date}.", { date })}</p></div>
       <label class="calc-code">${t("Chiffre oder Notiz für den Ausdruck")} <input type="text" maxlength="60" autocomplete="off"></label>
     </div>
-    <div class="nc-statistic">${scoreHTML(e)}</div>
-    ${notesHTML(e)}
+    <div class="nc-statistics">${statisticHTML(results)}</div>
+    ${notesHTML(results)}
     <h3>${t("Werte")}</h3>
-    ${tableHTML(e)}
-    ${footnotesHTML(e)}
-    <details class="nc-doc nc-doc-result"><summary>${t("Normgrundlage: Was steckt dahinter?")}</summary>${docHTML(q)}</details>
+    ${tableHTML(results)}
+    ${footnotesHTML(results)}
+    <details class="nc-doc nc-doc-result"><summary>${t("Normgrundlage: Was steckt dahinter?")}</summary>${docHTML(currentSource())}</details>
     <details class="nc-doc nc-doc-result"><summary>${t("So lesen Sie das Ergebnis")}</summary>${readingGuideHTML(q)}</details>
     <div class="calc-source">
       <p><b>${t("Normen:")}</b> ${citation(field(q, "citation"))}</p>
@@ -596,21 +659,27 @@ function calculate({ scroll = true } = {}) {
   const status = root.querySelector(".calc-status");
   root.querySelectorAll(".calc-form .calc-error").forEach((el) => { el.textContent = ""; });
   root.querySelectorAll(".calc-invalid").forEach((el) => el.classList.remove("calc-invalid"));
-  const input = {
-    source: state.source,
-    choice: { type: state.reference, gender: state.gender, age: parseNumber(state.age) },
-  };
-  if (state.mode === "items" && plan) {
-    input.mode = "items";
-    input.responses = state.responses;
-  } else {
-    input.mode = def.raw_score.type === "mean" ? state.valueMode : "sum";
-    input.value = parseNumber(state.value);
-  }
-  const e = evaluate(def, input);
-  if (e.error) {
-    const f = e.error;
-    if (f.value) setError("nc-f-value", f.value === "empty" ? t("Bitte einen Wert eingeben.") : f.value, root.querySelector('[name="value"]'));
+  const choice = { type: state.reference, gender: state.gender, age: parseNumber(state.age) };
+  // one evaluation per normed score; item entry, reference group, and norms are shared
+  const results = scales.map((s) => {
+    const input = { source: state.source, choice };
+    if (state.mode === "items" && plan) {
+      input.mode = "items";
+      input.responses = state.responses;
+    } else {
+      input.mode = s.def.raw_score.type === "mean" ? state.valueMode : "sum";
+      input.value = parseNumber(state.values[valueName(s)]);
+    }
+    return { ...evaluate(s.def, input), def: s.def, name: valueName(s) };
+  });
+  const failed = results.filter((x) => x.error);
+  if (failed.length) {
+    for (const x of failed) {
+      if (x.error.value) setError(`nc-f-${x.name}`, x.error.value === "empty" ? t("Bitte einen Wert eingeben.") : x.error.value, root.querySelector(`[name="${x.name}"]`));
+    }
+    // errors of the item entry and of the reference group are the same for every scale
+    const e = failed.find((x) => x.error.items) ?? failed[0];
+    const f = { ...e.error, group: failed.map((x) => x.error.group).find(Boolean), source: failed.map((x) => x.error.source).find(Boolean) };
     if (f.items) {
       setError("nc-f-items", f.items === "empty" ? t("Bitte die Antworten eintragen.") : f.items);
       for (const number of e.items?.invalid ?? []) root.querySelector(`[data-item="${number}"]`)?.classList.add("calc-invalid");
@@ -628,7 +697,7 @@ function calculate({ scroll = true } = {}) {
     return;
   }
   const target = root.querySelector("#nc-result");
-  target.innerHTML = resultHTML(e);
+  target.innerHTML = resultHTML(results);
   target.hidden = false;
   status.textContent = "";
   if (scroll) {
@@ -651,7 +720,7 @@ function loadExample() {
   const reference = ["gender_age", "age", "gender", "total"].find((b) => q.reference_groups.includes(b));
   Object.assign(state, {
     source: q.id, reference, gender: "f", age: "34",
-    mode: plan ? "items" : "total", valueMode: def.raw_score.type === "mean" ? "mean" : "sum", value: "",
+    mode: plan ? "items" : "total", valueMode: meanScores() ? "mean" : "sum", values: {},
   });
   state.responses = Object.fromEntries(Object.entries(def.raw_score.item_entry?.example ?? {}).map(([k, v]) => [Number(k), String(v)]));
   root.innerHTML = formHTML();
@@ -679,7 +748,7 @@ function bind() {
   root.addEventListener("input", (ev) => {
     const el = ev.target;
     if (el.name === "age") { state.age = el.value; resultOutdated(); return; }
-    if (el.name === "value") { state.value = el.value; el.classList.remove("calc-invalid"); resultOutdated(); return; }
+    if (el.name === "value" || el.name.startsWith("value-")) { state.values[el.name] = el.value; el.classList.remove("calc-invalid"); resultOutdated(); return; }
     if (el.dataset.item) {
       const v = el.value.trim();
       state.responses[Number(el.dataset.item)] = v;
@@ -729,7 +798,7 @@ function bind() {
     } else if (action === "new") {
       state.example = false;
       state.responses = {};
-      state.value = "";
+      state.values = {};
       showEntry();
       const target = root.querySelector("#nc-result");
       target.hidden = true;
@@ -763,6 +832,7 @@ async function start() {
     return;
   }
   plan = itemPlan(def);
+  scales = normedScales(def);
   const q = availableSources()[0];
   if (!q) {
     root.innerHTML = `<div class="calc-card"><p>${t("Für dieses Instrument ist noch keine Normgrundlage verfügbar.")}</p>${sourcesHTML()}</div>`;
@@ -770,7 +840,7 @@ async function start() {
   }
   state.source = q.id;
   state.reference = q.reference_groups[0];
-  state.valueMode = def.raw_score.type === "mean" ? "mean" : "sum";
+  state.valueMode = meanScores() ? "mean" : "sum";
   root.innerHTML = formHTML();
   showEntry();
   bind();

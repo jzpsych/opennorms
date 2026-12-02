@@ -24,10 +24,10 @@
 ### [LPFS-BF 2.0](/calculators/lpfs-bf.qmd)
 [Funktionsniveau der Persönlichkeit, 12 Items]{.measures}
 
-**Normen:** Spitzer et al. (2021); gemeinsame Metrik\
+**Normen:** Spitzer et al. (2021), publiziert und mit normpipe; gemeinsame Metrik\
 **Bezugsgruppen:** gesamt, Geschlecht, Geschlecht und Alter
 
-[Intervall bei gemeinsamer Metrik]{.tag}
+[Intervall bei normpipe]{.tag} [Intervall bei gemeinsamer Metrik]{.tag}
 :::
 
 ::: {.tile}
@@ -68,6 +68,16 @@
 **Bezugsgruppen:** gesamt, Geschlecht
 
 [ohne Intervall]{.tag .tag-off}
+:::
+
+::: {.tile}
+### [CAMSQ](/calculators/camsq.qmd)
+[Gewissheit über eigene und fremde mentale Zustände, 20 Items]{.measures}
+
+**Normen:** mit normpipe, Online-Panel 2022 (Projekt JACUL)\
+**Bezugsgruppen:** gesamt, Alter
+
+[mit Intervall]{.tag}
 :::
 
 ::::

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
-import { evaluate, rawScore, findGroup, lookUp, round, parseNumber, band, itemPlan, scoreItems, intervalSpec, INTERVAL_TYPES, pointValueType, percentileFromT, percentileFor } from "../js/norms-core.js";
+import { evaluate, rawScore, findGroup, lookUp, round, parseNumber, band, itemPlan, scoreItems, normedScales, intervalSpec, INTERVAL_TYPES, pointValueType, percentileFromT, percentileFor } from "../js/norms-core.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const folder = join(root, "data", "norms");
@@ -27,7 +27,18 @@ for (const file of readdirSync(folder).filter((d) => d.endsWith(".json"))) {
     const def = load(file);
     assert.equal(def.format_version, 3);
     assert.ok(def.instrument && def.raw_score && def.sources.length > 0);
-    for (const q of def.sources) {
+    // several normed scales: unique ids, and every set of norms has one table per scale
+    const scales = def.raw_score.scales;
+    if (scales) {
+      assert.equal(new Set(scales.map((s) => s.id)).size, scales.length, "scale ids unique");
+      for (const s of scales) assert.ok(s.label && s.explanation && s.items.length > 0, `${s.id}: label, explanation, items`);
+      for (const q of def.sources.filter((x) => x.available !== false)) {
+        assert.deepEqual(Object.keys(q.scales ?? {}).sort(), scales.map((s) => s.id).sort(), `${q.id}: one table per scale`);
+        assert.equal(q.rows, undefined, `${q.id}: rows only in the tables of the scales`);
+        if (q.interval) assert.equal(q.interval.values, undefined, `${q.id}: interval values only per scale`);
+      }
+    }
+    for (const q of normedScales(def).flatMap((x) => x.def.sources)) {
       assert.ok(q.id && q.title && q.citation, `${q.id}: required fields`);
       if (q.available === false) {
         assert.ok(q.reason, `${q.id}: reason why the norms are not available`);
@@ -78,15 +89,19 @@ for (const file of readdirSync(folder).filter((d) => d.endsWith(".json"))) {
     assert.equal(numbers.length, def.raw_score.items, "as many items as in the raw score");
     assert.equal(new Set(numbers).size, numbers.length, "each item number once");
     for (const number of entry.reversed ?? []) assert.ok(numbers.includes(number), `reversed item ${number} exists`);
-    for (const sub of entry.subscales ?? []) for (const number of sub.items) assert.ok(numbers.includes(number), `${sub.id}: item ${number}`);
+    for (const sub of [...(entry.subscales ?? []), ...(def.raw_score.scales ?? [])]) {
+      for (const number of sub.items) assert.ok(numbers.includes(number), `${sub.id}: item ${number}`);
+    }
     for (const b of entry.blocks) if (b.points) assert.equal(b.points.length, b.values[1] - b.values[0] + 1, "one score per entry");
     assert.deepEqual(Object.keys(entry.example).map(Number).sort((a, b) => a - b), [...numbers].sort((a, b) => a - b), "example for every item");
     const w = scoreItems(def, entry.example);
     assert.equal(w.error, undefined, w.error);
-    const q = def.sources.find((x) => x.reference_groups?.includes("total"));
-    const e = evaluate(def, { source: q.id, mode: "items", responses: entry.example, choice: { type: "total" } });
-    assert.equal(e.error, undefined, JSON.stringify(e.error));
-    assert.ok(["exact", "between"].includes(e.result.status), `example lies in the table (${e.result.status})`);
+    for (const { def: scale } of normedScales(def)) {
+      const q = scale.sources.find((x) => x.reference_groups?.includes("total"));
+      const e = evaluate(scale, { source: q.id, mode: "items", responses: entry.example, choice: { type: "total" } });
+      assert.equal(e.error, undefined, JSON.stringify(e.error));
+      assert.ok(["exact", "between"].includes(e.result.status), `example lies in the table (${e.result.status})`);
+    }
   });
 }
 
@@ -314,32 +329,43 @@ check("IPO-16 normpipe: age groups as published (20 -> 14–20, 21 -> 21–30, 7
 // norming/<folder>/results.
 function matchesRun(def, folder) {
   const run = join(root, "norming", folder, "results");
-  const q = def.sources.find((x) => x.id === "normpipe");
   const info = JSON.parse(readFileSync(join(run, "run_info.json"), "utf8"));
-  assert.ok(q.created_with.includes(info.instrument.configuration_hash.slice(0, 12)), "configuration of the run");
-  assert.equal(q.n, info.reference_n);
+  const source = def.sources.find((x) => x.id === "normpipe");
+  assert.ok(source.created_with.includes(info.instrument.configuration_hash.slice(0, 12)), "configuration of the run");
+  assert.equal(source.n, info.reference_n);
   assert.equal(info.measurement_engine, "mirt");
   const rows = readFileSync(join(run, "norm_tables.csv"), "utf8").trim().split("\n").map((z) => z.match(/("[^"]*"|[^,]*)(,|$)/g).map((f) => f.replace(/,$/, "").replace(/^"|"$/g, "")));
   const header = rows.shift();
   const column = (name) => header.indexOf(name);
+  const value = (row, name) => (column(name) >= 0 ? row[column(name)] : "");
   const round1 = (x) => Math.floor(Number(x) * 10 + 0.5 + 1e-9) / 10;
-  const cell = (gender, age) => {
-    if (!gender) return "total";
+  // group id of a cell: total, gender, age group, or gender and age group
+  const cell = (row) => {
+    if (value(row, "cell") === "overall") return "total";
+    const gender = value(row, "gender");
+    const age = value(row, "age_group");
+    if (!age || age === "NA") return gender;
     const [from, to] = age.replace(/[[\]()]/g, "").split(",");
-    return `${gender}_${from}_${to === "Inf" ? "x" : Number(to) - 1}`;
+    const part = `${from}_${to === "Inf" ? "x" : Number(to) - 1}`;
+    return gender ? `${gender}_${part}` : `a_${part}`;
   };
   let count = 0;
-  for (const row of rows) {
-    if (row.length < header.length) continue;
-    const id = cell(row[column("gender")], row[column("age_group")]);
-    const i = q.rows.findIndex((r) => Math.abs(r[0] - Number(row[column("raw")])) < 1e-6);
-    const j = q.columns.indexOf(id);
-    assert.ok(i >= 0 && j >= 0, `${id}, ${row[column("raw")]}`);
-    assert.equal(q.rows[i][j + 1], round1(row[column("T")]), `T ${id} ${row[column("raw")]}`);
-    assert.deepEqual(q.interval.values[i][j], [round1(row[column("T_int_lo")]), round1(row[column("T_int_hi")])], `interval ${id} ${row[column("raw")]}`);
-    count++;
+  let expected = 0;
+  for (const { def: scale } of normedScales(def)) {
+    const q = scale.sources.find((x) => x.id === "normpipe");
+    for (const row of rows) {
+      if (row.length < header.length || value(row, "scale") !== q.normpipe.scale) continue;
+      const id = cell(row);
+      const i = q.rows.findIndex((r) => Math.abs(r[0] - Number(row[column("raw")])) < 1e-6);
+      const j = q.columns.indexOf(id);
+      assert.ok(i >= 0 && j >= 0, `${id}, ${row[column("raw")]}`);
+      assert.equal(q.rows[i][j + 1], round1(row[column("T")]), `T ${id} ${row[column("raw")]}`);
+      assert.deepEqual(q.interval.values[i][j], [round1(row[column("T_int_lo")]), round1(row[column("T_int_hi")])], `interval ${id} ${row[column("raw")]}`);
+      count++;
+    }
+    expected += q.rows.length * q.columns.length;
   }
-  assert.equal(count, q.rows.length * q.columns.length);
+  assert.equal(count, expected);
 }
 check("IPO-16 normpipe: the calculator matches norm_tables.csv and run_info.json of the run", () => matchesRun(ipo, "ipo16"));
 
@@ -363,6 +389,46 @@ check("LPFS-BF normpipe: age groups as published (20 -> 14–20, 21 -> 21–30, 
   assert.equal(e.result.extrapolated, true);
 });
 check("LPFS-BF normpipe: the calculator matches norm_tables.csv and run_info.json of the run", () => matchesRun(lpfs, "lpfs-bf"));
+
+// --- CAMSQ: norms from normpipe (norming/camsq/results), two scales from one item entry ---
+
+const camsq = load("camsq.json");
+const [camsqSelf, camsqOther] = normedScales(camsq).map((x) => x.def);
+
+check("CAMSQ: two normed scales from one item entry, Self-Certainty items 1, 4, 5, 7, 9, 11, 13, 14, 16, 20", () => {
+  assert.deepEqual(normedScales(camsq).map((x) => x.id), ["self", "other"]);
+  assert.deepEqual(camsqSelf.raw_score.item_numbers, [1, 4, 5, 7, 9, 11, 13, 14, 16, 20]);
+  assert.deepEqual(camsqOther.raw_score.item_numbers, [2, 3, 6, 8, 10, 12, 15, 17, 18, 19]);
+  assert.equal(camsqSelf.raw_score.items, 10);
+  const example = camsq.raw_score.item_entry.example;
+  assert.equal(scoreItems(camsqSelf, example).sum, 53);
+  assert.equal(scoreItems(camsqOther, example).sum, 43);
+  assert.equal(evaluate(camsqSelf, { source: "normpipe", mode: "items", responses: example, choice: { type: "total" } }).raw, 5.3);
+  assert.equal(evaluate(camsqOther, { source: "normpipe", mode: "items", responses: example, choice: { type: "total" } }).raw, 4.3);
+  // all 20 items are needed, also for one scale
+  const missing = scoreItems(camsqSelf, { ...example, 2: "" });
+  assert.match(missing.error, /^Es fehlen Antworten bei Item 2\./);
+});
+check("CAMSQ normpipe: mean 5.0 in the total sample -> Self T 47.3 [41.4, 52.5], Other T 53.8 [47.5, 58.3]", () => {
+  const self = result(camsqSelf, "normpipe", "mean", 5.0, { type: "total" });
+  assert.equal(self.result.value, 47.3);
+  assert.deepEqual(self.result.interval, { lower: 41.4, upper: 52.5, level: 95, type: "integrated" });
+  assert.equal(self.group.n_eff, 667);
+  const other = result(camsqOther, "normpipe", "mean", 5.0, { type: "total" });
+  assert.equal(other.result.value, 53.8);
+  assert.deepEqual(other.result.interval, { lower: 47.5, upper: 58.3, level: 95, type: "integrated" });
+  assert.equal(other.group.n_eff, 670);
+});
+check("CAMSQ normpipe: age groups 18–24 to 65–70, no norms by gender, Self 5.0 -> T 51.9 (20 years) and 41.6 (66 years)", () => {
+  const q = camsq.sources.find((x) => x.id === "normpipe");
+  assert.deepEqual(q.reference_groups, ["total", "age"]);
+  assert.deepEqual(q.columns, ["total", "a_18_24", "a_25_34", "a_35_44", "a_45_54", "a_55_64", "a_65_70"]);
+  assert.equal(result(camsqSelf, "normpipe", "mean", 5.0, { type: "age", age: 20 }).result.value, 51.9);
+  assert.equal(result(camsqSelf, "normpipe", "mean", 5.0, { type: "age", age: 66 }).result.value, 41.6);
+  assert.match(result(camsqSelf, "normpipe", "mean", 5.0, { type: "age", age: 71 }).error.group, /keine Normgruppe/);
+  assert.equal(result(camsqOther, "normpipe", "mean", 7.0, { type: "total" }).result.extrapolated, true);
+});
+check("CAMSQ normpipe: the calculator matches norm_tables.csv and run_info.json of the run, both scales", () => matchesRun(camsq, "camsq"));
 
 // --- RFQ-6 (Spitzer et al., 2021, Table 4) ----------------------------------------
 
