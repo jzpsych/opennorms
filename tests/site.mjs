@@ -19,7 +19,8 @@
 // In every calculator the test fills in the example values and evaluates them.
 // It then runs through every combination of norm source, reference group,
 // gender, and interval type. Item entry, quick entry, and total score entry
-// must give the same result.
+// must give the same result, also where several normed scales share one item
+// entry (one total score per scale).
 //
 // Run after `python3 tools/render.py` has built the folder _site:
 //   (cd _site && python3 -m http.server 8000 --bind 127.0.0.1) &
@@ -284,13 +285,14 @@ async function evaluateExample(page, place, target) {
 }
 
 async function checkNormCalculator(page, place) {
-  const statistic = () => page.innerText("#nc-result .nc-statistic");
+  const statistic = () => page.innerText("#nc-result .nc-statistics");
   await evaluateExample(page, place, "#nc-result");
   const example = await statistic();
   if (!/\d/.test(example)) report(place, `Example evaluation without a norm value: ${example.slice(0, 80)}`);
 
   if (await page.locator("[data-item]").count()) {
-    const raw = (await page.locator("#nc-result tr.calc-total td.num").first().innerText()).trim();
+    // raw score of each normed scale, in the order of the entry fields
+    const raws = await page.$$eval("#nc-result tr.calc-total", (rows) => rows.map((r) => r.querySelector("td.num").innerText.trim()));
     const responses = await page.$$eval("[data-item]", (el) => el.map((e) => e.value || ".").join(""));
 
     // a new evaluation empties the entry, the quick entry fills it again
@@ -307,12 +309,14 @@ async function checkNormCalculator(page, place) {
       report(place, "The quick entry gives a different result than the item entry");
     }
 
-    // enter the total score: for mean scales the sum of the item responses
-    const sum = raw.match(/(?:Summe|Sum)\s+(\d+)/);
+    // enter the total scores: for mean scales the sum of the item responses
+    const values = raws.map((raw) => raw.match(/(?:Summe|Sum)\s+(\d+)/)?.[1] ?? raw);
     await page.check('input[name="mode"][value="total"]');
-    if (sum) await page.check('input[name="valueMode"][value="sum"]');
-    await page.fill('input[name="value"]', sum ? sum[1] : raw);
-    if (await calculate(page, place, "#nc-result", `Total score ${sum ? sum[1] : raw}`) && (await statistic()) !== example) {
+    if (values.some((v, k) => v !== raws[k])) await page.check('input[name="valueMode"][value="sum"]');
+    const fields = page.locator(".nc-total-field input");
+    if ((await fields.count()) !== values.length) report(place, `${await fields.count()} total score fields for ${values.length} normed scales`);
+    for (const [k, v] of values.entries()) await fields.nth(k).fill(v);
+    if (await calculate(page, place, "#nc-result", `Total score ${values.join(", ")}`) && (await statistic()) !== example) {
       report(place, "The total score entry gives a different result than the item entry");
     }
   }

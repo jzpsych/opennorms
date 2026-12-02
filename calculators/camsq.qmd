@@ -1,0 +1,23 @@
+---
+title: "CAMSQ: Normwerte berechnen"
+subtitle: "Certainty About Mental States Questionnaire, deutsche Fassung"
+description: "Normwerte für die beiden Skalen des CAMSQ, Self-Certainty und Other-Certainty: mit normpipe berechnete Normen aus einer Online-Panel-Befragung, gesamt und nach Alter, mit Intervall."
+toc: false
+css: ../assets/calculator.css
+---
+
+::: {.calc-no-print}
+Der Rechner setzt die 20 Itemantworten des CAMSQ oder die Mittelwerte seiner beiden Skalen Self-Certainty und Other-Certainty in Beziehung zu Normen, die mit [normpipe](https://github.com/jzpsych/normpipe) aus einer Online-Panel-Befragung von 2022 berechnet sind (*N* = 1.008, 18 bis 70 Jahre, gewichtet auf die Bevölkerung nach Alter, Geschlecht und Schulabschluss). Bezugsgruppe ist die Gesamtstichprobe oder eine von sechs Altersgruppen. Sie erhalten für jede Skala einen T-Wert mit Prozentrang und 95-%-Intervall und einen Ergebnisbogen zum Drucken oder Speichern als PDF. Die Daten stammen aus dem noch unveröffentlichten Projekt JACUL der Universität Kassel; eine zitierbare Quelle dafür gibt es noch nicht.
+
+{{< include _notes.qmd >}}
+
+Fragebogen, Auswertung, Literatur und die Beschreibung der Normstichprobe stehen auf der [Seite zum CAMSQ](../instruments/camsq.qmd).
+:::
+
+```{=html}
+<div class="norm-calculator calculator" data-instrument="camsq">
+  <p>Der Rechner wird geladen …</p>
+  <noscript><p>Der Rechner benötigt JavaScript. Alle Berechnungen finden in Ihrem Browser statt.</p></noscript>
+</div>
+<script type="module" src="../js/norm-calculator.js"></script>
+```

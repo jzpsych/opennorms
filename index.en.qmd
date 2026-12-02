@@ -1,6 +1,6 @@
 ---
 pagetitle: "Open Norms: Norm values for psychological questionnaires"
-description: "Norm calculators for psychological questionnaires with openly documented norms: PID-5, IPO-16, LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11, and RFQ-6."
+description: "Norm calculators for psychological questionnaires with openly documented norms: PID-5, IPO-16, LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11, RFQ-6, and CAMSQ."
 page-layout: full
 toc: false
 ---
@@ -53,7 +53,7 @@ Open Norms converts raw scores into norm values and discloses what each set of n
 :::: {.page-section}
 ## Norm calculators
 
-Seven calculators for questionnaires on personality and its disorders. You enter a total score or the item responses and choose the norms and the reference group; the result states both and can be printed as a report.
+Eight calculators for questionnaires on personality and its disorders. You enter a total score or the item responses and choose the norms and the reference group; the result states both and can be printed as a report.
 
 {{< include _calculator-tiles.qmd >}}
 ::::

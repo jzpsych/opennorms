@@ -24,10 +24,10 @@
 ### [LPFS-BF 2.0](/calculators/lpfs-bf.qmd)
 [Level of personality functioning, 12 items]{.measures}
 
-**Norms:** Spitzer et al. (2021); common metric\
+**Norms:** Spitzer et al. (2021), published and with normpipe; common metric\
 **Reference groups:** overall, gender, gender and age
 
-[interval with common metric]{.tag}
+[interval with normpipe]{.tag} [interval with common metric]{.tag}
 :::
 
 ::: {.tile}
@@ -68,6 +68,16 @@
 **Reference groups:** overall, gender
 
 [no interval]{.tag .tag-off}
+:::
+
+::: {.tile}
+### [CAMSQ](/calculators/camsq.qmd)
+[Certainty about one's own and others' mental states, 20 items]{.measures}
+
+**Norms:** with normpipe, online panel 2022 (JACUL project)\
+**Reference groups:** overall, age
+
+[with interval]{.tag}
 :::
 
 ::::

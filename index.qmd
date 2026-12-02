@@ -1,6 +1,6 @@
 ---
 pagetitle: "Open Norms: Normwerte für psychologische Fragebögen"
-description: "Normrechner für psychologische Fragebögen mit offen dokumentierten Normgrundlagen: PID-5, IPO-16, LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11 und RFQ-6."
+description: "Normrechner für psychologische Fragebögen mit offen dokumentierten Normgrundlagen: PID-5, IPO-16, LPFS-BF 2.0, SEFP-S, SASPD, PDS-ICD-11, RFQ-6 und CAMSQ."
 page-layout: full
 toc: false
 ---
@@ -53,7 +53,7 @@ Open Norms rechnet Rohwerte in Normwerte um und legt offen, worauf jede Norm ber
 :::: {.page-section}
 ## Normrechner
 
-Sieben Rechner für Fragebögen zur Persönlichkeit und ihren Störungen. Sie geben einen Gesamtwert oder die Itemantworten ein und wählen Normgrundlage und Bezugsgruppe; das Ergebnis nennt beides und lässt sich als Ergebnisbogen drucken.
+Acht Rechner für Fragebögen zur Persönlichkeit und ihren Störungen. Sie geben einen Gesamtwert oder die Itemantworten ein und wählen Normgrundlage und Bezugsgruppe; das Ergebnis nennt beides und lässt sich als Ergebnisbogen drucken.
 
 {{< include _calculator-tiles.qmd >}}
 ::::

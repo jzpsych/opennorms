@@ -236,6 +236,7 @@
   border-radius: 10px;
   background: var(--calc-surface);
 }
+.calculator .calc-result .nc-statistic-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.3rem; }
 .calculator .nc-value { font-size: 1.7rem; font-weight: 700; margin: 0 0 0.2rem; font-variant-numeric: tabular-nums; }
 .calculator .nc-interval, .calculator .nc-percentile { margin: 0 0 0.2rem; font-variant-numeric: tabular-nums; }
 .calculator .nc-percentile { font-weight: 600; }

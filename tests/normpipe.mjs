@@ -1,14 +1,16 @@
 // normpipe.mjs – import of normpipe norm tables:  node tests/normpipe.mjs
 // Converts the synthetic test data in tests/fixtures/normpipe/ with
-// tools/import_normpipe.py and evaluates them with the calculator core.
-// Requires python3.
+// tools/import_normpipe.py and evaluates them with the calculator core; the
+// folder scales/ holds an instrument with two normed scales from one item
+// entry. Requires python3.
 
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { evaluate, intervalSpec, pointValueType, percentileFor } from "../js/norms-core.js";
+import { evaluate, intervalSpec, pointValueType, percentileFor, normedScales } from "../js/norms-core.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixtures = join(root, "tests", "fixtures", "normpipe");
@@ -126,6 +128,77 @@ check("Errors: unknown scale, raw score range that does not match", () => {
   const b = convert("--scale", "other");
   assert.equal(b.status, 1);
   assert.match(b.stderr, /Raw score range does not match: normpipe 0 to 3, instrument 3 to 12/);
+});
+
+// --- Several normed scales from one item entry (fixtures/normpipe/scales) ------
+
+const scalesFolder = join(fixtures, "scales");
+const scalesFile = join(scalesFolder, "instrument.json");
+function convertScales(instrument, ...extra) {
+  const args = [tool, join(scalesFolder, "norm_tables.csv"), join(fixtures, "run_info.json"),
+    "--instrument", instrument, "--id", "normpipe", "--citation", "Test data", "--version", "short", ...extra];
+  return spawnSync("python3", args, { encoding: "utf8" });
+}
+const both = convertScales(scalesFile, "--scale", "a", "--scale", "b");
+assert.equal(both.status, 0, both.stderr);
+const multi = JSON.parse(both.stdout);
+const multiDef = { ...JSON.parse(readFileSync(scalesFile, "utf8")), sources: [multi] };
+
+check("Several scales: one call imports all, tables per scale, description and reference groups shared", () => {
+  assert.deepEqual(Object.keys(multi.scales), ["a", "b"]);
+  assert.deepEqual(multi.reference_groups, ["total", "age"]);
+  assert.deepEqual(multi.columns, ["total", "a_18_39", "a_40_x"]);
+  assert.deepEqual(multi.groups[1], { id: "a_18_39", name: "18–39 Jahre", name_en: "18–39 years", age: [18, 39] });
+  assert.equal(multi.groups[2].name, "ab 40 Jahre");
+  assert.equal(multi.rows, undefined);
+  assert.equal(multi.interval.type, "integrated");
+  assert.equal(multi.interval.values, undefined);
+  assert.equal(multi.scales.a.interval.values.length, 7);
+  assert.deepEqual(multi.scales.a.rows.map((row) => row[0]), [1, 1.5, 2, 2.5, 3, 3.5, 4]);
+  assert.deepEqual(multi.scales.a.normpipe, { version: "short", scale: "a", shift: 1 });
+  assert.deepEqual(multi.scales.b.n_eff, { total: 792, a_18_39: 401, a_40_x: 391 });
+  assert.equal(multi.scales.b.extrapolated, undefined);
+  assert.equal(multi.matching, "grid");
+  assert.equal(multi.normpipe, undefined);
+});
+
+check("Several scales: each scale with its items, its table, and its effective n (mean 2.5 -> T 50, mean 3.5 -> T 60)", () => {
+  const [a, b] = normedScales(multiDef);
+  const responses = { 1: "2", 2: "3", 3: "3", 4: "4" };
+  const choice = { type: "age", age: 30 };
+  const ea = evaluate(a.def, { source: "normpipe", mode: "items", responses, choice });
+  assert.equal(ea.raw, 2.5);
+  assert.equal(ea.result.value, 50);
+  assert.deepEqual(ea.result.interval, { lower: 42, upper: 58, level: 95, type: "integrated" });
+  assert.equal(ea.group.n_eff, 400);
+  const eb = evaluate(b.def, { source: "normpipe", mode: "items", responses, choice });
+  assert.equal(eb.raw, 3.5);
+  assert.equal(eb.result.value, 60);
+  assert.equal(eb.group.n_eff, 401);
+  assert.equal(evaluate(a.def, { source: "normpipe", mode: "mean", value: 1, choice: { type: "total" } }).result.extrapolated, true);
+  assert.equal(evaluate(b.def, { source: "normpipe", mode: "sum", value: 7, choice: { type: "total" } }).raw, 3.5);
+});
+
+check("Several scales: all scales in one call, with the same reference groups; one normed score takes --scale once", () => {
+  const one = convertScales(scalesFile, "--scale", "a");
+  assert.equal(one.status, 1);
+  assert.match(one.stderr, /has the scales a, b; import all of them together \(--scale a --scale b\)/);
+  const twice = convert("--scale", "total", "--scale", "other");
+  assert.equal(twice.status, 1);
+  assert.match(twice.stderr, /one normed score: give --scale once/);
+  // total (total sample and gender × age) and other (total sample only) of the first test data
+  const file = join(mkdtempSync(join(tmpdir(), "normpipe-")), "instrument.json");
+  writeFileSync(file, JSON.stringify({
+    format_version: 3, instrument: "TEST-4", name: "Test", sources: [],
+    raw_score: { type: "sum", items: 4, item_min: 1, item_max: 4, decimals: 0, scales: [
+      { id: "total", label: "A", label_en: "A", items: [1, 2, 3], explanation: "A", explanation_en: "A" },
+      { id: "other", label: "B", label_en: "B", items: [4], explanation: "B", explanation_en: "B" }] },
+  }));
+  const args = [tool, join(fixtures, "norm_tables.csv"), join(fixtures, "run_info.json"), "--instrument", file,
+    "--id", "normpipe", "--citation", "Test data", "--version", "short", "--scale", "total", "--scale", "other"];
+  const different = spawnSync("python3", args, { encoding: "utf8" });
+  assert.equal(different.status, 1);
+  assert.match(different.stderr, /The scales have different reference groups/);
 });
 
 console.log(`\n${n} checks passed.`);

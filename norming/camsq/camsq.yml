@@ -1,0 +1,65 @@
+# CAMSQ: configuration for normpipe (https://github.com/jzpsych/normpipe)
+#
+# 20 items, seven-point frequency scale from 1 ("nie", never) to 7 ("immer",
+# always), two scales as the mean of 10 items each (Müller, Wendt, &
+# Zimmermann, 2023). Norm sample: online panel survey from 2022, raked to the
+# population aged 18 to 70 by age group, gender, and school-leaving
+# qualification (see data-source.md). The script compute_norms.R reads the raw
+# data, builds the sample and the population margins, and calls normpipe with
+# this file. The texts (name, label, reference) are German, like the export
+# (language: de).
+id: camsq
+name: Certainty About Mental States Questionnaire (CAMSQ), deutsche Version
+items:
+  n_items: 20
+  prefix: "cq"
+  categories: [1, 2, 3, 4, 5, 6, 7]
+  values: [1, 2, 3, 4, 5, 6, 7]
+versions:
+  - id: camsq
+    label: CAMSQ
+    scales:
+      - id: self
+        label: Self-Certainty
+        level: scale
+        items: [1, 4, 5, 7, 9, 11, 13, 14, 16, 20]
+        metric: mean
+        model: grm
+        min_answered: 1
+      - id: other
+        label: Other-Certainty
+        level: scale
+        items: [2, 3, 6, 8, 10, 12, 15, 17, 18, 19]
+        metric: mean
+        model: grm
+        min_answered: 1
+# Reference groups: six age groups (18–24, 25–34, 35–44, 45–54, 55–64, 65–70
+# years) as in the age groups of the Mikrozensus tables used for the
+# weighting, plus the total norms and norms per year of age. The two scales
+# hardly differ between women and men, so there are no norms by gender.
+groups:
+  by:
+    age: {breaks: [18, 25, 35, 45, 55, 65, 71]}
+  overall: true
+  continuous:
+    variable: age
+    range: [18, 70]
+    kernel: {half_width0: 4, min_neff: 150, max_half_width: 12}
+weighting:
+  trim_quantile: 0.99
+  rerake: true
+  incomplete: drop
+missing:
+  method: prorate
+uncertainty:
+  prior_mass: 1
+  n_boot: 1000
+  n_param_draws: 50
+  pctl_convention: midpoint
+measurement:
+  engine: auto
+export:
+  language: de
+reference: >
+  Online-Panel-Befragung in Deutschland 2022, 18 bis 70 Jahre, gewichtet
+  nach Altersgruppe, Geschlecht und Schulabschluss; 1.008 Personen.

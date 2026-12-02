@@ -4,22 +4,33 @@ subtitle: "CAMSQ, German and English versions"
 abbreviation: "CAMSQ"
 origin: "Original development"
 languages: "German, English"
-norms: "None available"
+norms: "Norms from an online panel, with interval"
 area: "Mentalizing"
+calculator: "camsq"
 description: "Self-report measure of certainty about one's own mental states and those of other people."
 ---
 
 The CAMSQ assesses by self-report how certain people are in recognizing their own mental states and those of other people. The German and English versions were developed in parallel and back-translated (Müller, Wendt, & Zimmermann, 2023).
+
+[Calculate norm values](../calculators/camsq.qmd){.btn .btn-primary .calculator-button}
 
 <table class="fact-sheet">
 <tr><th>Type</th><td>Original development of the research group</td></tr>
 <tr><th>Structure</th><td>20 items, 10 each for the Self-Certainty and Other-Certainty scales</td></tr>
 <tr><th>Response format</th><td>Seven-point frequency scale, from 1 (“never”) to 7 (“always”)</td></tr>
 <tr><th>Scoring</th><td>Mean of the items per scale. The Other-Self-Discrepancy is the difference Other-Certainty minus Self-Certainty; the authors recommend analyzing it with condition-based regression analysis (Humberg et al., 2018), because the simple difference is confounded with both scales</td></tr>
-<tr><th>Norms</th><td>None available</td></tr>
+<tr><th>Norms</th><td>T scores of both scales of the German version from an online panel survey from 2022 (quota sample, <em>N</em> = 1,008, ages 18 to 70), computed with normpipe and weighted to the population by age, gender, and school-leaving qualification; overall and for six age groups, with interval. <a href="../calculators/camsq.html">Norm calculator</a></td></tr>
 <tr><th>Languages</th><td>German, English</td></tr>
 <tr><th>Rights</th><td>CC BY-NC-ND 4.0 according to the validation article. Translations and other derivatives, such as short forms, may be published or distributed only with the authors' consent</td></tr>
 </table>
+
+## Norm values
+
+The norms are based on an online survey of the JACUL project at the University of Kassel from April 2022, whose results have not yet been published; there is therefore no citable source for the data yet. The participants come from an online panel, as a quota sample by age, gender, and school-leaving qualification. The norm sample comprises 1,008 persons aged 18 to 70 who completed the German version. Because persons aged 35 and older with an Abitur or Fachhochschulreife (the qualifications for university entrance) are clearly less frequent in it than in the population, it is weighted to figures of the Federal Statistical Office: the population at the end of 2021 by age and gender, and the school-leaving qualification by age group in the Mikrozensus (the German microcensus) 2022.
+
+With [normpipe](https://github.com/jzpsych/normpipe), T scores from midpoint percentile ranks are computed for both scales, for all possible means from 1.0 to 7.0, for the total sample and six age groups, each with an integrated 95% interval. There are no norms by gender because women and men hardly differ on either scale. Older persons describe themselves on average as more certain about their own mental states: The same mean of 5.0 corresponds to T&nbsp;51.9 for persons aged 18 to 24 and to T&nbsp;41.6 for persons aged 65 to 70. The script, the configuration, and the description of the survey are in the [repository of this site](https://github.com/jzpsych/opennorms/tree/main/norming/camsq); the raw data are not public.
+
+The [CAMSQ norm calculator](../calculators/camsq.qmd) scores the 20 item responses or the means of the two scales and reports a T score for each scale.
 
 ## Materials
 
