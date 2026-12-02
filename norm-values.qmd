@@ -36,7 +36,7 @@ Der Prozentrang ist der Anteil der Normstichprobe mit gleichem oder niedrigerem 
 Personen mit gleichem Rohwert zählen zur Hälfte: PR = P(X < x) + ½ · P(X = x) (Lienert & Raatz, 1998). Der T-Wert folgt wie oben über die Normalverteilung. Der mittlere Prozentrang der Normstichprobe ist dann genau 50, und kein beobachteter Rohwert erhält den Prozentrang 0 oder 100. Gegenüber der kumulativen Variante liegen die Werte niedriger, am deutlichsten bei Rohwerten, die viele Personen haben.
 
 **Prozentrang:** aus der Normtabelle.\
-**Im Portal:** IPO-16 (Normen mit normpipe). Die Prozentrangmitte ist die Voreinstellung von [normpipe](https://github.com/jzpsych/normpipe); Normgrundlagen aus normpipe übernehmen die Konvention ihrer Tabelle.
+**Im Portal:** IPO-16 und LPFS-BF 2.0 (Normen mit normpipe). Die Prozentrangmitte ist die Voreinstellung von [normpipe](https://github.com/jzpsych/normpipe); Normgrundlagen aus normpipe übernehmen die Konvention ihrer Tabelle.
 :::
 
 ::: {.norm-type}
@@ -73,7 +73,7 @@ Bereich für den wahren Wert der Person. Es berücksichtigt die Messungenauigkei
 
 Wie das Konfidenzintervall, zusätzlich mit der Unsicherheit der Normwerte, die aus einer Stichprobe geschätzt sind. Bayesianisch berechnet ist es ein Kredibilitätsintervall: Der wahre Wert liegt mit 95 % Wahrscheinlichkeit darin. Es ist breiter als das Konfidenzintervall, vor allem in kleinen Bezugsgruppen und bei seltenen Rohwerten.
 
-**Im Portal:** PID-5 (alle vier Fassungen), IPO-16 (Normen mit normpipe); Voreinstellung bei Normgrundlagen aus normpipe.
+**Im Portal:** PID-5 (alle vier Fassungen), IPO-16 und LPFS-BF 2.0 (Normen mit normpipe); Voreinstellung bei Normgrundlagen aus normpipe.
 :::
 
 ::::
@@ -112,6 +112,7 @@ Bei modellbasierten Normwerten tritt das nicht auf, weil sich Punktwert und Inte
 [LPFS-BF 2.0](calculators/lpfs-bf.qmd)
 :   Publizierte Normen, Spitzer et al. (2021): kumulative Häufigkeitsverteilung, ohne Intervall
 :   Gemeinsame Metrik, Zimmermann et al. (2020): modellbasiert, Konfidenzintervall
+:   Normen mit normpipe, Daten von Spitzer et al. (2021), gewichtet: Prozentrangmitte, bayesianisch geschätzt, integriertes Intervall
 
 [PDS-ICD-11](calculators/pds-icd11.qmd)
 :   Publizierte Normen, deskriptiv, Zimmermann et al. (2023): kumulative Häufigkeitsverteilung, ohne Intervall

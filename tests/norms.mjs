@@ -310,9 +310,11 @@ check("IPO-16 normpipe: age groups as published (20 -> 14–20, 21 -> 21–30, 7
   assert.equal(e.result.value, 77.4);
   assert.equal(e.result.extrapolated, true);
 });
-check("IPO-16 normpipe: the calculator matches norm_tables.csv and run_info.json of the run", () => {
-  const run = join(root, "norming", "ipo16", "results");
-  const q = ipo.sources.find((x) => x.id === "normpipe");
+// The set of norms from normpipe gives the T scores and intervals of the run in
+// norming/<folder>/results.
+function matchesRun(def, folder) {
+  const run = join(root, "norming", folder, "results");
+  const q = def.sources.find((x) => x.id === "normpipe");
   const info = JSON.parse(readFileSync(join(run, "run_info.json"), "utf8"));
   assert.ok(q.created_with.includes(info.instrument.configuration_hash.slice(0, 12)), "configuration of the run");
   assert.equal(q.n, info.reference_n);
@@ -338,7 +340,29 @@ check("IPO-16 normpipe: the calculator matches norm_tables.csv and run_info.json
     count++;
   }
   assert.equal(count, q.rows.length * q.columns.length);
+}
+check("IPO-16 normpipe: the calculator matches norm_tables.csv and run_info.json of the run", () => matchesRun(ipo, "ipo16"));
+
+// --- LPFS-BF 2.0: norms from normpipe (norming/lpfs-bf/results) ----------------------
+
+check("LPFS-BF normpipe: total sample, sum 15 -> T 48.5, percentile rank 44, interval 44.7 to 53.8", () => {
+  const e = result(lpfs, "normpipe", "sum", 15, { type: "total" });
+  assert.equal(e.group.id, "total");
+  assert.equal(e.result.value, 48.5);
+  assert.equal(e.result.percentile, 44);
+  assert.deepEqual(e.result.interval, { lower: 44.7, upper: 53.8, level: 95, type: "integrated" });
 });
+check("LPFS-BF normpipe: age groups as published (20 -> 14–20, 21 -> 21–30, 71 -> from 71), no norms by gender alone", () => {
+  const q = lpfs.sources.find((x) => x.id === "normpipe");
+  assert.equal(findGroup(q, { type: "gender_age", gender: "f", age: 20 }).group.id, "f_14_20");
+  assert.equal(findGroup(q, { type: "gender_age", gender: "m", age: 21 }).group.id, "m_21_30");
+  assert.equal(findGroup(q, { type: "gender_age", gender: "m", age: 71 }).group.id, "m_71_x");
+  assert.deepEqual(q.reference_groups, ["total", "gender_age"]);
+  const e = result(lpfs, "normpipe", "sum", 40, { type: "gender_age", gender: "f", age: 18 });
+  assert.equal(e.result.value, 80.6);
+  assert.equal(e.result.extrapolated, true);
+});
+check("LPFS-BF normpipe: the calculator matches norm_tables.csv and run_info.json of the run", () => matchesRun(lpfs, "lpfs-bf"));
 
 // --- RFQ-6 (Spitzer et al., 2021, Table 4) ----------------------------------------
 
