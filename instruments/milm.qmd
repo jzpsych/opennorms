@@ -14,7 +14,7 @@ Die MILM (Hill et al., 2019) erfasst mit acht Items zwei Seiten von Sinn im Lebe
 <table class="fact-sheet">
 <tr><th>Art</th><td>Deutsche Übersetzung durch Johannes Zimmermann und Carina Remmers. Die Rückübersetzung entstand mit einem maschinellen Übersetzungsdienst und wurde von Clara E. Hill, der Autorin des Originals, geprüft und freigegeben</td></tr>
 <tr><th>Aufbau</th><td>8 Items in zwei Subskalen mit je vier Items. MILM-E (Items 1 bis 4): allgemeines Sinnerleben (felt sense), Bedeutsamkeit (mattering), Lebensziel (purpose) und Kohärenz (coherence). MILM-R (Items 5 bis 8): Nachdenken über Sinn im Leben</td></tr>
-<tr><th>Antwortformat</th><td>neunstufig, von 1 bis 9; verbal verankert sind die Enden und die Mitte (im Artikel: 1 = „strongly disagree“, 5 = „neutral“, 9 = „strongly agree“). Den deutschen Wortlaut enthält der Fragebogen (siehe Materialien)</td></tr>
+<tr><th>Antwortformat</th><td>neunstufig, von 1 bis 9; verbal verankert sind die Enden und die Mitte: „stimme gar nicht zu“ (1), „neutral“ (5), „stimme sehr zu“ (9)</td></tr>
 <tr><th>Auswertung</th><td>Der Artikel berichtet die Subskalen als Mittelwerte auf der Antwortskala von 1 bis 9. Höhere Werte bedeuten mehr erlebten Sinn (MILM-E) oder mehr Nachdenken über Sinn (MILM-R)</td></tr>
 <tr><th>Kennwerte</th><td>McDonalds ω = .75 und .76 (MILM-E) sowie .85 und .89 (MILM-R) in den beiden Studien; die Faktoren korrelieren zu .13 und .30. MILM-E korreliert hoch mit anderen Maßen für erlebten Sinn (<em>r</em> = .69 und .74) und positiv mit Wohlbefinden, Lebenszufriedenheit und Selbstwirksamkeit; MILM-R korreliert mit der Suche nach Sinn (<em>r</em> = .63) und mit Grübeln (<em>r</em> = .28). Korrelation der Subskalenwerte über rund neun Monate: .65 (MILM-E) und .62 (MILM-R)</td></tr>
 <tr><th>Normen</th><td>keine hinterlegt. Die Stichproben waren Gelegenheitsstichproben aus einem Online-Panel und weichen von der Bevölkerung ab; der Artikel berichtet deshalb keine Normen</td></tr>
@@ -26,7 +26,8 @@ Die Autorinnen und Autoren empfehlen, die MILM-E nur als Gesamtmaß für erlebte
 
 ## Materialien
 
-- Deutsche Fassung der MILM mit vollständigem Wortlaut der Items: <https://osf.io/a24zg/>
+- Fragebogen mit Instruktion und Auswertung (PDF, eine Seite): [MILM_deutsch.pdf](../materials/milm/MILM_deutsch.pdf). Die Reihenfolge der Items entspricht Tabelle 1 bei Hill et al. (2019).
+- Deutsche Fassung der MILM bei OSF: <https://osf.io/a24zg/>
 - Daten der Validierungsstudie: <https://doi.org/10.17605/OSF.IO/43926>
 - Präregistrierung: <https://osf.io/5b6rp>
 

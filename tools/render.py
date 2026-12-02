@@ -16,16 +16,13 @@
    - a language switch in the header that leads to the same page in the other
      language,
    - links <link rel="alternate" hreflang="…"> for search engines,
-   - one sitemap.xml for both languages,
-   - redirect pages at old addresses (tools/redirects.json).
+   - one sitemap.xml for both languages.
 
 The program quarto is found through the environment variable QUARTO, otherwise
 through the search path.
 
 Python standard library only.
 """
-import html
-import json
 import os
 import posixpath
 import re
@@ -213,73 +210,6 @@ def without_norming():
                              "resources in _quarto.yml must not match this folder.")
 
 
-# --------------------------------------------------------------------------
-# Redirects from old addresses (tools/redirects.json)
-# --------------------------------------------------------------------------
-
-REDIRECTS = ROOT / "tools" / "redirects.json"
-REDIRECT_PAGE = """<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<title>Open Norms</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="{canonical}">
-<meta http-equiv="refresh" content="0; url={target}">
-<script>location.replace({target_js} + location.search + location.hash);</script>
-</head>
-<body>
-<p>{text} <a href="{target}">{canonical}</a></p>
-</body>
-</html>
-"""
-MOVED = {"de": "Diese Seite ist umgezogen:", "en": "This page has moved:"}
-# GitHub Pages serves 404.html for every unknown address; this script forwards
-# files from renamed folders, such as questionnaires linked from elsewhere.
-FOLDER_FALLBACK = """<script>
-(function () {{
-  var folders = {folders};
-  var path = location.pathname.replace(/^\\//, "");
-  var lang = path.indexOf("en/") === 0 ? "en/" : "";
-  var rest = path.slice(lang.length);
-  for (var old in folders) {{
-    if (rest.indexOf(old) === 0) {{
-      location.replace("/" + lang + folders[old] + rest.slice(old.length) + location.search + location.hash);
-      return;
-    }}
-  }}
-}})();
-</script>
-"""
-
-
-def redirects():
-    """Writes a redirect page for every old page address, in both languages."""
-    config = json.loads(REDIRECTS.read_text(encoding="utf-8"))
-    count = 0
-    for prefix, lang in (("", "de"), ("en/", "en")):
-        for old, new in config["pages"].items():
-            source, target = OUTPUT / prefix / old, OUTPUT / prefix / new
-            if not target.exists():
-                raise BuildError(f"{REDIRECTS.name}: {prefix}{old} should redirect to {prefix}{new}, which does not exist.")
-            if source.exists():
-                raise BuildError(f"{REDIRECTS.name}: {prefix}{old} is a page of the site and cannot be a redirect.")
-            relative = posixpath.relpath(new, posixpath.dirname(old) or ".")
-            canonical = f"{SITE}/{prefix}{new}"
-            source.parent.mkdir(parents=True, exist_ok=True)
-            source.write_text(REDIRECT_PAGE.format(
-                lang=lang, canonical=html.escape(canonical), target=html.escape(relative),
-                target_js=json.dumps(relative), text=MOVED[lang]), encoding="utf-8")
-            count += 1
-    page = OUTPUT / "404.html"
-    text = page.read_text(encoding="utf-8")
-    if text.count("</body>") != 1:
-        raise BuildError("404.html has no unique </body>.")
-    script = FOLDER_FALLBACK.format(folders=json.dumps(config["folders"]))
-    page.write_text(text.replace("</body>", script + "</body>"), encoding="utf-8")
-    return count
-
-
 def main():
     try:
         # report missing sisters before the first version is built
@@ -288,12 +218,11 @@ def main():
         n = render_english()
         de, en, pairs = post_process()
         without_norming()
-        redirected = redirects()
     except BuildError as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
     print(f"Website built: {de} German and {en} English pages ({n} English sister files), "
-          f"{pairs} pages linked in both languages, {redirected} redirects from old addresses.")
+          f"{pairs} pages linked in both languages.")
     return 0
 
 

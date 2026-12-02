@@ -14,7 +14,7 @@ The MILM (Hill et al., 2019) uses eight items to assess two sides of meaning in 
 <table class="fact-sheet">
 <tr><th>Type</th><td>German translation by Johannes Zimmermann and Carina Remmers. The back translation was produced with a machine translation service and reviewed and approved by Clara E. Hill, the author of the original</td></tr>
 <tr><th>Structure</th><td>8 items in two subscales of four items each. MILM-E (items 1 to 4): general felt sense of meaning, mattering, purpose, and coherence. MILM-R (items 5 to 8): reflecting on meaning in life</td></tr>
-<tr><th>Response format</th><td>Nine-point, from 1 to 9; the endpoints and the midpoint carry verbal labels (in the article: 1 = “strongly disagree,” 5 = “neutral,” 9 = “strongly agree”). The German wording is in the questionnaire (see Materials)</td></tr>
+<tr><th>Response format</th><td>Nine-point, from 1 to 9; the endpoints and the midpoint carry verbal labels: “stimme gar nicht zu” [do not agree at all] (1), “neutral” (5), “stimme sehr zu” [strongly agree] (9)</td></tr>
 <tr><th>Scoring</th><td>The article reports the subscales as mean scores on the response scale from 1 to 9. Higher scores indicate more experienced meaning (MILM-E) or more reflection on meaning (MILM-R)</td></tr>
 <tr><th>Psychometric properties</th><td>McDonald's ω = .75 and .76 (MILM-E) and .85 and .89 (MILM-R) in the two studies; the factors correlate at .13 and .30. MILM-E correlates strongly with other measures of experienced meaning (<em>r</em> = .69 and .74) and positively with well-being, life satisfaction, and self-efficacy; MILM-R correlates with the search for meaning (<em>r</em> = .63) and with rumination (<em>r</em> = .28). Correlation of the subscale scores over about nine months: .65 (MILM-E) and .62 (MILM-R)</td></tr>
 <tr><th>Norms</th><td>None available. The samples were convenience samples from an online panel and deviate from the population; the article therefore reports no norms</td></tr>
@@ -26,7 +26,8 @@ The authors recommend using the MILM-E only as a global measure of experienced m
 
 ## Materials
 
-- German version of the MILM with the complete item wording: <https://osf.io/a24zg/>
+- Questionnaire with instructions and scoring (PDF, one page, in German): [MILM_deutsch.pdf](../materials/milm/MILM_deutsch.pdf). The order of the items follows Table 1 in Hill et al. (2019).
+- German version of the MILM on OSF: <https://osf.io/a24zg/>
 - Data of the validation study: <https://doi.org/10.17605/OSF.IO/43926>
 - Preregistration: <https://osf.io/5b6rp>
 
