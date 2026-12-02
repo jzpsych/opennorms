@@ -1,0 +1,55 @@
+# LPFS-BF 2.0: configuration for normpipe (https://github.com/jzpsych/normpipe)
+#
+# 12 items, four-point scale from 1 ("trifft überhaupt nicht zu", not at all
+# true) to 4 ("trifft genau zu", exactly true), one total score as the sum of
+# the items (Spitzer et al., 2021). Norm sample: population-representative
+# survey from 2020 (see data-source.md). The script compute_norms.R reads the
+# raw data, builds the sample, and calls normpipe with this file. The texts
+# (name, label, reference) are German, like the export (language: de).
+id: lpfsbf
+name: Level of Personality Functioning Scale – Brief Form 2.0, deutsche Version (LPFS-BF 2.0)
+items:
+  n_items: 12
+  prefix: "lpfs"
+  categories: [1, 2, 3, 4]
+  values: [1, 2, 3, 4]
+versions:
+  - id: lpfsbf
+    label: LPFS-BF 2.0
+    scales:
+      - id: total
+        label: LPFS-BF-Gesamtwert
+        level: total
+        items: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        metric: sum
+        model: grm
+        # sum of all 12 items; only complete responses, as in the published
+        # norming
+        min_answered: 1
+# Reference groups as in the published tables: gender and seven age groups
+# (under 21, 21–30, 31–40, 41–50, 51–60, 61–70, over 70 years), plus the total
+# norms and norms per year of age for each gender.
+groups:
+  by:
+    gender: [f, m]
+    age: {breaks: [14, 21, 31, 41, 51, 61, 71, Inf]}
+  overall: true
+  continuous:
+    variable: age
+    range: [14, 95]
+    kernel: {half_width0: 4, min_neff: 150, max_half_width: 12}
+missing:
+  method: prorate
+uncertainty:
+  prior_mass: 1
+  n_boot: 1000
+  n_param_draws: 50
+  pctl_convention: midpoint
+measurement:
+  engine: auto
+export:
+  language: de
+reference: >
+  Bevölkerungsrepräsentative Umfrage in Deutschland 2020, 14 bis 95 Jahre;
+  2.469 Personen mit vollständigen Antworten in der LPFS-BF 2.0
+  (Spitzer et al., 2021).

@@ -1,13 +1,13 @@
 ---
 title: "LPFS-BF 2.0: Normwerte berechnen"
 subtitle: "Level of Personality Functioning Scale – Brief Form 2.0, deutsche Fassung"
-description: "Normwerte für die LPFS-BF 2.0: Bevölkerungsnormen gesamt, nach Geschlecht und nach Alter oder gemeinsame Metrik."
+description: "Normwerte für die LPFS-BF 2.0: Bevölkerungsnormen gesamt, nach Geschlecht und nach Alter, publiziert oder mit normpipe berechnet, und gemeinsame Metrik."
 toc: false
 css: ../assets/calculator.css
 ---
 
 ::: {.calc-no-print}
-Der Rechner setzt den Gesamtwert der LPFS-BF 2.0 oder die 12 Itemantworten in Beziehung zu den Normen der deutschen Allgemeinbevölkerung (Spitzer et al., 2021) oder zur [gemeinsamen Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020). Bei der Itemeingabe berechnet er auch die Subskalen Selbst und Interpersonal. Sie erhalten einen T-Wert mit Prozentrang, bei der gemeinsamen Metrik mit 95-%-Intervall, und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
+Der Rechner setzt den Gesamtwert der LPFS-BF 2.0 oder die 12 Itemantworten in Beziehung zu den Normen der deutschen Allgemeinbevölkerung (Spitzer et al., 2021), zur [gemeinsamen Metrik](https://www.common-metrics.org/) für den Schweregrad von Persönlichkeitsstörungen (Zimmermann et al., 2020) oder zu Normen, die mit [normpipe](https://github.com/jzpsych/normpipe) aus derselben Normstichprobe berechnet sind. Bei der Itemeingabe berechnet er auch die Subskalen Selbst und Interpersonal. Sie erhalten einen T-Wert mit Prozentrang, bei der gemeinsamen Metrik und den Normen aus normpipe mit 95-%-Intervall, und einen Ergebnisbogen zum Drucken oder Speichern als PDF.
 
 {{< include _notes.qmd >}}
 

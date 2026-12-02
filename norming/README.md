@@ -70,7 +70,35 @@ size, age, gender, and federal state.
 A second argument names the output folder (default
 `norming/ipo16/output`).
 
-### Output
+## LPFS-BF 2.0
+
+```
+Rscript norming/lpfs-bf/compute_norms.R
+```
+
+By default the script reads `norming/lpfs-bf/data/REP_29_LPFS_BSI_ACE.sav`; a
+first argument names another SPSS or CSV file. The survey and its weight are
+described in [`lpfs-bf/data-source.md`](lpfs-bf/data-source.md); the meaning of
+the weight is provisional there.
+
+The script
+
+1. forms the norm sample of Spitzer et al. (2021): persons with complete
+   responses and a known age (*N* = 2,470; 1,237 women, 1,233 men),
+2. checks that it yields the published norm tables: The group sizes and the T
+   scores from the unweighted cumulative frequency distribution, in total, per
+   gender, and per gender and age group, match all 469 values in
+   `data/norms/lpfs-bf.json`,
+3. computes norm values with normpipe for the fourteen groups by gender and
+   age, for the total sample, and by year of age for each gender.
+
+For normpipe, the sample leaves out the one person without a weight (*N* =
+2,469), and the age groups follow the age on the day of the interview; the
+published age groups follow the age reached in 2020. The defaults and options
+are the same as for the IPO-16, and a second argument names the output folder
+(default `norming/lpfs-bf/output`).
+
+## Output
 
 | File | Content |
 |---|---|
@@ -80,22 +108,22 @@ A second argument names the output folder (default
 | `reliability.csv` | marginal reliability of the measurement model |
 | `run_info.json` | versions and settings of the run |
 
-### Adding the norms to the calculator
+## Adding the norms to the calculator
 
-At the end, the script prints the call of `tools/import_normpipe.py`
-that enters a set of norms in `data/norms/ipo16.json` from `norm_tables.csv`
+At the end, each script prints the call of `tools/import_normpipe.py` that
+enters a set of norms in `data/norms/<instrument>.json` from `norm_tables.csv`
 and `run_info.json` (see
 [docs/norm-files.md](../docs/norm-files.md#importing-norms-from-normpipe)). For
 the norms in the calculator, first copy `norm_tables.csv`, `reliability.csv`,
-and `run_info.json` to `norming/ipo16/results/` and call the tool with
+and `run_info.json` to `norming/<instrument>/results/` and call the tool with
 these files; `node tests/norms.mjs` then checks that calculator and table
 agree. If a new run differs in sample or settings, also adapt the texts on the
-IPO-16 (`calculators/ipo16.qmd`, `instruments/ipo.qmd`, the overview in
-`norm-values.qmd`, each with its English sister).
+calculator page, the instrument page, and the overview in `norm-values.qmd`,
+each with its English sister.
 
 ## Another instrument
 
 Create a folder, write the configuration following
-`vignette("instrument-config", package = "normpipe")`, and use the IPO-16 script
-as a template: Adapt the columns of the data set, the rule for the sample, the
+`vignette("instrument-config", package = "normpipe")`, and use one of the
+scripts as a template: Adapt the columns of the data set, the rule for the sample, the
 reference groups, and, where published tables exist, the comparison with them.

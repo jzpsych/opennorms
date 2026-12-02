@@ -124,5 +124,5 @@ flags for extrapolated values. The set of norms gets the fields `normpipe`
   `--output` to a file. `--help` lists all options.
 
 How a run is produced from the raw data of a norm sample is shown in the folder
-`norming/` with the IPO-16 as the example (see
+`norming/` with the IPO-16 and the LPFS-BF 2.0 as examples (see
 [norming/README.md](../norming/README.md)).
