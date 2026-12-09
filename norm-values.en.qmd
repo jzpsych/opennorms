@@ -24,10 +24,10 @@ T = 50 + 10 · (x − M) / SD, with the mean M and the standard deviation SD of 
 ::: {.norm-type}
 ### T scores from the cumulative frequency distribution
 
-The percentile rank is the proportion of the norm sample with the same or a lower raw score: PR = P(X ≤ x). The T score is the value of the normal distribution at this percentile rank, T = 50 + 10 · Φ⁻¹(PR) (area transformation). The highest observed raw score receives a percentile rank of 100; the T score is capped there, at T&nbsp;87.2 in the PID-5 tables.
+The percentile rank is the proportion of the norm sample with the same or a lower raw score: PR = P(X ≤ x). The T score is the value of the normal distribution at this percentile rank, T = 50 + 10 · Φ⁻¹(PR) (area transformation). The highest observed raw score receives a percentile rank of 100; the T score has to be capped there.
 
 **Percentile rank:** from the norm table or converted back from the T score.\
-**On this site:** published norms of the IPO-16, LPFS-BF 2.0, and PDS-ICD-11 (descriptive); PID-5 norms (preprint, version 2).
+**On this site:** published norms of the IPO-16, LPFS-BF 2.0, and PDS-ICD-11 (descriptive).
 :::
 
 ::: {.norm-type}
@@ -36,7 +36,7 @@ The percentile rank is the proportion of the norm sample with the same or a lowe
 People with the same raw score count half: PR = P(X < x) + ½ · P(X = x) (Lienert & Raatz, 1998). As above, the T score follows via the normal distribution. The mean percentile rank of the norm sample is then exactly 50, and no observed raw score receives a percentile rank of 0 or 100. Compared with the cumulative variant, the values are lower, most clearly for raw scores that many people have.
 
 **Percentile rank:** from the norm table.\
-**On this site:** IPO-16, LPFS-BF 2.0, and CAMSQ (norms computed with normpipe). Midpoint percentile ranks are the default of [normpipe](https://github.com/jzpsych/normpipe); sets of norms from normpipe adopt the convention of their table.
+**On this site:** PID-5 (all four versions), IPO-16, LPFS-BF 2.0, and CAMSQ (norms computed with normpipe). Midpoint percentile ranks are the default of [normpipe](https://github.com/jzpsych/normpipe); sets of norms from normpipe adopt the convention of their table.
 :::
 
 ::: {.norm-type}
@@ -52,7 +52,7 @@ An item response theory measurement model estimates the trait level from the res
 
 Instead of T scores, some tables list the raw scores that correspond to fixed percentile ranks, for the RFQ-6 in steps of five. The calculator then reports the percentile rank range in which the raw score lies.
 
-**Example of the difference between cumulative and midpoint percentile ranks.** On the PID-5-BF, about one in nine people in the general population has the lowest raw score of 0 on the Detachment scale (11.1%). With cumulative percentile ranks, this score receives a percentile rank of 11 and T&nbsp;37.8; with midpoint percentile ranks, a percentile rank of about 6 and T&nbsp;34.1.
+**Example of the difference between cumulative and midpoint percentile ranks.** On the PID-5-BF, about one in twelve people in the general population has the lowest raw score of 0 on the Detachment scale (about 8.5%). With midpoint percentile ranks, this score receives a percentile rank of 4 and T&nbsp;32.8; with cumulative percentile ranks, it would receive a percentile rank of about 9 and T&nbsp;36.3.
 
 ## Intervals {#intervals}
 
@@ -89,13 +89,13 @@ The supplement to Zimmermann et al. (2026) describes these distinctions in more 
 
 For T scores from the frequency distribution, the point value describes the observed raw score, whereas the interval describes the true score. Because extreme observed scores partly reflect measurement error, the true score is expected to lie closer to the mean. The interval is therefore shifted toward the mean, and for very high or very low raw scores the T score can fall outside it. This is not an error.
 
-Example from the PID-5 norms (PID-5-BF, general population): A mean score of 1.8 on the Detachment scale yields T&nbsp;69.8 with the interval 54.2 to 74.2. The interval extends 15.6 points below the T score but only 4.4 points above it. A person who answers all items with “very false or often false” (total score 0) receives T&nbsp;28.1; the interval begins only at 28.3.
+Example from the PID-5 norms (PID-5-BF, general population): A mean score of 1.8 on the Detachment scale yields T&nbsp;67.1 with the interval 51.9 to 71.8. The interval extends 15.2 points below the T score but only 4.7 points above it. A person who answers all items of the Antagonism domain of the 220-item PID-5 with “very false or often false” (mean score 0) receives T&nbsp;25.7; the interval begins only at 27.0.
 
 For model-based norm values, this does not occur, because the point value and the interval both refer to the estimated true score.
 
 ## Further differences between sets of norms {#further-differences}
 
-- **Reference group:** general population, women and men, age groups, or both. With age groups, the norm value jumps at the group boundaries. Continuous-age norms weight neighboring years of age and avoid these jumps; the PID-5 calculator offers them.
+- **Reference group:** general population, women and men, age groups, or both. With age groups, the norm value jumps at the group boundaries. Norms by year of age weight neighboring years of age and avoid these jumps; the PID-5 calculator offers them.
 - **Counted or estimated:** Published tables count the frequencies in the norm sample. Bayesian methods such as normpipe estimate the raw score distribution of each reference group and report the median of this estimate; its uncertainty enters the integrated interval.
 - **Norm sample:** probability-based population samples, such as the GESIS Panel, or online panels. Where the sample comes from is stated in every calculator under “About these norms.”
 - **Norm scale:** The calculators report T scores. z scores, IQ scores, stanines, and stens are conversions of the same standard scores; normpipe can output them.

@@ -4,14 +4,19 @@
  "source_script_version": "2026-09-14",
  "missing_tolerance": 0.8,
  "age_groups": {
+  "min_age": 18,
+  "range": [
+   20,
+   85
+  ],
   "breaks": [
-   18,
+   20,
    35,
    50,
    65
   ],
   "labels": [
-   "[18,35)",
+   "[20,35)",
    "[35,50)",
    "[50,65)",
    "[65,Inf)"

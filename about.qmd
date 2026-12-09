@@ -36,7 +36,7 @@ Zitieren Sie bitte das Instrument und, wenn Sie Normwerte berichten, die Normque
 
 ## Technik und Prüfung
 
-Die Seiten sind statisch; es gibt keine Datenbank und keine Benutzerkonten. Die Rechner laufen als JavaScript im Browser, und Eingaben verlassen das Gerät nicht. Der PID-5-Rechner wird automatisch mit der R-Auswertung verglichen, die den publizierten Normen zugrunde liegt. Die übrigen Normtabellen sind aus den Artikeln übertragen und werden automatisch gegen Werte geprüft, die direkt aus den gedruckten Tabellen abgelesen wurden. Vor jeder Veröffentlichung öffnet ein automatischer Test alle Rechnerseiten, wertet Beispielwerte aus und prüft die Seiten auf Barrierefreiheit. Quellcode, Normdateien und Tests liegen öffentlich auf [GitHub](https://github.com/jzpsych/opennorms).
+Die Seiten sind statisch; es gibt keine Datenbank und keine Benutzerkonten. Die Rechner laufen als JavaScript im Browser, und Eingaben verlassen das Gerät nicht. Beim PID-5-Rechner wird die Auswertung automatisch mit dem R-Skript der früheren Plattform verglichen, und die Normwerte werden gegen die Normtabellen des Analysepakets geprüft. Die übrigen Normtabellen sind aus den Artikeln übertragen und werden automatisch gegen Werte geprüft, die direkt aus den gedruckten Tabellen abgelesen wurden. Vor jeder Veröffentlichung öffnet ein automatischer Test alle Rechnerseiten, wertet Beispielwerte aus und prüft die Seiten auf Barrierefreiheit. Quellcode, Normdateien und Tests liegen öffentlich auf [GitHub](https://github.com/jzpsych/opennorms).
 
 ## Kontakt
 

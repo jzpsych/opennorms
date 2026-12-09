@@ -36,7 +36,7 @@ Please cite the instrument and, if you report norm values, the norm source and t
 
 ## Technology and testing
 
-The pages are static; there is no database and there are no user accounts. The calculators run as JavaScript in the browser, and entries never leave the device. The PID-5 calculator is automatically compared with the R scoring on which the published norms are based. The other norm tables were transcribed from the articles and are automatically checked against values read directly from the printed tables. Before every release, an automated test opens all calculator pages, scores example values, and checks the pages for accessibility. Source code, norm files, and tests are publicly available on [GitHub](https://github.com/jzpsych/opennorms).
+The pages are static; there is no database and there are no user accounts. The calculators run as JavaScript in the browser, and entries never leave the device. For the PID-5 calculator, the scoring is automatically compared with the R script of the former platform, and the norm values are checked against the norm tables of the analysis package. The other norm tables were transcribed from the articles and are automatically checked against values read directly from the printed tables. Before every release, an automated test opens all calculator pages, scores example values, and checks the pages for accessibility. Source code, norm files, and tests are publicly available on [GitHub](https://github.com/jzpsych/opennorms).
 
 ## Contact
 

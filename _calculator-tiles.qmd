@@ -5,7 +5,7 @@
 [Persönlichkeitsmerkmale nach DSM-5 und ICD-11: PID-5, PID-5-SF, PID5BF+M, PID-5-BF]{.measures}
 
 **Normen:** bayesianische Bevölkerungsnormen, Zimmermann et al. (2026)\
-**Bezugsgruppen:** gesamt, Geschlecht und Alter, altersgenau
+**Bezugsgruppen:** gesamt, Geschlecht und Altersgruppe, Geschlecht und Altersjahr
 
 [mit Intervall]{.tag}
 :::

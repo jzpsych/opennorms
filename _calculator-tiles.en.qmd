@@ -5,7 +5,7 @@
 [Personality traits according to DSM-5 and ICD-11: PID-5, PID-5-SF, PID5BF+M, PID-5-BF]{.measures}
 
 **Norms:** Bayesian population norms, Zimmermann et al. (2026)\
-**Reference groups:** overall, gender and age, continuous age
+**Reference groups:** overall, gender and age group, gender and year of age
 
 [with interval]{.tag}
 :::

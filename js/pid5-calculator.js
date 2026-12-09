@@ -414,8 +414,6 @@ function resultHTML(res) {
   html += `<p class="calc-small">${R.footnote_pctl}</p>`;
   if (missing) html += `<p class="calc-small">${R.footnote_missing}</p>`;
   if (extrap) html += `<p class="calc-small">${R.footnote_extrapolated}</p>`;
-  const approximate = res.frame.frame === "age" && [...domainRows, ...(res.facets || [])].some((r) => r.approx);
-  if (approximate) html += `<p class="calc-small">${R.footnote_age_interval}</p>`;
 
   if (res.facets) {
     const groups = Object.entries(def.facet_display).map(([d, facets]) => ({

@@ -311,7 +311,6 @@ export default {
   "{source} Normtabellen: {link} ({license}), Stand der Normdateien {date}.":
     "{source} Norm tables: {link} ({license}); norm files dated {date}.",
   "Die Ergebnisse ersetzen keine klinische Beurteilung.": "The results do not replace a clinical assessment.",
-  "{version} (entspricht {reference})": "{version} (matches {reference})",
 
   // CSV export
   "Ebene": "Level",

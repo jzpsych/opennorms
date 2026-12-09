@@ -2,14 +2,16 @@
 // Compares the JavaScript scoring (js/pid5-core.js) with reference cases that
 // tests/reference_from_r.R generates with the original script pid5_platform.R.
 //
+// Since the revised norms (calculator 2.0.0: ages 20 to 85, midpoint
+// percentile ranks, own intervals by year of age), the formr platform and its
+// script hold the norms of the submitted version. Compared are therefore the
+// scoring (items, sums, means, flags for missing items) and the choice of the
+// reference group, not the norm values; these are checked in tests/unit.mjs
+// against the source tables and on import by tools/prepare_pid5_norms.py.
+//
 //   Rscript tests/reference_from_r.R         # writes tests/reference_cases.json
 //   node tests/compare_with_r.mjs            # compares, exit code 1 on deviations
 //   node tests/compare_with_r.mjs other_file.json
-//
-// Borderline cases: if a raw score (only possible with missing items) lies exactly
-// between two rows of the norm table, rounding details decide which row is chosen,
-// in R even depending on the processor architecture. Such cases are reported
-// separately and do not count as errors.
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -55,29 +57,10 @@ const equal = (a, b) => {
   return a === b;
 };
 
-// Is the raw score a borderline case between two norm rows?
-function isBorderline(norms, row, frame) {
-  if (row.raw === null || row.raw === undefined) return false;
-  let grid = null;
-  if (frame.frame === "age") {
-    const s = norms.age && norms.age.scales[`${row.level}|${row.scale}`];
-    grid = s ? s.raw : null;
-  } else {
-    const d = norms.cells.index.get([row.level, row.scale, frame.gender, frame.age_group].join("|"));
-    grid = d ? d.raw : null;
-  }
-  if (!grid) return false;
-  const distances = grid.map((r) => Math.abs(r - row.raw)).sort((a, b) => a - b);
-  return distances.length > 1 && distances[1] - distances[0] < 1e-9;
-}
-
-const FIELDS = ["n_items", "n_answered", "sum", "raw", "T", "T_lo", "T_hi", "pctl",
-  "extrap", "approx", "flag_missing", "flag_none", "flag_extrap"];
-const NORM_FIELDS = new Set(["T", "T_lo", "T_hi", "pctl", "extrap", "flag_extrap"]);
+const FIELDS = ["n_items", "n_answered", "sum", "raw", "flag_missing", "flag_none"];
 
 let checked = 0;
 let errors = 0;
-let borderline = 0;
 const messages = [];
 
 for (const c of ref.cases) {
@@ -93,15 +76,11 @@ for (const c of ref.cases) {
   const r = c.expected;
 
   const rf = r.frame;
-  for (const k of ["frame", "gender", "age_group"]) {
+  for (const k of ["frame", "gender"]) {
     if (!equal(js.frame[k], rf[k] ?? null)) {
       errors++;
       messages.push(`Case ${c.id}: reference group ${k}: JS ${js.frame[k]} / R ${rf[k]}`);
     }
-  }
-  if ((rf.notes ?? 0) !== js.frame.notes.length) {
-    errors++;
-    messages.push(`Case ${c.id}: number of notes JS ${js.frame.notes.length} / R ${rf.notes}`);
   }
 
   const groups = [["domains", js.domains, r.domains], ["total", [js.total], [r.total]],
@@ -117,8 +96,6 @@ for (const c of ref.cases) {
       if (!jr) { errors++; messages.push(`Case ${c.id}: ${name}/${rr.scale} missing in JS`); continue; }
       const deviating = FIELDS.filter((f) => !equal(jr[f], rr[f] ?? null));
       if (deviating.length === 0) continue;
-      const normOnly = deviating.every((f) => NORM_FIELDS.has(f));
-      if (normOnly && isBorderline(norms, jr, js.frame)) { borderline++; continue; }
       errors++;
       messages.push(`Case ${c.id} (${c.version}, ${mode}, ${js.frame.frame}): ${name}/${rr.scale}: ` +
         deviating.map((f) => `${f} JS ${jr[f]} / R ${rr[f]}`).join("; "));
@@ -128,7 +105,7 @@ for (const c of ref.cases) {
 
 console.log(`Reference: ${ref.created_with || file}`);
 console.log(`${ref.cases.length} cases, ${checked} scale rows checked.`);
-console.log(`Deviations: ${errors}. Borderline cases (raw score exactly between two norm rows): ${borderline}.`);
+console.log(`Deviations: ${errors}.`);
 for (const m of messages.slice(0, 40)) console.log("  " + m);
 if (messages.length > 40) console.log(`  ... and ${messages.length - 40} more`);
 process.exit(errors ? 1 : 0);

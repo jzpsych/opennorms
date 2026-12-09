@@ -42,7 +42,7 @@ Die American Psychiatric Association stellt den PID-5 für Forschung und klinisc
 
 ## Normen
 
-Die Normen beruhen auf einer probabilistischen Referenzstichprobe des GESIS Panels (*N* = 4.727) und drei Ergänzungsstichproben, die den vollständigen PID-5 ausgefüllt haben (*N* = 2.471). Sie liegen für die Gesamtbevölkerung, für Geschlecht und Altersgruppe sowie altersgenau vor. Zu jedem T-Wert gehört ein 95-%-Intervall für den wahren Wert, das die Messungenauigkeit des Instruments und die Unsicherheit der Normen zusammenfasst.
+Die Normen beruhen auf einer probabilistischen Referenzstichprobe des GESIS Panels aus dem Jahr 2019 (*N* = 4.816, 20 bis 85 Jahre, gewichtet auf die Bevölkerung nach Geschlecht, Alter und Schulabschluss) und drei Ergänzungsstichproben, die den vollständigen PID-5 ausgefüllt haben (*N* = 2.471). Sie liegen für die Gesamtbevölkerung, für Frauen und Männer in vier Altersgruppen (20 bis 34, 35 bis 49, 50 bis 64, 65 und älter) und für Frauen und Männer je Altersjahr von 20 bis 85 vor. 18- und 19-Jährige erhalten im Rechner die Normen für 20 Jahre, Personen über 85 Jahre die Normen für 85 Jahre. Zu jedem T-Wert gehört ein 95-%-Intervall für den wahren Wert, das die Messungenauigkeit des Instruments und die Unsicherheit der Normen zusammenfasst.
 
 Der [PID-5-Rechner](../calculators/pid5.qmd) wertet Summenwerte oder Itemantworten aller vier Fassungen aus. Die vollständigen Normtabellen, das Supplement und der Analysecode sind archiviert unter <https://doi.org/10.5281/zenodo.22280403> und <https://osf.io/hwxnj> (CC BY 4.0).
 
