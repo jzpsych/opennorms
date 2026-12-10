@@ -24,10 +24,10 @@ T = 50 + 10 · (x − M) / SD, mit Mittelwert M und Standardabweichung SD der No
 ::: {.norm-type}
 ### T-Werte aus der kumulativen Häufigkeitsverteilung
 
-Der Prozentrang ist der Anteil der Normstichprobe mit gleichem oder niedrigerem Rohwert: PR = P(X ≤ x). Der T-Wert ist der Wert der Normalverteilung mit diesem Prozentrang, T = 50 + 10 · Φ⁻¹(PR) (Flächentransformation). Der höchste beobachtete Rohwert erhält den Prozentrang 100; der T-Wert wird dort begrenzt, in den PID-5-Tabellen auf T&nbsp;87,2.
+Der Prozentrang ist der Anteil der Normstichprobe mit gleichem oder niedrigerem Rohwert: PR = P(X ≤ x). Der T-Wert ist der Wert der Normalverteilung mit diesem Prozentrang, T = 50 + 10 · Φ⁻¹(PR) (Flächentransformation). Der höchste beobachtete Rohwert erhält den Prozentrang 100; der T-Wert muss dort begrenzt werden.
 
 **Prozentrang:** aus der Normtabelle oder aus dem T-Wert zurückgerechnet.\
-**Im Portal:** publizierte Normen von IPO-16, LPFS-BF 2.0 und PDS-ICD-11 (deskriptiv), PID-5-Normen (Preprint, Version 2).
+**Im Portal:** publizierte Normen von IPO-16, LPFS-BF 2.0 und PDS-ICD-11 (deskriptiv).
 :::
 
 ::: {.norm-type}
@@ -36,7 +36,7 @@ Der Prozentrang ist der Anteil der Normstichprobe mit gleichem oder niedrigerem 
 Personen mit gleichem Rohwert zählen zur Hälfte: PR = P(X < x) + ½ · P(X = x) (Lienert & Raatz, 1998). Der T-Wert folgt wie oben über die Normalverteilung. Der mittlere Prozentrang der Normstichprobe ist dann genau 50, und kein beobachteter Rohwert erhält den Prozentrang 0 oder 100. Gegenüber der kumulativen Variante liegen die Werte niedriger, am deutlichsten bei Rohwerten, die viele Personen haben.
 
 **Prozentrang:** aus der Normtabelle.\
-**Im Portal:** IPO-16, LPFS-BF 2.0 und CAMSQ (Normen mit normpipe). Die Prozentrangmitte ist die Voreinstellung von [normpipe](https://github.com/jzpsych/normpipe); Normgrundlagen aus normpipe übernehmen die Konvention ihrer Tabelle.
+**Im Portal:** PID-5 (alle vier Fassungen), IPO-16, LPFS-BF 2.0 und CAMSQ (Normen mit normpipe). Die Prozentrangmitte ist die Voreinstellung von [normpipe](https://github.com/jzpsych/normpipe); Normgrundlagen aus normpipe übernehmen die Konvention ihrer Tabelle.
 :::
 
 ::: {.norm-type}
@@ -52,7 +52,7 @@ Ein Messmodell der Item-Response-Theorie schätzt aus den Antworten die Auspräg
 
 Manche Tabellen nennen statt T-Werten zu festen Prozenträngen die zugehörigen Rohwerte, beim RFQ-6 in Schritten von fünf. Der Rechner gibt dann den Prozentrangbereich an, in dem der Rohwert liegt.
 
-**Beispiel für den Unterschied zwischen kumulativ und mittig.** Beim PID-5-BF hat in der Gesamtbevölkerung rund jede neunte Person auf der Skala Verschlossenheit den niedrigsten Rohwert 0 (11,1 %). Kumulativ erhält dieser Wert den Prozentrang 11 und T&nbsp;37,8, nach der Prozentrangmitte etwa den Prozentrang 6 und T&nbsp;34,1.
+**Beispiel für den Unterschied zwischen kumulativ und mittig.** Beim PID-5-BF hat in der Gesamtbevölkerung rund jede zwölfte Person auf der Skala Verschlossenheit den niedrigsten Rohwert 0 (etwa 8,5 %). Nach der Prozentrangmitte erhält dieser Wert den Prozentrang 4 und T&nbsp;32,8, kumulativ wären es etwa der Prozentrang 9 und T&nbsp;36,3.
 
 ## Intervalle {#intervals}
 
@@ -89,13 +89,13 @@ Ausführlicher beschreibt diese Unterscheidungen das Supplement zu Zimmermann et
 
 Bei T-Werten aus der Häufigkeitsverteilung beschreibt der Punktwert den beobachteten Rohwert, das Intervall dagegen den wahren Wert. Weil extreme beobachtete Werte anteilig Messfehler enthalten, liegt der wahre Wert erwartungsgemäß näher an der Mitte. Das Intervall ist deshalb zur Mitte hin verschoben, und bei sehr hohen oder sehr niedrigen Rohwerten kann der T-Wert außerhalb davon liegen. Das ist kein Fehler.
 
-Beispiel aus den PID-5-Normen (PID-5-BF, Gesamtbevölkerung): Ein Mittelwert von 1,8 auf der Skala Verschlossenheit ergibt T&nbsp;69,8 mit dem Intervall 54,2 bis 74,2. Es reicht 15,6 Punkte unter, aber nur 4,4 Punkte über den T-Wert. Wer alle Items mit „trifft überhaupt nicht zu“ beantwortet (Gesamtwert 0), erhält T&nbsp;28,1; das Intervall beginnt erst bei 28,3.
+Beispiel aus den PID-5-Normen (PID-5-BF, Gesamtbevölkerung): Ein Mittelwert von 1,8 auf der Skala Verschlossenheit ergibt T&nbsp;67,1 mit dem Intervall 51,9 bis 71,8. Es reicht 15,2 Punkte unter, aber nur 4,7 Punkte über den T-Wert. Wer im PID-5 mit 220 Items alle Items der Domäne Antagonismus mit „trifft überhaupt nicht zu“ beantwortet (Mittelwert 0), erhält T&nbsp;25,7; das Intervall beginnt erst bei 27,0.
 
 Bei modellbasierten Normwerten tritt das nicht auf, weil sich Punktwert und Intervall beide auf den geschätzten wahren Wert beziehen.
 
 ## Weitere Unterschiede zwischen Normgrundlagen {#further-differences}
 
-- **Bezugsgruppe:** Gesamtbevölkerung, Frauen und Männer, Altersgruppen oder beides. Bei Altersgruppen springt der Normwert an den Gruppengrenzen. Altersgenaue Normen gewichten benachbarte Lebensjahre und vermeiden diese Sprünge; der PID-5-Rechner bietet sie an.
+- **Bezugsgruppe:** Gesamtbevölkerung, Frauen und Männer, Altersgruppen oder beides. Bei Altersgruppen springt der Normwert an den Gruppengrenzen. Normen je Altersjahr gewichten benachbarte Lebensjahre und vermeiden diese Sprünge; der PID-5-Rechner bietet sie an.
 - **Gezählt oder geschätzt:** Publizierte Tabellen zählen die Häufigkeiten in der Normstichprobe aus. Bayesianische Verfahren wie normpipe schätzen die Rohwertverteilung jeder Bezugsgruppe und nennen den Median dieser Schätzung; ihre Unsicherheit geht in das integrierte Intervall ein.
 - **Normstichprobe:** probabilistisch gezogene Bevölkerungsstichproben, etwa das GESIS Panel, oder Online-Panels. Woher die Stichprobe stammt, steht in jedem Rechner unter „Was steckt dahinter?“.
 - **Normskala:** Die Rechner nennen T-Werte. z-Werte, IQ-Werte, Stanine und Sten-Werte sind Umrechnungen derselben Standardwerte; normpipe kann sie ausgeben.

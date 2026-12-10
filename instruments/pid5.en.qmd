@@ -42,7 +42,7 @@ The American Psychiatric Association provides the PID-5 free of charge for resea
 
 ## Norms
 
-The norms are based on a probability-based reference sample from the GESIS Panel (*N* = 4,727) and three supplementary samples that completed the full PID-5 (*N* = 2,471). They are available for the general population, by gender and age group, and as continuous-age norms. Each T score comes with a 95% interval for the true score, which combines the measurement imprecision of the instrument and the uncertainty of the norms.
+The norms are based on a probability-based reference sample from the GESIS Panel collected in 2019 (*N* = 4,816, ages 20 to 85, weighted to the population by gender, age, and school education) and three supplementary samples that completed the full PID-5 (*N* = 2,471). They are available for the general population, for women and men in four age groups (20 to 34, 35 to 49, 50 to 64, 65 and older), and for women and men by year of age from 20 to 85. In the calculator, people aged 18 or 19 get the norms for age 20, and people older than 85 those for age 85. Each T score comes with a 95% interval for the true score, which combines the measurement imprecision of the instrument and the uncertainty of the norms.
 
 The [PID-5 calculator](../calculators/pid5.qmd) scores sum scores or item responses of all four versions. The complete norm tables, the supplement, and the analysis code are archived at <https://doi.org/10.5281/zenodo.22280403> and <https://osf.io/hwxnj> (CC BY 4.0).
 

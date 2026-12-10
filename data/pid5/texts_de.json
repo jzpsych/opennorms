@@ -6,9 +6,9 @@
   "mode_items": "Itemantworten",
   "mode_scores": "Summenwerte",
   "frame_line": "Bezugsgruppe der Normwerte: <b>{frame}</b>.",
-  "frame_overall": "Gesamtbevölkerung (Erwachsene ab 18 Jahren)",
+  "frame_overall": "Gesamtbevölkerung (Erwachsene von 20 bis 85 Jahren)",
   "frame_cell": "{gender}, {age_group}",
-  "frame_age": "{gender}, {age} Jahre (altersgenaue Normen)",
+  "frame_age": "{gender}, {age} Jahre (Normen je Altersjahr)",
   "frame_fallback_gender": "Es wurden die Normen der Gesamtbevölkerung verwendet, weil für das angegebene Geschlecht keine eigenen Normen vorliegen.",
   "frame_fallback_age": "Es wurden die Normen der Gesamtbevölkerung verwendet, weil kein gültiges Alter angegeben wurde.",
   "gender_labels": {
@@ -16,7 +16,7 @@
    "f": "Frauen"
   },
   "age_group_labels": {
-   "[18,35)": "18 bis 34 Jahre",
+   "[20,35)": "20 bis 34 Jahre",
    "[35,50)": "35 bis 49 Jahre",
    "[50,65)": "50 bis 64 Jahre",
    "[65,Inf)": "65 Jahre und älter"
@@ -41,7 +41,7 @@
   "footnote_missing": "<sup>a</sup> Für diese Skala wurden weniger als 80 % der Items beantwortet. Der Mittelwert der beantworteten Items wurde verwendet. Bitte interpretieren Sie den Wert mit Vorsicht.",
   "footnote_extrapolated": "<sup>b</sup> Der Rohwert liegt außerhalb des Bereichs, der in der Referenzstichprobe beobachtet wurde. Der Normwert ist eine Extrapolation der Modelle und entsprechend unsicher.",
   "footnote_facets_primary": "Fettgedruckte Facetten bilden die jeweilige Domäne (Mittelwert dieser drei Facetten). Die übrigen Facetten sind der Domäne nach dem DSM-5 zugeordnet, gehen aber nicht in den Domänenwert ein.",
-  "footnote_pctl": "Prozentrang: Anteil der Bezugsgruppe mit einem niedrigeren oder gleichen Rohwert (kumulative Häufigkeitsverteilung, Median der Normschätzung).",
+  "footnote_pctl": "Prozentrang: Anteil der Bezugsgruppe mit einem niedrigeren Rohwert zuzüglich der Hälfte des Anteils mit demselben Rohwert (Median der Normschätzung).",
   "footnote_bfm": "Der PID5BF+M ist für die Auswertung auf Domänenebene vorgesehen. Facettenwerte werden daher nicht berichtet.",
   "fig_domains_heading": "Profil der Domänen",
   "fig_facets_heading": "Profil der Facetten",
@@ -62,8 +62,11 @@
   "no_results": "Es liegen keine Eingaben vor. Bitte starten Sie die Auswertung neu.",
   "load_error": "Die Normtabellen konnten nicht geladen werden. Bitte versuchen Sie es später erneut oder wenden Sie sich an die Projektverantwortlichen.",
   "reversed_marker": "umgepolt",
-  "footnote_age_interval": "Bei altersgenauen Normen stammt der T-Wert aus den Kernel-gewichteten Normen für das angegebene Lebensjahr. Das 95-%-Intervall wird aus der zugehörigen Alters- und Geschlechtsgruppe übertragen und um den altersgenauen T-Wert zentriert; Breite und Asymmetrie des Intervalls entsprechen also der Gruppennorm (Näherung).",
-  "frame_fallback_age_table": "Altersgenaue Normen sind für dieses Instrument derzeit nicht verfügbar. Es wurden die Normen der Alters- und Geschlechtsgruppe verwendet."
+  "frame_fallback_age_table": "Normen je Altersjahr sind für dieses Instrument derzeit nicht verfügbar. Es wurden die Normen der Alters- und Geschlechtsgruppe verwendet.",
+  "frame_age_below_range": "Die Referenzstichprobe umfasst Personen von 20 bis 85 Jahren. Für 18- und 19-Jährige wurden die Normen für 20 Jahre verwendet.",
+  "frame_age_above_range": "Die Referenzstichprobe umfasst Personen von 20 bis 85 Jahren. Für Personen über 85 Jahre wurden die Normen für 85 Jahre verwendet.",
+  "frame_band_below_range": "Die Referenzstichprobe umfasst Personen von 20 bis 85 Jahren. Für 18- und 19-Jährige wurden die Normen der Altersgruppe 20 bis 34 Jahre verwendet.",
+  "frame_band_above_range": "Die Referenzstichprobe umfasst Personen von 20 bis 85 Jahren. Die Normen der Altersgruppe 65 Jahre und älter beruhen daher auf Personen bis 85 Jahre."
  },
  "total": {
   "label": "Gesamtwert",
@@ -75,9 +78,9 @@
  "error_too_many_missing": "Diese Skala hat nur {n} Items. Bitte prüfen Sie die Anzahl der nicht beantworteten Items.",
  "error_sum_too_high": "Der Summenwert ist höher als bei der angegebenen Anzahl beantworteter Items und der gewählten Kodierung möglich. Bitte prüfen Sie Summenwert, Kodierung und Anzahl der nicht beantworteten Items.",
  "frame_choices": {
-  "overall": "Gesamtbevölkerung (Erwachsene ab 18 Jahren)",
-  "cell": "Personen gleichen Geschlechts und gleicher Altersgruppe (18 bis 34, 35 bis 49, 50 bis 64, 65 und älter)",
-  "age": "Personen gleichen Geschlechts und gleichen Alters in Jahren (altersgenaue Normen)"
+  "overall": "Gesamtbevölkerung (Erwachsene von 20 bis 85 Jahren)",
+  "cell": "Personen gleichen Geschlechts und gleicher Altersgruppe (20 bis 34, 35 bis 49, 50 bis 64, 65 und älter)",
+  "age": "Personen gleichen Geschlechts und gleichen Alters in Jahren (Normen je Altersjahr)"
  },
  "gender_choices": {
   "m": "männlich",
@@ -93,7 +96,7 @@
  "norms": {
   "title": "Bevölkerungsnormen",
   "short": "Zimmermann et al. (2026), Preprint Version 2",
-  "summary": "kumulative Häufigkeitsverteilung, bayesianisch geschätzt · N = 4.727 (GESIS Panel) und 2.471 (Ergänzungsstichproben) · Bezugsgruppen: gesamt, nach Geschlecht und Altersgruppe, nach Geschlecht und Alter in Jahren · integriertes 95-%-Intervall",
+  "summary": "Mittelpunkt-Prozentränge, bayesianisch geschätzt · N = 4.816 (GESIS Panel) und 2.471 (Ergänzungsstichproben) · Bezugsgruppen: gesamt, nach Geschlecht und Altersgruppe, nach Geschlecht und Altersjahr · integriertes 95-%-Intervall",
   "doc": [
    [
     "Art",
@@ -101,15 +104,15 @@
    ],
    [
     "Punktwert",
-    "<b>T-Werte aus der kumulativen Häufigkeitsverteilung.</b> Der Prozentrang ist der Anteil der Bezugsgruppe mit gleichem oder niedrigerem Rohwert, als Median der Normschätzung; der T-Wert ist der Wert der Normalverteilung mit diesem Prozentrang (Flächentransformation)."
+    "<b>T-Werte aus Mittelpunkt-Prozenträngen.</b> Der Prozentrang ist der Anteil der Bezugsgruppe mit niedrigerem Rohwert zuzüglich der Hälfte des Anteils mit demselben Rohwert, als Median der Normschätzung; der T-Wert ist der Wert der Normalverteilung mit diesem Prozentrang (Flächentransformation)."
    ],
    [
     "Stichprobe",
-    "Probabilistische Referenzstichprobe des GESIS Panels (N = 4.727) und drei Ergänzungsstichproben, die den vollständigen PID-5 ausgefüllt haben (N = 2.471)."
+    "Probabilistische Referenzstichprobe des GESIS Panels aus dem Jahr 2019 (N = 4.816, 20 bis 85 Jahre, gewichtet auf die Bevölkerung nach Geschlecht, Alter und Schulabschluss) und drei Ergänzungsstichproben, die den vollständigen PID-5 ausgefüllt haben (N = 2.471)."
    ],
    [
     "Bezugsgruppen",
-    "Gesamtbevölkerung; Frauen und Männer in vier Altersgruppen (18 bis 34, 35 bis 49, 50 bis 64, 65 und älter); Frauen und Männer je Lebensjahr (altersgenaue Normen)."
+    "Gesamtbevölkerung (Voreinstellung); Frauen und Männer in vier Altersgruppen (20 bis 34, 35 bis 49, 50 bis 64, 65 und älter); Frauen und Männer je Altersjahr von 20 bis 85 Jahren, wobei Personen gleichen Geschlechts nach ihrem Altersabstand gewichtet eingehen. 18- und 19-Jährige erhalten die Normen für 20 Jahre, Personen über 85 Jahre die Normen für 85 Jahre; das Ergebnis weist darauf hin."
    ],
    [
     "Prozentrang",
@@ -117,7 +120,7 @@
    ],
    [
     "Intervall",
-    "<b>Integriertes Intervall.</b> Bereich für den wahren Wert der Person (95-%-Kredibilitätsintervall). Es berücksichtigt die Messungenauigkeit des Fragebogens und zusätzlich die Unsicherheit der Normwerte, die aus einer Stichprobe geschätzt sind."
+    "<b>Integriertes Intervall.</b> Bereich für den wahren Wert der Person (95-%-Kredibilitätsintervall). Es berücksichtigt die Messungenauigkeit des Fragebogens und zusätzlich die Unsicherheit der Normwerte, die aus einer Stichprobe geschätzt sind. Es ist für jede Bezugsgruppe eigens berechnet, auch für jedes Altersjahr."
    ]
   ]
  }

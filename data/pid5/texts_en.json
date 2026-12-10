@@ -6,9 +6,9 @@
   "mode_items": "item responses",
   "mode_scores": "sum scores",
   "frame_line": "Reference group of the norms: <b>{frame}</b>.",
-  "frame_overall": "General population (adults aged 18 and older)",
+  "frame_overall": "General population (adults aged 20 to 85)",
   "frame_cell": "{gender}, {age_group}",
-  "frame_age": "{gender}, {age} years (continuous-age norms)",
+  "frame_age": "{gender}, {age} years (norms by year of age)",
   "frame_fallback_gender": "General population norms were used because no separate norms are available for the specified gender.",
   "frame_fallback_age": "General population norms were used because no valid age was entered.",
   "gender_labels": {
@@ -16,7 +16,7 @@
    "f": "Women"
   },
   "age_group_labels": {
-   "[18,35)": "18 to 34 years",
+   "[20,35)": "20 to 34 years",
    "[35,50)": "35 to 49 years",
    "[50,65)": "50 to 64 years",
    "[65,Inf)": "65 years and older"
@@ -41,7 +41,7 @@
   "footnote_missing": "<sup>a</sup> Fewer than 80% of the items of this scale were answered. The mean of the answered items was used. Please interpret this value with caution.",
   "footnote_extrapolated": "<sup>b</sup> The raw score lies outside the range observed in the reference sample. The norm value is an extrapolation of the models and correspondingly uncertain.",
   "footnote_facets_primary": "Facets in bold form the respective domain (mean of these three facets). The remaining facets are assigned to the domain following DSM-5 but do not enter the domain score.",
-  "footnote_pctl": "Percentile rank: share of the reference group with a raw score lower than or equal to the observed one (cumulative frequency distribution, median of the norm estimate).",
+  "footnote_pctl": "Percentile rank: share of the reference group with a lower raw score plus half the share with the same raw score (median of the norm estimate).",
   "footnote_bfm": "The PID5BF+M is intended for scoring at the domain level. Facet scores are therefore not reported.",
   "fig_domains_heading": "Domain profile",
   "fig_facets_heading": "Facet profile",
@@ -62,8 +62,11 @@
   "no_results": "No input is available. Please restart the scoring session.",
   "load_error": "The norm tables could not be loaded. Please try again later or contact the project team.",
   "reversed_marker": "reverse-keyed",
-  "footnote_age_interval": "With continuous-age norms, the T score comes from the kernel-weighted norms for the specified year of age. The 95% interval is transferred from the corresponding gender and age group and centered on the age-specific T score; the width and asymmetry of the interval therefore correspond to the group norm (approximation).",
-  "frame_fallback_age_table": "Continuous-age norms are currently not available for this instrument. The norms of the gender and age group were used."
+  "frame_fallback_age_table": "Norms by year of age are currently not available for this instrument. The norms of the gender and age group were used.",
+  "frame_age_below_range": "The reference sample covers ages 20 to 85. For people aged 18 or 19, the norms for age 20 were used.",
+  "frame_age_above_range": "The reference sample covers ages 20 to 85. For people older than 85, the norms for age 85 were used.",
+  "frame_band_below_range": "The reference sample covers ages 20 to 85. For people aged 18 or 19, the norms of the age group 20 to 34 years were used.",
+  "frame_band_above_range": "The reference sample covers ages 20 to 85. The norms of the age group 65 years and older are therefore based on people up to age 85."
  },
  "total": {
   "label": "Total score",
@@ -75,9 +78,9 @@
  "error_too_many_missing": "This scale has only {n} items. Please check the number of unanswered items.",
  "error_sum_too_high": "The sum score is higher than possible with the stated number of answered items and the selected coding. Please check the sum score, the coding, and the number of unanswered items.",
  "frame_choices": {
-  "overall": "General population (adults aged 18 and older)",
-  "cell": "People of the same gender and age group (18 to 34, 35 to 49, 50 to 64, 65 and older)",
-  "age": "People of the same gender and the same age in years (continuous-age norms)"
+  "overall": "General population (adults aged 20 to 85)",
+  "cell": "People of the same gender and age group (20 to 34, 35 to 49, 50 to 64, 65 and older)",
+  "age": "People of the same gender and the same age in years (norms by year of age)"
  },
  "gender_choices": {
   "m": "male",
@@ -93,7 +96,7 @@
  "norms": {
   "title": "Population norms",
   "short": "Zimmermann et al. (2026), preprint version 2",
-  "summary": "cumulative frequency distribution, Bayesian estimate · N = 4,727 (GESIS Panel) and 2,471 (supplementary samples) · Reference groups: overall, by gender and age group, by gender and age in years · integrated 95% interval",
+  "summary": "midpoint percentile ranks, Bayesian estimate · N = 4,816 (GESIS Panel) and 2,471 (supplementary samples) · Reference groups: overall, by gender and age group, by gender and year of age · integrated 95% interval",
   "doc": [
    [
     "Type",
@@ -101,15 +104,15 @@
    ],
    [
     "Point value",
-    "<b>T scores from the cumulative frequency distribution.</b> The percentile rank is the proportion of the reference group with the same or a lower raw score, as the median of the norm estimate; the T score is the value of the normal distribution at this percentile rank (area transformation)."
+    "<b>T scores from midpoint percentile ranks.</b> The percentile rank is the proportion of the reference group with a lower raw score plus half the proportion with the same raw score, as the median of the norm estimate; the T score is the value of the normal distribution at this percentile rank (area transformation)."
    ],
    [
     "Sample",
-    "Probability-based reference sample of the GESIS Panel (N = 4,727) and three supplementary samples that completed the full PID-5 (N = 2,471)."
+    "Probability-based reference sample of the GESIS Panel from 2019 (N = 4,816, ages 20 to 85, weighted to the population by gender, age, and school education) and three supplementary samples that completed the full PID-5 (N = 2,471)."
    ],
    [
     "Reference groups",
-    "General population; women and men in four age groups (18 to 34, 35 to 49, 50 to 64, 65 and older); women and men by year of age (continuous-age norms)."
+    "General population (default); women and men in four age groups (20 to 34, 35 to 49, 50 to 64, 65 and older); women and men by year of age from 20 to 85, with people of the same gender weighted by their distance in age. People aged 18 or 19 get the norms for age 20, people older than 85 those for age 85; the result notes this."
    ],
    [
     "Percentile rank",
@@ -117,7 +120,7 @@
    ],
    [
     "Interval",
-    "<b>Integrated interval.</b> Range for the person's true score (95% credible interval). It accounts for the measurement error of the questionnaire and, in addition, for the uncertainty of the norm values, which are estimated from a sample."
+    "<b>Integrated interval.</b> Range for the person's true score (95% credible interval). It accounts for the measurement error of the questionnaire and, in addition, for the uncertainty of the norm values, which are estimated from a sample. It is computed separately for every reference group, including every year of age."
    ]
   ]
  }

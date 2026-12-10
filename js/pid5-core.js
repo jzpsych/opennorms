@@ -10,11 +10,14 @@
 // Data sources (see pid5-load.js):
 //   scales.json            scoring key (item assignment, reversed items, ...)
 //   norms_<version>.csv    norm tables for the total population / gender x age group
-//   age_<version>.json     age-specific norms (compact, converted losslessly)
+//   age_<version>.json     norms by year of age with their integrated intervals
+//                          (compact, see tools/prepare_pid5_norms.py)
 
 import { t } from "./i18n.js";
 
-export const CORE_VERSION = t("{version} (entspricht {reference})", { version: "1.0.0", reference: "pid5_platform.R 2026-09-14" });
+// 2.0.0: revised norms (ages 20 to 85) with exact intervals by year of age.
+// The scoring still corresponds to pid5_platform.R 2026-09-14.
+export const CORE_VERSION = "2.0.0";
 
 // ---------------------------------------------------------------------------
 // Numerics as R uses them
@@ -136,7 +139,7 @@ export function cellNormsFrom(csvText) {
 
 // age_<version>.json -> lookup structure
 export function ageNormsFrom(json) {
-  if (json.format !== "pid5-age-norms-1") throw new Error(t("Unbekanntes Format der altersgenauen Normen"));
+  if (json.format !== "pid5-age-norms-2") throw new Error(t("Unbekanntes Format der altersgenauen Normen"));
   return { type: "age", ages: json.ages, scales: json.scales };
 }
 
@@ -276,11 +279,14 @@ export function scoreSums(def, version, sums, missing = {}, coding = 0) {
 // Reference group (R: pf_resolve_frame)
 // ---------------------------------------------------------------------------
 
+// Age band of an age. The norms cover ages 20 to 85 (def.age_groups.range);
+// from the minimum age of the calculator (def.age_groups.min_age, 18) up to
+// 19 the first band is used.
 export function ageGroup(def, age) {
-  const b = def.age_groups.breaks; // [18, 35, 50, 65]
-  if (!isNumber(age) || age < b[0]) return NA;
+  const b = def.age_groups.breaks; // [20, 35, 50, 65]
+  if (!isNumber(age) || age < def.age_groups.min_age) return NA;
   for (let i = b.length - 1; i >= 0; i--) if (age >= b[i]) return def.age_groups.labels[i];
-  return NA;
+  return def.age_groups.labels[0];
 }
 
 // Returns frame, gender, age, age_group, notes (keys of texts)
@@ -291,9 +297,14 @@ export function resolveFrame(def, choice, gender, age, ageNormsAvailable) {
   const notes = [];
   if (frame !== "overall") {
     if (g !== "m" && g !== "f") { notes.push("frame_fallback_gender"); frame = "overall"; }
-    else if (a === NA || a < 18) { notes.push("frame_fallback_age"); frame = "overall"; }
+    else if (a === NA || a < def.age_groups.min_age) { notes.push("frame_fallback_age"); frame = "overall"; }
   }
   if (frame === "age" && !ageNormsAvailable) { notes.push("frame_fallback_age_table"); frame = "cell"; }
+  if (frame !== "overall") {
+    const [from, to] = def.age_groups.range; // [20, 85]
+    if (a < from) notes.push(frame === "age" ? "frame_age_below_range" : "frame_band_below_range");
+    if (a > to) notes.push(frame === "age" ? "frame_age_above_range" : "frame_band_above_range");
+  }
   const ag = frame !== "overall" ? ageGroup(def, a) : NA;
   return {
     frame, gender: frame === "overall" ? "all" : g, age: a,
@@ -305,12 +316,13 @@ export function resolveFrame(def, choice, gender, age, ageNormsAvailable) {
 // Looking up norm values (R: pf_lookup, pf_add_norms)
 // ---------------------------------------------------------------------------
 
-export function lookUp(norms, level, scale, raw, fr, band = null) {
-  const empty = { T: NA, T_lo: NA, T_hi: NA, pctl: NA, extrap: NA, approx: false };
+export function lookUp(norms, level, scale, raw, fr) {
+  const empty = { T: NA, T_lo: NA, T_hi: NA, pctl: NA, extrap: NA };
   if (!isNumber(raw)) return empty;
   if (fr.frame === "age") {
     const s = norms.scales[level + "|" + scale];
     if (!s) return empty;
+    // ages 18 and 19 get the norms for 20, ages above 85 those for 85
     const amin = norms.ages[0];
     const amax = norms.ages[norms.ages.length - 1];
     const a = Math.min(Math.max(fr.age, amin), amax);
@@ -318,37 +330,27 @@ export function lookUp(norms, level, scale, raw, fr, band = null) {
     if (ai < 0 || !s.T10[fr.gender]) return empty;
     const i = nearestRow(s.raw, raw);
     const ok = s.ok[fr.gender][ai];
-    const res = {
-      T: s.T10[fr.gender][ai][i] / 10, T_lo: NA, T_hi: NA,
+    return {
+      T: s.T10[fr.gender][ai][i] / 10,
+      T_lo: s.L10[fr.gender][ai][i] / 10,
+      T_hi: s.H10[fr.gender][ai][i] / 10,
       pctl: s.P10000[fr.gender][ai][i] / 10000,
-      extrap: !(ok && i >= ok[0] && i <= ok[1]), approx: false,
+      extrap: !(ok && i >= ok[0] && i <= ok[1]),
     };
-    // The age-specific tables contain no interval: take over the interval of
-    // the cell gender x age group and center it on the age-specific T score.
-    if (band) {
-      const b = band.index.get([level, scale, fr.gender, fr.age_group].join("|"));
-      if (b && b.raw.length) {
-        const j = nearestRow(b.raw, raw);
-        res.T_lo = roundR1(res.T - (b.T[j] - b.lo[j]));
-        res.T_hi = roundR1(res.T + (b.hi[j] - b.T[j]));
-        res.approx = true;
-      }
-    }
-    return res;
   }
   const d = norms.index.get([level, scale, fr.gender, fr.age_group].join("|"));
   if (!d || d.raw.length === 0) return empty;
   const i = nearestRow(d.raw, raw);
   return {
     T: d.T[i], T_lo: d.lo[i], T_hi: d.hi[i], pctl: d.p[i],
-    extrap: d.x[i], approx: false,
+    extrap: d.x[i],
   };
 }
 
-export function addNorms(def, rows, norms, fr, band = null) {
+export function addNorms(def, rows, norms, fr) {
   if (!rows) return null;
   return rows.map((r) => {
-    const n = lookUp(norms, r.level, r.scale, r.raw, fr, band);
+    const n = lookUp(norms, r.level, r.scale, r.raw, fr);
     return {
       ...r, ...n,
       flag_missing: isNumber(r.raw) && r.n_answered < def.missing_tolerance * r.n_items,
@@ -372,15 +374,14 @@ export function evaluate(def, input, norms) {
   const fr = resolveFrame(def, input.frame, input.gender, input.age,
     input.frame === "age" && !!norms.age);
   const use = fr.frame === "age" ? norms.age : norms.cells;
-  const band = fr.frame === "age" ? norms.cells : null;
   const sc = mode === "items"
     ? scoreItems(def, version, input.responses || {}, input.coding || 0)
     : scoreSums(def, version, input.sums || {}, input.missing || {}, input.coding || 0);
   return {
     ok: true, version, mode, frame: fr,
-    domains: addNorms(def, sc.domains, use, fr, band),
-    total: addNorms(def, [sc.total], use, fr, band)[0],
-    facets: inst.report_facets ? addNorms(def, sc.facets, use, fr, band) : null,
+    domains: addNorms(def, sc.domains, use, fr),
+    total: addNorms(def, [sc.total], use, fr)[0],
+    facets: inst.report_facets ? addNorms(def, sc.facets, use, fr) : null,
     x: sc.x || null,
   };
 }

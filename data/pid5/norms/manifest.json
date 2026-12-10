@@ -1,16 +1,16 @@
 {
- "created": "2026-10-29",
+ "created": "2026-12-09",
  "source": "Zimmermann, J., Kerber, A., Kemper, C. J., & Weweck, K. (2026). Getting the Personality Inventory for DSM-5 ready for clinical practice: Population-representative norms that embrace uncertainty (Version 2) [Preprint]. https://doi.org/10.31234/osf.io/5hm43_v2",
  "archive": "https://doi.org/10.5281/zenodo.22280403",
  "license": "CC BY 4.0",
  "files": {
-  "norms_full.csv": "38fc1884e7d2ab85de6b0179d25de31d3be610908eb6f3594b8a2b5b84808a70",
-  "age_full.json": "17c5746454efdbacd52474a7f92747e0842478d2359d0f2f8412b85f6508c3e1",
-  "norms_sf.csv": "4eeca0076a6a1bb2176ec3256f87b92fc0591a0df49dc0b2ba625a5e3724f413",
-  "age_sf.json": "e6dd49eff0c17d45bd4a9a974ae33d2512f97e1db73b70e76d55918fba708e38",
-  "norms_bfplus_m.csv": "e1a63e893c8c2798db81da579d4250d2d2d1c55be5a47c22f0ed88a799ab41f6",
-  "age_bfplus_m.json": "16782b5169a2ede7a317b510be528a5e8844abc8e3c4b168fc024e9e65953bc1",
-  "norms_bf.csv": "79eb6bc4e8b2b9c1c0967b9369c5f6d881439a576d2ae05894f69fb5ec4051e6",
-  "age_bf.json": "47bee0cf42c72150aadc5597d161baea9aca5ba09d3a0c247f7f057d9162ea9d"
+  "norms_full.csv": "5ebfe435069ae3549b425a812968ed0c99ecaa28f87a38940dfe380560c04f59",
+  "age_full.json": "5b9625762f06ce8ea6ed16d3b674d19e4d018376b6ab9d42734322527b4b0107",
+  "norms_sf.csv": "b74ea6aedd13e546a3b59a19922fb4feab46a01c65b1e6070c9d052d7cce73b2",
+  "age_sf.json": "b068c89f66dc07683310ef09c5e1492050021bd207ee6a75cfbd9f46af3d6bd1",
+  "norms_bfplus_m.csv": "cc16841932c0a4356a0f6182706b30644c1e4368df01be0950cb6b316e262fc1",
+  "age_bfplus_m.json": "9262fd5abaacfbb9dcccd10141c413d6ff4b47758d1459fdb5cb98623ada98fd",
+  "norms_bf.csv": "7b2cbdb515285b04e3554248e0fc46286570211bb33ac24f6167125aeda65e16",
+  "age_bf.json": "c5d3c0a30ec3decab6fae60e4330d0bf8e64564df9cfca2760f91c144861dc70"
  }
 }

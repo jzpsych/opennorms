@@ -42,10 +42,10 @@ item entry against cases calculated by hand.
 `reference_from_r.R` loads `pid5_platform.R` and the norm files from the GitHub
 repository `jzpsych/pid5-norms-platform` by default; the first argument can
 name a local `assets/` folder instead, the second the number of cases. It needs
-R with the package `jsonlite`. Zero deviations are expected. When a raw score
-lies exactly between two rows of a norm table (possible only with missing
-items), the selected row depends on rounding details, in R even on the
-processor architecture; such borderline cases are counted separately.
+R with the package `jsonlite`. Zero deviations are expected. Because that
+platform holds the norms of the submitted version, `compare_with_r.mjs`
+compares only the scoring and the choice of the reference group; the norm
+values of the revised norms are checked in `tests/unit.mjs`.
 
 ## Browser test
 
