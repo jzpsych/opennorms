@@ -16,7 +16,7 @@ rounded to 1 decimal place as in the compact tables) and the extrapolation flag
 come from the second table; both must cover the same rows. The flag is taken
 from the second table because there, as in the tables by age band, it is set
 from the unrounded percentile rank (below 0.005 or above 0.995); the compact
-files of normpipe 1.0.0 set it from the rounded one, so that rows with a
+files of normpipe (1.0.0 to 1.1.1) set it from the rounded one, so that rows with a
 percentile rank just above 0.995 are not flagged there.
 
 Writes to data/pid5/norms/:

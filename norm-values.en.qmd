@@ -52,7 +52,7 @@ An item response theory measurement model estimates the trait level from the res
 
 Instead of T scores, some tables list the raw scores that correspond to fixed percentile ranks, for the RFQ-6 in steps of five. The calculator then reports the percentile rank range in which the raw score lies.
 
-**Example of the difference between cumulative and midpoint percentile ranks.** On the PID-5-BF, about one in twelve people in the general population has the lowest raw score of 0 on the Detachment scale (about 8.5%). With midpoint percentile ranks, this score receives a percentile rank of 4 and T&nbsp;32.8; with cumulative percentile ranks, it would receive a percentile rank of about 9 and T&nbsp;36.3.
+**Example of the difference between cumulative and midpoint percentile ranks.** On the PID-5-BF, about one in twelve people in the general population has the lowest raw score of 0 on the Detachment scale (about 8.6%). With midpoint percentile ranks, this score receives a percentile rank of 4 and T&nbsp;32.8; with cumulative percentile ranks, it would receive a percentile rank of about 9 and T&nbsp;36.3.
 
 ## Intervals {#intervals}
 
@@ -89,7 +89,7 @@ The supplement to Zimmermann et al. (2026) describes these distinctions in more 
 
 For T scores from the frequency distribution, the point value describes the observed raw score, whereas the interval describes the true score. Because extreme observed scores partly reflect measurement error, the true score is expected to lie closer to the mean. The interval is therefore shifted toward the mean, and for very high or very low raw scores the T score can fall outside it. This is not an error.
 
-Example from the PID-5 norms (PID-5-BF, general population): A mean score of 1.8 on the Detachment scale yields T&nbsp;67.1 with the interval 51.9 to 71.8. The interval extends 15.2 points below the T score but only 4.7 points above it. A person who answers all items of the Antagonism domain of the 220-item PID-5 with “very false or often false” (mean score 0) receives T&nbsp;25.7; the interval begins only at 27.0.
+Example from the PID-5 norms (PID-5-BF, general population): A mean score of 1.8 on the Detachment scale yields T&nbsp;67.1 with the interval 52.2 to 71.9. The interval extends 14.9 points below the T score but only 4.8 points above it. A person who answers all items of the Antagonism domain of the 220-item PID-5 with “very false or often false” (mean score 0) receives T&nbsp;25.7; the interval begins only at 27.8.
 
 For model-based norm values, this does not occur, because the point value and the interval both refer to the estimated true score.
 
