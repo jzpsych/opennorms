@@ -59,3 +59,10 @@ Zimmermann, J., Müller, S., Bach, B., Hutsebaut, J., Hummelen, B., & Fischer, F
 Zimmermann, J., Altenstein, D., Krieger, T., Grosse Holtforth, M., Pretsch, J., Alexopoulos, J., Spitzer, C., Benecke, C., Krueger, R. F., Markon, K. E., & Leising, D. (2014). The structure and correlates of self-reported DSM-5 maladaptive personality traits: Findings from two German-speaking samples. *Journal of Personality Disorders, 28*(4), 518–540. <https://doi.org/10.1521/pedi_2014_28_130>
 
 Zimmermann, J., Kerber, A., Kemper, C. J., & Weweck, K. (2026). *Getting the Personality Inventory for DSM-5 ready for clinical practice: Population-representative norms that embrace uncertainty* (Version 2) \[Preprint\]. PsyArXiv. <https://doi.org/10.31234/osf.io/5hm43_v2>
+
+## Kontakt
+
+Fragen zur Verwendung und zu den Normen:
+
+- Dr. André Kerber, <andre.kerber@fu-berlin.de>
+- Prof. Dr. Johannes Zimmermann, <jz@uni-kassel.de>

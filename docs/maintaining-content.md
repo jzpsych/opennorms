@@ -30,7 +30,7 @@ every dead link.
 ## Updating the PID-5 norms
 
 After a run of the PID-5 norm pipeline (analysis package `pid5-norms`, with
-normpipe 1.0.0 and the script `R/14_age_year_intervals.R` for the intervals by
+normpipe 1.1.1 and the script `R/14_age_year_intervals.R` for the intervals by
 year of age):
 
 ```
