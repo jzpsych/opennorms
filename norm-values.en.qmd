@@ -99,7 +99,7 @@ For model-based norm values, this does not occur, because the point value and th
 - **Counted or estimated:** Published tables count the frequencies in the norm sample. Bayesian methods such as normpipe estimate the raw score distribution of each reference group and report the median of this estimate; its uncertainty enters the integrated interval.
 - **Norm sample:** probability-based population samples, such as the GESIS Panel, or online panels. Where the sample comes from is stated in every calculator under “About these norms.”
 - **Norm scale:** The calculators report T scores. z scores, IQ scores, stanines, and stens are conversions of the same standard scores; normpipe can output them.
-- **Reference values:** The classification as mildly, moderately, and severely elevated from T&nbsp;60, 65, and 70 applies to all T scores. Where an interval is available, it says more than the point value.
+- **Reference values:** Most scales are unipolar: high scores stand out and are classified as mildly, moderately, and severely elevated from T&nbsp;60, 65, and 70. On bipolar scales, such as those of the CAMSQ, both high and low scores can stand out; there, mildly, moderately, and severely reduced up to T&nbsp;40, 35, and 30 are added. Where an interval is available, it says more than the point value.
 
 ## Overview of the norms {#overview}
 

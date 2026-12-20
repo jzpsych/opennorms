@@ -16,7 +16,7 @@
 
 import { t, field } from "./i18n.js";
 
-export const CORE_VERSION = "1.2.0";
+export const CORE_VERSION = "1.3.0";
 
 const EPS = 1e-9;
 const isNumber = (x) => typeof x === "number" && Number.isFinite(x);
@@ -410,13 +410,26 @@ export function gridRawScore(def, source, exact) {
 }
 
 // T score bands as in the PID-5 calculator: from 60 mildly, from 65
-// moderately, from 70 severely elevated
-export function band(tScore) {
+// moderately, from 70 severely elevated. On a bipolar scale (raw_score.polarity
+// "bipolar"), where low values can stand out as well, the mirrored bands apply
+// below: up to 40 mildly, up to 35 moderately, up to 30 severely reduced.
+export function band(tScore, polarity = "unipolar") {
   if (!isNumber(tScore)) return null;
   if (tScore >= 70) return "severe";
   if (tScore >= 65) return "moderate";
   if (tScore >= 60) return "mild";
+  if (polarity !== "bipolar") return null;
+  if (tScore <= 30) return "severe_low";
+  if (tScore <= 35) return "moderate_low";
+  if (tScore <= 40) return "mild_low";
   return null;
+}
+
+export const POLARITIES = ["unipolar", "bipolar"];
+
+// Polarity of a raw score: unipolar unless the norm file says bipolar
+export function polarity(rawScore) {
+  return rawScore?.polarity === "bipolar" ? "bipolar" : "unipolar";
 }
 
 // ---------------------------------------------------------------------------

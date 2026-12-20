@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
-import { evaluate, rawScore, findGroup, lookUp, round, parseNumber, band, itemPlan, scoreItems, normedScales, intervalSpec, INTERVAL_TYPES, pointValueType, percentileFromT, percentileFor } from "../js/norms-core.js";
+import { evaluate, rawScore, findGroup, lookUp, round, parseNumber, band, polarity, POLARITIES, itemPlan, scoreItems, normedScales, intervalSpec, INTERVAL_TYPES, pointValueType, percentileFromT, percentileFor } from "../js/norms-core.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const folder = join(root, "data", "norms");
@@ -27,6 +27,10 @@ for (const file of readdirSync(folder).filter((d) => d.endsWith(".json"))) {
     const def = load(file);
     assert.equal(def.format_version, 3);
     assert.ok(def.instrument && def.raw_score && def.sources.length > 0);
+    // polarity: unipolar (default) or bipolar, for the raw score or a single scale
+    for (const r of [def.raw_score, ...(def.raw_score.scales ?? [])]) {
+      if (r.polarity !== undefined) assert.ok(POLARITIES.includes(r.polarity), `polarity ${r.polarity}`);
+    }
     // several normed scales: unique ids, and every set of norms has one table per scale
     const scales = def.raw_score.scales;
     if (scales) {
@@ -218,6 +222,10 @@ check("Rounding and reading numbers", () => {
   assert.equal(parseNumber(""), null);
   assert.ok(Number.isNaN(parseNumber("2,3,1")));
   assert.deepEqual([band(59), band(60), band(65), band(70)], [null, "mild", "moderate", "severe"]);
+  // unipolar scales have no bands below; bipolar scales mirror them at 40, 35, and 30
+  assert.deepEqual([band(41, "unipolar"), band(40), band(25)], [null, null, null]);
+  assert.deepEqual([40.1, 40, 35, 30, 20, 60].map((x) => band(x, "bipolar")), [null, "mild_low", "moderate_low", "severe_low", "severe_low", "mild"]);
+  assert.deepEqual([polarity({}), polarity({ polarity: "bipolar" }), polarity(undefined)], ["unipolar", "bipolar", "unipolar"]);
 });
 
 // --- LPFS-BF 2.0 (Spitzer et al., 2021, Table 5) --------------------------------
@@ -400,6 +408,8 @@ check("CAMSQ: two normed scales from one item entry, Self-Certainty items 1, 4, 
   assert.deepEqual(camsqSelf.raw_score.item_numbers, [1, 4, 5, 7, 9, 11, 13, 14, 16, 20]);
   assert.deepEqual(camsqOther.raw_score.item_numbers, [2, 3, 6, 8, 10, 12, 15, 17, 18, 19]);
   assert.equal(camsqSelf.raw_score.items, 10);
+  // high and low certainty can both stand out: both scales are bipolar
+  assert.deepEqual([polarity(camsqSelf.raw_score), polarity(camsqOther.raw_score)], ["bipolar", "bipolar"]);
   const example = camsq.raw_score.item_entry.example;
   assert.equal(scoreItems(camsqSelf, example).sum, 53);
   assert.equal(scoreItems(camsqOther, example).sum, 43);
