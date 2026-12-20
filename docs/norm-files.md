@@ -14,6 +14,13 @@ suffix `_en` (see [languages.md](languages.md)).
 `item_min`, `item_max`, `decimals`, `explanation`; `sum_min` and `sum_max`
 where the items have different ranges (PDS-ICD-11: 0 to 32).
 
+`polarity` sets the rating of T scores: `unipolar` (the default) rates only
+high scores (from T 60 mildly, from 65 moderately, from 70 severely elevated);
+`bipolar` is for scales on which low scores can stand out as well (CAMSQ) and
+adds the mirrored bands (up to T 40 mildly, up to 35 moderately, up to 30
+severely reduced) in the badge, the result table, and the T-scale graphic. A
+scale in `raw_score.scales` can set its own `polarity`.
+
 ## Item entry (`raw_score.item_entry`)
 
 - `blocks`: blocks of items with the same response format, each with `items`

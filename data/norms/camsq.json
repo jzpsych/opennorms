@@ -8,6 +8,7 @@
   "item_min": 1,
   "item_max": 7,
   "decimals": 1,
+  "polarity": "bipolar",
   "item_entry": {
    "blocks": [
     {
@@ -116,7 +117,7 @@
    "title_en": "Norms computed with normpipe",
    "short": "Daten: Projekt JACUL, Universität Kassel (2022)",
    "short_en": "Data: JACUL project, University of Kassel (2022)",
-   "citation": "Müller, S., Wendt, L. P., & Zimmermann, J. (2023). Development and validation of the Certainty About Mental States Questionnaire (CAMSQ): A self-report measure of mentalizing oneself and others. Assessment, 30(3), 651–674. https://doi.org/10.1177/10731911211061280 Zimmermann, J. (2026). normpipe: Population-referenced norms with two layers of uncertainty for any questionnaire (R package version 1.0.0). https://github.com/jzpsych/normpipe",
+   "citation": "Zimmermann, J. (2026). normpipe: Population-referenced norms with two layers of uncertainty for any questionnaire (R package version 1.0.0). https://github.com/jzpsych/normpipe",
    "sample": "Online-Panel-Befragung von 2022 (Quotenstichprobe nach Alter, Geschlecht und Schulabschluss), N = 1.008 (520 Frauen, 488 Männer) im Alter von 18 bis 70 Jahren, gewichtet auf die Bevölkerung nach Altersgruppe, Geschlecht und Schulabschluss",
    "sample_en": "Online panel survey from 2022 (quota sample by age, gender, and school-leaving qualification), N = 1,008 (520 women, 488 men) aged 18 to 70, weighted to the population by age group, gender, and school-leaving qualification",
    "score": "T",

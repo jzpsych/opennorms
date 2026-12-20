@@ -277,10 +277,9 @@ say("\nnormpipe %s: %s, %s, %d bootstrap draws",
     if (cumulative) "cumulative percentile rank" else "midpoint percentile rank",
     inst$uncertainty$n_boot)
 
+# The norms do not come from the validation article (Müller et al., 2023), so
+# only normpipe is cited; the data source is named in the norm file's note.
 citation <- paste0(
-  "Müller, S., Wendt, L. P., & Zimmermann, J. (2023). Development and validation of the Certainty About ",
-  "Mental States Questionnaire (CAMSQ): A self-report measure of mentalizing oneself and others. ",
-  "Assessment, 30(3), 651–674. https://doi.org/10.1177/10731911211061280 ",
   "Zimmermann, J. (2026). normpipe: Population-referenced norms with two layers of uncertainty for any questionnaire ",
   "(R package version ", as.character(packageVersion("normpipe")), "). https://github.com/jzpsych/normpipe")
 

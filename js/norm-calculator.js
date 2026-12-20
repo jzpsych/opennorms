@@ -14,7 +14,7 @@
 // translates them. field() reads texts from the norm files in the language of
 // the page.
 
-import { evaluate, band, parseNumber, sumRange, itemPlan, normedScales, intervalSpec, pointValueType, percentileFor, CORE_VERSION } from "./norms-core.js";
+import { evaluate, band, polarity, parseNumber, sumRange, itemPlan, normedScales, intervalSpec, pointValueType, percentileFor, CORE_VERSION } from "./norms-core.js";
 import { t, field, locale } from "./i18n.js";
 
 const root = document.querySelector(".norm-calculator[data-instrument]");
@@ -36,7 +36,16 @@ const REFERENCE = {
   age: t("nach Alter"),
   gender_age: t("nach Geschlecht und Alter"),
 };
-const BAND = { mild: t("leicht erhöht"), moderate: t("mäßig erhöht"), severe: t("stark erhöht") };
+const BAND = {
+  mild: t("leicht erhöht"), moderate: t("mäßig erhöht"), severe: t("stark erhöht"),
+  mild_low: t("leicht verringert"), moderate_low: t("mäßig verringert"), severe_low: t("stark verringert"),
+};
+// Orientation values for the rating, by polarity of the scale
+const BANDS_TEXT = {
+  unipolar: t("Einordnung nach den üblichen Orientierungswerten: ab T 60 leicht, ab T 65 mäßig, ab T 70 stark erhöht."),
+  bipolar: t("Einordnung nach den üblichen Orientierungswerten, in beide Richtungen: ab T 60 leicht, ab T 65 mäßig, ab T 70 stark erhöht; bis T 40 leicht, bis T 35 mäßig, bis T 30 stark verringert. Hohe wie niedrige Werte können hier auffällig sein."),
+};
+const polarityOf = (e) => polarity(e.def.raw_score);
 
 // Origin of the set of norms, where it explains more than the type of point value
 const BASIS = {
@@ -409,9 +418,10 @@ function countItems() {
 // Result
 // --------------------------------------------------------------------------
 
-// T scale from 20 to 80 with the bands from 60, 65, and 70. A dot for a table
-// value, a bar for an interval or a range.
-function tScale(value, from = null, to = null) {
+// T scale from 20 to 80 with the bands from 60, 65, and 70 (on a bipolar
+// scale also up to 40, 35, and 30). A dot for a table value, a bar for an
+// interval or a range.
+function tScale(value, from = null, to = null, bipolar = false) {
   const x = (w) => 20 + (Math.min(Math.max(w, 20), 80) - 20) * 10;
   const bar = isNumber(from) && isNumber(to)
     ? `<line x1="${x(from)}" x2="${x(to)}" y1="40" y2="40" class="nc-scale-interval" stroke-width="${isNumber(value) ? 8 : 12}" stroke-linecap="round"/>`
@@ -426,16 +436,21 @@ function tScale(value, from = null, to = null) {
       ? t("T-Wert {value}, Intervall {from} bis {to}", { value: fmt(value, 1), from: fmt(from, 1), to: fmt(to, 1) })
       : t("T-Wert {value}", { value: fmt(value, 1) })
     : isNumber(from) ? t("Bereich von T {from} bis {to}", { from: fmt(from, 1), to: fmt(to, 1) }) : "";
+  const low = bipolar
+    ? `<rect x="170" y="16" width="50" height="48" fill="#dcebf7"/><rect x="120" y="16" width="50" height="48" fill="#b5d3ee"/>
+    <rect x="20" y="16" width="100" height="48" fill="#86b5e0" fill-opacity="0.85"/>
+    <g class="nc-scale-band"><text x="195" y="11" text-anchor="middle">${t("Skala|leicht")}</text><text x="145" y="11" text-anchor="middle">${t("Skala|mäßig")}</text><text x="70" y="11" text-anchor="middle">${t("Skala|stark verringert")}</text></g>`
+    : "";
   return `<svg class="nc-scale" viewBox="0 0 640 96" role="img" aria-label="${esc(t("Lage auf der T-Skala von 20 bis 80: {description}", { description }))}" xmlns="http://www.w3.org/2000/svg">
     <rect x="420" y="16" width="50" height="48" fill="#fdf0d5"/><rect x="470" y="16" width="50" height="48" fill="#f8c9a0"/>
     <rect x="520" y="16" width="100" height="48" fill="#f28e7a" fill-opacity="0.85"/>
-    <g class="nc-scale-band"><text x="445" y="11" text-anchor="middle">${t("Skala|leicht")}</text><text x="495" y="11" text-anchor="middle">${t("Skala|mäßig")}</text><text x="570" y="11" text-anchor="middle">${t("Skala|stark erhöht")}</text></g>
+    <g class="nc-scale-band"><text x="445" y="11" text-anchor="middle">${t("Skala|leicht")}</text><text x="495" y="11" text-anchor="middle">${t("Skala|mäßig")}</text><text x="570" y="11" text-anchor="middle">${t("Skala|stark erhöht")}</text></g>${low}
     <line x1="320" x2="320" y1="16" y2="64" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 4"/>
     ${bar}${dot}<line x1="20" x2="620" y1="64" y2="64" stroke="currentColor"/><g class="nc-scale-text">${ticks}</g></svg>`;
 }
 
-function badge(value, digits) {
-  const b = band(isNumber(value) ? Number(value.toFixed(digits)) : value);
+function badge(value, digits, pole = "unipolar") {
+  const b = band(isNumber(value) ? Number(value.toFixed(digits)) : value, pole);
   return b ? `<span class="nc-band nc-band-${b}">${BAND[b]}</span>` : "";
 }
 
@@ -456,26 +471,28 @@ function scoreHTML(e) {
     if (r.status === "below") return `<p class="nc-value">${t("Prozentrang unter {limit}", { limit: r.limit })}</p>`;
     return noValues;
   }
+  const pole = polarityOf(e);
+  const bipolar = pole === "bipolar";
   const pr = percentileFor(q, r);
   const prText = pr ? `<p class="nc-percentile">${t("Prozentrang {pr}", { pr: percentileText(pr) })}</p>` : "";
   if (r.status === "exact") {
     const iv = r.interval;
     const ivText = iv
       ? `<p class="nc-interval">${esc(capitalize(INTERVAL[iv.type].short(iv.level)))}: ${t("T&nbsp;{from} bis {to}", { from: fmt(iv.lower, sd), to: fmt(iv.upper, sd) })}</p>` : "";
-    return `<p class="nc-value">T&nbsp;=&nbsp;${fmt(r.value, sd)} ${badge(r.value, sd)}</p>${prText}${ivText}${tScale(r.value, iv?.lower, iv?.upper)}`;
+    return `<p class="nc-value">T&nbsp;=&nbsp;${fmt(r.value, sd)} ${badge(r.value, sd, pole)}</p>${prText}${ivText}${tScale(r.value, iv?.lower, iv?.upper, bipolar)}`;
   }
   if (r.status === "between") {
     return `<p class="nc-value">${t("T&nbsp;zwischen {from} und {to}", { from: fmt(r.lower.value, sd), to: fmt(r.upper.value, sd) })}</p>${prText}
       <p class="calc-small">${t("Der Rohwert {raw} kommt in der Tabelle nicht vor. Die benachbarten Zeilen sind {lower} (T&nbsp;{tLower}) und {upper} (T&nbsp;{tUpper}).", {
-        raw: fmt(e.raw, rd), lower: fmt(r.lower.raw, rd), tLower: fmt(r.lower.value, sd), upper: fmt(r.upper.raw, rd), tUpper: fmt(r.upper.value, sd) })}</p>${tScale(null, r.lower.value, r.upper.value)}`;
+        raw: fmt(e.raw, rd), lower: fmt(r.lower.raw, rd), tLower: fmt(r.lower.value, sd), upper: fmt(r.upper.raw, rd), tUpper: fmt(r.upper.value, sd) })}</p>${tScale(null, r.lower.value, r.upper.value, bipolar)}`;
   }
   if (r.status === "above") {
-    return `<p class="nc-value">T&nbsp;≥&nbsp;${fmt(r.limit.value, sd)} ${badge(r.limit.value, sd)}</p>${prText}
-      <p class="calc-small">${t("Der Rohwert liegt über dem höchsten Wert, den die Tabelle für diese Gruppe nennt ({raw}).", { raw: fmt(r.limit.raw, rd) })}</p>${tScale(null, r.limit.value, 80)}`;
+    return `<p class="nc-value">T&nbsp;≥&nbsp;${fmt(r.limit.value, sd)} ${badge(r.limit.value, sd, pole)}</p>${prText}
+      <p class="calc-small">${t("Der Rohwert liegt über dem höchsten Wert, den die Tabelle für diese Gruppe nennt ({raw}).", { raw: fmt(r.limit.raw, rd) })}</p>${tScale(null, r.limit.value, 80, bipolar)}`;
   }
   if (r.status === "below") {
-    return `<p class="nc-value">T&nbsp;≤&nbsp;${fmt(r.limit.value, sd)}</p>${prText}
-      <p class="calc-small">${t("Der Rohwert liegt unter dem niedrigsten Wert der Tabelle ({raw}).", { raw: fmt(r.limit.raw, rd) })}</p>${tScale(null, 20, r.limit.value)}`;
+    return `<p class="nc-value">T&nbsp;≤&nbsp;${fmt(r.limit.value, sd)}${bipolar ? " " + badge(r.limit.value, sd, pole) : ""}</p>${prText}
+      <p class="calc-small">${t("Der Rohwert liegt unter dem niedrigsten Wert der Tabelle ({raw}).", { raw: fmt(r.limit.raw, rd) })}</p>${tScale(null, 20, r.limit.value, bipolar)}`;
   }
   return noValues;
 }
@@ -527,7 +544,7 @@ function tableHTML(results) {
   let rows = results.map((e) => {
     const r = e.result;
     const iv = r.interval;
-    const rating = q.score !== "PR" && r.status === "exact" ? (BAND[band(Number(r.value.toFixed(sd)))] ?? "–") : "–";
+    const rating = q.score !== "PR" && r.status === "exact" ? (BAND[band(Number(r.value.toFixed(sd)), polarityOf(e))] ?? "–") : "–";
     return `<tr class="calc-total"><th scope="row">${esc(field(e.def.raw_score, "label"))}</th><td class="num" data-label="${rawColumn}">${rawScoreText(e)}</td>
     <td class="num" data-label="${scoreColumn}">${normValueCell(e)}</td>${withPR ? `<td class="num" data-label="${prColumn}">${percentileText(percentileFor(q, r), true)}</td>` : ""}<td class="num" data-label="${intervalColumn}">${iv ? `${fmt(iv.lower, sd)}–${fmt(iv.upper, sd)}` : "–"}</td><td data-label="${ratingColumn}">${rating}</td></tr>`;
   }).join("");
@@ -577,16 +594,29 @@ function footnotesHTML(results) {
         ? t("Der Prozentrang ist aus dem T-Wert der Tabelle über die Normalverteilung zurückgerechnet und bei ganzzahligen T-Werten auf etwa zwei Punkte genau.")
         : t("Der Prozentrang ist aus dem T-Wert der Tabelle über die Normalverteilung zurückgerechnet."));
   }
-  if (q.score !== "PR") parts.push(t("Einordnung nach den üblichen Orientierungswerten: ab T 60 leicht, ab T 65 mäßig, ab T 70 stark erhöht."));
+  if (q.score !== "PR") parts.push(...bandsTexts(results));
   if (results[0].items?.subscales?.length) parts.push(t("Für die Subskalen gibt es keine Normen; angegeben sind ihre Rohwerte."));
   return `<p class="calc-small">${parts.map(esc).join(" ")}</p>`;
 }
 
-function readingGuideHTML(q) {
+// Orientation values once per polarity; where the scales differ, each text names its scales
+function bandsTexts(results) {
+  const poles = [...new Set(results.map(polarityOf))];
+  if (poles.length === 1) return [BANDS_TEXT[poles[0]]];
+  return poles.map((pole) => t("{scale}: {text}", {
+    scale: results.filter((e) => polarityOf(e) === pole).map((e) => field(e.def.raw_score, "label")).join(", "),
+    text: BANDS_TEXT[pole],
+  }));
+}
+
+function readingGuideHTML(results) {
+  const q = results[0].source;
   const meaning = PERCENTILE_MEANING[pointValueType(q)];
   const paragraphs = [];
   if (q.score !== "PR") {
-    paragraphs.push(t("Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht."));
+    paragraphs.push(results.every((e) => polarityOf(e) === "bipolar")
+      ? t("Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung. Die Skala ist bipolar: Hohe wie niedrige Werte können auffällig sein. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht, bis T&nbsp;40 als leicht, bis T&nbsp;35 als mäßig und bis T&nbsp;30 als stark verringert.")
+      : t("Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht."));
   }
   if (meaning) paragraphs.push(t("Der <b>Prozentrang</b> gibt an, {meaning}.", { meaning }));
   paragraphs.push(t("Ein <b>Intervall</b> zeigt, wie genau ein Wert ist. Wo eine Normgrundlage keines liefert, ist der Wert trotzdem nur eine Schätzung. Kurze Fragebögen messen ungenauer als lange."));
@@ -634,7 +664,7 @@ function resultHTML(results) {
     ${tableHTML(results)}
     ${footnotesHTML(results)}
     <details class="nc-doc nc-doc-result"><summary>${t("Normgrundlage: Was steckt dahinter?")}</summary>${docHTML(currentSource())}</details>
-    <details class="nc-doc nc-doc-result"><summary>${t("So lesen Sie das Ergebnis")}</summary>${readingGuideHTML(q)}</details>
+    <details class="nc-doc nc-doc-result"><summary>${t("So lesen Sie das Ergebnis")}</summary>${readingGuideHTML(results)}</details>
     <div class="calc-source">
       <p><b>${t("Normen:")}</b> ${citation(field(q, "citation"))}</p>
       <p><b>${t("Auswertung:")}</b> ${t("Open Norms, Normrechner {instrument}, Version {version} (opennorms.org). Berechnet im Browser; die Eingaben wurden nicht übertragen oder gespeichert.", { instrument, version: esc(CORE_VERSION) })}</p>

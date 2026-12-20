@@ -1,9 +1,9 @@
 ---
 title: "Certainty About Mental States Questionnaire"
-subtitle: "CAMSQ, German and English versions"
+subtitle: "CAMSQ, more than 20 language versions"
 abbreviation: "CAMSQ"
 origin: "Original development"
-languages: "German, English"
+languages: "More than 20, including German and English"
 norms: "Norms from an online panel, with interval"
 area: "Mentalizing"
 calculator: "camsq"
@@ -18,10 +18,10 @@ The CAMSQ assesses by self-report how certain people are in recognizing their ow
 <tr><th>Type</th><td>Original development of the research group</td></tr>
 <tr><th>Structure</th><td>20 items, 10 each for the Self-Certainty and Other-Certainty scales</td></tr>
 <tr><th>Response format</th><td>Seven-point frequency scale, from 1 (“never”) to 7 (“always”)</td></tr>
-<tr><th>Scoring</th><td>Mean of the items per scale. The Other-Self-Discrepancy is the difference Other-Certainty minus Self-Certainty; the authors recommend analyzing it with condition-based regression analysis (Humberg et al., 2018), because the simple difference is confounded with both scales</td></tr>
+<tr><th>Scoring</th><td>Mean of the items per scale: Self-Certainty and Other-Certainty</td></tr>
 <tr><th>Norms</th><td>T scores of both scales of the German version from an online panel survey from 2022 (quota sample, <em>N</em> = 1,008, ages 18 to 70), computed with normpipe and weighted to the population by age, gender, and school-leaving qualification; overall and for six age groups, with interval. <a href="../calculators/camsq.html">Norm calculator</a></td></tr>
-<tr><th>Languages</th><td>German, English</td></tr>
-<tr><th>Rights</th><td>CC BY-NC-ND 4.0 according to the validation article. Translations and other derivatives, such as short forms, may be published or distributed only with the authors' consent</td></tr>
+<tr><th>Languages</th><td>German and English as the original versions; more than 20 language versions on <a href="https://doi.org/10.5281/zenodo.24693473">Zenodo</a></td></tr>
+<tr><th>Rights</th><td>CC BY-NC-ND 4.0. Translations and other derivatives, such as short forms, may be published or distributed only with the authors' consent</td></tr>
 </table>
 
 ## Norm values
@@ -30,11 +30,11 @@ The norms are based on an online survey of the JACUL project at the University o
 
 With [normpipe](https://github.com/jzpsych/normpipe), T scores from midpoint percentile ranks are computed for both scales, for all possible means from 1.0 to 7.0, for the total sample and six age groups, each with an integrated 95% interval. There are no norms by gender because women and men hardly differ on either scale. Older persons describe themselves on average as more certain about their own mental states: The same mean of 5.0 corresponds to T&nbsp;51.9 for persons aged 18 to 24 and to T&nbsp;41.6 for persons aged 65 to 70. The script, the configuration, and the description of the survey are in the [repository of this site](https://github.com/jzpsych/opennorms/tree/main/norming/camsq); the raw data are not public.
 
-The [CAMSQ norm calculator](../calculators/camsq.qmd) scores the 20 item responses or the means of the two scales and reports a T score for each scale.
+The [CAMSQ norm calculator](../calculators/camsq.qmd) scores the 20 item responses or the means of the two scales and reports a T score for each scale. Both scales are bipolar: high scores do not reflect symptoms, and deviations in either direction can be meaningful. The calculator therefore classifies scores from T&nbsp;60, 65, and 70 as mildly, moderately, and severely elevated and scores up to T&nbsp;40, 35, and 30 as mildly, moderately, and severely reduced.
 
 ## Materials
 
-The German and English paper-and-pencil versions are openly available at <https://osf.io/ea5nx/>. The preregistration, data, and analysis scripts of the validation study are available there as well.
+The questionnaire in more than 20 language versions and the scoring instructions are openly available in the Zenodo archive of the CAMSQ: <https://doi.org/10.5281/zenodo.24693473>. The preregistration, data, and analysis scripts of the validation study are on OSF: <https://osf.io/ea5nx/>.
 
 ## Use and license
 
@@ -43,6 +43,12 @@ The CAMSQ is licensed under CC BY-NC-ND 4.0. It may be used and shared unchanged
 An Italian version was validated by De Salve et al. (in press).
 
 ## Citation
+
+Questionnaire:
+
+Wendt, L. P., Müller, S., & Zimmermann, J. (2026). *Certainty About Mental States Questionnaire (CAMSQ)* (Version 1.1). Zenodo. <https://doi.org/10.5281/zenodo.24693473>
+
+Validation article:
 
 Müller, S., Wendt, L. P., & Zimmermann, J. (2023). Development and validation of the Certainty About Mental States Questionnaire (CAMSQ): A self-report measure of mentalizing oneself and others. *Assessment, 30*(3), 651–674. <https://doi.org/10.1177/10731911211061280>
 

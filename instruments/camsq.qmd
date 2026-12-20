@@ -1,9 +1,9 @@
 ---
 title: "Certainty About Mental States Questionnaire"
-subtitle: "CAMSQ, deutsch- und englischsprachige Fassung"
+subtitle: "CAMSQ, mehr als 20 Sprachfassungen"
 abbreviation: "CAMSQ"
 origin: "Eigenentwicklung"
-languages: "Deutsch, Englisch"
+languages: "Mehr als 20, darunter Deutsch und Englisch"
 norms: "Normen aus einem Online-Panel, mit Intervall"
 area: "Mentalisierung"
 calculator: "camsq"
@@ -18,10 +18,10 @@ Der CAMSQ erfasst im Selbstbericht, wie sicher sich Menschen darin sind, ihre ei
 <tr><th>Art</th><td>Eigenentwicklung des Fachgebiets</td></tr>
 <tr><th>Aufbau</th><td>20 Items, je 10 für die Skalen Self-Certainty und Other-Certainty</td></tr>
 <tr><th>Antwortformat</th><td>siebenstufige Häufigkeitsskala, von 1 („nie“) bis 7 („immer“)</td></tr>
-<tr><th>Auswertung</th><td>Mittelwert der Items je Skala. Die Other-Self-Discrepancy ist die Differenz Other-Certainty minus Self-Certainty; die Autoren empfehlen, sie mit bedingungsbasierter Regression zu analysieren (Humberg et al., 2018), weil die einfache Differenz mit beiden Skalen konfundiert ist</td></tr>
+<tr><th>Auswertung</th><td>Mittelwert der Items je Skala: Self-Certainty und Other-Certainty</td></tr>
 <tr><th>Normen</th><td>T-Werte beider Skalen der deutschen Fassung aus einer Online-Panel-Befragung von 2022 (Quotenstichprobe, <em>N</em> = 1.008, 18 bis 70 Jahre), mit normpipe berechnet und auf die Bevölkerung nach Alter, Geschlecht und Schulabschluss gewichtet; gesamt und für sechs Altersgruppen, mit Intervall. <a href="../calculators/camsq.html">Normrechner</a></td></tr>
-<tr><th>Sprachen</th><td>Deutsch, Englisch</td></tr>
-<tr><th>Rechte</th><td>CC BY-NC-ND 4.0 laut Validierungsartikel. Übersetzungen und andere Ableitungen, etwa Kurzformen, dürfen nur mit Zustimmung der Autoren veröffentlicht oder verbreitet werden</td></tr>
+<tr><th>Sprachen</th><td>Deutsch und Englisch als Originalfassungen; mehr als 20 Sprachfassungen auf <a href="https://doi.org/10.5281/zenodo.24693473">Zenodo</a></td></tr>
+<tr><th>Rechte</th><td>CC BY-NC-ND 4.0. Übersetzungen und andere Ableitungen, etwa Kurzformen, dürfen nur mit Zustimmung der Autoren veröffentlicht oder verbreitet werden</td></tr>
 </table>
 
 ## Normwerte
@@ -30,11 +30,11 @@ Die Normen beruhen auf einer Online-Befragung des Projekts JACUL der Universitä
 
 Mit [normpipe](https://github.com/jzpsych/normpipe) sind für beide Skalen T-Werte aus der Prozentrangmitte berechnet, für alle möglichen Mittelwerte von 1,0 bis 7,0, für die Gesamtstichprobe und sechs Altersgruppen, jeweils mit integriertem 95-%-Intervall. Normen nach Geschlecht gibt es nicht, weil sich Frauen und Männer auf beiden Skalen kaum unterscheiden. Ältere Personen beschreiben sich im Mittel als gewisser über ihre eigenen mentalen Zustände: Derselbe Mittelwert von 5,0 entspricht bei 18- bis 24-Jährigen T&nbsp;51,9, bei 65- bis 70-Jährigen T&nbsp;41,6. Skript, Konfiguration und die Beschreibung der Erhebung stehen im [Repository des Portals](https://github.com/jzpsych/opennorms/tree/main/norming/camsq); die Rohdaten sind nicht öffentlich.
 
-Der [Normrechner für den CAMSQ](../calculators/camsq.qmd) wertet die 20 Itemantworten oder die Mittelwerte der beiden Skalen aus und nennt für jede Skala einen T-Wert.
+Der [Normrechner für den CAMSQ](../calculators/camsq.qmd) wertet die 20 Itemantworten oder die Mittelwerte der beiden Skalen aus und nennt für jede Skala einen T-Wert. Beide Skalen sind bipolar: Hohe Werte bilden keine Symptome ab, und Abweichungen in beide Richtungen können bedeutsam sein. Der Rechner ordnet deshalb Werte ab T&nbsp;60, 65 und 70 als leicht, mäßig und stark erhöht und Werte bis T&nbsp;40, 35 und 30 als leicht, mäßig und stark verringert ein.
 
 ## Materialien
 
-Die deutsche und die englische Fassung für die Papier-und-Bleistift-Erhebung sind offen zugänglich unter <https://osf.io/ea5nx/>. Dort liegen auch Präregistrierung, Daten und Analyseskripte der Validierungsstudie.
+Der Fragebogen in mehr als 20 Sprachfassungen und die Auswertungshinweise sind offen zugänglich im Zenodo-Archiv des CAMSQ: <https://doi.org/10.5281/zenodo.24693473>. Präregistrierung, Daten und Analyseskripte der Validierungsstudie liegen auf OSF: <https://osf.io/ea5nx/>.
 
 ## Nutzung und Lizenz
 
@@ -43,6 +43,12 @@ Der CAMSQ steht unter der Lizenz CC BY-NC-ND 4.0. Er darf für nichtkommerzielle
 Eine italienische Fassung haben De Salve et al. (in press) validiert.
 
 ## Zitation
+
+Fragebogen:
+
+Wendt, L. P., Müller, S., & Zimmermann, J. (2026). *Certainty About Mental States Questionnaire (CAMSQ)* (Version 1.1). Zenodo. <https://doi.org/10.5281/zenodo.24693473>
+
+Validierungsartikel:
 
 Müller, S., Wendt, L. P., & Zimmermann, J. (2023). Development and validation of the Certainty About Mental States Questionnaire (CAMSQ): A self-report measure of mentalizing oneself and others. *Assessment, 30*(3), 651–674. <https://doi.org/10.1177/10731911211061280>
 

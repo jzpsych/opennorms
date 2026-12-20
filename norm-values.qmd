@@ -99,7 +99,7 @@ Bei modellbasierten Normwerten tritt das nicht auf, weil sich Punktwert und Inte
 - **Gezählt oder geschätzt:** Publizierte Tabellen zählen die Häufigkeiten in der Normstichprobe aus. Bayesianische Verfahren wie normpipe schätzen die Rohwertverteilung jeder Bezugsgruppe und nennen den Median dieser Schätzung; ihre Unsicherheit geht in das integrierte Intervall ein.
 - **Normstichprobe:** probabilistisch gezogene Bevölkerungsstichproben, etwa das GESIS Panel, oder Online-Panels. Woher die Stichprobe stammt, steht in jedem Rechner unter „Was steckt dahinter?“.
 - **Normskala:** Die Rechner nennen T-Werte. z-Werte, IQ-Werte, Stanine und Sten-Werte sind Umrechnungen derselben Standardwerte; normpipe kann sie ausgeben.
-- **Orientierungswerte:** Die Einordnung ab T&nbsp;60, 65 und 70 als leicht, mäßig und stark erhöht gilt für alle T-Werte. Wo ein Intervall vorliegt, sagt es mehr als der Punktwert.
+- **Orientierungswerte:** Die meisten Skalen sind unipolar: Auffällig sind hohe Werte, eingeordnet ab T&nbsp;60, 65 und 70 als leicht, mäßig und stark erhöht. Bei bipolaren Skalen wie denen des CAMSQ können hohe wie niedrige Werte auffällig sein; dort kommen bis T&nbsp;40, 35 und 30 die Stufen leicht, mäßig und stark verringert hinzu. Wo ein Intervall vorliegt, sagt es mehr als der Punktwert.
 
 ## Übersicht der Normgrundlagen {#overview}
 

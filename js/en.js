@@ -242,9 +242,15 @@ export default {
   "Skala|leicht": "mild",
   "Skala|mäßig": "moderate",
   "Skala|stark erhöht": "severe",
+  "Skala|stark verringert": "severe",
   "leicht erhöht": "mildly elevated",
   "mäßig erhöht": "moderately elevated",
   "stark erhöht": "severely elevated",
+  "leicht verringert": "mildly reduced",
+  "mäßig verringert": "moderately reduced",
+  "stark verringert": "severely reduced",
+  "Einordnung nach den üblichen Orientierungswerten, in beide Richtungen: ab T 60 leicht, ab T 65 mäßig, ab T 70 stark erhöht; bis T 40 leicht, bis T 35 mäßig, bis T 30 stark verringert. Hohe wie niedrige Werte können hier auffällig sein.":
+    "Classification by the usual guidelines, in both directions: mildly elevated from T 60, moderately from T 65, severely from T 70; mildly reduced up to T 40, moderately up to T 35, severely up to T 30. Both high and low scores can stand out here.",
   "Einordnung nach den üblichen Orientierungswerten: ab T 60 leicht, ab T 65 mäßig, ab T 70 stark erhöht.":
     "Classification by the usual guidelines: mildly elevated from T 60, moderately from T 65, severely from T 70.",
   "Der Rohwert {raw} kommt in der Tabelle nicht vor. Die benachbarten Zeilen sind {lower} (T&nbsp;{tLower}) und {upper} (T&nbsp;{tUpper}).":
@@ -263,6 +269,8 @@ export default {
   "So lesen Sie das Ergebnis": "How to read the result",
   "Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht.":
     "The <b>T score</b> describes where the raw score lies relative to the reference group: T&nbsp;50 corresponds to the median of the reference group, and ten T points to one standard deviation. A score from T&nbsp;60 is usually considered mildly elevated, from T&nbsp;65 moderately, and from T&nbsp;70 severely elevated.",
+  "Der <b>T-Wert</b> beschreibt, wie der Rohwert im Vergleich zur Bezugsgruppe liegt: T&nbsp;50 entspricht dem Median der Bezugsgruppe, zehn T-Punkte einer Standardabweichung. Die Skala ist bipolar: Hohe wie niedrige Werte können auffällig sein. Ab T&nbsp;60 gilt ein Wert üblicherweise als leicht, ab T&nbsp;65 als mäßig und ab T&nbsp;70 als stark erhöht, bis T&nbsp;40 als leicht, bis T&nbsp;35 als mäßig und bis T&nbsp;30 als stark verringert.":
+    "The <b>T score</b> describes where the raw score lies relative to the reference group: T&nbsp;50 corresponds to the median of the reference group, and ten T points to one standard deviation. The scale is bipolar: both high and low scores can stand out. A score from T&nbsp;60 is usually considered mildly elevated, from T&nbsp;65 moderately, and from T&nbsp;70 severely elevated; a score up to T&nbsp;40 mildly reduced, up to T&nbsp;35 moderately, and up to T&nbsp;30 severely reduced.",
   "Der <b>Prozentrang</b> gibt an, {meaning}.": "The <b>percentile rank</b> indicates {meaning}.",
   "welcher Anteil der Bezugsgruppe einen niedrigeren oder gleichen Rohwert hat":
     "what proportion of the reference group has a lower or equal raw score",
